@@ -54,7 +54,7 @@ services:
 
   backendapi:
     build:
-      context: ./backendapi
+      context: ./backendApi
       dockerfile: Dockerfile
     command: python main.py
     expose:
