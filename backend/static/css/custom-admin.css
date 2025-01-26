@@ -1,0 +1,9 @@
+/* Custom styles for the admin interface */
+.field-name, .field-company, .field-business_type, .field-industry, .field-createdAt {
+    display: inline-block;
+    width: 45%;
+    margin-right: 2%;
+}
+.field-logo_image img {
+    max-width: 200px;
+}

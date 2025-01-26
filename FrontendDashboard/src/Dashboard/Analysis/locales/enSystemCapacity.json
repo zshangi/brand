@@ -1,0 +1,27 @@
+{
+    "Breadcrumb": "Analysis / Sales and Marketing / Questionnaires / 4: System Capacity",
+    "QD01": "1. Does your organization have many sales negotiations ongoing simultaneously that have not yet reached a purchase point or concluded?",
+    "QD02": "2. What percentage of these negotiations do you think will lead to final sales?",
+    "QD03": "3. Is your capacity to deliver goods/services significantly greater than what is currently being executed?",
+    "QD04": "4. What percentage of your delivery capacity are you currently utilizing?",
+    "QD05": "5. What is your biggest challenge besides sales from the following options?",
+
+    "QD05_1": "Staffing Resources",
+    "QD05_2": "Technical Specialized Human Resources",
+    "QD05_3": "Sales and Marketing Human Resources",
+    "QD05_4": "Research, Development, and Innovation",
+    "QD05_5": "Resources and Raw Materials (Supply and Storage)",
+    "QD05_6": "Systematization and Organization",
+    "QD05_7": "Timely Delivery of Goods/Services",
+    "QD05_8": "Production and Operations",
+    "QD05_9": "After-Sales Services",
+    "QD05_10": "Branding and Brand Management",
+    "QD05_11": "Effective Presence in Virtual Spaces",
+    "QD05_12": "Financing and Investment",
+    "QD05_13": "Overhead Costs",
+    "QD05_14": "Insurance and Taxes",
+
+    "QD02_submit": "You think {{QD02}} percent of the negotiations will lead to final sales.",
+    "QD04_submit": "You are utilizing {{QD04}} percent of your delivery capacity.",
+    "QD05_submit": "Your biggest challenge besides sales: {{QD05}}."
+}

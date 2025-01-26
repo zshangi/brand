@@ -1,0 +1,52 @@
+from pydantic import BaseModel
+from typing import Optional
+
+class Survey2(BaseModel):
+    QB01: int
+    QB02: int
+    QB03: int
+    QB04: int
+    QB05: int
+    QB06: int
+    QB07: int
+    QB08: int
+    QB09: int
+    QB10: int
+    QB11: int
+    QB12: int
+    QB13: int
+    QB14: int
+    QB15: int
+    QB16: int
+    QB17: int
+    QB18: int
+    QB19: int
+    QB20: int
+    QB21: int
+    QB22: int
+    QB23: int
+    QB24: int
+    QB25: int
+    QB26: int
+    QB27: int
+    QB28: int
+    QB29: int
+    QB30: int
+    QB31: int
+    QB32: int
+    QB33: int
+    QB34: int
+    QB35: int
+    QB36: int
+    QB37: int
+    QB38: int
+    QB39: int
+    QB40: int
+    QB41: int
+    QB42: int
+    QB43: int
+    QB44: int
+    QB45: int
+    QB46: int
+    QB47: int
+

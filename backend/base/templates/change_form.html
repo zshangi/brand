@@ -1,0 +1,27 @@
+{% extends "admin/change_form.html" %}
+
+{% block content %}
+<div class="custom-brand-profile">
+    {% if original.logo_image %}
+        <div class="logo-image">
+            <img src="{{ original.logo_image.url }}" alt="{{ original.name }} Logo">
+        </div>
+    {% endif %}
+
+    <h1>{{ original.name }}</h1>
+
+    <form method="post" action="" enctype="multipart/form-data" id="brand-profile-form">
+        {% csrf_token %}
+        {{ adminform }}
+
+        <div class="form-actions">
+            <input type="submit" value="Save" class="default">
+            <a href="{{ original.get_absolute_url }}" class="button">View on Site</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extrahead %}
+
+{% endblock %}

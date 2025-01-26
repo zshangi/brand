@@ -1,0 +1,305 @@
+import React, { useState, useEffect } from 'react';
+import { Button } from 'react-bootstrap';
+import Form from 'react-bootstrap/Form';
+import { Link } from 'react-router-dom';
+import Modal from 'react-bootstrap/Modal';
+import LoginWithMedia from './LoginWithMedia';
+import { useTranslation } from 'react-i18next';
+import { useDispatch, useSelector } from 'react-redux'
+import Message from '../../components/Message'
+import Loader from '../../components/Loader'
+import { userRegisterAction } from '../../actions/userActions'
+
+function SignUp(props) {
+    const { t } = useTranslation('auth');
+
+    const activeTab = props.activeTab
+    const setActiveTab = props.setActiveTab
+
+    const [name, setName] = useState(0)
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
+    const [confirmPassword, setConfirmPassword] = useState('')
+    const [message, setMessage] = useState('')
+    const [emailMessage, setEmailMessage] = useState('')
+    const [showModalVerify, setShowModalVerify] = useState('')
+    const [termsAccepted, setTermsAccepted] = useState(false); // Handle terms checkbox
+    const [termsAcceptedModal, setTermsAcceptedModal] = useState(false); // Handle terms checkbox
+    const [passwordError, setPasswordError] = useState(''); // Password error state
+    const [emailError, setEmailError] = useState(''); // Email error state
+    const [termsdModal, setTermsModal] = useState(false); // Handle terms checkbox
+
+    // handle registe user
+    const dispatch = useDispatch()
+    const userRegister = useSelector(state => state.userRegister)
+    const { userInfo, error, loading } = userRegister
+
+    const submitHandler = async (e) => {
+
+
+        e.preventDefault();
+
+        setEmailError('');
+        setPasswordError('');
+
+        // Validate if fields are empty
+        if (!email) {
+            setEmailError(t('public:required')); // Error message for email field
+        }
+        if (!password) {
+            setPasswordError(t('public:required')); // Error message for password field
+        }
+
+        // If email and password are not empty, proceed
+        if (email && password) {
+            if (!termsAccepted) {
+                setTermsAcceptedModal(true)
+            } else {
+
+                e.preventDefault()
+                if (password != confirmPassword) {
+                    setMessage(t('auth:passwordnotmatch'))
+                } else {
+                    dispatch(userRegisterAction(name, email, password))
+                    setName('')
+                    // setEmail('')
+                    setPassword('')
+                    setConfirmPassword('')
+                    setMessage('')
+                    setActiveTab('verifycode')
+                    console.log(email)
+                    localStorage.setItem('userEmail', email);
+
+
+                }
+
+            }
+        }
+
+    }
+
+
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showModal, setShowModal] = React.useState(false);
+
+
+    const togglePasswordVisibility = () => {
+        setShowPassword(!showPassword);
+    };
+
+    const toggleConfirmPasswordVisibility = () => {
+        setShowConfirmPassword(!showConfirmPassword);
+    };
+    useEffect(() => {
+        if (termsdModal) {
+            setTermsModal(true);
+        }
+    }, [termsdModal]);
+
+    return (
+        <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
+
+            <div className={`flex flex-col  w-[100%] max-w-[490px] space-y-[48px] items-center `}>
+                {
+                    loading ? <Loader />
+                        : error ? <Message variant='danger' text={error} />
+                            : emailMessage ? <Message variant='warning' text={emailMessage} />
+                                : message ? <Message variant='danger' text={message} />
+                                    : <></>
+                }
+                <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
+                    <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
+                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                            {t('username')}
+                            <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
+                        </Form.Label>
+                        <div className="relative items-center w-[100%]">
+                            <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
+
+                            <Form.Control
+                                type="email"
+                                placeholder={t('usernameInput')}
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                            />
+                            {emailError && <p className="text-red-500">{emailError}</p>} {/* Show error message for email */}
+                        </div>
+                    </Form.Group>
+
+                    <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
+                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                            {t('password')}
+                            <span className="text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]">*</span>
+                        </Form.Label>
+                        <div className="relative items-center">
+                            <img src={'/images/icons/lock.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
+
+                            <Form.Control
+                type={showConfirmPassword ? "text" : "password"}
+                placeholder={t('passwordInput')}
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                            />
+                            <span onClick={toggleConfirmPasswordVisibility} className='absolute ltr:right-[16px] rtl:left-[16px] top-[8px] cursor-pointer'  >
+                                {showConfirmPassword ? <img src={'/images/icons/eye.svg'} /> : <img src={'/images/icons/eye-slash.svg'} />}
+                            </span>
+                            {passwordError && <p className="text-red-500">{passwordError}</p>} {/* Show error message for password */}
+                        </div>
+                    </Form.Group>
+
+                    <Form.Group className="flex flex-col space-y-[8px] w-full " controlId="exampleForm.ControlInput1">
+                        <div className='relative items-center  '  >
+                            <img src={'/images/icons/lock.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
+                            <Form.Control
+                                type={showConfirmPassword ? "text" : "password"}
+                                placeholder={t('passwordConfirm')}
+                                value={confirmPassword}
+                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none  focus:ring-0 custom-placeholder"
+                            />
+                            <span onClick={toggleConfirmPasswordVisibility} className='absolute ltr:right-[16px] rtl:left-[16px] top-[8px] cursor-pointer'  >
+                                {showConfirmPassword ? <img src={'/images/icons/eye.svg'} /> : <img src={'/images/icons/eye-slash.svg'} />}
+                            </span>
+                        </div>
+
+                    </Form.Group>
+
+
+
+                    <Form.Check className="flex items-center pl-[12px] rtl:pr-[12px] space-x-1 rtl:space-x-reverse">
+                        <Form.Check.Input
+                            type="checkbox"
+                            checked={termsAccepted}
+                            onChange={() => setTermsAccepted(!termsAccepted)} // Allow toggling
+                            className="custom-checkbox "
+                        />
+                        <Form.Check.Label  className="flex items-center space-x-1 rtl:space-x-reverse">
+                            <button  className="text-[#4d4d4d] text-[10px] pr-[2px] pl-[2px] font-[500] cursor-pointer">{t('with')}</button>
+                            <span className="text-[10px] fontBold text-[#8E54E9]">{t('agree')}</span>
+                            <span className="text-[10px] text-[#4d4d4d]">{t('terms')}</span>
+                        </Form.Check.Label>
+                    </Form.Check>
+
+
+                </Form>
+
+                <div className='flex flex-col  w-[100%] space-y-[16px]'>
+
+                    <Button onClick={submitHandler}
+                        className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                        {t('signup')}
+                    </Button>
+
+                    <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500]'>
+                        <span>{t('haveAccount')}</span>
+                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('login')} > {t('login')}</Button>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+
+            <LoginWithMedia showModal={showModal} />
+
+
+
+            {termsAcceptedModal ? (
+                <>
+                    <div className="justify-center my-[100px]  flex overflow-x-hidden  fixed inset-0 z-50 outline-none focus:outline-none">
+                        <div className="relative w-[444px] h-[342px]" >
+                            {/*content*/}
+                            <div className="border-0  shadow-lg relative flex flex-col justify-content-center w-full outline-none focus:outline-none rounded-[24px] pl-[24px] pr-[24px] pt-[10px] pb-[10px]" style={{ backgroundColor: '#F5F4FF', textAlign: 'center' }}>
+
+                                <div className='flex ltr:justify-end rtl:justify-start w-full h-[20px] pt-[5px] '>
+                                    <img onClick={() => setTermsAcceptedModal(false)}
+                                        src={'/images/icons/close-square.svg'} />
+                                </div>
+
+                                <div className="relative  flex flex-col justify-content-center items-center space-y-[20px]">
+
+                                    <div className='w-full flex justify-center'>
+                                        <img src="/images/icons/danger.svg" style={{ width: '32px', height: '32px' }} />
+
+                                    </div>
+
+                                    <span className="text-[16px] font-[900] text-[#4D4D4D]">
+                                        {t('auth:modalConfirm')}
+                                    </span>
+                                    <div className='flex flex-col space-y-[1px]'>
+
+                                    </div>
+
+                                </div>
+
+
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div className="opacity-50 fixed inset-0 z-40 bg-black "></div>
+                </>
+            ) : null}
+
+
+            {termsdModal ? (
+                <>
+                    <div className="justify-center my-[100px] flex overflow-x-hidden  fixed inset-0 z-50 outline-none focus:outline-none">
+                        <div className="relative w-[600px] h-[600px]" >
+                            {/*content*/}
+                            <div className="border-0  shadow-lg relative flex flex-col justify-content-center w-full outline-none focus:outline-none rounded-[24px] pl-[24px] pr-[24px] pt-[10px] pb-[10px]" style={{ backgroundColor: '#F5F4FF', textAlign: 'center' }}>
+
+                                <div className='flex ltr:justify-end rtl:justify-start w-full h-[20px] pt-[5px] '>
+                                    <img onClick={() => setTermsModal(false)}
+                                        src={'/images/icons/close-square.svg'} />
+                                </div>
+
+                                <div className="relative  flex flex-col justify-content-center items-center space-y-[20px]">
+
+                                    <div className='w-full flex justify-center'>
+                                        <img src="/images/icons/danger.svg" style={{ width: '32px', height: '32px' }} />
+
+                                    </div>
+                                    <span className='text-[14px] fontBold'>Terms and Condiditions</span>
+                                    <span className="text-[12px] font-400  text-[#4D4D4D] leading-[25px]">
+                                        Businesses operating online are connected to a world wide web of potential customers, but you’re also exposed to several risks — sometimes at the hands of those same consumers.
+
+                                        To keep your business safe, I recommend having a terms and conditions agreement, which you can easily make using a template.
+
+                                        A website or mobile app’s terms and conditions policy outlines guidelines users are expected to follow and covers topics like dispute resolutions, payment terms, and more.
+
+                                        Read on to learn more about terms and conditions agreements, why you should have one, and how to implement one using our sample terms and conditions template.
+                                    </span>
+                                    <div className='flex flex-col space-y-[1px]'>
+
+                                    </div>
+
+                                </div>
+
+
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div className="opacity-50 fixed inset-0 z-40 bg-black "></div>
+                </>
+            ) : null}
+
+
+
+        </div>
+    )
+}
+
+export default SignUp;

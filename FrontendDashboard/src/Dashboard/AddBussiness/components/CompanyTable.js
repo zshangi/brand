@@ -1,0 +1,431 @@
+import React, { useState, useEffect } from 'react';
+import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
+import axios from 'axios';
+import { Form } from 'react-bootstrap';
+import { useNavigate } from "react-router-dom";
+import { useSelector } from 'react-redux';
+import AlertModal from '../../../Dashboard/components/AlertModal'
+import { formatToShamsi } from '../../../utils/numberUtils'
+
+const CompanyTable = (props) => {
+  const { t } = useTranslation(['public', 'addBusiness']);
+  const { i18n } = useTranslation();
+
+  const brands = props.brands;
+  const setBrands = props.setBrands
+  let navigate = useNavigate();
+  const userLogin = useSelector(state => state.userLogin);
+  const { userInfo } = userLogin;
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isDropdownOpenBrands, setIsDropdownOpenBrands] = useState(false);
+  const [isDropdownOpenPercent, setIsDropdownOpenPercent] = useState(false);
+
+  const [selectedCompany, setSelectedCompany] = useState(t('addBusiness:showAll'));
+  const [selectedBrand, setSelectedBrand] = useState(t('addBusiness:showAll'));
+  const [selectedPercent, setSelectedPercent] = useState(t('addBusiness:showAll'));
+
+  const [filteredBrands, setFilteredBrands] = useState([]);
+  const [showEditBox, setShowEditBox] = useState(false)
+  const [companyName, setCompanyName] = useState('')
+  const [brandName, setBrandName] = useState('')
+  const [idEdit, setIdEdit] = useState('')
+  const [companyId, setCompanyId] = useState('')
+  const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
+  const [idDelete, setIdDelete] = useState()
+
+  // Get unique company names, brand names, and percentages
+  const uniqueCompanies = [...new Set(brands.map((item) => item.company.name))];
+  const uniqueBrands = [...new Set(brands.map((item) => item.name))];
+  const uniquePercent = [...new Set(brands.map((item) => item.percentComplete))];
+
+  // Handle updates when brands prop changes
+  useEffect(() => {
+    setFilteredBrands(brands); // Set the filtered brands to the new brands
+  }, [brands]);
+
+  // Toggle the dropdown visibility
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const toggleDropdownBrands = () => {
+    setIsDropdownOpenBrands(!isDropdownOpenBrands);
+  };
+
+  const toggleDropdownPercent = () => {
+    setIsDropdownOpenPercent(!isDropdownOpenPercent);
+  };
+
+  // Handle company selection from the dropdown
+  const handleCompanySelect = (companyName) => {
+    setSelectedCompany(companyName);
+    setSelectedBrand(t('addBusiness:showAll'));
+    setSelectedPercent(t('addBusiness:showAll'));
+    setIsDropdownOpen(false);
+
+    // Filter the brands based on the selected company name
+    if (companyName === t('addBusiness:showAll')) {
+      setFilteredBrands(brands); // Show all brands when "All" is selected
+    } else {
+      setFilteredBrands(brands.filter((item) => item.company.name === companyName));
+    }
+  };
+
+  const handleBrandSelect = (brandName) => {
+    setSelectedBrand(brandName);
+    setSelectedCompany(t('addBusiness:showAll'));
+    setSelectedPercent(t('addBusiness:showAll'));
+    setIsDropdownOpenBrands(false);
+
+    // Filter the brands based on the selected brand name
+    if (brandName === t('addBusiness:showAll')) {
+      setFilteredBrands(brands); // Show all brands when "All" is selected
+    } else {
+      setFilteredBrands(brands.filter((item) => item.name === brandName));
+    }
+  };
+
+  const handlePercentSelect = (percentName) => {
+    setSelectedPercent(percentName);
+    setSelectedBrand(t('addBusiness:showAll'));
+    setSelectedCompany(t('addBusiness:showAll'));
+    setIsDropdownOpenPercent(false);
+
+    // Filter the brands based on the selected percent completion
+    if (percentName === t('addBusiness:showAll')) {
+      setFilteredBrands(brands); // Show all brands when "All" is selected
+    } else {
+      setFilteredBrands(brands.filter((item) => item.percentComplete === percentName));
+    }
+  };
+  const handleNavigateBusinessForm = (id) => {
+    navigate(`/add-business/${id}`);
+  }
+  const handleEdit = (id) => {
+    setShowEditBox(!showEditBox)
+  }
+  const handleEditSubmit = (id) => {
+    const data = {
+      company_name: companyName,
+      brand_name: brandName,
+      brand_id: idEdit,
+      user_id: userInfo.id,
+      company_id: companyId
+    };
+
+    axios.post('api/v1/brands/edit-brand-profile/', data)
+      .then((response) => {
+        setBrands(response.data);
+        setShowEditBox(false)
+      })
+      .catch((error) => {
+        console.error('Error fetching companies:', error);
+      });
+
+  }
+
+  const handleDeleteBrand = async () => {
+    setIsAlertModalDelete(false)
+    try {
+      await axios.delete(`/api/v1/brands/del/${idDelete}/`, {
+        headers: {
+          Authorization: `Bearer ${userInfo.token}`,
+        },
+      });
+      setBrands(brands.filter(brand => brand._id !== idDelete));
+    } catch (error) {
+      console.error('There was an error deleting the brand!', error);
+    }
+
+  };
+
+
+  return (
+    <>
+      {filteredBrands.length > 0 ? (
+        <div className="flex flex-col w-full h-[500px]">
+          <div className="sm:-mx-6 lg:-mx-8">
+            <div className="inline-block min-w-full">
+              <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4D4D4D] z-10">
+                {/* Dropdown for company */}
+                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+                  <span>{t('addBusiness:type')}</span>
+                  <span className="text-[12px] font-[500]">{selectedCompany}</span>
+                  <img
+                    src={'/images/icons/arrow-down-purple.svg'}
+                    alt="dropdown arrow"
+                    className="cursor-pointer"
+                    onClick={toggleDropdown}
+                  />
+                  {isDropdownOpen && (
+                    <div className="absolute top-full left-0 mt-1 bg-[#F5F4FF] w-full z-20">
+                      <div
+                        className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                        onClick={() => handleCompanySelect(t('addBusiness:showAll'))}
+                      >
+                        {t('addBusiness:showAll')}
+                      </div>
+                      {uniqueCompanies.map((companyName, index) => (
+                        <div
+                          key={index}
+                          className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                          onClick={() => handleCompanySelect(companyName)}
+                        >
+                          {companyName}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+                  <span>{t('addBusiness:BusinessUnitBrand')}</span>
+                  <span className="text-[12px] font-[500]">{selectedBrand}</span>
+                  <img
+                    src={'/images/icons/arrow-down-purple.svg'}
+                    alt="dropdown arrow"
+                    className="cursor-pointer"
+                    onClick={toggleDropdownBrands}
+                  />
+                  {isDropdownOpenBrands && (
+                    <div className="absolute top-full left-0 mt-1 bg-[#F5F4FF] w-full z-20">
+                      <div
+                        className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                        onClick={() => handleBrandSelect(t('addBusiness:showAll'))}
+                      >
+                        {t('addBusiness:showAll')}
+                      </div>
+                      {uniqueBrands.map((brandName, index) => (
+                        <div
+                          key={index}
+                          className="px-4 py-2 cursor-pointer hover:bg-gray-100  text-[#4d4d4d]"
+                          onClick={() => handleBrandSelect(brandName)}
+                        >
+                          {brandName}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+                  <span>{t('addBusiness:status')}</span>
+                  <span className="text-[12px] font-[500]">{selectedPercent}</span>
+                  <img
+                    src={'/images/icons/arrow-down-purple.svg'}
+                    alt="dropdown arrow"
+                    className="cursor-pointer"
+                    onClick={toggleDropdownPercent}
+                  />
+                  {isDropdownOpenPercent && (
+                    <div className="absolute top-full left-0 mt-1 bg-[#F5F4FF] w-full z-20">
+                      <div
+                        className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                        onClick={() => handlePercentSelect(t('addBusiness:showAll'))}
+                      >
+                        {t('addBusiness:showAll')}
+                      </div>
+                      {uniquePercent.map((percent, index) => (
+                        <div
+                          key={index}
+                          className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                          onClick={() => handlePercentSelect(percent)}
+                        >
+                          {percent}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+                  <span>{t('addBusiness:Typeofbusiness')}</span>
+                  <span className="text-[12px] font-[500]"></span>
+                  <img
+                    src={'/images/icons/arrow-down-purple.svg'}
+                    alt="dropdown arrow"
+                    className="cursor-pointer"
+                  />
+
+                </div>
+
+                {/* Similar dropdowns for brand and percent completion */}
+                {/* Other dropdowns code continues here... */}
+              </div>
+
+              <div className="flex flex-col scrollbar-thin scrollbar-thumb-[#F5F4FF] scrollbar-track-[#fff] h-[250px] overflow-y-scroll overflow-x-hidden">
+                {filteredBrands.map((item, index) => (
+                  <React.Fragment key={index}>
+                    <div className="flex w-full justify-start items-center h-[40px] m-5 text-left  cursor-pointer">
+                      <div
+                        onClick={() => handleNavigateBusinessForm(item._id)}
+                        className={`flex flex-col justify-center items-start text-left w-[20%] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px] ${index === 0
+                          ? 'border-l-[#75AAFF] rtl:border-r-[#75AAFF]'
+                          : index === 1
+                            ? 'ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]'
+                            : index === 2
+                              ? 'ltr:border-l-[#04D826] rtl:border-r-[#04D826]'
+                              : index === 3
+                                ? 'ltr:border-l-[#8E54E9] rtl:border-r-[#8E54E9]'
+                                : null
+                          }`}
+                      >
+                        <span className='fontBold'>{item.company.name}</span>
+
+                        {i18n.language === 'en' ?
+                          <span className="text-[11px] font-[500]">    {format(new Date(item.company.createdAt), 'dd MMM. yyyy')}</span>
+
+                          :
+                          <span className="text-[11px] font-[500]">{formatToShamsi(item.company.createdAt)}</span>
+
+                        }
+                      </div>
+
+                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-start items-center w-[20%] px-6 py-4 cursor-pointer">
+                        <div className="flex flex-col text-left fontBold">
+                          <span>{item.name}</span>
+                        </div>
+                      </div>
+
+                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-start items-center w-[20%] px-6 py-4">
+                        <div className="flex flex-col text-center">
+                          <span className='fontBold'>{item.percentComplete}%</span>
+                          <span className="text-[11px] font-[500]">
+                            {item.percentComplete === 100 &&
+                              <span>{t('public:completed')}</span>
+                            }
+                            {item.percentComplete === 0 &&
+                              <span>{t('public:notStart')}</span>
+                            }
+                            {item.percentComplete > 0 && item.percentComplete < 100 &&
+                              <span>{t('public:pending')}</span>
+                            }
+
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex w-[20%] px-6 py-4">
+                      {typeof item.industry === 'string' && item.industry.startsWith('[')
+                          ? JSON.parse(item.industry).join(', ')
+                          : item.industry
+                        }
+                      </div>
+
+                      <div className="flex w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                        <img
+                          src={'/images/icons/edit.svg'}
+                          alt="edit icon"
+                          className="cursor-pointer"
+                          onClick={() => {
+                            setBrandName(item.name);
+                            setCompanyName(item.company.name);
+                            setIdEdit(item._id);
+                            setCompanyId(item.company._id)
+                            setShowEditBox((prev) => (prev === item._id ? null : item._id)); // Toggle visibility per row
+                          }}
+                        />
+                        <img onClick={() => [setIdDelete(item._id), setIsAlertModalDelete(true)]} src={'/images/icons/trash.svg'} alt="trash icon" />
+                      </div>
+                    </div>
+
+                    {/* Conditionally render the edit box below the current row */}
+                    {showEditBox === item._id && (
+                      <div className='flex w-[90%] items-center h-[99px] text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]'>
+                        <div className='flex items-center w-[40%] space-x-[14px] rtl:space-x-reverse'>
+                          <span>{t('addBusiness:OrganizationCompanyForm')}<span className='text-[#8E54E9]'>*</span></span>
+                          <Form.Control
+                            className="flex justify-center items-center p-2 w-[269px] h-[37px] bg-[#FFF] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
+                            placeholder={t('addBusiness:OrganizationCompanyFormplaceholder')}
+                            value={companyName}
+                            onChange={(e) => setCompanyName(e.target.value)}
+                          />
+                        </div>
+
+                        <div className='flex items-center w-[40%] space-x-[14px] rtl:space-x-reverse'>
+                          <span>{t('addBusiness:BusinessUnitBrandForm')}<span className='text-[#8E54E9]'>*</span></span>
+                          <Form.Control
+                            className="flex justify-center items-center p-2 w-[269px] h-[37px] bg-[#fff] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
+                            placeholder={t('addBusiness:BusinessUnitBrandFormplaceholder')}
+                            value={brandName}
+                            onChange={(e) => setBrandName(e.target.value)}
+                          />
+                        </div>
+
+                        <div className='flex w-[20%] space-x-[14px] rtl:space-x-reverse'>
+                          <button onClick={() => handleEditSubmit(idEdit)} className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                            {t('submit')}
+                          </button>
+                          <button onClick={() => setShowEditBox(null)} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                            {t('cancel')}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div></div>
+      )}
+
+      {isAlertModalDelete && (
+        <>
+          <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+            <div className="relative w-[445px] h-[344px] " >
+              <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
+                <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[14px] pl-[14px] text-center space-y-[16px]">
+
+
+
+                  <div className='flex flex-col justify-center items-center w-full pl-[34px] pr-[34px] text-[#4d4d4d] space-y-[28px]'>
+                    <img src={'/images/icons/danger.svg'} className='w-[32px] h-auto' />
+
+                    <span className='text-[13px] font-[500]'>
+                      {t('addBusiness:deleteBrand')}
+                    </span>
+
+                    <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+                      <button
+                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                        onClick={handleDeleteBrand}>
+                        {t('public:confirm')}
+                      </button>
+                      <button
+                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                        onClick={() => setIsAlertModalDelete(false)}>
+                        {t('public:cancel')}
+                      </button>
+                    </div>
+
+                  </div>
+
+
+
+
+
+
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
+
+        </>
+      )}
+
+
+
+    </>
+  );
+};
+
+export default CompanyTable;

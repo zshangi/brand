@@ -1,0 +1,56 @@
+from django.contrib import admin
+from .models import *
+
+admin.site.register(RequestDemo)
+admin.site.register(Company)
+admin.site.register(InitialSettingBrand)
+admin.site.register(UserProfile)
+class BrandProfileAdmin(admin.ModelAdmin):
+    list_display = ('name', 'company', 'business_type', 'industry', 'createdAt')
+    search_fields = ('name', 'business_type', 'industry')
+    list_filter = ('company', 'business_type', 'industry')
+
+    fieldsets = (
+        ('Basic Information', {
+            'fields': ('name', 'company', 'offering_type', 'business_type', 'business_operation_type', 'industry')
+        }),
+        ('Business Details', {
+            'fields': ('years_in_operation', 'years_in_business_unit', 'employee_count', 'serious_competitors_count', 'percentComplete','activeBrand')
+        }),
+        ('Contact Information', {
+            'fields': ('organization_post_box', 'work_phone', 'postal_address', 'website')
+        }),
+        ('Social Media', {
+            'fields': ('facebook', 'instagram', 'youtube', 'linkedin')
+        }),
+        ('Additional Information', {
+            'fields': ('business_market_description', 'logo_image','resume','currency')
+        }),
+        ('Metadata', {
+            'fields': ('createdAt',),
+            'classes': ('collapse',),
+        }),
+    )
+
+    readonly_fields = ('createdAt',)
+    
+    class Media:
+        css = {
+            'all': ('css/custom_admin.css',)
+        }
+        js = ('js/custom_admin.js',)
+
+admin.site.register(BrandProfile, BrandProfileAdmin)
+admin.site.register(DataSeries)
+admin.site.register(QuestionOverview)
+admin.site.register(QuestionCommiunications)
+admin.site.register(QuestionSalesProcess)
+admin.site.register(QuestionSystemCapacity)
+admin.site.register(QuestionFeedback)
+ 
+admin.site.register(Report)
+admin.site.register(ReportSection)
+
+admin.site.register(Inbox)
+
+

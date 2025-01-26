@@ -1,0 +1,50 @@
+{
+    "Breadcrumb" : "پروفایل",
+    "profileTop_brand" : "کسب و کارها / برندهای شما",
+    "profileTop_brand_num" : "تعداد کسب و کار / برندهایی که تا کنون اضافه کرده اید",
+    "brands" : "برند",
+    "editProfile" : "ویرایش پروفایل",
+    "settingaccount" : "تنظیمات حساب کاربری",
+    "recentctivities" : "فعالیت های اخیر",
+    "professionalInformation" : "اطلاعات حرفه ای",
+    "firstName" : "نام",
+    "lastName" : "نام خانوادگی",
+    "mobile" : "تلفن همراه",
+    "workPhone" : "تلفن محل کار",
+    "education" : "تحصیلات",
+    "select" : "انتخاب کنید",
+    "dr" : "دکتر",
+    "DBA": "دکترای حرفه ای(DBA)",
+    "MBA": "MBA",
+    "underDiploma": "زیردیپلم",
+    "master" : "کارشناسی ارشد",
+    "bachelor" : "کارشناسی",
+    "associate" : "کاردانی",
+    "diploma" : "دیپلم",
+    "jobPosition" : "موقعیت شغلی",
+    "Organization" : "سازمان",
+    "country" : "کشور",
+    "stateCity" : "شهر / استان",
+    "address" : "آدرس",
+    "postBox" : "کدپستی",
+    "resume" : "رزومه",
+    "professionalBio" : "بیوگرافی حرفه ای",
+    "changeEmail" : "تغییر ایمیل",
+    "changePassword" : "تغییر رمز عبور",
+    "changepasswordmodal" : "تغییر رمزعبور با موفقیت انجام شد",
+    "emailAddress" : "آدرس ایمیل",
+    "newEmaiAddress" : "آدرس ایمیل جدید",
+    "Currentpasswordisincorrect": "رمز عبور فعلی نادرست است",
+    "username" : "نام کاربری(ایمیل)",
+    "newusername" : "نام کاربردی جدید(ایمیل جدید)",
+    "newusernameconfirm" : "تایید نام کاربردی جدید(ایمیل جدید)",
+    "emailsend" : "درخواست شما ثبت گردید",
+    "resultsend" : "نتیجه به شما از طریق ایمیل ثبت شده اطلاع رسانی خواهد شد"
+
+    
+
+
+ 
+
+
+}

@@ -1,0 +1,423 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@font-face {
+  font-family: "RobotoLight";
+  src: local("RobotoLight"),
+   url("./fonts/Roboto/Roboto-Light.ttf") format("truetype");
+ }
+
+ @font-face {
+  font-family: "IransansBold";
+  src: local("IranianSansBold"),
+   url("./fonts/Iransans/IRANSans_Bold.ttf") format("truetype");
+ }
+
+@font-face {
+  font-family: 'Iransans';
+  src: url('./fonts/Iransans/IRANSans.ttf') format('truetype');
+  }
+
+.fontRegular {
+  font-family: 'Iransans';
+}  
+.fontBold {
+  font-family: 'IransansBold';
+}  
+
+html.fa-font {
+  font-family: 'Iransans', sans-serif;
+}
+
+html.en-font {
+  font-family: 'RobotoLight', sans-serif;
+}
+
+.body-english {
+  font-family: "RobotoLight", sans-serif;
+}
+.custom-placeholder::placeholder {
+  font-size: 10px; /* Change this to your desired size */
+}
+.body-farsi {
+  font-family: 'Iransans', sans-serif;
+}
+
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  background-color: #F5F4FF !important;
+  -webkit-box-shadow: 0 0 0px 1000px #F5F4FF inset !important;
+  box-shadow: 0 0 0px 1000px #F5F4FF inset !important;
+}
+
+
+body {
+  margin: 0;
+  /* font-family:  'RobotoLight'
+    sans-serif; */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  color : '#4D4D4D'
+}
+.fontLight{
+  font-family:  'RobotoLight'
+
+}
+.fontPersian{
+  font-family:  'Iransans'
+
+}
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+.sign-up-container {
+  width: 100%;
+  height: 100vh; /* Ensure it takes up the full height of the viewport */
+  background-color: #000;
+  display: flex;
+}
+
+.left-panel {
+  width: 575px;
+  background-color: #000230;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo-container {
+  padding: 20px;
+}
+
+.form-container {
+  width: 100%;
+  padding: 20px;
+}
+
+
+a {
+  text-decoration: none !important;
+  font-size: 12px  !important;
+  color:'#8E54E9';
+
+}
+
+a:hover {
+  text-decoration: none !important;
+  font-size: 12px  !important;
+  color:'#8E54E9';
+
+}
+a:after{
+  text-decoration: none !important;
+  font-size: 12px  !important;
+  color:'#8E54E9';
+
+
+}
+a:active{
+  text-decoration: none !important;
+  font-size: 12px  !important;
+}
+
+
+.react-financial-charts {
+  width: 100%;
+  height: 100%;
+}
+.custom-shadow {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  -moz-box-shadow: none !important;
+}
+select {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  -moz-box-shadow: none !important;
+}
+/* ADD BUSINESS */
+
+.main-form {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.form-content {
+  position: relative;
+  width: 100%;
+  height: 200px;
+}
+
+.steppage {
+  width: 900px;
+  position: absolute;
+  transition: transform 0.5s ease-in-out;
+}
+
+.steppage-enter {
+  transform: translateX(100%);
+}
+
+.steppage-enter-active {
+  transform: translateX(0);
+}
+
+.steppage-exit {
+  transform: translateX(0);
+}
+
+.steppage-exit-active {
+  transform: translateX(-100%);
+}
+
+.navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.icon {
+  transition: transform 0.5s ease-in-out;
+}
+
+@keyframes slideInFromLeftBounce {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(15%);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(-10%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToLeftBounce {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-15%);
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(10%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.slide-in-from-left-bounce {
+  animation: slideInFromLeftBounce 0.9s ease-out;
+}
+
+.slide-out-to-left-bounce {
+  animation: slideOutToLeftBounce 0.9s ease-in;
+}
+@keyframes slideOutToBottomBounce {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  /* 70% {
+    transform: translateY(-10%);
+  } */
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.slide-in-from-top-bounce {
+  animation: slideOutToBottomBounce 0.9s ease-out;
+}
+
+
+
+
+
+  /* CustomRadio.css */
+.custom-radio:checked {
+  border-color: #8E54E9;     /* Custom border color */
+  outline: none;
+  box-shadow: none;
+
+}
+
+.custom-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #8E54E9; /* Initial border color */
+  border-radius: 50%;
+  position: relative;
+
+}
+
+.custom-radio:checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background-color: #8E54E9; /* Dot color */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+  /* CustomCheckbox.css */
+  .custom-checkbox:checked {
+    border-color: #8E54E9;     /* Custom border color */
+    outline: none;
+    box-shadow: none;
+
+  }
+  
+  .custom-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #8E54E9; /* Initial border color */
+    border-radius: 50%;
+    position: relative;
+
+  }
+  
+  .custom-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    background-color: #8E54E9; /* Dot color */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .custom-radio-group input[type='radio'] {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #8E54E9; /* Custom border color */
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+  
+  .custom-radio-group input[type='radio']:checked {
+    background-color: #8E54E9; /* Fill color when selected */
+    border-color: #8E54E9; /* Border color when selected */
+  }
+  
+  .custom-radio-group input[type='radio']:hover {
+    border-color: #6A37C3; /* Hover effect for the border */
+  }
+  
+  .custom-radio-group label {
+    margin-right: 8px; /* Space between the radio and label */
+  }
+  
+/* Custom scrollbar styles if needed */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DCD9FF;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DCD9FF;
+}
+
+/* Utility classes if using Tailwind CSS */
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+
+.custom-file-input {
+  display: flex;
+  align-items: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.file-name {
+  width: 177px;
+  height: 37px;
+  background-color: #F5F4FF;
+  color: #7F8184;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+.custom-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+/* Add this CSS to your stylesheet */
+.help-content {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 1s ease, max-height 0.8s ease;
+  background-color: #F5F4FF;
+  color: #8E54E9;
+
+}
+
+.help-content.show {
+  opacity: 1;
+  max-height: 200px; /* Adjust based on your content's height */
+  
+}

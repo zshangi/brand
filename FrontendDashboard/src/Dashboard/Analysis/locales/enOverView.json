@@ -1,0 +1,21 @@
+{
+  "Breadcrumb" : "Analysis/ Sales & Marketing/ Surveys/ 1: Overview",
+  "howmuch" : "How much",
+  "howmany" : "How many",
+  "persons" : "Persons",
+  "QA02" : "1. How much did you expect to sell of your products or services in the past {{QA01}} days?",
+  "QA02_help" : "At the start of the time period, how many Rials did you expect to sell of your products or services?",
+  "QA03" : "2. How many customers did you expect to have in the past {{QA01}} days?",
+  "QA04" : "3. What was the total sales amount of your products/services in the past {{QA01}} days?",
+  "QA04_help" : "In this question, the total sales amount refers to the total amount of Rials from your products/services or brand sales.",
+  "QA05" : "4. How many customers did you have in the past {{QA01}} days?",
+  "QA05_help" : "These customers may have previously bought from you. We are not just referring to new customers.",
+  "QA06" : "5. What was the total number of your customers before the past {{QA01}} days?",
+  "QA06_help" : "In your response, count customers who have bought from you multiple times as one and avoid counting them multiple times.",
+
+  "QA02_submit" : "In the past {{QA01}} days, you expected to sell {{QA02}} Rials of your product or service.",
+  "QA03_submit" : "In the past {{QA01}} days, you expected to have {{QA03}} customers.",
+  "QA04_submit" : "Your sales amount in the past {{QA01}} days was {{QA04}} Rials.",
+  "QA05_submit" : "In the past {{QA01}} days, you had {{QA05}} customers.",
+  "QA06_submit" : "The total number of your customers before the past {{QA01}} days was {{QA06}} persons."
+}

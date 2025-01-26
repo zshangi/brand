@@ -1,0 +1,185 @@
+// StepOne.js
+import React, { useState, useEffect } from 'react';
+import QuestionOneInput from '../../components/questions/QuestionOneInput';
+import { Link, useParams } from 'react-router-dom';
+import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import SubmitQuestionModal from '../../components/SubmitQuestionModal';
+import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
+import AlertModal from '../../../Dashboard/components/AlertModal'
+
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, showModalSubmit, setShowModalSubmit }) => {
+
+  const { t } = useTranslation(['public', 'analysis', 'overview']);
+
+
+  const { id } = useParams();
+
+  const [QA04, setQA04] = useState()
+  const [QA05, setQA05] = useState()
+  const [QA06, setQA06] = useState()
+
+  const [responseData, setResponseData] = useState(null);  // New state to store response data
+  const [dataLoaded, setDataLoaded] = useState(false);
+
+  // Simulate data arrival with a 5-second delay
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (getData) {
+        setQA04(getData.questionoverview?.QA04 || '');
+        setQA05(getData.questionoverview?.QA05 || '');
+        setQA06(getData.questionoverview?.QA06 || '');
+
+        setDataLoaded(true)
+      }
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [getData]);
+
+
+
+  const handleBack = () => {
+    if (currentStep > 0) {
+      setPreviousStep(currentStep);
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
+  // Submit Part **************************************
+  const validateFields = () => {
+    if (!QA04 || !QA05 || !QA06) {
+      return false;
+    }
+    return true;
+  };
+
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+
+  const handleSubmit = () => {
+    if (validateFields()) {
+
+      const url = '/api/v1/analysis/question/save-overview/'
+      const data = {
+        'dataseries': id,
+        'QA04': removeFormatting(QA04),
+        'QA05': removeFormatting(QA05),
+        'QA06': removeFormatting(QA06),
+        'percentComplete': 100
+
+      }
+
+      axios.post(url, data)
+        .then(response => {
+          console.log('Brand profile Added Step One:', response.data);
+        })
+        .catch(error => {
+          console.error('Error creating brand profile:', error);
+        });
+
+      axios.get(`/api/v1/analysis/data-series/byId/${id}/`)
+        .then(response => {
+          setResponseData(response.data);
+          console.log('test')
+        })
+        .catch(error => {
+          console.error('Error fetching DataSery:', error);
+          console.log('test')
+
+        });
+
+      setShowModalSubmit(true)
+    } else {
+      setIsAlertModalVisible(true);
+
+    }
+  }
+  // **************************************
+
+
+
+
+  return (
+    <>
+      {dataLoaded ?
+        <div className={`flex flex-col w-[100%]   h-[800px] text-[#4d4d4d]  space-y-[48px]`}>
+
+
+          <QuestionOneInput
+            question={t('overview:QA04', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            star={1}
+            help={t('overview:QA04_help')}
+            sizeInput={117}
+            textInside={t('public:currency')}
+            placeholder={t('overview:howmuch')}
+            value={QA04}
+            setValue={setQA04} />
+
+          <QuestionOneInput
+            question={t('overview:QA05', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            star={1}
+            help={t('overview:QA05_help')}
+            sizeInput={117}
+            textInside={t('overview:persons')}
+            placeholder={t('overview:howmany')}
+            value={QA05}
+            setValue={setQA05} />
+
+          <QuestionOneInput
+            question={t('overview:QA06', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            star={1}
+            help={t('overview:QA06_help')}
+            sizeInput={117}
+            textInside={t('overview:persons')}
+            placeholder={t('overview:howmany')}
+            value={QA06}
+            setValue={setQA06} />
+
+
+          <div className='flex  justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+            <button
+              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              onClick={handleBack}>
+              {t('public:back')}
+            </button>
+            <button
+              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+              onClick={handleSubmit}>
+              {t('public:submit')}
+            </button>
+          </div>
+
+        </div >
+        :
+        <div>Loading</div>
+      }
+
+
+
+      {showModalSubmit ? (
+        <>
+          {responseData &&
+            <SubmitQuestionModal brandprofile={responseData?.brandprofile}
+              questioniare={responseData?.questionoverview} question={'overview'}
+              fields={['QA02', 'QA03', 'QA04', 'QA05', 'QA06']}
+              id={id}
+              onClick={() => setShowModalSubmit(false)} />
+
+          }
+        </>
+      ) : null}
+
+      
+      {isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
+
+    </>
+  );
+};
+
+export default StepTwo;
