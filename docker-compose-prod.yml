@@ -62,7 +62,7 @@ services:
     ports:
       - "8085:8085"
     volumes:
-      - ./backendapi:/app
+      - ./backendApi:/app
   
   db :
     image: postgres:13.0-alpine
