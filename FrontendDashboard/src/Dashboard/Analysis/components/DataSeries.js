@@ -164,24 +164,7 @@ const DataSeries = (props) => {
             {/* Filter by Status */}
             <div className="flex flex-col items-center w-[20%] px-6 py-2">
               <span>{t('analysis:status')}</span>
-              {/* <input
-                type="text"
-                placeholder={t('analysis:searchStatus')}
-                className="text-[12px] border rounded px-2 py-1 w-full"
-                value={filters.status}
-                onChange={(e) => handleFilterChange('status', e.target.value)}
-              />
-              <select
-                className="text-[12px] border rounded mt-1 px-2 py-1 w-full"
-                onChange={(e) => handleFilterChange('status', e.target.value)}
-              >
-                <option value="">{t('analysis:selectStatus')}</option>
-                {getUniqueOptions('percentComplete').map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select> */}
+
             </div>
 
             <div className="flex flex-col items-center w-[20%] px-6 py-2">

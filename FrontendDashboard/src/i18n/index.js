@@ -33,7 +33,8 @@ import inboxEn from '../Dashboard/Inbox/locales/en.json';
 import inboxFa from '../Dashboard/Inbox/locales/fa.json'
 import affiliateretailsFa from '../Dashboard/Analysis/locales/faAffiliateRetails.json';
 import affiliateretailsEn from '../Dashboard/Analysis/locales/enAffiliateRetails.json';
-
+import pricingFa from '../Dashboard/Pricing/locales/fa.json';
+import pricingEn from '../Dashboard/Pricing/locales/en.json';
 
 // Initialize i18n
 i18n
@@ -54,6 +55,7 @@ i18n
         feedback : feedbackEn,
         report : reportEn,
         profile : profileEn,
+        pricing: pricingEn,
         admin : adminEn,
         inbox : inboxEn
 
@@ -72,6 +74,7 @@ i18n
         feedback : feedbackFa,
         report : reportFa,
         profile : profileFa,
+        pricing: pricingFa,
         admin : adminFa,
         inbox : inboxFa
 
@@ -80,7 +83,7 @@ i18n
     },
     lng: 'en', // Default language
     fallbackLng: 'en',
-    ns: ['public','auth','chart','addBusiness','analysis','overview','commiunications','salesProcess','systemCapacity','feedback','report','profile','admin','inbox','affiliateretails'], // Namespaces corresponding to your components
+    ns: ['public','auth','chart','addBusiness','analysis','overview','commiunications','salesProcess','systemCapacity','feedback','report','profile','admin','inbox','affiliateretails','pricing'], // Namespaces corresponding to your components
     defaultNS: 'auth', // Default namespace
     interpolation: {
       escapeValue: false, // React already does escaping

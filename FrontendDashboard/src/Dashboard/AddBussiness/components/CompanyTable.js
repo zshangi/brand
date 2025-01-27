@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect,useRef } from 'react';
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
@@ -141,17 +141,43 @@ const CompanyTable = (props) => {
   };
 
 
+  // Refs for dropdowns
+  const dropdownRef = useRef(null);
+  const dropdownBrandsRef = useRef(null);
+  const dropdownPercentRef = useRef(null);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        dropdownRef.current && !dropdownRef.current.contains(event.target) &&
+        dropdownBrandsRef.current && !dropdownBrandsRef.current.contains(event.target) &&
+        dropdownPercentRef.current && !dropdownPercentRef.current.contains(event.target)
+      ) {
+        setIsDropdownOpen(false);
+        setIsDropdownOpenBrands(false);
+        setIsDropdownOpenPercent(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+
+
   return (
     <>
       {filteredBrands.length > 0 ? (
         <div className="flex flex-col w-full h-[500px]">
-          <div className="sm:-mx-6 lg:-mx-8">
             <div className="inline-block min-w-full">
-              <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4D4D4D] z-10">
+         
+              <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[11px] font-[700] text-[#4D4D4D] z-10">
                 {/* Dropdown for company */}
-                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+               
+                <div className="relative flex  items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
                   <span>{t('addBusiness:type')}</span>
-                  <span className="text-[12px] font-[500]">{selectedCompany}</span>
+                  {/* <span className="text-[12px] font-[500]">{selectedCompany}</span> */}
                   <img
                     src={'/images/icons/arrow-down-purple.svg'}
                     alt="dropdown arrow"
@@ -159,9 +185,9 @@ const CompanyTable = (props) => {
                     onClick={toggleDropdown}
                   />
                   {isDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-1 bg-[#F5F4FF] w-full z-20">
+                    <div className="absolute top-full left-0 mt-1 bg-[#F5F4FF] w-[180px] shadow-md rounded-[8px] z-20">
                       <div
-                        className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                        className="px-4 py-2 cursor-pointer hover:bg-[#dcdfff] rounded-[8px] text-[#4d4d4d]"
                         onClick={() => handleCompanySelect(t('addBusiness:showAll'))}
                       >
                         {t('addBusiness:showAll')}
@@ -169,7 +195,7 @@ const CompanyTable = (props) => {
                       {uniqueCompanies.map((companyName, index) => (
                         <div
                           key={index}
-                          className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                          className="px-4 py-2 cursor-pointer hover:bg-[#dcdfff]  rounded-[8px] hover:text-white text-[#4d4d4d]"
                           onClick={() => handleCompanySelect(companyName)}
                         >
                           {companyName}
@@ -179,9 +205,11 @@ const CompanyTable = (props) => {
                   )}
                 </div>
 
-                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+                
+
+                <div className="relative  flex justify-center items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
                   <span>{t('addBusiness:BusinessUnitBrand')}</span>
-                  <span className="text-[12px] font-[500]">{selectedBrand}</span>
+                  {/* <span className="text-[12px] font-[500]">{selectedBrand}</span> */}
                   <img
                     src={'/images/icons/arrow-down-purple.svg'}
                     alt="dropdown arrow"
@@ -189,9 +217,9 @@ const CompanyTable = (props) => {
                     onClick={toggleDropdownBrands}
                   />
                   {isDropdownOpenBrands && (
-                    <div className="absolute top-full left-0 mt-1 bg-[#F5F4FF] w-full z-20">
+                    <div className="absolute top-full left-10  bg-[#F5F4FF] w-[180px] rounded-[4px] z-20">
                       <div
-                        className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                        className="px-4 py-1 cursor-pointer hover:bg-[#dcdfff] hover:text-white rounded-[4px]"
                         onClick={() => handleBrandSelect(t('addBusiness:showAll'))}
                       >
                         {t('addBusiness:showAll')}
@@ -199,7 +227,7 @@ const CompanyTable = (props) => {
                       {uniqueBrands.map((brandName, index) => (
                         <div
                           key={index}
-                          className="px-4 py-2 cursor-pointer hover:bg-gray-100  text-[#4d4d4d]"
+                          className="px-4 py-2 cursor-pointer hover:bg-[#dcdfff] rounded-[4px] hover:text-white  "
                           onClick={() => handleBrandSelect(brandName)}
                         >
                           {brandName}
@@ -209,9 +237,9 @@ const CompanyTable = (props) => {
                   )}
                 </div>
 
-                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+                <div className="relative flex justify-center items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
                   <span>{t('addBusiness:status')}</span>
-                  <span className="text-[12px] font-[500]">{selectedPercent}</span>
+                  {/* <span className="text-[12px] font-[500]">{selectedPercent}</span> */}
                   <img
                     src={'/images/icons/arrow-down-purple.svg'}
                     alt="dropdown arrow"
@@ -219,9 +247,9 @@ const CompanyTable = (props) => {
                     onClick={toggleDropdownPercent}
                   />
                   {isDropdownOpenPercent && (
-                    <div className="absolute top-full left-0 mt-1 bg-[#F5F4FF] w-full z-20">
+                    <div className="absolute top-full left-10 mt-1 bg-[#F5F4FF] w-[180px] rounded-[8px] z-20">
                       <div
-                        className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                        className="px-4 py-2 cursor-pointer rounded-[8px] hover:bg-[#dcdfff] hover:text-white text-[#4d4d4d]"
                         onClick={() => handlePercentSelect(t('addBusiness:showAll'))}
                       >
                         {t('addBusiness:showAll')}
@@ -229,7 +257,7 @@ const CompanyTable = (props) => {
                       {uniquePercent.map((percent, index) => (
                         <div
                           key={index}
-                          className="px-4 py-2 cursor-pointer hover:bg-gray-100 text-[#4d4d4d]"
+                          className="px-4 py-2 cursor-pointer hover:bg-[#dcdfff] rounded-[8px] hover:text-white text-[#4d4d4d]"
                           onClick={() => handlePercentSelect(percent)}
                         >
                           {percent}
@@ -239,7 +267,7 @@ const CompanyTable = (props) => {
                   )}
                 </div>
 
-                <div className="relative flex items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
+                <div className="relative flex items-center justify-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
                   <span>{t('addBusiness:Typeofbusiness')}</span>
                   <span className="text-[12px] font-[500]"></span>
                   <img
@@ -250,11 +278,9 @@ const CompanyTable = (props) => {
 
                 </div>
 
-                {/* Similar dropdowns for brand and percent completion */}
-                {/* Other dropdowns code continues here... */}
               </div>
 
-              <div className="flex flex-col scrollbar-thin scrollbar-thumb-[#F5F4FF] scrollbar-track-[#fff] h-[250px] overflow-y-scroll overflow-x-hidden">
+              <div className="flex flex-col justify-start items-center scrollbar-thin   scrollbar-thumb-[#F5F4FF] scrollbar-track-[#fff] h-[250px] overflow-y-scroll overflow-x-hidden">
                 {filteredBrands.map((item, index) => (
                   <React.Fragment key={index}>
                     <div className="flex w-full justify-start items-center h-[40px] m-5 text-left  cursor-pointer">
@@ -282,13 +308,13 @@ const CompanyTable = (props) => {
                         }
                       </div>
 
-                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-start items-center w-[20%] px-6 py-4 cursor-pointer">
-                        <div className="flex flex-col text-left fontBold">
+                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[20%] px-6 py-4 cursor-pointer">
+                        <div className="flex flex-col items-center fontBold">
                           <span>{item.name}</span>
                         </div>
                       </div>
 
-                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-start items-center w-[20%] px-6 py-4">
+                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[20%] px-6 py-4">
                         <div className="flex flex-col text-center">
                           <span className='fontBold'>{item.percentComplete}%</span>
                           <span className="text-[11px] font-[500]">
@@ -306,14 +332,14 @@ const CompanyTable = (props) => {
                         </div>
                       </div>
 
-                      <div className="flex w-[20%] px-6 py-4">
+                      <div className="flex justify-center w-[20%] px-6 py-4">
                       {typeof item.industry === 'string' && item.industry.startsWith('[')
                           ? JSON.parse(item.industry).join(', ')
                           : item.industry
                         }
                       </div>
 
-                      <div className="flex w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                      <div className="flex justify-center w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
                         <img
                           src={'/images/icons/edit.svg'}
                           alt="edit icon"
@@ -343,7 +369,7 @@ const CompanyTable = (props) => {
                           />
                         </div>
 
-                        <div className='flex items-center w-[40%] space-x-[14px] rtl:space-x-reverse'>
+                        <div className='flex justify-center items-center w-[40%] space-x-[14px] rtl:space-x-reverse'>
                           <span>{t('addBusiness:BusinessUnitBrandForm')}<span className='text-[#8E54E9]'>*</span></span>
                           <Form.Control
                             className="flex justify-center items-center p-2 w-[269px] h-[37px] bg-[#fff] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
@@ -370,7 +396,6 @@ const CompanyTable = (props) => {
 
             </div>
           </div>
-        </div>
       ) : (
         <div></div>
       )}

@@ -160,17 +160,23 @@ const handleNextStep = () => {
 
   }
   };
+  const getAnimationClass = (step) => {
+    return 'slide-in-from-left-bounce';
+
+  };
 
   return (
     <>
       {dataLoaded ? (
-        <div className="flex flex-col w-[100%]  pl-[24px] pr-[24px] h-full text-[#4d4d4d] text-[13px] font-[500] space-y-2">
+          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] ${getAnimationClass(1)} overflow-auto `}>
           <div className="flex w-full h-[50px]">
             <div className="flex ltr:float-left rtl:float-right w-full">
               <div className="flex justify-start items-center space-x-[16px] rtl:space-x-reverse w-[100%] h-[18px] text-[13px] font-[500]">
+               
                 <div className="flex justify-start items-center w-fit text-[13px] font-[700]">
                   {t('addBusiness:q7')}
                 </div>
+
                 <div className="custom-file-input ">
                   <input
                     type="file"
@@ -280,7 +286,7 @@ const handleNextStep = () => {
                   type="area"
                   as="textarea"
                   placeholder={''}
-                  className="w-[80%] h-[67px] p-2 text-start bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] rounded-[4px] focus:outline-none focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[70%] h-[67px] p-2 text-start bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] rounded-[4px] focus:outline-none focus:ring-0 focus:bg-[#F5F4FF]"
                   value={postalAddress}
                   onChange={(e) => setPostalAddress(e.target.value)}
                 />
@@ -300,7 +306,7 @@ const handleNextStep = () => {
                   type="text"
                   placeholder={'www.yoursitedomain.com'}
                   disabled={haveWebsite}
-                  className="w-[490px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
                 />
@@ -338,7 +344,7 @@ const handleNextStep = () => {
                   type="text"
                   placeholder={'www.facebook.com/yourpagename'}
                   disabled={haveFacebook}
-                  className="w-[490px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={facebook}
                   onChange={(e) => setFacebook(e.target.value)}
                 />
@@ -376,7 +382,7 @@ const handleNextStep = () => {
                   type="text"
                   placeholder={'www.instagram.com/ypurpagename'}
                   disabled={haveInstagram}
-                  className="w-[490px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={instagram}
                   onChange={(e) => setInstagram(e.target.value)}
                 />
@@ -414,7 +420,7 @@ const handleNextStep = () => {
                   type="text"
                   placeholder={'www.youtube/channelname | www.aparat.com/channelname'}
                   disabled={haveYoutube}
-                  className="w-[490px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={youtube}
                   onChange={(e) => setYoutube(e.target.value)}
                 />
@@ -452,7 +458,7 @@ const handleNextStep = () => {
                   type="text"
                   placeholder={'www.linkedin.com/in/yourpageadress'}
                   disabled={haveLinkedin}
-                  className="w-[490px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={linkedin}
                   onChange={(e) => setLinkedin(e.target.value)}
                 />
@@ -479,7 +485,7 @@ const handleNextStep = () => {
 
 
           </div>
-          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse pr-[80px] rtl:pl-[80px]'>
             <button
               className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'
               onClick={handlePreviousStep} disabled={currentStep === 0}>

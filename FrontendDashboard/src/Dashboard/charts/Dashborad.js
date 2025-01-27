@@ -16,7 +16,7 @@ import AreaChart from './components/charts/I34';
 import GuideModal from './components/GuideModal';
 import GaugeChart from './components/charts/Gauge';
 import GaugeGradiant from './components/charts/GaugeGradiant';
-
+ 
 import GaugeColor from './components/charts/GaugeColor';
 
 import BarSimpel from './components/charts/BarSimpel';

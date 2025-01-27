@@ -133,12 +133,15 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   const handleToggleHelpMono_a17_3_hint = () => [setHelpMono_a17_3_hint(!HelpMono_a17_3_hint),,setHelpMono_a17_2_hint(false),setHelpMono_a17_1_hint(false),setHelpMono_a17_4_hint(false),setHelpMono_a17_5_hint(false)];
   const handleToggleHelpMono_a17_4_hint = () => [setHelpMono_a17_4_hint(!HelpMono_a17_4_hint),,setHelpMono_a17_2_hint(false),setHelpMono_a17_3_hint(false),setHelpMono_a17_1_hint(false),setHelpMono_a17_5_hint(false)];
   const handleToggleHelpMono_a17_5_hint = () => [setHelpMono_a17_5_hint(!HelpMono_a17_5_hint),,setHelpMono_a17_2_hint(false),setHelpMono_a17_3_hint(false),setHelpMono_a17_4_hint(false),setHelpMono_a17_1_hint(false)];
+  const getAnimationClass = (step) => {
+    return 'slide-in-from-left-bounce';
 
+  };
   return (
     <>
       {dataLoaded ? (
         <>
-          <div className={`flex flex-col w-[100%] p-[32px] h-[1400px] text-[#4d4d4d] space-y-[48px] `}>
+          <div className={`flex flex-col w-[100%] p-[32px] h-[400px] text-[#4d4d4d] space-y-[48px] `}>
 
             <div className='flex  w-[100%] '>
          
@@ -148,9 +151,9 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex flex-col  w-[calc(100%-400px)] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[14px] font-[500]'>
+              <div className='flex flex-col  w-[calc(100%-400px)] h-[130px] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[14px] font-[500]'>
               
-              <div className='flex w-full space-x-[42px] rtl:space-x-reverse'>
+              <div className='grid grid-cols-3 w-full gap-[10px]'>
               
 
                 <Form.Check key={t('addBusiness:a17-1')} name='business_market_description' className='flex items-center space-x-[5px] rtl:space-x-reverse'>
@@ -232,6 +235,9 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                     alt="Toggle"
                   />
                 </Form.Check>
+
+
+
               </div>
               
 
@@ -347,10 +353,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
       {showModalSubmit ? (
         <>
-          <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-            <div className="relative w-[600px] h-fit my-1" >
-              <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[600px] bg-[#F5F4FF] outline-none focus:outline-none">
-                <div className=" flex flex-col justify-center items-start  pt-[22px] pb-[35px] pl-[25px] pr-[25px] text-center space-y-[16px]">
+               <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] ${getAnimationClass(1)} overflow-auto `}>
 
                   <div className='flex justify-end rtl:justify-start w-full h-[20px]'>
                     <img onClick={() => setShowModalSubmit(false)} src={'/images/icons/close-square.svg'} />
@@ -432,8 +435,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                   </div>
 
-                  <div className="flex  w-full flex-col items-center justify-center  rounded-b space-y-3">
-                    <Link to={`/sale-marketing`}
+                  <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse pr-[80px] rtl:pl-[80px]'>
+                  <Link to={`/sale-marketing`}
                       className="flex justify-center items-center w-full h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                       type="button"
                     >
@@ -448,11 +451,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                   </div>
 
                 </div>
-              </div>
-            </div>
-          </div>
 
-          <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
 
 
         </>

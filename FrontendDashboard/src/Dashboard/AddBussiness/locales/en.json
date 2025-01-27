@@ -31,7 +31,7 @@
   "mainFormAttention": "Please answer all the following questions about the business unit/brand '{{brand}}'.",
   "years": "Years",
   "EnterNumber": "Enter a number",
-  "hintmultiple": "You can select multiple options simultaneously",
+  "hintmultiple": "You can select multiple options at the same time",
   "selectIndustry": "Select your industry",
   "q1": "1. What type of product do you offer?",
   "a1-1": "Goods",
@@ -146,5 +146,9 @@
   "businessMarket" : "Your business market",
   "businessCompetitor" : "Your serious competitors",
   "ast" : " ",
-  "deleteBrand" : "If you delete the brand/business, all registered information about this brand/business will be removed from the site."
+  "deleteBrand" : "If you delete the brand/business, all registered information about this brand/business will be removed from the site.",
+  "commonCurrency" : "7. What currency do you use?",
+
+  "selectCurrency" : "select"
+
 }

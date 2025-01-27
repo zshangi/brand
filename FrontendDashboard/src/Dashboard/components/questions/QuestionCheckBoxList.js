@@ -33,12 +33,12 @@ const QuestionCheckBox = (props) => {
 
     return (
         <div className='flex flex-col w-full h-[60px]'>
-            <div className={` ${listOptions.length < 9 ? 'flex' : 'grid grid-cols-4'} w-full h-[20px]`}>
+            <div className={` ${listOptions.length < 9 ? 'flex space-x-[40px] rtl:space-x-reverse' : 'grid grid-cols-2 gap-[10px]'} w-full h-[20px]`}>
                 {/* Checkbox List */}
                 {listOptions.map((option, index) => (
                     <div 
                         key={option.value} 
-                        className={`flex items-center justify-start  space-x-[8px] rtl:space-x-reverse mb-4 ${index % 4 !== 0 ? 'ltr:ml-[56px] rtl:mr-[56px]' : ''}`}
+                        className={`flex items-center justify-start space-x-[8px] rtl:space-x-reverse  `}
                     >
                         <Form.Check className={`flex items-center ${style} space-x-[6px] rtl:space-x-reverse`}>
                             <Form.Check.Input

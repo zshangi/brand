@@ -12,21 +12,21 @@ services:
       - NODE_ENV=development
     volumes:
       - ./FrontendDashboard:/app  # Add this line for live updates
-      - /app/node_modules         # Prevent node_modules from being overwritten
+      - node_modules:/app/node_modules         # Prevent node_modules from being overwritten
     depends_on:
       - backend
 
-  frontend_metrixz:
-    build:
-      context: ./FrontendMetrixz
-      dockerfile: Dockerfile
-    command: npm run dev
-    expose:
-      - "3000"  # Corrected expose to a list
-    ports:
-      - "3001:3000"
-    environment:
-      - NODE_ENV=development
+  # frontend_metrixz:
+  #   build:
+  #     context: ./FrontendMetrixz
+  #     dockerfile: Dockerfile
+  #   command: npm run dev
+  #   expose:
+  #     - "3000"  # Corrected expose to a list
+  #   ports:
+  #     - "3001:3000"
+  #   environment:
+  #     - NODE_ENV=development
 
   backend:
     build:
@@ -40,7 +40,7 @@ services:
     env_file:
       - env.dev/env.backend
     environment:
-      - DEBUG=1
+      - DJANGO_DEBUG=1
     volumes:
       - ./backend:/app
     depends_on:
@@ -69,4 +69,5 @@ services:
       - 5432
 
 volumes :
+  node_modules:
   postgres_volume:
