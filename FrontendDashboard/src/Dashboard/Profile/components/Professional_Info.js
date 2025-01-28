@@ -143,7 +143,7 @@ const Professional_Info = (props) => {
         }
         console.log(data)
 
-        axios.post(`/api/v1/userProfile/userProfile-edit/${userId}/`, data)
+        axios.post(`/api/v1/userProfile/userprofile-edit/${userId}/`, data)
             .then(response => {
                 setUserProfile(response.data)
                 setSubmitdata(true)

@@ -40,7 +40,7 @@ const Reports = (props) => {
       });
   }, []);
   useEffect(() => {
-    axios.get(`/api/v1/analysis/data-series/submitted-Report/${selectedBrand}/`)
+    axios.get(`/api/v1/analysis/data-series/submitted-report/${selectedBrand}/`)
     .then(response => {
       setReports(response.data);
       console.log(reports)

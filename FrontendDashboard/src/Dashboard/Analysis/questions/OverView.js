@@ -29,7 +29,7 @@ const OverView = (props) => {
   const [brand, setBrand] = useState()
   useEffect(() => {
     // Fetch companies related to the user
-    axios.get(`/api/v1/analysis/data-series/byId/${id}/`)
+    axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
       .then(response => {
         setDatasery(response.data);
       })

@@ -31,6 +31,7 @@
   "salemerketing_help_3" : "Subsequently, by clicking on the created row, you can respond to the questions related to your business/brand for this particular data series.",
   "initial_q1": "Specify the average estimated time required to complete a sales process",
   "initial_q1_desc" : "In this section, specify the duration required from the commencement of sales and marketing negotiations to the finalization of a contract and the confirmed purchase of your product or service by the customer. This timeframe may vary significantly depending on the nature of the business.For instance, this period could be one month for products such as furniture, one year for production lines, or as short as a single day for items like dairy products or supermarket goods",
+  "error_initila_setting" : "The time interval for analyzing your data should be longer than the duration of your sales process.",
 
   "initial_q1_main": "On average, how long does your sales and marketing process for products/services take from start to finish?",
   "q1_hint": "Please note that for each business/brand, you can specify only one `Sales Process Duration.` This duration can range from one day to 365 days",

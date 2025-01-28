@@ -12,7 +12,7 @@ from django.contrib.auth.decorators import login_required
 @api_view(http_method_names=['GET'])
 def getBrandsByUser(request,pk):
     companies = Company.objects.filter(user_id=pk)
-    brand_profiles = BrandProfile.objects.filter(company__in=companies)
+    brand_profiles = BrandProfile.objects.filter(company__in=companies).order_by('-_id')
     serializer = BrandProfileSerializer(brand_profiles, many=True)
     return Response(serializer.data)
 

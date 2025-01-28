@@ -12,13 +12,13 @@ urlpatterns = [
     path('data-series/add-data-series/', views.add_data_series, name='add-data-series'),
     path('data-series/active-report-request/', views.active_Report_Request, name='active-report-request'),
     path('data-series/<str:pk>/', views.getDataSeriesByBrand, name='get-data-series'),
-    path('data-series/submitted-Report/<str:pk>/', views.getDataSeriesBySubmittedReport, name='get-data-submitted-Report'),
-    path('data-series/byId/<str:pk>/', views.getDataSeriesById, name='get-data-series-by-Id'),
+    path('data-series/submitted-report/<str:pk>/', views.getDataSeriesBySubmittedReport, name='get-data-submitted-Report'),
+    path('data-series/byid/<str:pk>/', views.getDataSeriesById, name='get-data-series-by-Id'),
     path('data-series/completed/<str:pk>/', views.getDataSeriesCompleted, name='get-DataSeries-By-completed'),
 
     path('question/save-overview/', views.save_overview, name='save-oveview'),
     path('question/save-comunications/', views.save_commiunications, name='save-commiunications'),
-    path('question/save-salesProcess/', views.save_salesProcess, name='save-salesProcess'),
+    path('question/save-salesprocess/', views.save_salesprocess, name='save-salesProcess'),
     path('question/save-systemCapacity/', views.save_systemcapacity, name='save-systemcapacity'),
     path('question/save-feedback/', views.save_feedback, name='save-oveview'),
 

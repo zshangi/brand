@@ -140,7 +140,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     }
   };
   const handleSubmit = () => {
-    const url = '/api/v1/analysis/question/save-salesProcess/'
+    const url = '/api/v1/analysis/question/save-salesprocess/'
     const data = {
       'dataseries': id,
       'QC08_email' : QC08_email,
@@ -205,7 +205,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       });
 
 
-      axios.get(`/api/v1/analysis/data-series/byId/${id}/`)
+      axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
       .then(reQA07onse => {
         setresponseData(reQA07onse.data);
         console.log('test')

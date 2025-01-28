@@ -258,7 +258,7 @@ def save_commiunications(request):
     return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
 
 @csrf_exempt
-def save_salesProcess(request):
+def save_salesprocess(request):
     if request.method == 'POST':
         try:
             data = json.loads(request.body)

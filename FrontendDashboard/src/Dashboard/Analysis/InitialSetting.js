@@ -10,9 +10,10 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import AlertModal from '../../Dashboard/components/AlertModal'
 import { Link, useParams } from 'react-router-dom';
+import CustomDropdown from '../components/CustomDropdown'
 
 const InitialSetting = (props) => {
-    const { t,i18n } = useTranslation(['public', 'analysis']);
+    const { t, i18n } = useTranslation(['public', 'analysis']);
     const userLogin = useSelector(state => state.userLogin);
     const { userInfo } = userLogin;
     let navigate = useNavigate();
@@ -83,19 +84,21 @@ const InitialSetting = (props) => {
             });
     }, [selectedBrand]);
 
-    const handleSelectChange = (e) => {
-        const selectedTime = timeIntervalList.find((item) => item.value === e.target.value);
+    const handleSelectChange = (selectedValue) => {
+        const selectedTime = timeIntervalList.find((item) => item.value === selectedValue);
         if (selectedTime) {
             setTimeIntervl(selectedTime.value);
         }
     };
 
-    const handleSelectChangeFarmeAnalysis = (e) => {
-        const selectedTime = timeDataList.find((item) => item.value === e.target.value);
+    const handleSelectChangeFarmeAnalysis = (selectedValue) => {
+        const selectedTime = timeIntervalList.find((item) => item.value === selectedValue);
         if (selectedTime) {
             setQA01(selectedTime.value);
         }
     };
+
+
 
     const timeIntervalList = [
         { label: t('analysis:7days'), value: '7' },
@@ -122,7 +125,7 @@ const InitialSetting = (props) => {
             setTextMesssage(t('analysis:completeThreeStep'));
         } else if (QA01 < QA07) {
             setIsAlertModalVisible(true);
-            setTextMesssage('qa>sos');
+            setTextMesssage(t('analysis:error_initila_setting'));
         } else {
             const postData = {
                 brandIdSelected: selectedBrand,
@@ -133,7 +136,7 @@ const InitialSetting = (props) => {
                 typeQA07: typeQA07,
                 user_id: userInfo.id,
             };
-    
+
             try {
                 const response = await axios.post(
                     'api/v1/analysis/add-initial-setting/',
@@ -151,22 +154,23 @@ const InitialSetting = (props) => {
             }
         }
     };
-    
+
 
 
     return (
         <>
 
-<div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white    }`} style={{ width: '100%' }}>
-<div className='w-full bg-[#00017b] h-[50px] '>
-                   <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-                   {i18n.language === "fa" ?
-                <span>پیش از ورود اطلاعات در این قسمت، مطمئن شوید تنظیمات مربوط کسب و کار/ برند خود را انجام داده باشید. فقط کافی است این تنظیمات را یکبار انجام دهید! </span>
-                :
-                <span>Before entering information in this section, make sure you have configured your business/brand settings. You only need to do this once!</span>
-              }
+            <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white    }`} style={{ width: '100%' }}>
+                <div className='w-full bg-[#00017b] h-[50px] '>
+                    <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
+                        QA01: {QA01} QA07:{QA07}
+                        {i18n.language === "fa" ?
+                            <span>پیش از ورود اطلاعات در این قسمت، مطمئن شوید تنظیمات مربوط کسب و کار/ برند خود را انجام داده باشید. فقط کافی است این تنظیمات را یکبار انجام دهید! </span>
+                            :
+                            <span>Before entering information in this section, make sure you have configured your business/brand settings. You only need to do this once!</span>
+                        }
                     </div>
-                    </div>
+                </div>
                 <Breadcrumb title={t('analysis:BreadcrumbInitialSetting')}
                     selectedBrand={selectedBrand}
                     setSelectedBrand={setSelectedBrand}
@@ -177,218 +181,194 @@ const InitialSetting = (props) => {
                     percentComplete={percentComplete}
                     setPercentComplete={setPercentComplete}
                 />
-                <Attention
-                    title={t('analysis:initialSettingAttention', { brand: `(${selectedBrandName})` })}
-                />
+                <div className='flex px-[48px]'>
+                    <Attention
+                        title={t('analysis:initialSettingAttention', { brand: `(${selectedBrandName})` })}
+                    />
+                </div>
                 <Hint text={t('analysis:initialSettingHint')} mr={48} ml={48} />
                 <div className='flex pr-[48px] pl-[48px] '>
-                <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px] overflow-y-auto pb-[200px]' style={{ width: '100%', height: '500px' }}>
-                    {/* question 1 */}
-                    <div className='flex flex-col w-full space-y-[16px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
-                        <div className='flex flex-col text-justify space-y-[24px]' style={{ width: '100%' }}>
-                            <span className='text-[13px] font-[700] text-[#4d4d4d]'>
-                                {t('analysis:initial_q1')}
-                            </span>
-                            <span className='text-[13px] leading-[32px] font-[400] text-[#4d4d4d]'>
-                                {t('analysis:initial_q1_desc')}
-                            </span>
-                        </div>
-                        <div className='flex w-full justify-center items-center'>
-                            <Hint text={t('analysis:q1_hint')} />
-                        </div>
-                        <div className='flex flex-col space-y-[20px] w-full  pt-[20px]'>
-                            <span className='flex w-[50%] text-[13px] font-[700] text-[#4d4d4d]'>
-                                {t('analysis:initial_q1_main')} <span className='text-[#8E54E9] pr-[4px] rtl:pl-[4px]'>*</span>
-                            </span>
+                    <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px] overflow-y-auto pb-[200px]' style={{ width: '100%', height: '500px' }}>
+                        {/* question 1 */}
+                        <div className='flex flex-col w-full space-y-[16px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
+                            <div className='flex flex-col text-justify space-y-[24px]' style={{ width: '100%' }}>
+                                <span className='text-[13px] font-[700] text-[#4d4d4d]'>
+                                    {t('analysis:initial_q1')}
+                                </span>
+                                <span className='text-[13px] leading-[32px] font-[400] text-[#4d4d4d]'>
+                                    {t('analysis:initial_q1_desc')}
+                                </span>
+                            </div>
+                            <div className='flex w-full justify-center items-center'>
+                                <Hint text={t('analysis:q1_hint')} />
+                            </div>
+                            <div className='flex flex-col space-y-[20px] w-full  pt-[20px]'>
+                                <span className='flex w-[50%] text-[13px] font-[700] text-[#4d4d4d]'>
+                                    {t('analysis:initial_q1_main')} <span className='text-[#8E54E9] pr-[4px] rtl:pl-[4px]'>*</span>
+                                </span>
 
-                            <div className='flex flex-col w-[50%] justify-start items-start space-y-[50px] rtl:space-x-reverse text-[13px] font-[500]'>
-                                <div className='flex w-full space-x-[32px] rtl:space-x-reverse'>
-                                    {/* Immediately Option */}
+                                <div className='flex flex-col w-[50%] justify-start items-start space-y-[50px] rtl:space-x-reverse text-[13px] font-[500]'>
+                                    <div className='flex w-full space-x-[32px] rtl:space-x-reverse'>
+                                        {/* Immediately Option */}
 
-                                    <Form.Check
-                                        className='flex space-x-[8px] rtl:space-x-reverse  custom-radio-group items-center'
-                                        label={t('analysis:Immediately')}
-                                        name="group1"
-                                        type={'radio'}
-                                        id={`1`}
-                                        onChange={() => [setQA07(30),setTypeQA07('immediately')]}
-
-                                    />
-                                </div>
-                                <div className='flex flex-col w-full items-start space-y-[22px] rtl:space-x-reverse'>
-
-                                    <div className='flex w-full items-center space-x-[32px] rtl:space-x-reverse'>
                                         <Form.Check
                                             className='flex space-x-[8px] rtl:space-x-reverse  custom-radio-group items-center'
-                                            onChange={() => [setTypeQA07('chooseRange')]}
+                                            label={t('analysis:Immediately')}
                                             name="group1"
                                             type={'radio'}
                                             id={`1`}
+                                            onChange={() => [setQA07(30), setTypeQA07('immediately')]}
 
                                         />
-                                        {/* Duration Option */}
-                                        <Form.Control
-                                            className={`w-[177px] text-[10px] h-[37px] ${!QA08 ? 'bg-[#F5F4FF]' : 'disable'} text-center rounded-[4px] focus:outline-none`} type="text"
-
-                                            placeholder={t('analysis:DurationPalceholder')}
-                                            value={value}
-                                            onChange={(e) => {
-                                                setValue(e.target.value);
-                                                setQA07(e.target.value); // Set to "duration" when typing in the text box
-                                            }}
-                                        />
-                                        <span className='text-[#7F8184] text-[13px] font-[500] pl-[4px] rtl:pr-[4px]'>{t('analysis:day_days')}</span>
                                     </div>
+                                    <div className='flex flex-col w-full items-start space-y-[22px] rtl:space-x-reverse'>
 
-                                    <span className='flex w-[100%] text-[12px] font-[400] text-[#4d4d4d]'>
-                                        {t('analysis:q1_days_text', { days: `(${value})` })}
-                                    </span>
-                                    <Range value={value} setValue={setValue} />
+                                        <div className='flex w-full items-center space-x-[32px] rtl:space-x-reverse'>
+                                            <Form.Check
+                                                className='flex space-x-[8px] rtl:space-x-reverse  custom-radio-group items-center'
+                                                onChange={() => [setTypeQA07('chooseRange')]}
+                                                name="group1"
+                                                type={'radio'}
+                                                id={`1`}
+
+                                            />
+                                            {/* Duration Option */}
+                                            <Form.Control
+                                                className={`w-[177px] text-[10px] h-[37px] ${!QA08 ? 'bg-[#F5F4FF]' : 'disable'} text-center rounded-[4px] focus:outline-none`} type="text"
+
+                                                placeholder={t('analysis:DurationPalceholder')}
+                                                value={value}
+                                                onChange={(e) => {
+                                                    setValue(e.target.value);
+                                                    setQA07(e.target.value); // Set to "duration" when typing in the text box
+                                                }}
+                                            />
+                                            <span className='text-[#7F8184] text-[13px] font-[500] pl-[4px] rtl:pr-[4px]'>{t('analysis:day_days')}</span>
+                                        </div>
+
+                                        <span className='flex w-[100%] text-[12px] font-[400] text-[#4d4d4d]'>
+                                            {t('analysis:q1_days_text', { days: `(${value})` })}
+                                        </span>
+                                        <Range value={value} setValue={setValue} />
+                                    </div>
+                                </div>
+
+
+
+                                <div className='flex w-full  pt-[10px] items-center space-x-[16px] rtl:space-x-reverse'>
+
+                                    <Form.Check
+                                        className='flex space-x-[8px] rtl:space-x-reverse  custom-radio-group items-center'
+                                        onChange={() => [setQA07(365), setTypeQA07('moreThanOneYear')]}
+
+                                        label={t('analysis:morethanoneyear')}
+                                        name="group1"
+                                        type={'radio'}
+                                        id={`1`}
+
+                                    />
+
+                                    <Form.Control
+                                        type="text"
+                                        placeholder={t('analysis:DurationPalceholder')}
+                                        value={QA08}
+                                        onChange={(e) => setQA08(e.target.value)}
+                                        className={`w-[177px] text-[10px] h-[37px] ${!QA08 ? 'bg-[#F5F4FF]' : 'disable'} text-center rounded-[4px] focus:outline-none`}
+                                    />
+                                    <span className='text-[#7F8184] text-[13px] font-[500] '>{t('analysis:day_days')}</span>
+
+                                </div>
+
+
+                            </div>
+                            <div className='flex justify-end'>
+                                <button onClick={() =>
+                                    [setTextMesssage(t('analysis:AverageTimeForSale')),
+                                    setIsAlertModalVisible(true), setStepOne(true)]
+                                }
+                                    className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                                    {t('public:submit')}
+                                </button>
+                            </div>
+
+                        </div>
+
+                        {/* question 2 */}
+                        <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
+                            <span className='flex text-[13px] font-[700] text-[#4d4d4d]'>
+                                {t('analysis:initial_q2')}  <span className='text-[#8E54E9] pl-[4px]'>*</span>
+                            </span>
+                            <span className='text-[13px] font-[400] text-[#4d4d4d] leading-[32px]'>
+                                {t('analysis:initial_q2_desc_1')}
+                            </span>
+                            <span className='text-[13px] font-[400] text-[#4d4d4d]'>
+                                {t('analysis:initial_q2_desc_2')}
+                            </span>
+
+                            <div className='flex w-[100%] justify-end items-start space-x-[40px] rtl:space-x-reverse text-[13px] font-[500]'>
+                                <CustomDropdown
+                                    options={timeIntervalList}
+                                    placeholder="Select an option"
+                                    onChange={handleSelectChange}
+                                />
+
+                                <button onClick={() =>
+                                    [setTextMesssage(t('analysis:AverageTimeForEnterData')),
+                                    setIsAlertModalVisible(true),
+                                    setStepTwo(true)]}
+                                    className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                                    {t('public:submit')}
+                                </button>
+
+                            </div>
+                            <Hint text={t('analysis:q2_hint_1')} />
+                        </div>
+
+                        {/* question 3 */}
+                        <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
+                            <span className='flex text-[13px] font-[700] text-[#4d4d4d]'>
+                                {t('analysis:initial_q3')} <span className='text-[#8E54E9] pl-[4px]'>*</span>
+                            </span>
+                            <span className='text-[13px] font-[400] text-[#4d4d4d] leading-[32px]'>
+                                {t('analysis:initial_q3_desc')}
+                            </span>
+
+
+                            <div className='flex w-[100%] justify-end items-start space-x-[32px] rtl:space-x-reverse text-[13px] font-[500]'>
+                                <div>
+                                    <div className='flex space-x-[16px] rtl:rtl:space-x-reverse'>
+                                        <CustomDropdown
+                                            options={timeDataList}
+                                            placeholder={t('analysis:q3_Palceholder')}
+                                            onChange={handleSelectChangeFarmeAnalysis}
+                                        />
+
+                                        <button onClick={() =>
+                                            [setTextMesssage(t('analysis:AverageTimeForAnalysis')),
+                                            setIsAlertModalVisible(true), setStepThree(true)]}
+                                            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                                            {t('public:submit')}
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
-
-
-
-                            <div className='flex w-full  pt-[10px] items-center space-x-[16px] rtl:space-x-reverse'>
-
-                                <Form.Check
-                                    className='flex space-x-[8px] rtl:space-x-reverse  custom-radio-group items-center'
-                                    onChange={() => [setQA07(365),setTypeQA07('moreThanOneYear')]}
-
-                                    label={t('analysis:morethanoneyear')}
-                                    name="group1"
-                                    type={'radio'}
-                                    id={`1`}
-
-                                />
-
-                                <Form.Control
-                                    type="text"
-                                    placeholder={t('analysis:DurationPalceholder')}
-                                    value={QA08}
-                                    onChange={(e) => setQA08(e.target.value)}
-                                    className={`w-[177px] text-[10px] h-[37px] ${!QA08 ? 'bg-[#F5F4FF]' : 'disable'} text-center rounded-[4px] focus:outline-none`}
-                                />
-                                <span className='text-[#7F8184] text-[13px] font-[500] '>{t('analysis:day_days')}</span>
-
-                            </div>
-
-
                         </div>
-                        <div className='flex justify-end'>
-                            <button onClick={() =>
-                                [setTextMesssage(t('analysis:AverageTimeForSale')),
-                                setIsAlertModalVisible(true), setStepOne(true)]
-                            }
-                                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                                {t('public:submit')}
+
+
+                        <div className='flex justify-end items-center space-x-5 pt-[60px] ٖ rtl:space-x-reverse w-full mb-[100px] h-[150px] z-10'>
+                            <button className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[13px] font-[700]'>
+                                {t('public:cancel')}
                             </button>
-                        </div>
-
-                    </div>
-
-                    {/* question 2 */}
-                    <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
-                        <span className='flex text-[13px] font-[700] text-[#4d4d4d]'>
-                            {t('analysis:initial_q2')}  <span className='text-[#8E54E9] pl-[4px]'>*</span>
-                        </span>
-                        <span className='text-[13px] font-[400] text-[#4d4d4d] leading-[32px]'>
-                            {t('analysis:initial_q2_desc_1')}
-                        </span>
-                        <span className='text-[13px] font-[400] text-[#4d4d4d]'>
-                            {t('analysis:initial_q2_desc_2')}
-                        </span>
-
-                        <div className='flex w-[100%] justify-end items-start space-x-[40px] rtl:space-x-reverse text-[13px] font-[500]'>
-
-                            <Form.Select
-                                aria-label="Default select example"
-                                className='w-[300px] h-[37px] text-[#7F8184] pl-[8px] bg-[#F5F4FF] focus:outline-none focus:ring-0 rounded-[8px] text-[12px] font-[300]'
-                                onChange={handleSelectChange}
-                                value={timeInterval} // added value here to pre-select the value
+                            <button
+                                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'
+                                onClick={handleSubmit}
                             >
-                                <option className="p-2 bg-[#FFF] space-x-2 rtl:space-x-reverse text-[#7F8184]">
-                                    {t('analysis:q2_Palceholder')}
-                                </option>
-                                {timeIntervalList?.map((option) => (
-                                    <option key={option.value}
-                                        value={option.value}
-                                        className="p-2 bg-[#FFF] space-x-2 rtl:space-x-reverse text-[#7F8184] text-[12px] font-[300]"
-                                    >
-                                        {option.label}
-                                    </option>
-                                ))}
-                            </Form.Select>
-                            <button onClick={() =>
-                                [setTextMesssage(t('analysis:AverageTimeForEnterData')),
-                                setIsAlertModalVisible(true),
-                                setStepTwo(true)]}
-                                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                                {t('public:submit')}
+                                {t('public:save')}
                             </button>
-
                         </div>
-                        <Hint text={t('analysis:q2_hint_1')} />
+
+
                     </div>
-
-                    {/* question 3 */}
-                    <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
-                        <span className='flex text-[13px] font-[700] text-[#4d4d4d]'>
-                            {t('analysis:initial_q3')} <span className='text-[#8E54E9] pl-[4px]'>*</span>
-                        </span>
-                        <span className='text-[13px] font-[400] text-[#4d4d4d] leading-[32px]'>
-                            {t('analysis:initial_q3_desc')}
-                        </span>
-
-
-                        <div className='flex w-[100%] justify-end items-start space-x-[32px] rtl:space-x-reverse text-[13px] font-[500]'>
-                            <div>
-                                <div className='flex space-x-[16px] rtl:rtl:space-x-reverse'>
-                                    <Form.Select
-                                        aria-label="Default select example"
-                                        className='w-[300px] h-[37px] text-[#7F8184] pl-[8px] bg-[#F5F4FF] focus:outline-none focus:ring-0 rounded-[8px] text-[12px] font-[300]'
-                                        onChange={(handleSelectChangeFarmeAnalysis)}
-                                        value={QA01} // added value here to pre-select the value
-                                    >
-                                        <option className="p-2 bg-[#FFF] space-x-2 text-[#7F8184]">
-                                            {t('analysis:q3_Palceholder')}
-
-                                        </option>
-                                        {timeDataList?.map((option) => (
-                                            <option key={option.value}
-                                                value={option.value}
-                                                className="p-2 bg-[#FFF] space-x-2 rtl:space-x-reverse text-[#7F8184] text-[12px] font-[300]"
-                                            >
-                                                {option.label}
-                                            </option>
-                                        ))}
-                                    </Form.Select>
-                                    <button onClick={() =>
-                                        [setTextMesssage(t('analysis:AverageTimeForAnalysis')),
-                                        setIsAlertModalVisible(true), setStepThree(true)]}
-                                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                                        {t('public:submit')}
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div className='flex justify-end items-center space-x-5 ٖ rtl:space-x-reverse w-full mb-[100px] h-[150px] z-10'>
-                        <button className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[13px] font-[700]'>
-                            {t('public:cancel')}
-                        </button>
-                        <button
-                            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'
-                            onClick={handleSubmit}
-                        >
-                            {t('public:save')}
-                        </button>
-                    </div>
-
-
-                </div>
                 </div>
             </div>
 

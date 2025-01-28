@@ -12,7 +12,7 @@ const MenuLeft = (props) => {
     const userLogin = useSelector(state => state.userLogin);
     const { userInfo } = userLogin;
 
-    const [activeItem, setActiveItem] = useState('dashboard')
+    const [activeItem, setActiveItem] = useState(1)
     const [arrowdown, setArrowdown] = useState(false)
     const [analysisDisable, setAnalysisDisable] = useState(false)
     const [noBrand, setNoBrand] = useState(false)
@@ -226,7 +226,7 @@ const MenuLeft = (props) => {
             {
                 analysisDisable ? (
                     <>
-                        <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+                        <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-60 outline-none focus:outline-none text-[#4D4D4D]">
                             <div className="relative w-[445px] h-[344px] " >
                                 <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
                                     <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[24px] pl-[24px] text-center space-y-[16px]">
@@ -252,17 +252,12 @@ const MenuLeft = (props) => {
                                         </div>
 
 
-
-
-
-
-
                                     </div>
 
                                 </div>
                             </div>
                         </div>
-                        <div className="opacity-50 fixed inset-0 z-40 bg-black "></div>
+                        <div className = "opacity-50 fixed inset-0 z-50 bg-black "></div>
 
                     </>
                 ) : null}

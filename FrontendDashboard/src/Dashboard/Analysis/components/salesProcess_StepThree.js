@@ -36,7 +36,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     }
   };
   const handleNext = () => {
-    const url = '/api/v1/analysis/question/save-salesProcess/'
+    const url = '/api/v1/analysis/question/save-salesprocess/'
     const data = {
       'dataseries': id,
       'QC03': QC03,

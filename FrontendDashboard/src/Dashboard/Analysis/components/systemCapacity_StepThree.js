@@ -73,7 +73,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);
       });
-      axios.get(`/api/v1/analysis/data-series/byId/${id}/`)
+      axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
       .then(reQA07onse => {
         setresponseData(reQA07onse.data);
         console.log('test')

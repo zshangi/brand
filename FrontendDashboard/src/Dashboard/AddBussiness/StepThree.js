@@ -35,7 +35,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     const timer = setTimeout(() => {
       if (getData) {
         setBrandProfileId(getData._id);
-        setBusiness_market_description(getData.business_market_description  || '');
+        setBusiness_market_description(getData.business_market_description || '');
         setSerious_competitors_count(getData.serious_competitors_count || '');
 
         setOffering_type(getData.offering_type || '');
@@ -118,7 +118,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         });
 
       setShowModalSubmit(true)
-    }else{
+    } else {
       setIsAlertModalVisible(true);
     }
   };
@@ -128,161 +128,157 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   const [HelpMono_a17_4_hint, setHelpMono_a17_4_hint] = useState(false)
   const [HelpMono_a17_5_hint, setHelpMono_a17_5_hint] = useState(false)
 
-  const handleToggleHelpMono_a17_1_hint = () => [setHelpMono_a17_1_hint(!HelpMono_a17_1_hint),setHelpMono_a17_2_hint(false),setHelpMono_a17_3_hint(false),setHelpMono_a17_4_hint(false),setHelpMono_a17_5_hint(false)];
-  const handleToggleHelpMono_a17_2_hint = () => [setHelpMono_a17_2_hint(!HelpMono_a17_2_hint),setHelpMono_a17_1_hint(false),setHelpMono_a17_3_hint(false),setHelpMono_a17_4_hint(false),setHelpMono_a17_5_hint(false)];
-  const handleToggleHelpMono_a17_3_hint = () => [setHelpMono_a17_3_hint(!HelpMono_a17_3_hint),,setHelpMono_a17_2_hint(false),setHelpMono_a17_1_hint(false),setHelpMono_a17_4_hint(false),setHelpMono_a17_5_hint(false)];
-  const handleToggleHelpMono_a17_4_hint = () => [setHelpMono_a17_4_hint(!HelpMono_a17_4_hint),,setHelpMono_a17_2_hint(false),setHelpMono_a17_3_hint(false),setHelpMono_a17_1_hint(false),setHelpMono_a17_5_hint(false)];
-  const handleToggleHelpMono_a17_5_hint = () => [setHelpMono_a17_5_hint(!HelpMono_a17_5_hint),,setHelpMono_a17_2_hint(false),setHelpMono_a17_3_hint(false),setHelpMono_a17_4_hint(false),setHelpMono_a17_1_hint(false)];
-  const getAnimationClass = (step) => {
-    return 'slide-in-from-left-bounce';
+  const handleToggleHelpMono_a17_1_hint = () => [setHelpMono_a17_1_hint(!HelpMono_a17_1_hint), setHelpMono_a17_2_hint(false), setHelpMono_a17_3_hint(false), setHelpMono_a17_4_hint(false), setHelpMono_a17_5_hint(false)];
+  const handleToggleHelpMono_a17_2_hint = () => [setHelpMono_a17_2_hint(!HelpMono_a17_2_hint), setHelpMono_a17_1_hint(false), setHelpMono_a17_3_hint(false), setHelpMono_a17_4_hint(false), setHelpMono_a17_5_hint(false)];
+  const handleToggleHelpMono_a17_3_hint = () => [setHelpMono_a17_3_hint(!HelpMono_a17_3_hint), , setHelpMono_a17_2_hint(false), setHelpMono_a17_1_hint(false), setHelpMono_a17_4_hint(false), setHelpMono_a17_5_hint(false)];
+  const handleToggleHelpMono_a17_4_hint = () => [setHelpMono_a17_4_hint(!HelpMono_a17_4_hint), , setHelpMono_a17_2_hint(false), setHelpMono_a17_3_hint(false), setHelpMono_a17_1_hint(false), setHelpMono_a17_5_hint(false)];
+  const handleToggleHelpMono_a17_5_hint = () => [setHelpMono_a17_5_hint(!HelpMono_a17_5_hint), , setHelpMono_a17_2_hint(false), setHelpMono_a17_3_hint(false), setHelpMono_a17_4_hint(false), setHelpMono_a17_1_hint(false)];
 
-  };
   return (
     <>
       {dataLoaded ? (
         <>
-          <div className={`flex flex-col w-[100%] p-[32px] h-[400px] text-[#4d4d4d] space-y-[48px] `}>
+          <div className={`flex flex-col w-[100%] p-[32px] h-[1400px] text-[#4d4d4d] space-y-[48px] `}>
 
             <div className='flex  w-[100%] '>
-         
-         
+
+
               <div className='flex justify-start items-center w-[400px] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                 <span>{t('addBusiness:q17')}</span>
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex flex-col  w-[calc(100%-400px)] h-[130px] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[14px] font-[500]'>
-              
-              <div className='grid grid-cols-3 w-full gap-[10px]'>
-              
+              <div className='flex flex-col  w-[calc(100%-400px)] h-[150px] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[14px] font-[500]'>
 
-                <Form.Check key={t('addBusiness:a17-1')} name='business_market_description' className='flex items-center space-x-[5px] rtl:space-x-reverse'>
-                  <Form.Check.Input
-                    onChange={() => handledescriptionChange(t('addBusiness:a17-1'))}
-                    checked={business_market_description === t('addBusiness:a17-1')}
-                    type='radio'
-                    className='custom-radio'
-                  />
-                  <Form.Check.Label>{t('addBusiness:a17-1').charAt(0).toUpperCase() + t('addBusiness:a17-1').slice(1)}</Form.Check.Label>
-                  <img
-                    onClick={handleToggleHelpMono_a17_1_hint}
-                    src={ '/images/icons/arrow-square-down.svg' }
-                    className={`transition-transform duration-300 ${HelpMono_a17_1_hint ? 'rotate-180' : ''}`}
-                    alt="Toggle"
-                  />
-                </Form.Check>
-
-                <Form.Check key={t('addBusiness:a17-2')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
-                  <Form.Check.Input
-                    onChange={() => handledescriptionChange(t('addBusiness:a17-2'))}
-                    checked={business_market_description === t('addBusiness:a17-2')}
-                    type='radio'
-                    className='custom-radio'
-                  />
-                  <Form.Check.Label>{t('addBusiness:a17-2').charAt(0).toUpperCase() + t('addBusiness:a17-2').slice(1)}</Form.Check.Label>
-                  <img
-                    onClick={handleToggleHelpMono_a17_2_hint}
-                    src={ '/images/icons/arrow-square-down.svg'}
-                    className={`transition-transform duration-300 ${HelpMono_a17_2_hint ? 'rotate-180' : ''}`}
-                    alt="Toggle"
-                  />
-                </Form.Check>
-
-                <Form.Check key={t('addBusiness:a17-5')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
-                  <Form.Check.Input
-                    onChange={() => handledescriptionChange(t('addBusiness:a17-5'))}
-                    checked={business_market_description === t('addBusiness:a17-5')}
-                    type='radio'
-                    className='custom-radio'
-                  />
-                  <Form.Check.Label>{t('addBusiness:a17-5').charAt(0).toUpperCase() + t('addBusiness:a17-5').slice(1)}</Form.Check.Label>
-                  <img
-                    onClick={handleToggleHelpMono_a17_3_hint}
-                    src={ '/images/icons/arrow-square-up.svg'}
-                    className={`transition-transform duration-300  ${HelpMono_a17_3_hint ? 'rotate-180' : ''}`}
-                    alt="Toggle"
-                  />
-                </Form.Check>
-
-                <Form.Check key={t('addBusiness:a17-4')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
-                  <Form.Check.Input
-                    onChange={() => handledescriptionChange(t('addBusiness:a17-4'))}
-                    checked={business_market_description === t('addBusiness:a17-4')}
-                    type='radio'
-                    className='custom-radio'
-                  />
-                  <Form.Check.Label>{t('addBusiness:a17-4').charAt(0).toUpperCase() + t('addBusiness:a17-4').slice(1)}</Form.Check.Label>
-                  <img
-                    onClick={handleToggleHelpMono_a17_4_hint}
-                    src={ '/images/icons/arrow-square-up.svg'}
-                    className={`transition-transform duration-300 ${HelpMono_a17_4_hint ? 'rotate-180' : ''}`}
-                    alt="Toggle"
-                  />
-                </Form.Check>
-
-                <Form.Check key={t('addBusiness:a17-3')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
-                  <Form.Check.Input
-                    onChange={() => handledescriptionChange(t('addBusiness:a17-3'))}
-                    checked={business_market_description === t('addBusiness:a17-3')}
-                    type='radio'
-                    className='custom-radio'
-                  />
-                  <Form.Check.Label>{t('addBusiness:a17-3').charAt(0).toUpperCase() + t('addBusiness:a17-3').slice(1)}</Form.Check.Label>
-                  <img
-                    onClick={handleToggleHelpMono_a17_5_hint}
-                    src={'/images/icons/arrow-square-down.svg'}
-                    className={`transition-transform duration-300  ${HelpMono_a17_5_hint ? 'rotate-180' : ''}`}
-                    alt="Toggle"
-                  />
-                </Form.Check>
+                <div className='grid grid-cols-2 w-full gap-3'>
 
 
+                  <Form.Check key={t('addBusiness:a17-1')} name='business_market_description' className='flex items-center space-x-[5px] rtl:space-x-reverse'>
+                    <Form.Check.Input
+                      onChange={() => handledescriptionChange(t('addBusiness:a17-1'))}
+                      checked={business_market_description === t('addBusiness:a17-1')}
+                      type='radio'
+                      className='custom-radio'
+                    />
+                    <Form.Check.Label>{t('addBusiness:a17-1').charAt(0).toUpperCase() + t('addBusiness:a17-1').slice(1)}</Form.Check.Label>
+                    <img
+                      onClick={handleToggleHelpMono_a17_1_hint}
+                      src={'/images/icons/arrow-square-down.svg'}
+                      className={`transition-transform duration-300 ${HelpMono_a17_1_hint ? 'rotate-180' : ''}`}
+                      alt="Toggle"
+                    />
+                  </Form.Check>
+
+                  <Form.Check key={t('addBusiness:a17-2')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
+                    <Form.Check.Input
+                      onChange={() => handledescriptionChange(t('addBusiness:a17-2'))}
+                      checked={business_market_description === t('addBusiness:a17-2')}
+                      type='radio'
+                      className='custom-radio'
+                    />
+                    <Form.Check.Label>{t('addBusiness:a17-2').charAt(0).toUpperCase() + t('addBusiness:a17-2').slice(1)}</Form.Check.Label>
+                    <img
+                      onClick={handleToggleHelpMono_a17_2_hint}
+                      src={'/images/icons/arrow-square-down.svg'}
+                      className={`transition-transform duration-300 ${HelpMono_a17_2_hint ? 'rotate-180' : ''}`}
+                      alt="Toggle"
+                    />
+                  </Form.Check>
+
+                  <Form.Check key={t('addBusiness:a17-5')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
+                    <Form.Check.Input
+                      onChange={() => handledescriptionChange(t('addBusiness:a17-5'))}
+                      checked={business_market_description === t('addBusiness:a17-5')}
+                      type='radio'
+                      className='custom-radio'
+                    />
+                    <Form.Check.Label>{t('addBusiness:a17-5').charAt(0).toUpperCase() + t('addBusiness:a17-5').slice(1)}</Form.Check.Label>
+                    <img
+                      onClick={handleToggleHelpMono_a17_3_hint}
+                      src={'/images/icons/arrow-square-up.svg'}
+                      className={`transition-transform duration-300  ${HelpMono_a17_3_hint ? 'rotate-180' : ''}`}
+                      alt="Toggle"
+                    />
+                  </Form.Check>
+
+                  <Form.Check key={t('addBusiness:a17-4')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
+                    <Form.Check.Input
+                      onChange={() => handledescriptionChange(t('addBusiness:a17-4'))}
+                      checked={business_market_description === t('addBusiness:a17-4')}
+                      type='radio'
+                      className='custom-radio'
+                    />
+                    <Form.Check.Label>{t('addBusiness:a17-4').charAt(0).toUpperCase() + t('addBusiness:a17-4').slice(1)}</Form.Check.Label>
+                    <img
+                      onClick={handleToggleHelpMono_a17_4_hint}
+                      src={'/images/icons/arrow-square-up.svg'}
+                      className={`transition-transform duration-300 ${HelpMono_a17_4_hint ? 'rotate-180' : ''}`}
+                      alt="Toggle"
+                    />
+                  </Form.Check>
+
+                  <Form.Check key={t('addBusiness:a17-3')} name='business_market_description' className='flex items-center space-x-1 rtl:space-x-reverse'>
+                    <Form.Check.Input
+                      onChange={() => handledescriptionChange(t('addBusiness:a17-3'))}
+                      checked={business_market_description === t('addBusiness:a17-3')}
+                      type='radio'
+                      className='custom-radio'
+                    />
+                    <Form.Check.Label>{t('addBusiness:a17-3').charAt(0).toUpperCase() + t('addBusiness:a17-3').slice(1)}</Form.Check.Label>
+                    <img
+                      onClick={handleToggleHelpMono_a17_5_hint}
+                      src={'/images/icons/arrow-square-down.svg'}
+                      className={`transition-transform duration-300  ${HelpMono_a17_5_hint ? 'rotate-180' : ''}`}
+                      alt="Toggle"
+                    />
+                  </Form.Check>
+
+
+                </div>
+
+
+
+                {HelpMono_a17_1_hint && (
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
+                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                      {t('addBusiness:a17_1_hint')}
+                    </span>
+                  </div>
+                )}
+
+                {HelpMono_a17_2_hint && (
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
+                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                      {t('addBusiness:a17_2_hint')}
+                    </span>
+                  </div>
+                )}
+
+                {HelpMono_a17_3_hint && (
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
+                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                      {t('addBusiness:a17_3_hint')}
+                    </span>
+                  </div>
+                )}
+
+                {HelpMono_a17_4_hint && (
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
+                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                      {t('addBusiness:a17_4_hint')}
+                    </span>
+                  </div>
+                )}
+
+                {HelpMono_a17_5_hint && (
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
+                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                      {t('addBusiness:a17_5_hint')}
+                    </span>
+                  </div>
+                )}
 
               </div>
-              
-
-
-              {HelpMono_a17_1_hint && (
-                <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
-                  <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                    {t('addBusiness:a17_1_hint')}
-                  </span>
-                </div>
-              )}
-
-              {HelpMono_a17_2_hint && (
-                <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
-                  <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                    {t('addBusiness:a17_2_hint')}
-                  </span>
-                </div>
-              )}
-
-              {HelpMono_a17_3_hint && (
-                <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                  <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                    {t('addBusiness:a17_3_hint')}
-                  </span>
-                </div>
-              )}
-
-              {HelpMono_a17_4_hint && (
-                <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                  <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                    {t('addBusiness:a17_4_hint')}
-                  </span>
-                </div>
-              )}
-
-              {HelpMono_a17_5_hint && (
-                <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                  <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                    {t('addBusiness:a17_5_hint')}
-                  </span>
-                </div>
-              )}
-
-</div>
             </div>
 
 
@@ -293,39 +289,39 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
               </div>
 
               <div className='flex flex-col w-[calc(100%-400px)] justify-start items-center space-y-[22px]  text-[14px] font-[500]'>
-              
-               <div className='flex w-full space-x-[42px] rtl:space-x-reverse'>
-                {[t('addBusiness:a18-1'), t('addBusiness:a18-2')].map((type) => (
-                  <Form.Check key={type} name='offering' className='flex items-center space-x-1 rtl:space-x-reverse'>
-                    <Form.Check.Input
-                      onChange={() => handlecompetitorsChange(type)}
-                      checked={serious_competitors_count === type}
-                      type='radio'
-                      className='custom-radio'
-                    />
-                    <Form.Check.Label>{type.charAt(0).toUpperCase() + type.slice(1)}</Form.Check.Label>
-                  </Form.Check>
-                ))}
-                </div>
-            
-              {(serious_competitors_count === t('addBusiness:a18-2')) &&
-                <div className='flex justify-start items-start w-[100%] space-x-[16px] rtl:space-x-reverse h-[18px] text-[14px] font-[700]'>
-                  <span> {t('addBusiness:q18_1')} </span>
-                  <Form.Control
-                    type="text"
-                    className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[11px] font-[400] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
-                    value={serious_competitors_num}
-                    onChange={(e) => setSerious_competitors_num(e.target.value)}
-                  />
 
+                <div className='flex w-full space-x-[42px] rtl:space-x-reverse'>
+                  {[t('addBusiness:a18-1'), t('addBusiness:a18-2')].map((type) => (
+                    <Form.Check key={type} name='offering' className='flex items-center space-x-1 rtl:space-x-reverse'>
+                      <Form.Check.Input
+                        onChange={() => handlecompetitorsChange(type)}
+                        checked={serious_competitors_count === type}
+                        type='radio'
+                        className='custom-radio'
+                      />
+                      <Form.Check.Label>{type.charAt(0).toUpperCase() + type.slice(1)}</Form.Check.Label>
+                    </Form.Check>
+                  ))}
                 </div>
-}
-                </div>
+
+                {(serious_competitors_count === t('addBusiness:a18-2')) &&
+                  <div className='flex justify-start items-start w-[100%] space-x-[16px] rtl:space-x-reverse h-[18px] text-[14px] font-[700]'>
+                    <span> {t('addBusiness:q18_1')} </span>
+                    <Form.Control
+                      type="text"
+                      className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[11px] font-[400] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                      value={serious_competitors_num}
+                      onChange={(e) => setSerious_competitors_num(e.target.value)}
+                    />
+
+                  </div>
+                }
+              </div>
 
             </div>
 
 
-            <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+            <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
               <button
                 className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
                 onClick={handleBack}>
@@ -353,7 +349,10 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
       {showModalSubmit ? (
         <>
-               <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] ${getAnimationClass(1)} overflow-auto `}>
+          <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+            <div className="relative w-[600px] h-fit my-1" >
+              <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[600px] bg-[#F5F4FF] outline-none focus:outline-none">
+                <div className=" flex flex-col justify-center items-start  pt-[22px] pb-[35px] pl-[25px] pr-[25px] text-center space-y-[16px]">
 
                   <div className='flex justify-end rtl:justify-start w-full h-[20px]'>
                     <img onClick={() => setShowModalSubmit(false)} src={'/images/icons/close-square.svg'} />
@@ -435,8 +434,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                   </div>
 
-                  <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse pr-[80px] rtl:pl-[80px]'>
-                  <Link to={`/sale-marketing`}
+                  <div className="flex  w-full flex-col items-center justify-center  rounded-b space-y-3">
+                    <Link to={`/sale-marketing`}
                       className="flex justify-center items-center w-full h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                       type="button"
                     >
@@ -451,7 +450,11 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                   </div>
 
                 </div>
+              </div>
+            </div>
+          </div>
 
+          <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
 
 
         </>

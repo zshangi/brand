@@ -3,7 +3,7 @@ import React from 'react'
 const OverView = (props) => {
     const dataSeries = props.dataSeries
     useEffect(() => {
-        axios.get(`/api/v1/analysis/data-series/byId/${id}/`)
+        axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
             .then(response => {
                 setDatasery(response.data);
                 

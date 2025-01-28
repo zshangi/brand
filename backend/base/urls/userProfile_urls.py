@@ -7,5 +7,5 @@ urlpatterns = [
     path('mark-guideAnalysis-shown/<str:pk>/', views.mark_guideAnalysis_as_shown, name='mark_guide_as_shown'),
 
     path('edit-image/<str:pk>/', views.edit_image, name='edit-image'),
-    path('userProfile-edit/<str:pk>/', views.edit_userProfile, name='edit-userProfile'),
+    path('userprofile-edit/<str:pk>/', views.edit_userProfile, name='edit-userProfile'),
 ]

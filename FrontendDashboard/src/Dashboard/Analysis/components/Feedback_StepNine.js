@@ -62,7 +62,7 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         console.error('Error creating brand profile:', error);
       });
 
-    axios.get(`/api/v1/analysis/data-series/byId/${id}/`)
+    axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
       .then(response => {
         setResponseData(response.data);
         console.log('test')
