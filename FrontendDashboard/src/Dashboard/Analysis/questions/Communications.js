@@ -66,17 +66,19 @@ const Communications = (props) => {
         <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} />
        } 
         </div>
+        <div className='flex flex-col h-screen space-y-[32px]'>
+        <div className='flex w-full overflow-y-auto pb-[600px] '>
 
   {datasery && (
-    <div className='flex w-full overflow-y-auto pb-[200px] ' style={{ flexGrow: 1, height: 'auto' }}>
       <QuestionBox
         steps={[1, 2]}
         stepPages={stepPages}
         getData={datasery}
         setGetData={setDatasery}
       />
-    </div>
   )}
+</div>
+</div>
 </div>
   );
 };

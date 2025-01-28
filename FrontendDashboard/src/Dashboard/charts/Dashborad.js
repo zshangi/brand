@@ -454,7 +454,7 @@ const Dashborad = (props) => {
                                             <img src={'/images/icons/menu.svg'} />
                                         </div>
                                     </div>
-                                    <BarVerticalTwoLine I33={I33} first_dataKey={"تعداد مشتریان مورد انتظار"} second_dataKey={"تعداد واقعی مشتریان "} />
+                                    <BarVerticalTwoLine I33={I33} first_dataKey={"Expected customers"} second_dataKey={"customers"} />
                                 </div>
 
 

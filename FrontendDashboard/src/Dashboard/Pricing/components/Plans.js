@@ -8,13 +8,13 @@ import { useTranslation } from 'react-i18next';
 const AccountSetting = () => {
     const { t, i18n } = useTranslation(['public', 'profile']);
 
-    const [activeMenu, setActiveMenu] = useState(3);
+    const [activeMenu, setActiveMenu] = useState(1);
     const [newEmail, setNewEmail] = useState('');
 
     const menuItems = [
-        { id: 1, name: t('profile:changeEmail') },
+        { id: 1, name: t('pricing:onebusiness') },
         // { id: 2, name: t('profile:changeEmail') },
-        { id: 3, name:  t('profile:changePassword') },
+        // { id: 3, name:  t('pricing:multibusiness') },
 
     ];
     const handleClick = (id) => {

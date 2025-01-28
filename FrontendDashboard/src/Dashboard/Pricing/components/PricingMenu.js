@@ -4,7 +4,7 @@ import { formatNumber } from '../../../utils/numberUtils'
 const ProfileMenu = (props) => {
   const Submitdata = props.Submitdata
   const setSubmitdata = props.setSubmitdata
-  const { t } = useTranslation(['public', 'profile']);
+  const { t } = useTranslation(['public', 'pricing']);
 
   const activeMenu = props.activeMenu;
   const setActiveMenu = props.setActiveMenu;

@@ -192,7 +192,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             null
           }
 
-          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
             <button
               className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
               onClick={handleBack}>

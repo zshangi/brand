@@ -68,13 +68,15 @@ const Feedback = (props) => {
       <div className='w-full  px-[48px] h-[250px]'>
       <OverViewTop brand={brand} title={t('analysis:questlist_5_title')} />
       </div>
-     
+      <div className='flex flex-col h-screen space-y-[32px]'>
+        <div className='flex w-full overflow-y-auto pb-[600px] '>
+
       {datasery &&
-          <div className='flex w-full overflow-y-auto pb-[200px] ' style={{ flexGrow: 1, height: 'auto' }}>
 
       <QuestionBox steps={[1,2,3,4,5,6,7,8,9]}  stepPages = {stepPages} getData={datasery}/>
-      </div>
 }
+</div>
+</div>
     </div>
   );
 };

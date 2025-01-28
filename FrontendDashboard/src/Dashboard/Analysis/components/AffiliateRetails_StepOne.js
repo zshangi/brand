@@ -161,6 +161,18 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 value={QB27}
                 setValue={setQB27} />
 
+<QuestionOneInput
+                question={t('affiliateretails:QB27_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB27_help')}
+                sizeInput={117}
+                textInside={t('public:meter')}
+                placeholder={t('public:howmuch')}
+                value={QB27}
+                setValue={setQB27} />
+
+
+
               <QuestionOneInput
                 question={t('affiliateretails:QB28', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
@@ -171,8 +183,29 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 value={QB28}
                 setValue={setQB28} />
 
+<QuestionOneInput
+                question={t('affiliateretails:QB28_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB28_help')}
+                sizeInput={117}
+                textInside={t('public:people')}
+                placeholder={''}
+                value={QB28}
+                setValue={setQB28} />
+
+
               <QuestionOneInput
                 question={t('affiliateretails:QB29', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB29_help')}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB29}
+                setValue={setQB29} />
+
+<QuestionOneInput
+                question={t('affiliateretails:QB29_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB29_help')}
                 sizeInput={117}
@@ -191,9 +224,28 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 placeholder={t('public:howmuch')}
                 value={QB30}
                 setValue={setQB30} />
+                              <QuestionOneInput
+                question={t('affiliateretails:QB30_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB30_help')}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB30}
+                setValue={setQB30} />
 
               <QuestionOneInput
                 question={t('affiliateretails:QB31', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={''}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB31}
+                setValue={setQB31} />
+                
+                              <QuestionOneInput
+                question={t('affiliateretails:QB31_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}
@@ -208,7 +260,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
             null
           }
 
-          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
             <button
               className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
               onClick={handleBack}>

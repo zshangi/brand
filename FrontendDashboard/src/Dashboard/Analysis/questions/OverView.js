@@ -64,11 +64,13 @@ const OverView = (props) => {
         <OverViewTop brand={brand} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} title={t('analysis:questlist_1_title')} />
        }
       </div>
-
+ 
+      <div className='flex w-full overflow-y-auto pb-[300px] '>
 
       {datasery &&
         <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} />
       }
+    </div>
     </div>
   );
 };

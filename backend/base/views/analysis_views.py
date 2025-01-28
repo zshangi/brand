@@ -2264,20 +2264,20 @@ def fastapi(request, pk):
         for overviews in overviews:
           I33_params.append({
                     "datasery": overviews.dataseries.name,  # Assuming there's a name field
-                    "تعداد مشتریان مورد انتظار": overviews.QA03,
-                    "تعداد واقعی مشتریان ": overviews.QA05
+                    "Expected customers": overviews.QA03,
+                    "customers": overviews.QA05
                 })
     else:
         I33_params = [
             {"datasery": "summer- 2024", 
-            "تعداد مشتریان مورد انتظار": 30,
-            "تعداد واقعی مشتریان ": 50},
+            "Expected customers": 30,
+            "ًReal customers": 50},
             {"datasery": "spring- 2024", 
-            "تعداد مشتریان مورد انتظار": 20,
-            "تعداد واقعی مشتریان ": 40},
+            "Expected customers": 20,
+            "customers": 40},
             {"datasery": "winter- 2024", 
-            "تعداد مشتریان مورد انتظار": 10,
-            "تعداد واقعی مشتریان ": 30},
+            "Expected customers": 10,
+            "customers": 30},
         ]
 
 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import Breadcrumb from '../components/Breadcrumb_Simple'
 import PricingTop from './components/PricingTop'
-import ProfileMenu from './components/PricingMenu'
+import PricingMenu from './components/PricingMenu'
 import Plans from './components/Plans'
 import AccountSetting from './components/AccountSetting'
 import RecentActivities from './components/RecentActivities'
@@ -67,7 +67,7 @@ const EditProfile = (props) => {
 
 
           <div className='w-full h-[48px]'>
-            <ProfileMenu Submitdata={Submitdata} setSubmitdata={setSubmitdata} activeMenu={activeMenu} setActiveMenu={setActiveMenu} Submitdata={Submitdata} setSubmitdata={setSubmitdata} />
+            <PricingMenu Submitdata={Submitdata} setSubmitdata={setSubmitdata} activeMenu={activeMenu} setActiveMenu={setActiveMenu} Submitdata={Submitdata} setSubmitdata={setSubmitdata} />
           </div>
           <div className=' relative flex w-full '>
             {activeMenu == 1 &&
@@ -78,7 +78,6 @@ const EditProfile = (props) => {
 
             {activeMenu == 2 &&
               <div className={`absolute inset-0 h-full`}>
-                <AccountSetting />
               </div>
             }
 

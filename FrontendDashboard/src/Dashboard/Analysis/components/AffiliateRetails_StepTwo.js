@@ -140,6 +140,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 value={QB33_1}
                 setValue={setQB33_1} />
 
+
               <QuestionOneInput
                 question={t('affiliateretails:QB33_2', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
@@ -162,6 +163,16 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 value={QB34}
                 setValue={setQB34} />
 
+<QuestionOneInput
+                question={t('affiliateretails:QB34_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB34_help')}
+                sizeInput={117}
+                textInside={t('public:meter')}
+                placeholder={t('public:howmuch')}
+                value={QB34}
+                setValue={setQB34} />
+
               <QuestionOneInput
                 question={t('affiliateretails:QB35', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
@@ -172,8 +183,28 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 value={QB35}
                 setValue={setQB35} />
 
+<QuestionOneInput
+                question={t('affiliateretails:QB35_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB35_help')}
+                sizeInput={117}
+                textInside={t('public:people')}
+                placeholder={''}
+                value={QB35}
+                setValue={setQB35} />
+
               <QuestionOneInput
                 question={t('affiliateretails:QB36', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB36_help')}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB36}
+                setValue={setQB36} />
+
+<QuestionOneInput
+                question={t('affiliateretails:QB36_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB36_help')}
                 sizeInput={117}
@@ -193,8 +224,27 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 value={QB37}
                 setValue={setQB37} />
 
+<QuestionOneInput
+                question={t('affiliateretails:QB37_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB37_help')}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB37}
+                setValue={setQB37} />
+
               <QuestionOneInput
                 question={t('affiliateretails:QB38', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={''}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB38}
+                setValue={setQB38} />
+                              <QuestionOneInput
+                question={t('affiliateretails:QB38_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}
@@ -208,7 +258,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             :
             null
           }
-          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse  ltr:pr-[50px] rtl:pl-[50px]'>
             <button
               className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
               onClick={handleBack}>

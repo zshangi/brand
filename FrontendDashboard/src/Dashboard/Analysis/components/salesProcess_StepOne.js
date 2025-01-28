@@ -68,7 +68,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             setValue={setQC01}
           />
 
-          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
 
             <button
             className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'

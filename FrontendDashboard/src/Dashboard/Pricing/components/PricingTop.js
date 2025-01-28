@@ -83,7 +83,7 @@ const ProfileTop = (props) => {
             {/* Div responsive */}
 
             {/* Profile brand */}
-            <div className='flex justify-start items-center h-[194px] float-right rtl:float-left'>
+            {/* <div className='flex justify-start items-center h-[194px] float-right rtl:float-left'>
                 <div className='flex flex-col w-[360px] h-[148px] bg-[#F5F4FF] rounded-[20px] ltr:border-l-8 ltr:border-l-[#DCD9FF] rtl:border-r-8 rtl:border-r-[#DCD9FF] p-[16px] text-[#4d4d4d]'>
                     <span className='text-[13px] font-[700]'>{t('profile:profileTop_brand')}</span>
                     <span className='text-[12px] font-[400] text-[#7F8184]'>{t('profile:profileTop_brand_num')}</span>
@@ -99,7 +99,7 @@ const ProfileTop = (props) => {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> */}
         </div>
     );
 };
