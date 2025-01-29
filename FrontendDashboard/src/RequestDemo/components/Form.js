@@ -111,15 +111,15 @@ function SignUp(props) {
                    <div className='flex w-full  space-x-[20px]'>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            First Name:
+                        {t('firstname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
                             <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
 
                             <Form.Control
-                                type="email"
-                                placeholder={t('usernameInput')}
+                                type="text"
+                                placeholder={t('firstname')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
@@ -128,7 +128,7 @@ function SignUp(props) {
                     </Form.Group>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                           Last Name:
+                        {t('lastname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
@@ -136,7 +136,7 @@ function SignUp(props) {
 
                             <Form.Control
                                 type="email"
-                                placeholder={t('usernameInput')}
+                                placeholder={t('lastname')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
@@ -149,7 +149,7 @@ function SignUp(props) {
                     <div className='flex w-full space-x-[20px]'>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            Email:
+                        {t('email')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
@@ -157,7 +157,7 @@ function SignUp(props) {
 
                             <Form.Control
                                 type="email"
-                                placeholder={t('usernameInput')}
+                                placeholder={t('email')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
@@ -166,7 +166,7 @@ function SignUp(props) {
                     </Form.Group>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                           Phone Number:
+                        {t('phonenumber')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
@@ -174,7 +174,7 @@ function SignUp(props) {
 
                             <Form.Control
                                 type="email"
-                                placeholder={t('usernameInput')}
+                                placeholder={t('phonenumber')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
@@ -188,7 +188,7 @@ function SignUp(props) {
                     <div className='flex w-full space-x-[20px]'>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            Country:
+                        {t('country')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
@@ -196,7 +196,7 @@ function SignUp(props) {
 
                             <Form.Control
                                 type="email"
-                                placeholder={t('usernameInput')}
+                                placeholder={t('country')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
@@ -205,7 +205,7 @@ function SignUp(props) {
                     </Form.Group>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                           Company Name:
+                        {t('companyname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
@@ -213,7 +213,7 @@ function SignUp(props) {
 
                             <Form.Control
                                 type="email"
-                                placeholder={t('usernameInput')}
+                                placeholder={t('companyname')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
@@ -225,7 +225,7 @@ function SignUp(props) {
 
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                           How can we help you?
+                        {t('howwecanhelpyou')}
                             <span className="text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center">
@@ -233,8 +233,7 @@ function SignUp(props) {
 
                             <Form.Control
                  as="textarea" rows={3}
-                placeholder={t('passwordInput')}
-                                value={password}
+                placeholder={t('howwecanhelpyou')}
                                 onChange={(e) => setPassword(e.target.value)}
                                 className="flex items-start w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[107px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
@@ -254,7 +253,7 @@ function SignUp(props) {
 
                     <Button onClick={submitHandler}
                         className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
-                       Get a free demo
+                      {t('getafreedemo')}
                     </Button>
 
                  

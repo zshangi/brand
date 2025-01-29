@@ -42,18 +42,12 @@ function Auth() {
       {!isMobile && (
         <div className={`flex flex-col justify-start h-[1074px] w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
           <div className='flex relative w-full h-[511px]'>
-            <Button className='absolute text-[15px] fontBold' style={{ right: i18n.language === 'en' ? 20 : 487, top: 193, color: activeTab === 'signup' ? '#4D4D4D' : '#fff' }} onClick={() => handleTabChange('signup')}>
+          
+            <Button className='absolute text-[13px] fontBold' style={{ right: i18n.language === 'en' ? 10 : 490, top: 280, color: activeTab === 'signup' ? '#fff' : '#4D4D4D' }} >
               {i18n.language === 'en' ?
-                <span>Sign up</span>
+                <span>Request demo</span>
                 :
-                <span>ثبت نام</span>
-              }
-            </Button>
-            <Button className='absolute text-[15px] fontBold' style={{ right: i18n.language === 'en' ? 25 : 507, top: 274, color: activeTab === 'signup' ? '#fff' : '#4D4D4D' }} onClick={() => handleTabChange('login')}>
-              {i18n.language === 'en' ?
-                <span>Login</span>
-                :
-                <span>ورود</span>
+                <span>درخواست دمو</span>
               }
             </Button>
           </div>
@@ -118,8 +112,8 @@ function Auth() {
           <img src="images/logo.svg" alt="Logo" style={{ width: '142px', height: '103.87px' }} />
         </div>
         <div className={`flex flex-col space-y-[16px] justify-center items-center text-[15px] w-full h-[123px] mb-[50px] text-[#8e54e9] `}>
-       <span>New to Metrixz? Book a demo or onboarding call with Metrixz expert.</span>
-       <span>We would be happy to show you around our Metrixz Business analysis.</span>
+       <span>{t('NewtoMetrixzBookademooronboardingcallwithMetrixzexpert')}</span>
+       <span>{t('WewouldbehappytoshowyouaroundourMetrixzBusinessanalysis')}</span>
         </div>
         <div className='flex flex-col justify-start items-center w-full pr-[10%] pl-[10%] h-[771px]'>
           <Form />

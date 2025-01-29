@@ -58,6 +58,20 @@
   "doNotRecieveEmail": "Didn't receive the email?",
   "resendCode": "Resend Code",
   "recoveryError": "No user found with this email",
-  "failLogin" : "No active account found with the given credentials"
+  "failLogin" : "No active account found with the given credentials",
+  "firstname" : "First Name",
+  "lastname" : "Last Name",
+  "email" : "Email",
+  "phonenumber" : "Phone Number",
+  "country" : "Country",
+  "companyname" : "Company Name",
+  "howwecanhelpyou" : "How we can help you?",
+  "getafreedemo" :" Get a free demo" ,
+  "NewtoMetrixzBookademooronboardingcallwithMetrixzexpert" : "New to Metrixz? Book a demo or onboarding call with Metrixz expert.",
+  "WewouldbehappytoshowyouaroundourMetrixzBusinessanalysis" : "We would be happy to show you around our Metrixz Business analysis."
+
+
+
+
 
 }

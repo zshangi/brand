@@ -60,7 +60,19 @@
     "recoveryError" : "کاربری با ایمیل یافت نشد",
     "failLogin": "نام کاربری یا رمزعبور شما اشتباه است.",
     "enterEmail": "ایمیل را وارد نمایید",
-    "invalidEmailFormat": "فرمت ایمیل صحیح نمی باشد"
+    "invalidEmailFormat": "فرمت ایمیل صحیح نمی باشد",
+    "firstname" : "نام ",
+    "lastname" : " نام خانوادگی",
+    "email" : "ایمیل",
+    "phonenumber" : " شماره تماس",
+    "country" : "کشور",
+    "companyname" : " نام شرکت",
+    "howwecanhelpyou" : "به چه صورتی میتوانیم به شما کمک کنیم",
+    "getafreedemo" :"دریافت دموی رایگان",
+    "NewtoMetrixzBookademooronboardingcallwithMetrixzexpert" : "با Metrixz  آشنا نیستید؟ با کارشناس Metrixz یک تماس آزمایشی یا حضوری رزرو کنید.",
+    "WewouldbehappytoshowyouaroundourMetrixzBusinessanalysis" : "ما خوشحال خواهیم شد که تجزیه و تحلیل تجاری Metrixz خود را به شما نشان دهیم."
+
+
   
   }
   
