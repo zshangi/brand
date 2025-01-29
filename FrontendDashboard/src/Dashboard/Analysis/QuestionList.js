@@ -21,35 +21,30 @@ const Questionlist = (props) => {
     const [questionItems, setquestionItems] = useState([])
 
     useEffect(() => {
-
-
         axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
             .then(response => {
-                setDatasery(response.data);
-
+                const updatedData = response.data; // Use fresh API response
+                
+                setDatasery(updatedData); // Update state
+    
+                // Use updatedData instead of stale datasery
                 setquestionItems([
-                    { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: `/overview/${id}`, percentComplete: `${datasery?.questionoverview?.percentComplete}` },
-                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#FFC701', link: `/communication/${id}`, percentComplete: `${datasery?.questioncommiunications?.percentComplete}` },
-                    { id: 3, title: `3:  ${t('analysis:questlist_6_title')}`, desc: `${t('analysis:questlist_6_text')}`, color: '#9e9e9e', link: `/affiliateRetails/${id}`, percentComplete: `${datasery?.questionfeedback?.percentComplete}` },
-                    { id: 4, title: `4:  ${t('analysis:questlist_4_title')}`, desc: `${t('analysis:questlist_4_text')}`, color: '#04D826', link: `/systemCapacity/${id}`, percentComplete: `${datasery?.questionsystemcapacity?.percentComplete}` },
-                    { id: 5, title: `5:  ${t('analysis:questlist_3_title')}`, desc: `${t('analysis:questlist_3_text')}`, color: '#8E54E9', link: `/salesProcess/${id}`, percentComplete: `${datasery?.questionsalesprocess?.percentComplete}` },
-                    { id: 6, title: `6:  ${t('analysis:questlist_5_title')}`, desc: `${t('analysis:questlist_5_text')}`, color: '#b441ca', link: `/feedback/${id}`, percentComplete: `${datasery?.questionfeedback?.percentComplete}` },
-
+                    { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: `/overview/${id}`, percentComplete: `${updatedData?.questionoverview?.percentComplete}` },
+                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#FFC701', link: `/communication/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
+                    { id: 3, title: `3:  ${t('analysis:questlist_6_title')}`, desc: `${t('analysis:questlist_6_text')}`, color: '#9e9e9e', link: `/affiliateRetails/${id}`, percentComplete: `${updatedData?.questionfeedback?.percentComplete}` },
+                    { id: 4, title: `4:  ${t('analysis:questlist_4_title')}`, desc: `${t('analysis:questlist_4_text')}`, color: '#04D826', link: `/systemCapacity/${id}`, percentComplete: `${updatedData?.questionsystemcapacity?.percentComplete}` },
+                    { id: 5, title: `5:  ${t('analysis:questlist_3_title')}`, desc: `${t('analysis:questlist_3_text')}`, color: '#8E54E9', link: `/salesProcess/${id}`, percentComplete: `${updatedData?.questionsalesprocess?.percentComplete}` },
+                    { id: 6, title: `6:  ${t('analysis:questlist_5_title')}`, desc: `${t('analysis:questlist_5_text')}`, color: '#b441ca', link: `/feedback/${id}`, percentComplete: `${updatedData?.questionfeedback?.percentComplete}` },
                 ]);
-                console.log(datasery)
-                setDataLoaded(true)
-
+    
+                console.log(updatedData); // Now logs the correct updated data
+                setDataLoaded(true);
             })
             .catch(error => {
                 console.error('Error fetching DataSery:', error);
-                console.log('test')
-
             });
-
-
-    }, []);
-
-
+    }, [id]); // Dependency only on `id` to prevent infinite re-renders.
+    
 
 
 
@@ -143,7 +138,8 @@ const Questionlist = (props) => {
                                         <div className='w-[100%] float-left text-[10px] font-[400]'>
                                             <div className='flex flex-col w-[245px] h-[30px] text-[10px]  space-y-[8px] '>
                                                 <Link to={item.link} className='flex space-x-[8px] rtl:space-x-reverse w-[100%] '>
-                                                    {item.percentComplete == 0 || item.percentComplete > 0 ?
+                                               
+                                                    {item.percentComplete === 0 || item.percentComplete > 0 ?
                                                         <span className='fontBold '>{item.percentComplete}% </span>
                                                         :
                                                         <span className="fontBold">0%</span>

@@ -288,7 +288,7 @@ const Dashborad = (props) => {
                         setPercentComplete={setPercentComplete}
                     />
 <div className='h-screen overflow-y-auto'>
-                    <div className={`flex  flex-col justify-start bg-white items-start space-y-[19px]  h-[1800px]   w-[100%] px-[48px]   text-[#4d4d4d] `} >
+                    <div className={`flex  flex-col justify-start bg-white items-start space-y-[19px]  ${showMoreChart ? 'h-[4500px]'  : 'h-[1800px]'}  w-[100%] px-[48px]   text-[#4d4d4d] `} >
 
                         <div className='flex justify-start items-start   space-x-[19px] rtl:space-x-reverse   w-[100%]    text-[#4d4d4d]  ' >
 
