@@ -8,7 +8,7 @@ import { Form } from 'react-bootstrap';
 import QuestionCheckBox from '../../components/questions/QuestionCheckBox';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
-const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData }) => {
+const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'systemCapacity']);
 
@@ -91,7 +91,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   return (
     <>
       {dataLoaded ?
-        <div className='flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px]'>
+        <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
 
      {/* business type */}

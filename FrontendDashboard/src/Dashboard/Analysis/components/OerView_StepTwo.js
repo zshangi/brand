@@ -8,7 +8,7 @@ import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import AlertModal from '../../../Dashboard/components/AlertModal'
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, showModalSubmit, setShowModalSubmit }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, showModalSubmit, setShowModalSubmit,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'overview']);
 
@@ -102,7 +102,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   return (
     <>
       {dataLoaded ?
-        <div className={`flex flex-col w-[100%]   h-[800px] text-[#4d4d4d]  space-y-[48px]`}>
+        <div className={`flex flex-col w-[100%]   h-[800px] text-[#4d4d4d]  space-y-[48px] ${getAnimationClass}`}>
 
 
           <QuestionOneInput

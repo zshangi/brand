@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
 
-const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData }) => {
+const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'addBusiness']);
 
@@ -138,7 +138,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     <>
       {dataLoaded ? (
         <>
-          <div className={`flex flex-col w-[100%] p-[32px] h-[1400px] text-[#4d4d4d] space-y-[48px] `}>
+          <div className={`flex flex-col w-[100%] p-[32px] h-[1400px] text-[#4d4d4d] space-y-[48px] ${getAnimationClass}`}>
 
             <div className='flex  w-[100%] '>
 

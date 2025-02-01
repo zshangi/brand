@@ -5,10 +5,11 @@ import QuestionCheckBox from '../components/questions/QuestionCheckBoxList';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
+import CustomDropdown from '../components/CustomDropdown'
 
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass }) => {
   const { t } = useTranslation(['public', 'addBusiness']);
   const { i18n } = useTranslation();
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -179,10 +180,6 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
   /////////////////////////
 
-  const getAnimationClass = (step) => {
-    return 'slide-in-from-left-bounce';
-
-  };
 
 
 
@@ -246,7 +243,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     <>
       {dataLoaded ? (
         <>
-          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[48px] ${getAnimationClass(1)} overflow-auto `}>
+          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[48px] overflow-auto ${getAnimationClass}`}>
 
             {/* offering type */}
             <div className='flex  w-[100%] '>
@@ -424,41 +421,41 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
             {/* industry */}
             <div className='flex flex-col w-[100%] justify-start items-start  text-[14px] font-[500] h-[60px]'>
-           
-            <div className='flex w-[100%] justify-start items-start  text-[14px] font-[500] h-[30px]'>
- 
-              <div className='flex flex-col  justify-start items-start w-[430px]  h-[60px] text-[14px] font-[700]'>
-                <div className='flex justify-start items-center w-[100%] h-[20px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
-                  <span>{t('addBusiness:q4')}</span>
-                  <span className='text-[#8E54E9]'>*</span>
-                  <img
-                    onClick={handleToggleHelpMono_3}
-                    src={'/images/icons/arrow-square-down.svg'}
-                    className={`transition-transform duration-300  ${HelpMono3 ? 'rotate-180' : ''}`}
-                    alt="Toggle"
-                  />
+
+              <div className='flex w-[100%] justify-start items-start  text-[14px] font-[500] h-[30px]'>
+
+                <div className='flex flex-col  justify-start items-start w-[430px]  h-[60px] text-[14px] font-[700]'>
+                  <div className='flex justify-start items-center w-[100%] h-[20px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+                    <span>{t('addBusiness:q4')}</span>
+                    <span className='text-[#8E54E9]'>*</span>
+                    <img
+                      onClick={handleToggleHelpMono_3}
+                      src={'/images/icons/arrow-square-down.svg'}
+                      className={`transition-transform duration-300  ${HelpMono3 ? 'rotate-180' : ''}`}
+                      alt="Toggle"
+                    />
+                  </div>
+
                 </div>
-         
+                <div className='flex w-[calc(100%-400px)]'>
+                  <QuestionCheckBox listOptions={industryOptions} listChecked={industry} setListhecked={setIndustry} />
+                </div>
+
+
+
+
               </div>
-              <div className='flex w-[calc(100%-400px)]'>
-                <QuestionCheckBox listOptions={industryOptions} listChecked={industry} setListhecked={setIndustry} />
-              </div>
 
-
-
-
-            </div>
-
-            <div className='flex w-full'>
-            {HelpMono3 && (
+              <div className='flex w-full'>
+                {HelpMono3 && (
                   <div className='flex w-fit h-[40px] text-justify bg-[#F5F4FF] p-[16px] rounded-[8px] h-[30px]'>
                     <span className='text-[12px] font-[400] text-[#8E54E9]'>
                       {t('addBusiness:hintmultiple')}
                     </span>
                   </div>
                 )}
-            
-            </div>
+
+              </div>
             </div>
 
 
@@ -470,7 +467,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <span >
                     <span>{t('addBusiness:q5')}</span>
                     <span className='inline-flex text-[#8E54E9] px-[4px]'>*</span>
-                    </span>
+                  </span>
                 </div>
 
               </div>
@@ -496,9 +493,9 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {/* employee_count */}
             <div className='flex w-[100%] h-[50px]'>
               <div className='flex justify-start items-center w-[430px] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
-               <span className=' space-x-[8px] space-x-reverse'><span>{t('addBusiness:q6')}</span>
-                <span className=' inline-flex text-[#8E54E9] px-[8px] '>*</span>
-                </span> 
+                <span className=' space-x-[8px] space-x-reverse'><span>{t('addBusiness:q6')}</span>
+                  <span className=' inline-flex text-[#8E54E9] px-[8px] '>*</span>
+                </span>
               </div>
 
               <div className='flex w-[calc(100%-430px)] space-x-[32px] rtl:space-x-reverse text-[14px] font-[500]'>
@@ -555,31 +552,31 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                     />
                   </Dropdown.Toggle>
                   <Dropdown.Menu
-  className="w-[300px] h-[170px] bg-[#F5F4FF] overflow-y-auto overflow-x-hidden scrollbar-none p-[16px] shadow-lg"
-  show={dropdownOpenCu}
-  hidden={!dropdownOpenCu}
->
-  <InputGroup className="w-[300px]">
-    <FormControl
-      placeholder={'Search currency...'}
-      value={searchCurrency}
-      onChange={(e) => setSearchCurrency(e.target.value)}
-      className="bg-[#dcd9ff] rounded-md w-[270px] p-2 my-1 border-0 focus:border-0 focus:outline-none focus:ring-0 placeholder-white"
-    />
-  </InputGroup>
-  {filteredCurrencies.map((cur) => (
-    <Dropdown.Item
-      key={cur.value}
-      onClick={() => {
-        setCurrency(cur.label);
-        setDropdownOpenCu(false); // Close dropdown after selection
-      }}
-      className="flex flex-col text-sm py-2 px-3 hover:bg-[#dcd9ff] hover:text-white rounded-md"
-    >
-      {cur.label}
-    </Dropdown.Item>
-  ))}
-</Dropdown.Menu>
+                    className="w-[300px] h-[170px] bg-[#F5F4FF] overflow-y-auto overflow-x-hidden scrollbar-none p-[16px] shadow-lg"
+                    show={dropdownOpenCu}
+                    hidden={!dropdownOpenCu}
+                  >
+                    <InputGroup className="w-[300px]">
+                      <FormControl
+                        placeholder={'Search currency...'}
+                        value={searchCurrency}
+                        onChange={(e) => setSearchCurrency(e.target.value)}
+                        className="bg-[#dcd9ff] rounded-md w-[270px] p-2 my-1 border-0 focus:border-0 focus:outline-none focus:ring-0 placeholder-white"
+                      />
+                    </InputGroup>
+                    {filteredCurrencies.map((cur) => (
+                      <Dropdown.Item
+                        key={cur.value}
+                        onClick={() => {
+                          setCurrency(cur.label);
+                          setDropdownOpenCu(false); // Close dropdown after selection
+                        }}
+                        className="flex flex-col text-sm py-2 px-3 hover:bg-[#dcd9ff] hover:text-white rounded-md"
+                      >
+                        {cur.label}
+                      </Dropdown.Item>
+                    ))}
+                  </Dropdown.Menu>
 
                 </Dropdown>
 

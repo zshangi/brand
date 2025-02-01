@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'addBusiness']);
   const { i18n } = useTranslation();
@@ -160,15 +160,12 @@ const handleNextStep = () => {
 
   }
   };
-  const getAnimationClass = (step) => {
-    return 'slide-in-from-left-bounce';
 
-  };
 
   return (
     <>
       {dataLoaded ? (
-          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] ${getAnimationClass(1)} overflow-auto `}>
+          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] overflow-auto ${getAnimationClass}`}>
           <div className="flex w-full h-[50px]">
             <div className="flex ltr:float-left rtl:float-right w-full">
               <div className="flex justify-start items-center space-x-[16px] rtl:space-x-reverse w-[100%] h-[18px] text-[13px] font-[500]">

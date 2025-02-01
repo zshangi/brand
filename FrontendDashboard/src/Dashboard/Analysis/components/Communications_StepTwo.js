@@ -8,7 +8,7 @@ import { removeFormatting } from '../../../utils/numberUtils'; // Import the fun
 import AlertModal from '../../../Dashboard/components/AlertModal'
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
@@ -113,7 +113,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ?
 
 
-        <div className={`flex flex-col w-[100%]   text-[#4d4d4d]  space-y-[48px] ${showModalSubmit && 'blur-sm'}`}>
+        <div className={`flex flex-col w-[100%]   text-[#4d4d4d]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
             question={t('commiunications:QB18', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}

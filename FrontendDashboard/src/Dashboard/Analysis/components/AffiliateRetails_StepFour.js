@@ -8,7 +8,7 @@ import QuestionCheckBox from '../../components/questions/QuestionCheckBoxList';
 import { useTranslation } from 'react-i18next';
 import QuestionOneInput from '../../components/questions/QuestionOneInput'
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
   const { t } = useTranslation(['public', 'analysis', 'affiliateretails']);
 
   const { id } = useParams();
@@ -84,7 +84,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ?
 
 
-        <div className='flex flex-col w-[100%]  text-[#4d4d4d] space-y-[48px]'>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] space-y-[48px] ${getAnimationClass}`}>
 
 
           <div className='flex flex-col w-[100%] space-y-[16px] '>

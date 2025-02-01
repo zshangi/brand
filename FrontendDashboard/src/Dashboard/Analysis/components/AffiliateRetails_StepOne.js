@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 
-const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData }) => {
+const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'affiliateretails']);
 
@@ -104,7 +104,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
       {dataLoaded ?
 
 
-        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] pr-[32px] pl-[32px] space-y-[48px] ${showModalSubmit && 'blur-sm'}`}>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] pr-[32px] pl-[32px] space-y-[48px] ${getAnimationClass}`}>
 
           {/* offering type */}
           <div className='flex flex-col w-[100%] space-y-[16px]'>

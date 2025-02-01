@@ -186,13 +186,15 @@ const InitialSetting = (props) => {
                         title={t('analysis:initialSettingAttention', { brand: `(${selectedBrandName})` })}
                     />
                 </div>
-                <Hint text={t('analysis:initialSettingHint')} mr={48} ml={48} />
                 <div className='flex pr-[48px] pl-[48px] '>
+
                     <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px] overflow-y-auto pb-[200px]' style={{ width: '100%', height: '500px' }}>
+                    <Hint text={t('analysis:initialSettingHint')} />
+
                         {/* question 1 */}
                         <div className='flex flex-col w-full space-y-[16px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
                             <div className='flex flex-col text-justify space-y-[24px]' style={{ width: '100%' }}>
-                                <span className='text-[13px] font-[700] text-[#4d4d4d]'>
+                                <span className='text-[13px] font-[700] text-[#4d4d4d] '>
                                     {t('analysis:initial_q1')}
                                 </span>
                                 <span className='text-[13px] leading-[32px] font-[400] text-[#4d4d4d]'>
@@ -203,8 +205,8 @@ const InitialSetting = (props) => {
                                 <Hint text={t('analysis:q1_hint')} />
                             </div>
                             <div className='flex flex-col space-y-[20px] w-full  pt-[20px]'>
-                                <span className='flex w-[50%] text-[13px] font-[700] text-[#4d4d4d]'>
-                                    {t('analysis:initial_q1_main')} <span className='text-[#8E54E9] pr-[4px] rtl:pl-[4px]'>*</span>
+                                <span className='flex w-[100%] text-[13px] font-[700] text-[#4d4d4d]'>
+                                    {t('analysis:initial_q1_main')} <span className='text-[#8E54E9] px-[4px]'>*</span>
                                 </span>
 
                                 <div className='flex flex-col w-[50%] justify-start items-start space-y-[50px] rtl:space-x-reverse text-[13px] font-[500]'>

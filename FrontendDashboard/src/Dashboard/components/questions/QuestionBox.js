@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import ProgressBar from './ProgressBar'
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const QuestionBox = (props) => {
-
+  const { t,i18n } = useTranslation();
   const steps = props.steps
   const stepPages = props.stepPages
 
@@ -24,8 +25,8 @@ const QuestionBox = (props) => {
   const [data, setData] = useState()
   const [url, setUrl] = useState()
 
-  const getAnimationClass = (step) => {
-    if (step > previousStep) {
+  const getAnimationClass = () => {
+    if (i18n.language === 'fa') {
       return 'slide-in-from-left-bounce';
     } else {
       return 'slide-out-to-left-bounce';
@@ -49,7 +50,6 @@ const QuestionBox = (props) => {
   return (
     <>
       <div className='flex flex-col w-full items-center space-y-[30px] px-[120px]  justify-start' style={{ width: '100%', height: '100%' }}>
-
         <div className='flex  justify-start items-start w-full '>
           <ProgressBar
             steps={Array.from({ length: steps.length })}
@@ -60,9 +60,9 @@ const QuestionBox = (props) => {
             </div>
 
 <div className='flex flex-col w-[100%] ltr:pl-[20px] rtl:pr-[20px] items-start justify-start overflow-x-hidden'>
-  <div className={`flex w-full  justify-start items-start   ${getAnimationClass(1)}`}>
+  <div className={`flex w-full  justify-start items-start   ${getAnimationClass()}`}>
     {StepComponent && <StepComponent
-      brandProfileId={brandProfileId} setBrandProfileId={setBrandProfileId}
+      brandProfileId={brandProfileId} setBrandProfileId={setBrandProfileId} getAnimationClass ={getAnimationClass()}
       data={data} setData={setData} url={url} setUrl={setUrl} getData={getData} setGetData={setGetData}
       steps={steps} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit}
       currentStep={currentStep} setCurrentStep={setCurrentStep} previousStep={previousStep} setPreviousStep={setPreviousStep}

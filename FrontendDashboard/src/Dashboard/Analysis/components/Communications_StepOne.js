@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import QuestionOneInput from '../../components/questions/QuestionOneInput'
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,setGetData }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,setGetData,getAnimationClass }) => {
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
   const { id } = useParams();
@@ -246,7 +246,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ?
 
 
-        <div className='flex flex-col w-[100%]    text-[#4d4d4d] space-y-[48px]'>
+        <div className={`flex flex-col w-[100%]    text-[#4d4d4d] space-y-[48px] ${getAnimationClass}`}>
 
 
           <div className='flex flex-col w-[100%] h-auto space-y-[16px] '>
