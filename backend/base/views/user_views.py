@@ -118,31 +118,25 @@ def registerUser(request):
         # Create user profile for verification
         user_profile = UserProfile.objects.create(user=user)
 
-        # Generate a 6-digit verification code
         verification_code = random.randint(100000, 999999)
 
-        # Save the code and expiration time in the UserProfile
         user_profile.verification_code = str(verification_code)
         user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)  # Code valid for 10 minutes
         user_profile.save()
 
-        # Prepare the HTML email
         subject = "MetrixZ Activation Email"
         from_email = 'noreply@metrixz.com'
         to_email = [user.email]
 
-        # Load the HTML template and render it with dynamic data
         html_content = render_to_string('email_templates/activation_email.html', {
             'username': user.username,
             'verification_code': verification_code,
        })
         text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
 
-        # Create the email object and attach both HTML and plain-text versions
         email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
         email.attach_alternative(html_content, "text/html")
 
-        # Send the email
         email.send()
 
         return Response({'detail': 'Verification email sent. Check your inbox.'}, status=status.HTTP_201_CREATED)

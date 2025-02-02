@@ -27,7 +27,6 @@ const Questionlist = (props) => {
                 
                 setDatasery(updatedData); // Update state
     
-                // Use updatedData instead of stale datasery
                 setquestionItems([
                     { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: `/overview/${id}`, percentComplete: `${updatedData?.questionoverview?.percentComplete}` },
                     { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#FFC701', link: `/communication/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
@@ -65,10 +64,7 @@ const Questionlist = (props) => {
                     <Breadcrumb title={t('analysis:questionlst_Breadcrumb')} brands={brands} selectedBrand={datasery.brandprofile._id} selectedBrandName={datasery.brandprofile.name} />
 
 
-
-
-
-
+                    <div className='flex overflow-y-auto'>
 
                     <div className='flex flex-col w-full px-[48px] space-y-[64px] h-[700px] pt-[32px]'>
                         <div className='w-full '>
@@ -80,10 +76,8 @@ const Questionlist = (props) => {
 
                                     {datasery.brandprofile?.logo_image ?
                                         <img src={datasery.brandprofile?.logo_image} className='w-[140px] h-auto' />
-
                                         :
                                         <PiImagesSquareThin color={'#f4f5ff'} size={150} />
-
                                     }
                                 </div>
 
@@ -122,14 +116,14 @@ const Questionlist = (props) => {
 
 
                         <Attention title={t('analysis:questionlst_attention', { brand: `”${datasery.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })} />
-                        <div className='h-screen overflow-y-auto pb-[30px] px-[20px]'>
+                        <div className='h-screen  pb-[30px] px-[20px]'>
 
-                        <div className="grid grid-cols-3  xxl:grid-cols-4  gap-[32px] w-full      h-[500px]">
+                        <div className="grid grid-cols-3  xxl:grid-cols-4  gap-[32px] w-full  h-[500px]">
 
                             {questionItems.map((item, index) =>
                                 <div
                                     key={index}
-                                    className={`flex flex-col w-[100%] h-[210px] bg-[#F5F4FF] space-y-[16px] rounded-[20px] p-[24px] text-[#4d4d4d] text-[12px] font-[400] ltr:border-l-[8px] rtl:border-r-[8px] ltr:border-l-[${item.color}] rtl:border-r-[${item.color}]`}
+                                    className={`flex flex-col w-[100%] h-[210px] ${item.percentComplete === '100' ?  'bg-[#dad1e4]' : 'bg-[#f4f5ff]' }  space-y-[16px] rounded-[20px] p-[24px] text-[#4d4d4d] text-[12px] font-[400] ltr:border-l-[8px] rtl:border-r-[8px] ltr:border-l-[${item.color}] rtl:border-r-[${item.color}]`}
 
                                 >
                                     <span className='text-[14px] font-[700]'>{item.title}</span>
@@ -200,7 +194,7 @@ const Questionlist = (props) => {
 
 
                     </div>
-
+                    </div>
                 </div>
 
                 :
