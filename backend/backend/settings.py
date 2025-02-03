@@ -159,7 +159,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # email_backend_settings
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'mail.metrixz.com'
+EMAIL_HOST = 'server478.bertina.biz'
 EMAIL_PORT = 587
 EMAIL_HOST_USER = 'noreply@metrixz.com'
 EMAIL_HOST_PASSWORD = 'NqMm!HR8$UT+'  # Ensure this password is correct
