@@ -158,24 +158,24 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # email_backend_settings
 
-# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-# EMAIL_HOST = 'server478.bertina.biz'
-# EMAIL_PORT = 465
-# EMAIL_HOST_USER = 'noreply@metrixz.com'
-# EMAIL_HOST_PASSWORD = 'NqMm!HR8$UT+'  # Ensure this password is correct
-# EMAIL_USE_SSL = True
-# EMAIL_USE_TLS = False
-# EMAIL_TIMEOUT = 100 
-
-
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST = 'mail.metrixz.com'
 EMAIL_PORT = 587
-EMAIL_HOST_USER = 'metrixz.site@gmail.com'
-EMAIL_HOST_PASSWORD = 'vphz nqrx xmix aqwe'
-EMAIL_USE_TLS = True
-EMAIL_USE_SSL = False
+EMAIL_HOST_USER = 'noreply@metrixz.com'
+EMAIL_HOST_PASSWORD = 'NqMm!HR8$UT+'  # Ensure this password is correct
+EMAIL_USE_SSL = None
+EMAIL_USE_TLS = None
 EMAIL_TIMEOUT = 10 
+
+
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = 'smtp.gmail.com'
+# EMAIL_PORT = 587
+# EMAIL_HOST_USER = 'metrixz.site@gmail.com'
+# EMAIL_HOST_PASSWORD = 'vphz nqrx xmix aqwe'
+# EMAIL_USE_TLS = True
+# EMAIL_USE_SSL = False
+# EMAIL_TIMEOUT = 10 
 
 # cors_origin
 CORS_ALLOW_ALL_ORIGINS = True
