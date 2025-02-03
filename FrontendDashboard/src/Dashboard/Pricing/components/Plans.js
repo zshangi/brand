@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import ChangeEmailAddress from './ChangeEmailAddress';
 import CartPlans from './CartPlans';
-import ChangePassword from './ChangePassword';
+import Multibusiness from './Multibusiness';
 import { useTranslation } from 'react-i18next';
 
 const AccountSetting = () => {
@@ -14,7 +14,7 @@ const AccountSetting = () => {
     const menuItems = [
         { id: 1, name: t('pricing:onebusiness') },
         // { id: 2, name: t('profile:changeEmail') },
-        // { id: 3, name:  t('pricing:multibusiness') },
+        { id: 3, name:  t('pricing:multibusiness') },
 
     ];
     const handleClick = (id) => {
@@ -39,9 +39,9 @@ const AccountSetting = () => {
 
             </div>
 
-            <div className='flex  justify-start items-start w-[750px]  h-[428px] float-right rtl:float-left pl-[56px]' >
+            <div className='flex  justify-start items-start w-[calc(100%-250px)]  h-[428px] float-right rtl:float-left pl-[56px]' >
                 {activeMenu === 1 &&
-                    <div className={` inset-0 w-[750px] h-[176px]  ${getAnimationClass(1)}`}>
+                    <div className={` inset-0 w-full h-[176px]  ${getAnimationClass(1)}`}>
                         <CartPlans/>
                     </div>
                 }
@@ -54,7 +54,7 @@ const AccountSetting = () => {
 
                 {activeMenu === 3 &&
                       <div className={` inset-0 w-[665px] h-[176px]  ${getAnimationClass(3)}`}>
-                      <ChangePassword/>
+                      <Multibusiness/>
                   </div>
                 }
 

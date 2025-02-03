@@ -3,8 +3,6 @@ import Breadcrumb from '../components/Breadcrumb_Simple'
 import PricingTop from './components/PricingTop'
 import PricingMenu from './components/PricingMenu'
 import Plans from './components/Plans'
-import AccountSetting from './components/AccountSetting'
-import RecentActivities from './components/RecentActivities'
 import { useTranslation } from 'react-i18next';
 import axios from 'axios'
 import { useDispatch, useSelector } from 'react-redux'
