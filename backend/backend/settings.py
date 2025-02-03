@@ -163,9 +163,9 @@ EMAIL_HOST = 'server478.bertina.biz'
 EMAIL_PORT = 465
 EMAIL_HOST_USER = 'noreply@metrixz.com'
 EMAIL_HOST_PASSWORD = 'NqMm!HR8$UT+'  # Ensure this password is correct
-EMAIL_USE_SSL = False
-EMAIL_USE_TLS = True
-EMAIL_TIMEOUT = 10 
+EMAIL_USE_SSL = True
+EMAIL_USE_TLS = False
+EMAIL_TIMEOUT = 100 
 
 # cors_origin
 CORS_ALLOW_ALL_ORIGINS = True
