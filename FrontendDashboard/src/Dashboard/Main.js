@@ -195,7 +195,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                         <img src={'/images/logoclosemenu.svg'} alt="Logo" />
                     }
                 </div>
-                <div className='flexoverflow-y-auto  bg-[#00017b] z-50'>
+                <div className='flexoverflow-y-auto  bg-[#00017b] '>
                     <MenuLeft wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
 
                 </div>
