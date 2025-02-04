@@ -21,7 +21,7 @@ const LoginWithMedia = (props) => {
 
    const handleLoginSuccess = async (credentialResponse) => {
       console.log("Google Credential Response:", credentialResponse);
-   
+    
       try {
          // Send the token to your Django backend for verification
          const response = await fetch("api/v1/users/google-login/", {
