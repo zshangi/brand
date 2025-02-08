@@ -346,7 +346,9 @@ class GoogleLoginView(APIView):
             "code": code,
             "client_id": settings.GOOGLE_CLIENT_ID,
             "client_secret": settings.GOOGLE_CLIENT_SECRET,
-            "redirect_uri": "http://localhost:3000/oauth2/google/",
+            # "redirect_uri": "http://localhost:3000/oauth2/google/",
+            "redirect_uri": "http://dashboard.metrixz.com/oauth2/google/", 
+
             "grant_type": "authorization_code"
         }
         token_response = requests.post(token_url, data=token_data)
