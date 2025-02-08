@@ -31,11 +31,11 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
     const dropdownRef = useRef(null); // To track the dropdown
     const dispatch = useDispatch()
 
-    useEffect(() => {
-        if (!userInfo) {
-            navigate('/');
-        }
-    }, [userInfo, navigate]);
+    // useEffect(() => {
+    //     if (!userInfo) {
+    //         navigate('/');
+    //     }
+    // }, [userInfo, navigate]);
 
     const handleMenu = () => {
         setWideMenu(!wideMenu);

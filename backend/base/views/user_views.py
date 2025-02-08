@@ -15,7 +15,6 @@ from rest_framework import status
 import jwt
 import random
 from google.oauth2 import id_token
-from google.auth.transport import requests as google_requests
 from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny
 from django.utils import timezone
@@ -27,8 +26,8 @@ from django.core.mail import send_mail
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
-from google.oauth2 import id_token
-from google.auth.transport import requests
+from rest_framework.views import APIView
+import requests  # Use requests for HTTP calls
 
 def emailSender(data):
     try:
@@ -274,39 +273,6 @@ def verifyEmail(request):
         return Response({'detail': 'User not found.'}, status=status.HTTP_404_NOT_FOUND)
 
 
-class GoogleSignUpView(APIView):
-
-    permission_classes = [AllowAny]
-
-    def post(self, request):
-        token = request.data.get('token')
-        try:
-            # Verify the token using Google's verification API
-            idinfo = id_token.verify_oauth2_token(token, google_requests.Request(), settings.GOOGLE_CLIENT_ID)
-
-            if idinfo['iss'] not in ['accounts.google.com', 'https://accounts.google.com']:
-                raise ValueError('Wrong issuer.')
-
-            email = idinfo['email']
-            first_name = idinfo.get('given_name')
-            last_name = idinfo.get('family_name')
-
-            user, created = User.objects.get_or_create(
-                email=email,
-                defaults={'username': email, 'first_name': first_name, 'last_name': last_name}
-            )
-
-            if created:
-                # If new user, you can handle any extra steps like sending a welcome email
-
-                return Response({'status': 'Account created successfully!'}, status=status.HTTP_201_CREATED)
-            else:
-                return Response({'status': 'User already exists.'}, status=status.HTTP_200_OK)
-
-        except ValueError as e:
-            return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)
-        
-
 @api_view(['POST'])
 def reset_password(request):
     token = request.data.get('token')
@@ -368,45 +334,98 @@ def testEmail(request):
         return Response({'message': f'Failed to send email: {str(e)}'}, status=500)
     
 
+class GoogleLoginView(APIView):
+    def post(self, request):
+        code = request.data.get("code")
+        if not code:
+            return Response({"error": "Authorization code not provided"}, status=status.HTTP_400_BAD_REQUEST)
 
-@csrf_exempt
-def google_login(request):
-    import json
-    if request.method == "POST":
-        body = json.loads(request.body)
-        token = body.get("token")
+        # Exchange code for access token
+        token_url = "https://oauth2.googleapis.com/token"
+        token_data = {
+            "code": code,
+            "client_id": settings.GOOGLE_CLIENT_ID,
+            "client_secret": settings.GOOGLE_CLIENT_SECRET,
+            "redirect_uri": "http://localhost:3000/oauth2/google/",
+            "grant_type": "authorization_code"
+        }
+        token_response = requests.post(token_url, data=token_data)
+        token_json = token_response.json()
+        
+        if "access_token" not in token_json:
+            return Response({"error": "Failed to obtain access token"}, status=status.HTTP_400_BAD_REQUEST)
 
-        try:
-            # Verify the token with Google
-            idinfo = id_token.verify_oauth2_token(token, requests.Request(), settings.GOOGLE_CLIENT_ID)
+        access_token = token_json["access_token"]
 
-            # Get user info
-            email = idinfo["email"]
-            name = idinfo["name"]
+        # Get user info from Google
+        user_info_url = "https://www.googleapis.com/oauth2/v2/userinfo"
+        user_info_response = requests.get(user_info_url, headers={"Authorization": f"Bearer {access_token}"})
+        user_info = user_info_response.json()
+        if "email" not in user_info:
+            return Response({"error": "Failed to obtain user information"}, status=status.HTTP_400_BAD_REQUEST)
 
-            # Check if user exists, create if not
-            user, created = User.objects.get_or_create(
-                username=email, 
-                defaults={"email": email, "first_name": name,  "password" :make_password("Brand@123"),
-            "is_active" : True,}
-            )
-            user_profile, created = UserProfile.objects.get_or_create(user=user)
+        # Save user to database
+        user, created = User.objects.get_or_create(
+        username=user_info["email"], 
+        defaults={"email": user_info["email"], "password" :make_password("Brand@123"),
+        "is_active" : True,}
+         )
+        user_profile, created = UserProfile.objects.get_or_create(user=user)
 
-            # Generate tokens using SimpleJWT
-            refresh = RefreshToken.for_user(user)
-            access_token = str(refresh.access_token)
+        # Generate tokens using SimpleJWT
+        refresh = RefreshToken.for_user(user)
+        access_token = str(refresh.access_token)
 
-            # Prepare the response data
-            user_data = {
-                "id": user.id,
-                "username": user.email,
-                "name": user.first_name,
-                "token": access_token,  # Send the access token
-            }
+        user_data = {
+        "id": user.id,
+        "username": user.email,
+        "name": user.first_name,
+        "token": access_token,  # Send the access token
+        }
+        print(user_data)
+        return JsonResponse({"message": "User authenticated", "user": user_data}, status=200)
 
-            return JsonResponse({"message": "User authenticated", "user": user_data}, status=200)
+        
+        
+# @csrf_exempt
+# def google_login(request):
+#     import json
+#     if request.method == "POST":
+#         body = json.loads(request.body)
+#         token = body.get("token")
 
-        except ValueError as e:
-            return JsonResponse({"error": str(e)}, status=400)
+#         try:
+#             # Verify the token with Google
+#             idinfo = id_token.verify_oauth2_token(token, requests.Request(), settings.GOOGLE_CLIENT_ID)
+            
 
-    return JsonResponse({"error": "Invalid request method"}, status=405)
+#             # Get user info
+#             email = idinfo["email"]
+#             name = idinfo["name"]
+
+#             # Check if user exists, create if not
+#             user, created = User.objects.get_or_create(
+#                 username=email, 
+#                 defaults={"email": email, "first_name": name,  "password" :make_password("Brand@123"),
+#             "is_active" : True,}
+#             )
+#             user_profile, created = UserProfile.objects.get_or_create(user=user)
+
+#             # Generate tokens using SimpleJWT
+#             refresh = RefreshToken.for_user(user)
+#             access_token = str(refresh.access_token)
+
+#             # Prepare the response data
+#             user_data = {
+#                 "id": user.id,
+#                 "username": user.email,
+#                 "name": user.first_name,
+#                 "token": access_token,  # Send the access token
+#             }
+
+#             return JsonResponse({"message": "User authenticated", "user": user_data}, status=200)
+
+#         except ValueError as e:
+#             return JsonResponse({"error": str(e)}, status=400)
+
+#     return JsonResponse({"error": "Invalid request method"}, status=405)

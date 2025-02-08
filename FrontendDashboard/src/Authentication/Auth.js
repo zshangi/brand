@@ -7,11 +7,13 @@ import VerifyCode from './components/VerifyCode';
 import RecoverPass from './components/RecoverPass';
 import { Trans, useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher'
-import { useLocation } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom';
 
 function Auth() {
+  const [ payload ] = useSearchParams()
+
      const navigate = useNavigate();
   
   const userLogin = useSelector(state => state.userLogin)
@@ -37,9 +39,11 @@ function Auth() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+  
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const tokenResult = searchParams.get('type') || "";
+  
   useEffect(() => {
     if (tokenResult == 'recover') {
       setActiveTab('recoverpass')

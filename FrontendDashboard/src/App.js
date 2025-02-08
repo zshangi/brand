@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import axios from 'axios';
-import { BrowserRouter, Route, Routes, HashRouter } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, HashRouter, useSearch } from 'react-router-dom';
 import SignUp from './Authentication/Auth';
 import RequestForm from './RequestDemo/RequestForm';
 
@@ -31,7 +31,7 @@ import Setting from './Dashboard/Setting/Setting';
 import Team from './Dashboard/Team/Team';
 import Inbox from './Dashboard/Inbox/Main';
 import InboxDetails from './Dashboard/Inbox/InboxDetails';
-
+import Googlelogin from './Authentication/googlelogin'
 import Pricing from './Dashboard/Pricing/Pricing'
 
 // admin
@@ -81,16 +81,12 @@ function App() {
   useEffect(() => {
     const savedLanguage = localStorage.getItem('language') || 'en';
     i18n.changeLanguage(savedLanguage);
-
-    // Set direction and font-family dynamically
     document.documentElement.dir = savedLanguage === 'fa' ? 'rtl' : 'ltr';
-
-    // Using CSS class instead of inline font-family
     document.documentElement.classList.toggle('fa-font', savedLanguage === 'fa');
     document.documentElement.classList.toggle('en-font', savedLanguage === 'en');
   }, [i18n]);
+  
   useEffect(() => {
-    // Set the direction of the page based on the language
     const direction = i18n.language === 'fa' ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('dir', direction);
   }, [i18n.language]);
@@ -105,13 +101,14 @@ function App() {
 }, [userInfo]);
  
   return (
-    <HashRouter>
+    <BrowserRouter>
 
       <Routes>
 
         <Route path="/" element={<SignUp />} /> 
         <Route path="/recover-pass" element={<RecoverPass />} /> 
         <Route path="/request-demo" element={<RequestForm />} /> 
+        <Route path="/oauth2/google/" element={<Googlelogin/>}/>
 
 
         <Route path="/dashboard" element={
@@ -151,7 +148,7 @@ function App() {
         <Route path="/admin-questionlist/:id" element={<><HeaderAdmin/><QuestionListAdmin/></>} />
 
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 

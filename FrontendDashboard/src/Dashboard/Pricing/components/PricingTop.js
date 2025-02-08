@@ -67,7 +67,7 @@ const ProfileTop = (props) => {
     return (
         <div className={`flex w-full items-center space-x-[32px] rtl:space-x-reverse `}>
             {/* Profile image */}
-            <div className='flex flex-col space-y-[16px] calc(100% - 200px) float-left rtl:float-right  '>
+            <div className='flex flex-col space-y-[16px] calc(100% - 200px) float-left rtl:float-right lrt:pr-[50px] rtl:pl-[50px] '>
                 <span className='font-bold' >{t('pricing:title')}</span>
                 <span >{t('pricing:paraghraph_1')}</span>
                 <span>   
@@ -83,23 +83,28 @@ const ProfileTop = (props) => {
             {/* Div responsive */}
 
             {/* Profile brand */}
-            {/* <div className='flex justify-start items-center h-[194px] float-right rtl:float-left'>
+            <div className='flex justify-start items-center h-[194px] float-right rtl:float-left'>
                 <div className='flex flex-col w-[360px] h-[148px] bg-[#F5F4FF] rounded-[20px] ltr:border-l-8 ltr:border-l-[#DCD9FF] rtl:border-r-8 rtl:border-r-[#DCD9FF] p-[16px] text-[#4d4d4d]'>
-                    <span className='text-[13px] font-[700]'>{t('profile:profileTop_brand')}</span>
-                    <span className='text-[12px] font-[400] text-[#7F8184]'>{t('profile:profileTop_brand_num')}</span>
-                    <div className='w-[100%] flex h-[65px] mt-[16px]'>
-                        <div className='flex items-center space-x-[16px] rtl:space-x-reverse w-[100%] float-left rtl:float-right text-[32px] font-[700]'>
-                            {brands?.map((option) => (
-                                <img src={option.logo_image} className='w-[36px] h-[36px] rounded-full bg-[#DCD9FF]' />
-                            ))}
+                    <div className='flex flex-col w-full h-[60px] items-center justify-center'>
+                    <span className='text-[13px] font-[700] text-[30px]'>60</span>
+                    <span className='text-[12px] font-[700] text-[#7F8184]'>{t('pricing:dayleft')}</span>
+                     
+                    </div>
+                  
+                    <div className='w-[100%]  flex flex-col  h-[65px] mt-[16px]'>
+                        <div className='flex justify-start items-center space-x-[8px] rtl:space-x-reverse h-[20px]'>
+                            <div className='w-[7px] h-[7px] bg-[#A9A1FF] rounded-full'></div>
+                            <span>یک کسب و کار</span>
                         </div>
-                        <div className='flex flex-col w-[50px] items-center float-right rtl:float-left text-[32px] font-[700]'>
-                            <span className='text-[24px] font-[700]'>{brands?.length}</span>
-                            <span className='text-[14px] font-[700]'>{t('profile:brands')}</span>
+                        <div className='flex space-x-[8px]  justify-start items-center rtl:space-x-reverse'>
+                            <div className='w-[7px] h-[7px] bg-[#A9A1FF] rounded-full'></div>
+                            <span>دریافت گزارش ۳۶۰ درجه</span>
                         </div>
+
+               
                     </div>
                 </div>
-            </div> */}
+            </div>
         </div>
     );
 };

@@ -164,13 +164,14 @@ function LogIn(props, { history }) {
   
         <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[24px] text-[12px]  '>
 
-          <Form.Group className="flex flex-col space-y-[8px] w-full " controlId="exampleForm.ControlInput1">
+          <Form.Group Id className="flex flex-col space-y-[8px] w-full " controlId="exampleForm.ControlInput1">
             <Form.Label className=' text-[13px] text-[#4d4d4d] fontBold '> {t('username')}<span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
             <div className='relative items-center w-[100%] ' >
               <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
               <Form.Control
                 type="email"
                 placeholder={t('usernameInput')}
+                
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus focus:outline-none  focus:ring-0  "

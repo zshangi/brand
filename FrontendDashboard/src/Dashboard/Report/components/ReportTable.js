@@ -44,7 +44,7 @@ const ReportTable = (props) => {
 
                 </div>
 
-                <div className='flex justify-end w-[50%] float-right rtl:float-left'>
+                <div className='flex justify-end items-center w-[50%] float-right h-[93px] rtl:float-left'>
                     <div className="flex justify-center items-center p-4">
                         <button
                             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
@@ -62,7 +62,7 @@ const ReportTable = (props) => {
 
                         </button>
 
-                        <span className="px-4 py-2">
+                        <span className=" text-[#8e54e9] text-[11px]">
                             {i18n.language === 'en' ?
                                 <span>
                                     Page {currentPage} of {totalPages}
