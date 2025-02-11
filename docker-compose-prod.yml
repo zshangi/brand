@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   # React.js App (dashboard.metrixz.com)
   frontend_dashboard:
@@ -11,9 +9,8 @@ services:
     expose:
       - "80"
     depends_on:
-      - backend
+      - backend_internal   # Ensure this service exists and is named correctly
 
-  # Next.js App (metrixz.com)
   frontend_metrixz:
     build:
       context: ./FrontendMetrixz
@@ -23,7 +20,7 @@ services:
     expose:
       - "80"
     depends_on:
-      - backend   
+      - backend_internal   # Same here, ensure correct service name
 
   # Nginx Reverse Proxy
   nginx:
