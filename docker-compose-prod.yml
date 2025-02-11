@@ -9,7 +9,7 @@ services:
     expose:
       - "80"
     depends_on:
-      - backend_internal   # Ensure this service exists and is named correctly
+      - backend   # Depend on the backend container
 
   frontend_metrixz:
     build:
@@ -20,7 +20,7 @@ services:
     expose:
       - "80"
     depends_on:
-      - backend_internal   # Same here, ensure correct service name
+      - backend   # Depend on the backend container
 
   # Nginx Reverse Proxy
   nginx:
@@ -36,20 +36,31 @@ services:
     networks:
       - metrixz-network
 
-  # Backend Internal (Django)
-  backend_internal:
+  # Backend (Django Production)
+  backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    command: python manage.py runserver 0.0.0.0:8000
+    entrypoint: bash entry_point.sh
     expose:
       - "8000"
     env_file:
       - env.dev/env.backend
     environment:
-      - DJANGO_DEBUG=1
+      - DEBUG=0
+    networks:
+      - metrixz-network
+
+  # Backend API (FastAPI / Python)
+  backendapi:
+    build:
+      context: ./backendApi
+      dockerfile: Dockerfile
+    command: python main.py
+    expose:
+      - "8085"
     volumes:
-      - ./backend:/app
+      - ./backendApi:/app
     networks:
       - metrixz-network
 
