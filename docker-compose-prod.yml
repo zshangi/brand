@@ -1,28 +1,38 @@
+
+
 services:
-  # React.js App (dashboard.metrixz.com)
   frontend_dashboard:
     build:
       context: ./FrontendDashboard
       dockerfile: Dockerfile.prod
-    environment:
-      - NODE_ENV=production
     expose:
       - "80"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - node_modules:/app/node_modules         # Prevent node_modules from being overwritten
+      - ./conf/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+
     depends_on:
-      - backend   # Depend on the backend container
+      - backend
 
   frontend_metrixz:
     build:
       context: ./FrontendMetrixz
       dockerfile: Dockerfile.prod
-    environment:
-      - NODE_ENV=production
     expose:
       - "80"
-    depends_on:
-      - backend   # Depend on the backend container
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - node_modules:/app/node_modules         # Prevent node_modules from being overwritten
+      - ./conf/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
 
-  # Nginx Reverse Proxy
+    depends_on:
+      - backend
+    # Nginx Reverse Proxy
+  
+  
   nginx:
     image: nginx:alpine
     ports:
@@ -34,9 +44,29 @@ services:
       - frontend_metrixz
       - frontend_dashboard
     networks:
-      - metrixz-network
+      - metrixz-network   
 
-  # Backend (Django Production)
+  backend_internal:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: python manage.py runserver 0.0.0.0:8000  # Added host to avoid binding issues
+    expose:
+      - "8000"
+    ports:
+      - "8001:8000"
+    env_file:
+      - env.dev/env.backend
+    environment:
+      - DJANGO_DEBUG=1
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+      - backendapi
+    networks:
+      - metrixz-network      
+
   backend:
     build:
       context: ./backend
@@ -48,10 +78,12 @@ services:
       - env.dev/env.backend
     environment:
       - DEBUG=0
+    depends_on:
+      - db
+      - backendapi
     networks:
-      - metrixz-network
+      - metrixz-network  
 
-  # Backend API (FastAPI / Python)
   backendapi:
     build:
       context: ./backendApi
@@ -61,23 +93,20 @@ services:
       - "8085"
     volumes:
       - ./backendApi:/app
-    networks:
-      - metrixz-network
-
-  # Database (PostgreSQL)
-  db:
+  
+  db :
     image: postgres:13.0-alpine
     volumes:
       - postgres_volume:/var/lib/postgresql/data/   
     env_file:
       - ./env.dev/env.db
-    expose:
+    expose :
       - 5432
-    networks:
-      - metrixz-network
 
-volumes:
+volumes :
+  node_modules:
   postgres_volume:
+
 
 networks:
   metrixz-network:
