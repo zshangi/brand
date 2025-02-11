@@ -6,22 +6,21 @@ services:
       dockerfile: Dockerfile.prod
     environment:
       - NODE_ENV=production
-    ports:
-      - "3001:3000"  # Change external port to 3001
+    expose:
+      - "3000"  # Only expose inside the network
     depends_on:
       - backend
 
-  # Next.js App (metrixz.com)
   frontend_metrixz:
     build:
       context: ./FrontendMetrixz
       dockerfile: Dockerfile.prod
     environment:
       - NODE_ENV=production
-    ports:
-      - "3002:3000"  # Change external port to 3002
+    expose:
+      - "3000"  # Only expose inside the network
     depends_on:
-      - backend      
+      - backend   
 
   # Nginx Reverse Proxy
   nginx:
