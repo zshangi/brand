@@ -12,8 +12,8 @@ import { useSelector } from 'react-redux'
 const Inbox = (props) => {
   const { t } = useTranslation(['public','inbox']);
   
-  const userLogin = useSelector(state => state.userLogin);
-  const { userInfo } = userLogin;
+ 
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const inbox = props.inbox
   const setInbox = props.setAllInbox
   console.log(inbox)

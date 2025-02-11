@@ -22,8 +22,8 @@ const AddBusiness = (props) => {
 
   const { selectedBrand, setSelectedBrand, selectedBrandName, setSelectedBrandName } = props;
 
-  const userLogin = useSelector(state => state.userLogin);
-  const { userInfo } = userLogin;
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+
 
   const brandProfileId = props.brandProfileId
   const setBrandProfileId = props.setBrandProfileId

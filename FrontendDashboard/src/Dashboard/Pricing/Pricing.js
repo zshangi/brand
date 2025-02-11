@@ -14,10 +14,10 @@ const EditProfile = (props) => {
 
   const [activeMenu, setActiveMenu] = useState(1);
   const [userProfile, setUserProfile] = useState()
-  const userLogin = useSelector(state => state.userLogin);
+ 
   const [Submitdata, setSubmitdata] = useState(false)
 
-  const { userInfo } = userLogin;
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   useEffect(() => {
     if (userInfo?.id) {
       console.log('Fetching profile for user:', userInfo.id);

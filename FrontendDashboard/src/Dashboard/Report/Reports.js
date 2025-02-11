@@ -18,8 +18,8 @@ const Reports = (props) => {
   const [percentComplete, setPercentComplete] = useState(0);
 
   const [reports, setReports] = useState()
-  const userLogin = useSelector(state => state.userLogin);
-  const { userInfo } = userLogin;
+ 
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   useEffect(() => {
     axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
       .then((response) => {

@@ -34,8 +34,7 @@ import CustomShapeBarChart from './components/charts/CustomShapeBarChart'
 const Dashborad = (props) => {
     const { t, i18n } = useTranslation(['public', 'chart']);
 
-    const userLogin = useSelector(state => state.userLogin);
-    const { userInfo } = userLogin;
+const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [brands, setBrands] = useState([]);
     const [selectedBrand, setSelectedBrand] = useState(0);

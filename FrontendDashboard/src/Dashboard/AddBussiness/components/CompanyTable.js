@@ -15,8 +15,8 @@ const CompanyTable = (props) => {
   const brands = props.brands;
   const setBrands = props.setBrands
   let navigate = useNavigate();
-  const userLogin = useSelector(state => state.userLogin);
-  const { userInfo } = userLogin;
+ 
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isDropdownOpenBrands, setIsDropdownOpenBrands] = useState(false);
   const [isDropdownOpenPercent, setIsDropdownOpenPercent] = useState(false);

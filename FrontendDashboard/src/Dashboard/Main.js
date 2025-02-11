@@ -1,13 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { PiCaretUpThin, PiCaretDownThin } from "react-icons/pi";
-import { useSelector } from 'react-redux';
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import MenuLeft from './components/MenuLeft';
 import axios from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import { RxAvatar } from "react-icons/rx";
-import { HiMiniChevronLeft, HiMiniChevronRight } from "react-icons/hi2";
 import { useDispatch } from 'react-redux'
 import { userLogoutAction } from '../actions/userActions'
 import { CgProfile } from "react-icons/cg";
@@ -15,31 +13,20 @@ import { IoLogOutOutline } from "react-icons/io5";
 import { formatNumber } from '../utils/numberUtils';
 import i18n from '../i18n';
 import NotificationModal from './components/NotificationModal';
+import { logout } from "../Services/authService";  // Assuming you already have the logout function
 
 const Main = ({ children, brands, banner, percentComplete, image, setImage }) => {
     const { t } = useTranslation(['public', 'inbox']);
     const [wideMenu, setWideMenu] = useState(true);
-    const userLogin = useSelector(state => state.userLogin);
+const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [notificationList, setNotificationList] = useState();
     const [notification, setNotification] = useState(false);
     const [notificationNo, setNotificationNo] = useState(0);
 
-    const { userInfo } = userLogin;
     const navigate = useNavigate();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false); // State for dropdown menu
     const dropdownRef = useRef(null); // To track the dropdown
-    const dispatch = useDispatch()
-
-    // useEffect(() => {
-    //     if (!userInfo) {
-    //         navigate('/');
-    //     }
-    // }, [userInfo, navigate]);
-
-    const handleMenu = () => {
-        setWideMenu(!wideMenu);
-    };
 
 
     // Notification
@@ -102,7 +89,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
         setIsDropdownOpen(prev => !prev);
     };
     const logoutHandler = () => {
-        dispatch(userLogoutAction())
+        logout();
         navigate('/')
     }
     const hanldeProfile = () => {

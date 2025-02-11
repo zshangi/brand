@@ -9,8 +9,8 @@ import { HiMiniChevronLeft, HiMiniChevronRight } from "react-icons/hi2";
 
 const MenuLeft = (props) => {
     const { t, i18n } = useTranslation(['public', 'analysis']);
-    const userLogin = useSelector(state => state.userLogin);
-    const { userInfo } = userLogin;
+   
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [activeItem, setActiveItem] = useState(1)
     const [arrowdown, setArrowdown] = useState(false)

@@ -8,6 +8,9 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from "react-router-dom";
 import AlertModal from '../../Dashboard/components/AlertModal'
+import { verifyCode } from "../../Services/authService";
+
+
 function VerifyCode(props) {
     const { t } = useTranslation('auth');
 
@@ -19,22 +22,23 @@ function VerifyCode(props) {
     const [ModalIncorrectCode, setModalIncorrectCode] = useState(false)
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
-    const email = localStorage.getItem('userEmail');
-    let navigate = useNavigate();
+    const [code, setCode] = useState("");
+    const [error, setError] = useState("");
+    const navigate = useNavigate();
+    const email = localStorage.getItem("userEmail"); // Get email stored during registration
 
-    // Submit the code to the backend
-    const handleSubmit = () => {
-        axios.post('/api/v1/users/verify/', { email, code: otp })
-            .then(response => {
-                console.log('test')
-                console.log(response.data)
-                setModalRedirectLogin(true)
-       
-            })
-            .catch(error => {
-                    setIsAlertModalVisible(true)
-                    
-            });
+
+    const handleSubmit = async () => {
+        try {
+            console.log("code",code)
+            await verifyCode(email, otp);
+            localStorage.removeItem("userEmail"); // Remove email from localStorage
+            navigate("/dashboard"); // Redirect after successful verification
+        } catch (err) {
+            setError(err.message);
+            setIsAlertModalVisible(true)
+
+        }
     };
 
     const hableChangeEmail = () => {
@@ -69,6 +73,7 @@ function VerifyCode(props) {
 
     return (
         <>
+        {error}
             <div className={`flex flex-col w-full items-center space-y-[32px]  ${showModalVerify && 'blur-sm'}`}>
                 <div className="flex flex-col justify-start items-center  space-y-5 text-center">
 

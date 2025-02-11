@@ -7,8 +7,8 @@ import { useSelector } from 'react-redux'
 
 const ProfileTop = (props) => {
     const { t } = useTranslation(['public', 'pricing']);
-    const userLogin = useSelector(state => state.userLogin);
-    const { userInfo } = userLogin;
+   
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [brands, setBrands] = useState()
     const userProfile = props.userProfile;

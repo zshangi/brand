@@ -5,10 +5,9 @@ import { Link } from 'react-router-dom';
 import Modal from 'react-bootstrap/Modal';
 import LoginWithMedia from './LoginWithMedia';
 import { useTranslation } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux'
-import Message from '../../components/Message'
-import Loader from '../../components/Loader'
-import { userRegisterAction } from '../../actions/userActions'
+import { register } from "../../Services/authService";
+import Message from "../../components/Message"
+import Loader from "../../components/Loader"
 
 function SignUp(props) {
     const { t } = useTranslation('auth');
@@ -16,41 +15,38 @@ function SignUp(props) {
     const activeTab = props.activeTab
     const setActiveTab = props.setActiveTab
 
-    const [name, setName] = useState(0)
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
-    const [confirmPassword, setConfirmPassword] = useState('')
+
     const [message, setMessage] = useState('')
-    const [emailMessage, setEmailMessage] = useState('')
-    const [showModalVerify, setShowModalVerify] = useState('')
     const [termsAccepted, setTermsAccepted] = useState(false); // Handle terms checkbox
     const [termsAcceptedModal, setTermsAcceptedModal] = useState(false); // Handle terms checkbox
     const [passwordError, setPasswordError] = useState(''); // Password error state
     const [emailError, setEmailError] = useState(''); // Email error state
     const [termsdModal, setTermsModal] = useState(false); // Handle terms checkbox
+    const [emailMessage,setEmailMessage] = useState('');
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [error, setError] = useState("");
+    const [loading,setLoading] = useState(false)
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showModal, setShowModal] = React.useState(false);
 
-    // handle registe user
-    const dispatch = useDispatch()
-    const userRegister = useSelector(state => state.userRegister)
-    const { userInfo, error, loading } = userRegister
 
-    const submitHandler = async (e) => {
-
+    const handleRegister = async (e) => {
 
         e.preventDefault();
 
         setEmailError('');
         setPasswordError('');
 
-        // Validate if fields are empty
         if (!email) {
-            setEmailError(t('public:required')); // Error message for email field
+            setEmailError(t('public:required')); 
         }
         if (!password) {
-            setPasswordError(t('public:required')); // Error message for password field
+            setPasswordError(t('public:required')); 
         }
 
-        // If email and password are not empty, proceed
         if (email && password) {
             if (!termsAccepted) {
                 setTermsAcceptedModal(true)
@@ -60,15 +56,18 @@ function SignUp(props) {
                 if (password != confirmPassword) {
                     setMessage(t('auth:passwordnotmatch'))
                 } else {
-                    dispatch(userRegisterAction(name, email, password))
-                    setName('')
-                    // setEmail('')
+                    try {
+                        await register(email, password, confirmPassword);
+                        localStorage.setItem("userEmail", email); // Store email temporarily
+                        setActiveTab('verifycode')
+
+                    }  catch (err) {
+                        setError(err.message);
+                    }                  
+                    setEmail('')
                     setPassword('')
                     setConfirmPassword('')
                     setMessage('')
-                    setActiveTab('verifycode')
-                    console.log(email)
-                    localStorage.setItem('userEmail', email);
 
 
                 }
@@ -77,13 +76,6 @@ function SignUp(props) {
         }
 
     }
-
-
-
-    const [showPassword, setShowPassword] = useState(false);
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-    const [showModal, setShowModal] = React.useState(false);
-
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
@@ -105,11 +97,11 @@ function SignUp(props) {
                 {
                     loading ? <Loader />
                         : error ? <Message variant='danger' text={error} />
-                            : emailMessage ? <Message variant='warning' text={emailMessage} />
                                 : message ? <Message variant='danger' text={message} />
                                     : <></>
                 }
-                <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
+            {error && <p style={{ color: "red" }}>{error}</p>}
+            <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
                             {t('username')}
@@ -144,7 +136,7 @@ function SignUp(props) {
                                 onChange={(e) => setPassword(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
-                            <span onClick={toggleConfirmPasswordVisibility} className='absolute ltr:right-[16px] rtl:left-[16px] top-[8px] cursor-pointer'  >
+                            <span onClick={togglePasswordVisibility} className='absolute ltr:right-[16px] rtl:left-[16px] top-[8px] cursor-pointer'  >
                                 {showConfirmPassword ? <img src={'/images/icons/eye.svg'} /> : <img src={'/images/icons/eye-slash.svg'} />}
                             </span>
                             {passwordError && <p className="text-red-500">{passwordError}</p>} {/* Show error message for password */}
@@ -189,7 +181,7 @@ function SignUp(props) {
 
                 <div className='flex flex-col  w-[100%] space-y-[16px]'>
 
-                    <Button onClick={submitHandler}
+                    <Button onClick={handleRegister}
                         className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('signup')}
                     </Button>

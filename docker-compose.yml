@@ -16,17 +16,17 @@ services:
     depends_on:
       - backend
 
-  # frontend_metrixz:
-  #   build:
-  #     context: ./FrontendMetrixz
-  #     dockerfile: Dockerfile
-  #   command: npm run dev
-  #   expose:
-  #     - "3000"  # Corrected expose to a list
-  #   ports:
-  #     - "3001:3000"
-  #   environment:
-  #     - NODE_ENV=development
+  frontend_metrixz:
+    build:
+      context: ./FrontendMetrixz
+      dockerfile: Dockerfile
+    command: npm run dev
+    expose:
+      - "3000"  # Corrected expose to a list
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
 
   backend:
     build:

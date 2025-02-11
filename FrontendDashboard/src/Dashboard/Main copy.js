@@ -19,13 +19,13 @@ import NotificationModal from './components/NotificationModal';
 const Main = ({ children, brands, banner, percentComplete, image, setImage }) => {
     const { t } = useTranslation(['public','inbox']);
     const [wideMenu, setWideMenu] = useState(true);
-    const userLogin = useSelector(state => state.userLogin);
+   
 
     const [notificationList, setNotificationList] = useState();
     const [notification, setNotification] = useState(false);
     const [notificationNo, setNotificationNo] = useState(0);
 
-    const { userInfo } = userLogin;
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     const navigate = useNavigate();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false); // State for dropdown menu
     const dropdownRef = useRef(null); // To track the dropdown

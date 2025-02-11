@@ -14,8 +14,8 @@ import CustomDropdown from '../components/CustomDropdown'
 
 const InitialSetting = (props) => {
     const { t, i18n } = useTranslation(['public', 'analysis']);
-    const userLogin = useSelector(state => state.userLogin);
-    const { userInfo } = userLogin;
+   
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     let navigate = useNavigate();
 
     const [brands, setBrands] = useState([]);

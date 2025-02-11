@@ -18,7 +18,7 @@ const Breadcrumb = (props) => {
   const dispatch = useDispatch();
 
   const userLogin = useSelector((state) => state.userLogin);
-  const { userInfo } = userLogin;
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
 
 

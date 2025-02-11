@@ -27,7 +27,10 @@ from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 from rest_framework.views import APIView
-import requests  # Use requests for HTTP calls
+import requests
+from rest_framework.authtoken.models import Token
+from django.contrib.auth import authenticate
+from rest_framework.authtoken.models import Token
 
 def emailSender(data):
     try:
@@ -43,25 +46,157 @@ def emailSender(data):
     except:
         return False
     
-class MyTokenRefreshView(TokenRefreshView):
-    throttle_scope = 'refresh_token'
 
 
-class MyCreatorTokenSerializer(TokenObtainPairSerializer):
+#login and register
+@api_view(['POST'])
+def register(request):
+    """Register a new user"""
+    data = request.data
+    email = data.get('email')
+    password = data.get('password')
+    confirm_password = data.get('confirmPassword')
+ 
+    if password != confirm_password:
+        return Response({"error": "Passwords do not match"}, status=status.HTTP_400_BAD_REQUEST)
 
-    def validate(self, attrs):
-        data = super().validate(attrs)
+    if User.objects.filter(username=email).exists():
+        return Response({"error": "Email already exists"}, status=status.HTTP_400_BAD_REQUEST)
 
-        serializer = UserSerializerWithToken(self.user).data
+    user = User.objects.create_user(username=email, email=email, password=password)
+    user_profile = UserProfile.objects.create(user=user)
 
-        for k, v in serializer.items():
-            data[k] = v
+    verification_code = random.randint(100000, 999999)
 
-        return data
+    user_profile.verification_code = str(verification_code)
+    user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)  # Code valid for 10 minutes
+    user_profile.save()
+
+    subject = "MetrixZ Activation Email"
+    from_email = 'noreply@metrixz.com'
+    to_email = [user.email]
+
+    html_content = render_to_string('email_templates/activation_email.html', {
+        'username': user.username,
+        'verification_code': verification_code,
+    })
+    text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
+
+    email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+    email.attach_alternative(html_content, "text/html")
+
+    email.send()
+    return Response({"message": "Verification code sent to email"}, status=status.HTTP_201_CREATED)
 
 
-class MyCreatorTokenView(TokenObtainPairView):
-    serializer_class = MyCreatorTokenSerializer
+@api_view(['POST'])
+def login(request):
+    """Authenticate user and return token"""
+    data = request.data
+    email = data.get('email')
+    password = data.get('password')
+
+    user = authenticate(username=email, password=password)
+    if user is None:
+        return Response({"error": "Invalid credentials"}, status=status.HTTP_401_UNAUTHORIZED)
+
+    token, created = Token.objects.get_or_create(user=user)
+    user_info = {
+        'id': user.id,
+        'email': user.email,
+        'username': user.username,
+    }
+    return Response({"message": "Login successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def verify_code(request):
+    """Verify the user using the code."""
+    data = request.data
+    email = data.get('email')
+    code = data.get('code')
+    print(email,code)
+
+    try:
+        user = User.objects.get(email=email)
+        profile = UserProfile.objects.get(user=user)
+
+        if profile.verification_code == code:
+            profile.is_verified = True
+            profile.save()
+
+            # Generate token after verification
+            token, created = Token.objects.get_or_create(user=user)
+            user_info = {
+                    'id': user.id,
+                    'email': user.email,
+                    'username': user.username,
+                }
+            return Response({"message": "Verification successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
+        else:
+            return Response({"error": "Invalid code"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    except User.DoesNotExist:
+        return Response({"error": "User not found"}, status=status.HTTP_404_NOT_FOUND)
+    
+    
+    
+
+class GoogleLoginView(APIView):
+    def post(self, request):
+        code = request.data.get("code")
+        if not code:
+            return Response({"error": "Authorization code not provided"}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Exchange code for access token
+        token_url = "https://oauth2.googleapis.com/token"
+        token_data = {
+            "code": code,
+            "client_id": settings.GOOGLE_CLIENT_ID,
+            "client_secret": settings.GOOGLE_CLIENT_SECRET,
+            "redirect_uri": "http://localhost:3000/oauth2/google/",  # Change this as necessary
+            "grant_type": "authorization_code"
+        }
+        token_response = requests.post(token_url, data=token_data)
+        token_json = token_response.json()
+
+        if "access_token" not in token_json:
+            return Response({"error": "Failed to obtain access token"}, status=status.HTTP_400_BAD_REQUEST)
+
+        access_token = token_json["access_token"]
+
+        # Get user info from Google
+        user_info_url = "https://www.googleapis.com/oauth2/v2/userinfo"
+        user_info_response = requests.get(user_info_url, headers={"Authorization": f"Bearer {access_token}"})
+        user_info = user_info_response.json()
+
+        if "email" not in user_info:
+            return Response({"error": "Failed to obtain user information"}, status=status.HTTP_400_BAD_REQUEST)
+
+    
+        user, created = User.objects.get_or_create(email=user_info["email"], defaults={'username': user_info["email"]})
+
+        if created:
+            user_profile, created = UserProfile.objects.get_or_create(user=user)
+
+            if created:
+                user_profile.login_method = 'google'  # Store Google as the login method
+                user_profile.save()
+        token, _ = Token.objects.get_or_create(user=user)
+        user_info = {
+                'id': user.id,
+                'email': user.email,
+                'username': user.username,
+                }
+        
+        return Response({"message": "Verification successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
+
+      
+
+        
+#----------------------
+
+
 
 
 @api_view(['GET'])
@@ -321,73 +456,8 @@ def updatePassword(request):
     serializer = UserSerializerWithToken(user, many=False)
     return Response(serializer.data)
 
-@api_view(['POST'])
-def testEmail(request):
-    subject = 'Test Email'
-    message = 'This is a test email'
-    email_from = 'noreply@metrixz.com'
-    recipient_list = ['zshangi@gmail.com']
-    try:
-        send_mail(subject, message, email_from, recipient_list)
-        return Response({'message': 'Email sent successfully'})
-    except Exception as e:
-        return Response({'message': f'Failed to send email: {str(e)}'}, status=500)
+
     
-
-class GoogleLoginView(APIView):
-    def post(self, request):
-        code = request.data.get("code")
-        if not code:
-            return Response({"error": "Authorization code not provided"}, status=status.HTTP_400_BAD_REQUEST)
-
-        # Exchange code for access token
-        token_url = "https://oauth2.googleapis.com/token"
-        token_data = {
-            "code": code,
-            "client_id": settings.GOOGLE_CLIENT_ID,
-            "client_secret": settings.GOOGLE_CLIENT_SECRET,
-            # "redirect_uri": "http://localhost:3000/oauth2/google/",
-            "redirect_uri": "http://dashboard.metrixz.com/oauth2/google/", 
-
-            "grant_type": "authorization_code"
-        }
-        token_response = requests.post(token_url, data=token_data)
-        token_json = token_response.json()
-        
-        if "access_token" not in token_json:
-            return Response({"error": "Failed to obtain access token"}, status=status.HTTP_400_BAD_REQUEST)
-
-        access_token = token_json["access_token"]
-
-        # Get user info from Google
-        user_info_url = "https://www.googleapis.com/oauth2/v2/userinfo"
-        user_info_response = requests.get(user_info_url, headers={"Authorization": f"Bearer {access_token}"})
-        user_info = user_info_response.json()
-        if "email" not in user_info:
-            return Response({"error": "Failed to obtain user information"}, status=status.HTTP_400_BAD_REQUEST)
-
-        # Save user to database
-        user, created = User.objects.get_or_create(
-        username=user_info["email"], 
-        defaults={"email": user_info["email"], "password" :make_password("Brand@123"),
-        "is_active" : True,}
-         )
-        user_profile, created = UserProfile.objects.get_or_create(user=user)
-
-        # Generate tokens using SimpleJWT
-        refresh = RefreshToken.for_user(user)
-        access_token = str(refresh.access_token)
-
-        user_data = {
-        "id": user.id,
-        "username": user.email,
-        "name": user.first_name,
-        "token": access_token,  # Send the access token
-        }
-        print(user_data)
-        return JsonResponse({"message": "User authenticated", "user": user_data}, status=200)
-
-        
         
 # @csrf_exempt
 # def google_login(request):

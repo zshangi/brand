@@ -14,8 +14,8 @@ import { formatNumber } from '../../utils/numberUtils'
 
 const Salemarketing = (props) => {
   const { t, i18n } = useTranslation(['public', 'analysis']);
-  const userLogin = useSelector(state => state.userLogin);
-  const { userInfo } = userLogin;
+ 
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [dataseries_name, setDataseries_name] = useState('')
   const [dataseries, setDataseries] = useState('')
   const [disableDataSeries, setDisableDataSeries] = useState(false)

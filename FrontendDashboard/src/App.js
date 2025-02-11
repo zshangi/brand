@@ -40,8 +40,7 @@ import AdminDashboard from  './Admin/AdminDashboard'
 import QuestionListAdmin from  './Admin/Brand/QuestionListAdmin'
 
 function App() {
-  const userLogin = useSelector((state) => state.userLogin);
-  const { userInfo } = userLogin;
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const { t } = useTranslation(['public']);
 
   const [brands, setBrands] = useState([]);
@@ -58,7 +57,7 @@ function App() {
       .catch((error) => {
         console.error('Error fetching companies:', error);
       });
-  }, [userInfo]);
+  }, []);
 
   useEffect(() => {
     if (userInfo) {
@@ -98,7 +97,7 @@ function App() {
         .catch(error => {
             console.error('Error fetching user data:', error);
         });
-}, [userInfo]);
+}, []);
  
   return (
     <BrowserRouter>

@@ -14,10 +14,10 @@ const MainInbox = (props) => {
 
   const [activeMenu, setActiveMenu] = useState(1);
   const [userProfile, setUserProfile] = useState()
-  const userLogin = useSelector(state => state.userLogin);
+ 
   const [Submitdata , setSubmitdata] = useState(false)
 
-  const { userInfo } = userLogin;
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [allInbox, setAllInbox] = useState()
 
   const [inbox, setInbox] = useState()

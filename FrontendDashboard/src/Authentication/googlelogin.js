@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { userLoginAction } from '../actions/userActions';
 import { useLocation } from 'react-router-dom';
+import { loginwithcgoogle } from '../Services/authService';
 
 const GoogleLogin = () => {
   const navigate = useNavigate();
@@ -14,64 +15,31 @@ const GoogleLogin = () => {
   const { t } = useTranslation('auth');
   const location = useLocation();
   useEffect(() => {
-    console.log('Full location:', location);
-    console.log('Full search:', location.search);
-
+  
     const searchParams = new URLSearchParams(location.search);
     setCode(searchParams.get('code'));
 
     console.log('Extracted code:', code);
   }, [location]);
-  const userLogin = useSelector(state => state.userLogin);
-  const { error, userInfo, loading } = userLogin;
+ 
+      const [error, setError] = useState("");
   
  
 
   console.log(code)
   useEffect(() => {
-    // If `code` is available, call backend login
     if (code) {
-      handleGoogleLogin(code);
-    }
+      try {
+        const userData = loginwithcgoogle(code);
+        console.log("User data after login:", userData);
+        navigate("/dashboard");
+      } catch (err) {
+        console.error("Login failed:", err.message);
+        setError(err.message);
+      }    }
   }, [code]);
 
-  const handleGoogleLogin = async (code) => {
-    try {
-      // Send the code to your backend for authentication
-      const response = await fetch("/api/v1/users/google-login/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code }),
-      });
 
-      if (!response.ok) {
-        throw new Error("Failed to authenticate with Google");
-      }
-
-      const data = await response.json();
-      console.log("Backend Response:", data);
-
-      const userInfo = data.user; 
-      console.log(userInfo);
-
-      if (userInfo) {
-        console.log("iser", userInfo.username)
-        // Dispatch the user info to Redux before navigating
-        dispatch(userLoginAction(userInfo.username, "Brand@123"));
-
-        // Handle redirection after login
-        if (userInfo.isAdmin) {
-          navigate('/admin-dashboard');
-        } else {
-          navigate('/dashboard');
-        }
-      } else {
-        console.error("User info is missing in the backend response");
-      }
-    } catch (error) {
-      console.error("Error during Google login:", error);
-    }
-  };
 
   return (
     <div>

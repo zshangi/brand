@@ -13,8 +13,8 @@ const Inbox = (props) => {
   const { t } = useTranslation(['public','report']);
   
   const [inbox, setInbox] = useState()
-  const userLogin = useSelector(state => state.userLogin);
-  const { userInfo } = userLogin;
+ 
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
  
   useEffect(() => {
     axios.get(`/api/v1/inbox/reciever/${userInfo?.id}/`)

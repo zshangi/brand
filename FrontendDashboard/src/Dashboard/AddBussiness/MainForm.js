@@ -18,8 +18,8 @@ import { Link } from 'react-router-dom'
 const MainForm = (props) => {
   const { t,i18n } = useTranslation('addBusiness');
 
-  const userLogin = useSelector(state => state.userLogin);
-  const { userInfo } = userLogin;
+ 
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const dispatch = useDispatch();
 
   const brands = props.brands
