@@ -1,4 +1,4 @@
-# Use a Node.js environment to build the app
+# Use Node.js environment to build the app
 FROM node:18 AS builder
 
 # Set the working directory
