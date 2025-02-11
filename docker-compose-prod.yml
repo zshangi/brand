@@ -6,8 +6,8 @@ services:
       dockerfile: Dockerfile.prod
     environment:
       - NODE_ENV=production
-    expose:
-      - "3000"  # Expose the port but don't bind it directly to the host
+    ports:
+      - "3000:3000"  # Expose the port but don't bind it directly to the host
     depends_on:
       - backend
 
@@ -18,8 +18,8 @@ services:
       dockerfile: Dockerfile.prod
     environment:
       - NODE_ENV=production
-    expose:
-      - "3000"  # Expose the port but don't bind it directly to the host
+    ports:
+      - "3000:3000"  # Expose the port but don't bind it directly to the host
     depends_on:
       - backend      
 
