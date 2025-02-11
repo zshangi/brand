@@ -1,0 +1,66 @@
+{
+    "signin" : "sign in",
+    "viewallservices" : "view all services",
+    "learnmore" : "learn more",
+    "heroh1_1" : "...with measuring tools",
+    "heroh1_2" : "...with comprehensive reports",
+    "heroh1_3": "...with our solutions and guidance",
+    "herotitle" : " In Matrixz Dashboard",
+    "heroh2" : "We help you manage best",
+    "heroh21" : "to become the greatest",
+    "hero_p_1" : "Metrixz provides premium services to help you improve your company s performance by giving you the tools and insight you need to excel in sales, marketing, and branding.",
+    "dashboard" : "Dashboard",
+    "watchdemo" : "Request Demo",
+    "by": "by",
+    "date" : "Date",
+    "more": "more",
+
+    "pricingboxTitle" : "Pricing",
+    "pricingtitle1": "Our Pricing is not only affordable",
+    "pricingtitle2": "for SMEs but also reasonable",
+    "pricingtitle3": "for every company",
+
+
+
+    "pricingdesc1":"By choosing",
+    "pricingdesc11":"One Business",
+    "pricingdesc12":"option, you can enter the information of only 1 brand in your dashboard. However, if you want to  evaluate several brands of one business, select the",
+    "pricingdesc13":"Multiple Businesses",
+    "pricingdesc14":"option. This applies the same ways if you want to analyse more than one business in one dashboard and at once",
+    "pricingdesc2":"Each of these two parts includes 3-months, 6-months and one-year plans.",
+    "pricingdesc3":"If the number of brands or businesses you plan to audit, is",
+    "pricingdesc31":"more than 7,",
+    "pricingdesc4":"contact us from the section below, because we have a special program for you...",
+    "7andmore" : "7 and more",
+    "Howwouldyoulikeyourbusinesstobeanalised" : "How would you like your business to be analised?",
+    "Iwouldliketohaveextrainpersonconsultancy" : "I would like to duble in person consultancy sessions",
+    "withConsultant": "with consultant",
+    "withoutConsultant": "without consultant",
+    "oneBusiness": "one Business",
+    "multiBusiness": "multi Business",
+    "numberbusiness": "Number Of Business/brand",
+    "3months": "3 Months",
+    "6months": "6 Months",
+    "12months": "12 Months",
+    "createaccount": "Create Account",
+    "blogTitle": "Blog Metrixz",
+    "blogDesc": "We are trying to do our best, introducing the cut-edge technology, iproving your knowldge in smart business ",
+    "supportTitle": "our services",
+    "supportDesc": "We are trying to do our best, introducing the cut-edge technology, iproving your knowldge in smart business ",
+   
+    "aboutTitle": "What is Metrixz?",
+    "aboutDesc": "All the metrics you need and the best KPIs to enhance your marketing performance, All in one dashboard",
+    "aboutFirstTitle": "Monitor all your businesses in one dashboard",
+    "aboutFirstDesc": "In the Metrixz dashboard, you can define different businesses and enter the information of each one separately. You may also create different users with specific access levels to access the information of each business in this dashboard",
+    "oursercies" : "our services",
+
+    "ourblog" : "our Blog",
+    "followus" : "Follow us",
+    "TermsandPrivacy"  : "Terms & Privacy",
+    "footerDesc": "Metrixz helps you stand out and be more successful by providing audit services and preparing personalized recommendations to improve your sales, marketing, and branding structure.",
+    "footerDesc2": " © Metrixz is Proudly Owned by Platformation"
+
+
+
+
+}

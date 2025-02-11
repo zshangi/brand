@@ -1,0 +1,118 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import menuDataEn from "./menuDataEn"; // Make sure menuDataEn is properly imported
+import menuDataFa from "./menuDataFa"; // Make sure menuDataFa is properly imported
+import LanguageSwitcher from "./languageSwitcher";
+import { useLanguage } from "../LanguageContext";
+import { RxHamburgerMenu } from "react-icons/rx";
+import { MdOutlineClose } from "react-icons/md";
+import { FaArrowLeftLong, FaArrowRightLong } from "react-icons/fa6";
+
+// Define MenuItem interface where path can be string or undefined
+interface MenuItem {
+  id: number;
+  title: string;
+  path: string | undefined;
+  newTab: boolean;
+}
+
+const Header: React.FC = () => {
+  const { t, locale } = useLanguage();
+  // Determine which menu data to use based on the current locale
+  const menuData: MenuItem[] = locale === "fa" ? menuDataFa : menuDataEn;
+
+  const [navbarOpen, setNavbarOpen] = useState(false);
+
+  const navbarToggleHandler = () => {
+    setNavbarOpen(!navbarOpen);
+  };
+
+  const [sticky, setSticky] = useState(false);
+  const handleStickyNavbar = () => {
+    setSticky(window.scrollY >= 80);
+  };
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleStickyNavbar);
+    return () => {
+      window.removeEventListener("scroll", handleStickyNavbar);
+    };
+  }, []);
+
+  // Get the current pathname for highlighting the active menu item
+  const pathname = usePathname() || ""; // Ensure it's never undefined
+
+  return (
+    <>
+      <header className={`containerHero left-0 top-0 z-40 w-full items-center p-[20px] ${"absolute"}`}>
+        <div className="flex w-full items-center justify-between px-4">
+          {/* Logo */}
+          <div className="flex w-auto justify-start">
+            <Link href="/" className="header-logo block">
+              <Image
+                src={"/images/logo/logo.svg"}
+                alt="logo"
+                width={120}
+                height={100}
+              />
+            </Link>
+          </div>
+
+          {/* Desktop Menu */}
+          <nav className={`hidden flex-1 items-center justify-center space-x-6 md:flex rtl:space-x-reverse`}>
+            <ul className="flex space-x-20 rtl:space-x-reverse">
+              {menuData.map((menuItem, index) => (
+                // Check that path is defined before rendering the Link
+                menuItem.path && (
+                  <li key={index} className="group relative">
+                    <Link
+                      href={menuItem.path}
+                      className={`text-[15px] font-bold ${
+                        pathname === menuItem.path
+                          ? "text-[#fff]"
+                          : "text-[#fff] hover:text-[#7777fc]"
+                      }`}
+                    >
+                      {menuItem.title}
+                    </Link>
+                  </li>
+                )
+              ))}
+            </ul>
+          </nav>
+
+          {/* Language Switcher */}
+          <div className="flex w-auto justify-end pr-[16px] rtl:pl-[16px]">
+            <LanguageSwitcher />
+            <button
+              className="flex items-center justify-end md:hidden"
+              onClick={navbarToggleHandler}
+            >
+              <RxHamburgerMenu color="white" size={20} />
+            </button>
+          </div>
+
+          {/* Sign-in Link */}
+          <div className="hidden w-auto justify-end md:flex">
+            <Link
+              href="http://dashboard.metrixz.com/"
+              className="hidden h-[40px] w-fit items-center justify-center space-x-[10px] rounded-[8px] border border-[#5a3aff] bg-[#5a3aff] p-[16px] text-[15px] font-semibold text-[#FFF] duration-300 ease-in-out hover:border hover:border-[#5a3aff] hover:bg-[#00017b] md:flex rtl:space-x-reverse"
+            >
+              <span>{t("signin")}</span>
+              {locale === "en" ? (
+                <FaArrowRightLong size={20} color="white" />
+              ) : (
+                <FaArrowLeftLong size={20} color="white" />
+              )}
+            </Link>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+};
+
+export default Header;
