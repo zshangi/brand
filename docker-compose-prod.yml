@@ -7,7 +7,7 @@ services:
     environment:
       - NODE_ENV=production
     ports:
-      - "3000:3000"  # Expose the port but don't bind it directly to the host
+      - "3001:3000"  # Change external port to 3001
     depends_on:
       - backend
 
@@ -19,7 +19,7 @@ services:
     environment:
       - NODE_ENV=production
     ports:
-      - "3000:3000"  # Expose the port but don't bind it directly to the host
+      - "3002:3000"  # Change external port to 3002
     depends_on:
       - backend      
 
@@ -34,6 +34,7 @@ services:
     depends_on:
       - frontend_metrixz
       - frontend_dashboard
+
 
   # Backend Internal (Django)
   backend_internal:
