@@ -43,8 +43,7 @@ services:
     depends_on:
       - frontend_metrixz
       - frontend_dashboard
-    networks:
-      - metrixz-network   
+ 
 
   backend_internal:
     build:
@@ -64,8 +63,7 @@ services:
     depends_on:
       - db
       - backendapi
-    networks:
-      - metrixz-network      
+    
 
   backend:
     build:
@@ -108,6 +106,4 @@ volumes :
   postgres_volume:
 
 
-networks:
-  metrixz-network:
-    driver: bridge
+
