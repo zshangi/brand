@@ -6,7 +6,7 @@ services:
       context: ./FrontendDashboard
       dockerfile: Dockerfile.prod
     expose:
-      - "80"
+      - 80
     environment:
       - NODE_ENV=development
     volumes:
@@ -21,7 +21,7 @@ services:
       context: ./FrontendMetrixz
       dockerfile: Dockerfile.prod
     expose:
-      - "80"
+      - 80
     environment:
       - NODE_ENV=development
     volumes:
@@ -52,7 +52,7 @@ services:
       dockerfile: Dockerfile
     command: python manage.py runserver 0.0.0.0:8000  # Added host to avoid binding issues
     expose:
-      - "8000"
+      - 8000
     ports:
       - "8001:8000"
     env_file:
@@ -73,7 +73,7 @@ services:
       dockerfile: Dockerfile
     entrypoint: bash entry_point.sh
     expose:
-      - "8000"
+      - 8000
     env_file:
       - env.dev/env.backend
     environment:
