@@ -1,51 +1,33 @@
-
-
 services:
   frontend_dashboard:
-    build:
-      context: ./FrontendDashboard
-      dockerfile: Dockerfile.prod
+    build: ./frontend_dashboard
     expose:
-      - 80
-    volumes:
-      - node_modules:/app/node_modules         # Prevent node_modules from being overwritten
-      - ./conf/nginx/app.conf:/etc/nginx/conf.d/default.conf
-
+      - "80"  # Expose to other containers in the same network but not to the outside
     depends_on:
       - backend
 
   frontend_metrixz:
-    build:
-      context: ./FrontendMetrixz
-      dockerfile: Dockerfile.prod
+    build: ./frontend_metrixz
     expose:
-      - 80
-    volumes:
-      - node_modules:/app/node_modules         # Prevent node_modules from being overwritten
-      - ./conf/nginx/app.conf:/etc/nginx/conf.d/default.conf
-
+      - "80"  # Expose to other containers in the same network but not to the outside
     depends_on:
       - backend
-    # Nginx Reverse Proxy
 
-  
   nginx:
     image: nginx:alpine
     ports:
-      - "80:80"
-      - "443:443"
+      - "80:80"  # Map external port 80 to the internal Nginx port 80
     volumes:
-      - ./conf/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./conf/nginx/nginx.conf:/etc/nginx/nginx.conf  # Mount the Nginx config
     depends_on:
       - frontend_metrixz
       - frontend_dashboard
- 
 
   backend_internal:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    command: python manage.py runserver 0.0.0.0:8000  # Added host to avoid binding issues
+    command: python manage.py runserver 0.0.0.0:8000
     expose:
       - 8000
     ports:
@@ -59,7 +41,6 @@ services:
     depends_on:
       - db
       - backendapi
-    
 
   backend:
     build:
@@ -75,7 +56,6 @@ services:
     depends_on:
       - db
       - backendapi
- 
 
   backendapi:
     build:
@@ -87,18 +67,15 @@ services:
     volumes:
       - ./backendApi:/app
   
-  db :
+  db:
     image: postgres:13.0-alpine
     volumes:
-      - postgres_volume:/var/lib/postgresql/data/   
+      - postgres_volume:/var/lib/postgresql/data/
     env_file:
       - ./env.dev/env.db
-    expose :
+    expose:
       - 5432
 
-volumes :
+volumes:
   node_modules:
   postgres_volume:
-
-
-
