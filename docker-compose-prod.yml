@@ -79,8 +79,7 @@ services:
     depends_on:
       - db
       - backendapi
-    networks:
-      - metrixz-network  
+ 
 
   backendapi:
     build:
