@@ -1,0 +1,73 @@
+
+
+services:
+  frontend_dashboard:
+    build:
+      context: ./FrontendDashboard
+      dockerfile: Dockerfile
+    command: npm start
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./FrontendDashboard:/app  # Add this line for live updates
+      - node_modules:/app/node_modules         # Prevent node_modules from being overwritten
+    depends_on:
+      - backend
+
+  frontend_metrixz:
+    build:
+      context: ./FrontendMetrixz
+      dockerfile: Dockerfile
+    command: npm run dev
+    expose:
+      - "3000"  # Corrected expose to a list
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: python manage.py runserver 0.0.0.0:8000  # Added host to avoid binding issues
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"
+    env_file:
+      - env.dev/env.backend
+    environment:
+      - DJANGO_DEBUG=1
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+      - backendapi
+
+  backendapi:
+    build:
+      context: ./backendapi
+      dockerfile: Dockerfile
+    command: python main.py
+    expose:
+      - "8085"
+    ports:
+      - "8085:8085"
+    volumes:
+      - ./backendapi:/app
+  
+  db :
+    image: postgres:13.0-alpine
+    volumes:
+      - postgres_volume:/var/lib/postgresql/data/   
+    env_file:
+      - ./env.dev/env.db
+    expose :
+      - 5432
+
+volumes :
+  node_modules:
+  postgres_volume:
