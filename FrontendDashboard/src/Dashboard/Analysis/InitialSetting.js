@@ -41,7 +41,7 @@ const InitialSetting = (props) => {
 
     const [timeInterval, setTimeIntervl] = useState('');
     const [QA01, setQA01] = useState('');
-    const [QA08, setQA08] = useState(false);
+    const [QA08, setQA08] = useState();
     const [value, setValue] = useState('');
     const [valueQA08, setValueQA08] = useState('');
 
@@ -163,7 +163,6 @@ const InitialSetting = (props) => {
             <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white    }`} style={{ width: '100%' }}>
                 <div className='w-full bg-[#00017b] h-[50px] '>
                     <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-                        QA01: {QA01} QA07:{QA07}
                         {i18n.language === "fa" ?
                             <span>پیش از ورود اطلاعات در این قسمت، مطمئن شوید تنظیمات مربوط کسب و کار/ برند خود را انجام داده باشید. فقط کافی است این تنظیمات را یکبار انجام دهید! </span>
                             :
@@ -188,7 +187,7 @@ const InitialSetting = (props) => {
                 </div>
                 <div className='flex pr-[48px] pl-[48px] '>
 
-                    <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px] overflow-y-auto pb-[200px]' style={{ width: '100%', height: '500px' }}>
+                    <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px] overflow-y-auto ' style={{ width: '100%', height: '600px' }}>
                     <Hint text={t('analysis:initialSettingHint')} />
 
                         {/* question 1 */}
@@ -236,7 +235,7 @@ const InitialSetting = (props) => {
                                             />
                                             {/* Duration Option */}
                                             <Form.Control
-                                                className={`w-[177px] text-[10px] h-[37px] ${!QA08 ? 'bg-[#F5F4FF]' : 'disable'} text-center rounded-[4px] focus:outline-none`} type="text"
+                                                className={`w-[177px] text-[10px] h-[37px] bg-[#F5F4FF]  text-center rounded-[4px] focus:outline-none`} type="text"
 
                                                 placeholder={t('analysis:DurationPalceholder')}
                                                 value={value}
@@ -275,7 +274,7 @@ const InitialSetting = (props) => {
                                         placeholder={t('analysis:DurationPalceholder')}
                                         value={QA08}
                                         onChange={(e) => setQA08(e.target.value)}
-                                        className={`w-[177px] text-[10px] h-[37px] ${!QA08 ? 'bg-[#F5F4FF]' : 'disable'} text-center rounded-[4px] focus:outline-none`}
+                                        className={`w-[177px] text-[10px] h-[37px] bg-[#F5F4FF] ${typeQA07 === 'moreThanOneYear' ? 'bg-[#F5F4FF]' : 'disable'} text-center rounded-[4px] focus:outline-none`}
                                     />
                                     <span className='text-[#7F8184] text-[13px] font-[500] '>{t('analysis:day_days')}</span>
 
@@ -336,7 +335,7 @@ const InitialSetting = (props) => {
                             </span>
 
 
-                            <div className='flex w-[100%] justify-end items-start space-x-[32px] rtl:space-x-reverse text-[13px] font-[500]'>
+                            <div className='flex w-[100%] justify-end items-start space-x-[32px] rtl:space-x-reverse text-[13px] font-[500] pb-[60px]'>
                                 <div>
                                     <div className='flex space-x-[16px] rtl:rtl:space-x-reverse'>
                                         <CustomDropdown

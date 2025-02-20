@@ -137,59 +137,34 @@ class QuestionCommiunications(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
     
-    QB01 =  models.IntegerField(blank=True, null=True,default=0)
-    QB02 =  models.IntegerField(blank=True, null=True,default=0)
-    QB03 =  models.IntegerField(blank=True, null=True,default=0)
-    QB04 =  models.IntegerField(blank=True, null=True,default=0)
-    QB05 =  models.IntegerField(blank=True, null=True,default=0)
-    QB06 =  models.IntegerField(blank=True, null=True,default=0)
-    QB07 =  models.IntegerField(blank=True, null=True,default=0)
-    QB08 =  models.IntegerField(blank=True, null=True,default=0)
-    QB09 =  models.IntegerField(blank=True, null=True,default=0)
-    QB10 =  models.IntegerField(blank=True, null=True,default=0)
-    QB11 =  models.IntegerField(blank=True, null=True,default=0)
-    QB12 =  models.IntegerField(blank=True, null=True,default=0)
-    QB13 =  models.IntegerField(blank=True, null=True,default=0)
-    QB14 =  models.IntegerField(blank=True, null=True,default=0)
-    QB15 =  models.IntegerField(blank=True, null=True,default=0)
-    QB16 =  models.IntegerField(blank=True, null=True,default=0)
-    QB17 =  models.IntegerField(blank=True, null=True,default=0)
-    QB18 =  models.IntegerField(blank=True, null=True,default=0)
-    QB19 =  models.IntegerField(blank=True, null=True,default=0)
-    QB20 =  models.IntegerField(blank=True, null=True,default=0)
-    QB21 =  models.IntegerField(blank=True, null=True,default=0)
-    QB22 =  models.IntegerField(blank=True, null=True,default=0)
-    QB23 =  models.IntegerField(blank=True, null=True,default=0)
-    QB24 =  models.IntegerField(blank=True, null=True,default=0)
-    
-    QB25 =  models.CharField(blank=True, null=True,max_length=100)
-    QB26_1 =  models.IntegerField(blank=True, null=True,default=0)
-    QB26_2 =  models.IntegerField(blank=True, null=True,default=0)
-    QB27 =  models.IntegerField(blank=True, null=True,default=0)
-    QB28 =  models.IntegerField(blank=True, null=True,default=0)
-    QB29 =  models.IntegerField(blank=True, null=True,default=0)
-    QB30 =  models.IntegerField(blank=True, null=True,default=0)
-    QB31 =  models.IntegerField(blank=True, null=True,default=0)
-    
-    QB32 =  models.CharField(blank=True, null=True,max_length=100)
-    QB33_1 =  models.IntegerField(blank=True, null=True,default=0)
-    QB33_2 =  models.IntegerField(blank=True, null=True,default=0)
-    QB34 =  models.IntegerField(blank=True, null=True,default=0)
-    QB35 =  models.IntegerField(blank=True, null=True,default=0)
-    QB36 =  models.IntegerField(blank=True, null=True,default=0)
-    QB37 =  models.IntegerField(blank=True, null=True,default=0)
-    QB38 =  models.IntegerField(blank=True, null=True,default=0)
-    
-    QB39 =  models.CharField(blank=True, null=True,max_length=100)
-    QB40 =  models.IntegerField(blank=True, null=True,default=0)
-    QB41 =  models.IntegerField(blank=True, null=True,default=0)
-    QB42 =  models.IntegerField(blank=True, null=True,default=0)
-    QB43 =  models.IntegerField(blank=True, null=True,default=0)
-    QB44 =  models.IntegerField(blank=True, null=True,default=0)
-    QB45 =  models.IntegerField(blank=True, null=True,default=0)
-    
-    QB46 =  models.IntegerField(blank=True, null=True,default=0)
-    QB47 =  models.IntegerField(blank=True, null=True,default=0)
+    QB01 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB02 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB03 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB04 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB05 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB06 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB07 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB08 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB09 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB10 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB11 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB12 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB13 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB14 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB15 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB16 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB17 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB18 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB19 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB20 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB21 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB22 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB23 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB24 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB56 =  models.CharField(blank=True, null=True,max_length=100)
+    QB57 =  models.BigIntegerField(blank=True, null=True,default=0)
+ 
+   
 
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
@@ -197,6 +172,70 @@ class QuestionCommiunications(models.Model):
     def __str__(self):
         return f"{self.percentComplete}"    
 
+class QuestionAffiliateRetails(models.Model):
+    _id = models.AutoField(primary_key=True, editable=False)
+    dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
+    
+    QB25 =  models.CharField(blank=True, null=True,max_length=100)
+    QB26_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB26_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB27_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB27_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB28_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB28_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB29_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB29_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB30_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB30_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB31_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB31_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB31_3 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB31_4 =  models.BigIntegerField(blank=True, null=True,default=0)
+
+    
+    QB32 =  models.CharField(blank=True, null=True,max_length=100)
+    QB33_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB33_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB34_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB34_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB35_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB35_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB36_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB36_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB37_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB37_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB38_1 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB38_2 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB38_3 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB38_4 =  models.BigIntegerField(blank=True, null=True,default=0)
+    
+    QB39 =  models.CharField(blank=True, null=True,max_length=100)
+    QB40 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB41 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB42 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB43 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB44 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB45 =  models.BigIntegerField(blank=True, null=True,default=0)
+    
+    QB46 =  models.CharField(blank=True, null=True,max_length=100)
+    QB47 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB48 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB49 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB50 =  models.BigIntegerField(blank=True, null=True,default=0)
+   
+       
+    QB51 =  models.CharField(blank=True, null=True,max_length=100)
+    QB52 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB53 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB54 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB55 =  models.BigIntegerField(blank=True, null=True,default=0)
+     
+
+    percentComplete =models.IntegerField(default=0,blank=True, null=True)
+    createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
+
+    def __str__(self):
+        return f"{self.percentComplete}"    
 
 
 class QuestionSalesProcess(models.Model):
@@ -414,4 +453,16 @@ class PayZarin(models.Model):
     def __str__(self):
         return str(self.customer_id)       
     
+    
+# index
+class Index(models.Model):
+    _id = models.AutoField(primary_key=True, editable=False)
+    name= models.CharField(max_length=200, null=True)
+    titleEn = models.CharField(max_length=200, null=True)
+    descEn = models.TextField(blank=True, null=True)
+    titleFa = models.CharField(max_length=200, null=True)
+    descFa = models.TextField(blank=True, null=True)
+    createdAt = models.DateTimeField(auto_now_add=True)
+    def __str__(self):
+        return self.name    
     

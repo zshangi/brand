@@ -41,13 +41,13 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       console.log('Simulated getData:', getData);
       if (getData) {
 
-        setQB18(getData?.QB18 || '');
-        setQB19(getData?.QB19 || '')
-        setQB20(getData?.QB20 || '');
-        setQB21(getData?.QB21 || '')
-        setQB22(getData?.QB22 || '');
-        setQB23(getData?.QB23 || '');
-        setQB24(getData?.QB24 || '');
+        setQB18(getData?.questioncommiunications?.QB18 || '');
+        setQB19(getData?.questioncommiunications?.QB19 || '')
+        setQB20(getData?.questioncommiunications?.QB20 || '');
+        setQB21(getData?.questioncommiunications?.QB21 || '')
+        setQB22(getData?.questioncommiunications?.QB22 || '');
+        setQB23(getData?.questioncommiunications?.QB23 || '');
+        setQB24(getData?.questioncommiunications?.QB24 || '');
         
         setDataLoaded(true);
       }
@@ -64,7 +64,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   };
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
-  const handleSubmit = () => {
+  const handleNext = () => {
     if (validateFields()) {
 
     const url = '/api/v1/analysis/question/save-comunications/'
@@ -77,7 +77,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'QB22': removeFormatting(QB21),
       'QB23': removeFormatting(QB23),
       'QB24': removeFormatting(QB24),
-      'percentComplete': 30
+      'percentComplete': 70
 
 
     }
@@ -100,8 +100,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         console.log('test')
 
       });
-      setShowModalSubmit(true)
-
+      setPreviousStep(currentStep);
+      setCurrentStep((prev) => Math.min(prev + 1, steps.length));
   } else {
     setIsAlertModalVisible(true);
 
@@ -197,10 +197,10 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {t('public:back')}
           </button>
           <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
-            onClick={handleSubmit}>
-            {t('public:submit')}
-          </button>
+                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                onClick={handleNext}>
+                {t('public:next')}
+              </button>
         </div>
 
 
@@ -216,19 +216,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         />
       )}
 
-{showModalSubmit ? (
-        <>
-        {responseData &&
-             <SubmitQuestionModal brandprofile={responseData?.brandprofile}
-              questioniare={responseData?.questioncommiunications} question={'commiunications'} 
-              fields={['QB18','QB19','QB20','QB21','QB22','QB23','QB24'
-               ]} 
-              id={id} 
-              onClick={() => setShowModalSubmit(false)} />
 
-        }
-        </>
-      ) : null}
     </>
 
   );

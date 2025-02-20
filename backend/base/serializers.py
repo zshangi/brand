@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework import serializers
-from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,Report,ReportSection,UserProfile,Inbox,RequestDemo
+from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,Report,ReportSection,UserProfile,Inbox,RequestDemo,Index,QuestionAffiliateRetails
 
 
 
@@ -83,6 +83,11 @@ class QuestionCommiunicationsSerializer(serializers.ModelSerializer):
         model = QuestionCommiunications
         fields = '__all__'        
 
+class QuestionAffiliateRetailsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuestionAffiliateRetails
+        fields = '__all__'  
+        
 class QuestionSalesProcessSerializer(serializers.ModelSerializer):
     class Meta:
         model = QuestionSalesProcess
@@ -129,6 +134,7 @@ class DataSeriesSerializer(serializers.ModelSerializer):
     questionsalesprocess = serializers.SerializerMethodField(read_only=True)
     questionsystemcapacity = serializers.SerializerMethodField(read_only=True)
     questionfeedback = serializers.SerializerMethodField(read_only=True)
+    questionaffiliateretails=serializers.SerializerMethodField(read_only=True)
     report = serializers.SerializerMethodField(read_only=True)
 
     class Meta:
@@ -157,7 +163,14 @@ class DataSeriesSerializer(serializers.ModelSerializer):
             return QuestionCommiunicationsSerializer(initial_settings, many=False).data
         else:
             return None  # Return None instead of 'null'     
-        
+    
+    def get_questionaffiliateretails(self, obj):
+        initial_settings = QuestionAffiliateRetails.objects.filter(dataseries=obj).first()
+        if initial_settings:
+            return QuestionAffiliateRetailsSerializer(initial_settings, many=False).data
+        else:
+            return None  # Return None instead of 'null'  
+    
     def get_questionsalesprocess(self, obj):
         initial_settings = QuestionSalesProcess.objects.filter(dataseries=obj).first()
         if initial_settings:
@@ -240,5 +253,9 @@ class RequestDemoSerializer(serializers.ModelSerializer):
         fields = '__all__' 
 
 
-  
+class IndexSerializer(serializers.ModelSerializer):
+    
+    class Meta:
+        model = Index
+        fields = '__all__'   
     

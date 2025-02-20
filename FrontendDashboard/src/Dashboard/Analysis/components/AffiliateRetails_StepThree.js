@@ -59,7 +59,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
 
   const handleNext = () => {
-    const url = '/api/v1/analysis/question/save-comunications/'
+    const url = '/api/v1/analysis/question/save-affiliateretails/'
     const data = {
       'dataseries': id,
       'QB39': QB39,
@@ -69,7 +69,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       'QB43': removeFormatting(QB43),
       'QB44': removeFormatting(QB44),
       'QB45': removeFormatting(QB45),
-      'percentComplete': 80
+      'percentComplete': 60
 
     }
 

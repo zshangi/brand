@@ -29,7 +29,7 @@ urls = [
     path('report/', include('base.urls.report_urls')),
     path('inbox/', include('base.urls.inbox_urls')),
     path('zarinpal/', include('base.urls.zarinpal_urls')),
-
+    path('index/', include('base.urls.index_urls')),
     path('requestDemo/', include('base.urls.requestDemo_urls')),
 
 

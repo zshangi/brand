@@ -29,18 +29,24 @@ const CustomDropdown = ({ options, placeholder, onChange }) => {
     <div className="relative w-[300px]" ref={dropdownRef}>
       {/* Select Box */}
       <div
-        className="h-[37px] px-[24px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[300] rounded-[8px] flex items-center justify-between cursor-pointer"
+        className="h-[37px] px-[16px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[300] rounded-[8px] flex items-center justify-between cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
       >
         <span>{selectedOption}</span>
         <span className="px-2">
-          <img src="/images/icons/arrow-down-purple.svg" />
+          {isOpen ?
+            <img src="/images/icons/arrow-up-purple.svg" />
+            :
+            <img src="/images/icons/arrow-down-purple.svg" />
+
+          }
+
         </span>
       </div>
 
       {/* Dropdown Options */}
       {isOpen && (
-        <div className="absolute z-10 mt-[10px] px-[24px] py-[10px] w-full bg-[#f4f5ff] rounded-[8px] shadow-lg">
+        <div className="absolute z-10 mt-[10px] px-[10px] py-[10px] w-full bg-[#f4f5ff] rounded-[8px] shadow-lg">
           {options.map((option) => (
             <div
               key={option.value}

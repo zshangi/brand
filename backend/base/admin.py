@@ -47,10 +47,13 @@ admin.site.register(QuestionCommiunications)
 admin.site.register(QuestionSalesProcess)
 admin.site.register(QuestionSystemCapacity)
 admin.site.register(QuestionFeedback)
- 
+admin.site.register(QuestionAffiliateRetails)
+
 admin.site.register(Report)
 admin.site.register(ReportSection)
 
 admin.site.register(Inbox)
+admin.site.register(Index)
+
 
 

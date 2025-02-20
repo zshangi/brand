@@ -172,7 +172,7 @@ const CompanyTable = (props) => {
         <div className="flex flex-col w-full h-[500px]">
             <div className="inline-block min-w-full">
          
-              <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[11px] font-[700] text-[#4D4D4D] z-10">
+              <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[11px] font-[700] text-[#4D4D4D]">
                 {/* Dropdown for company */}
                
                 <div className="relative flex  items-center w-[20%] px-6 py-4 space-x-[8px] rtl:space-x-reverse">
@@ -300,7 +300,7 @@ const CompanyTable = (props) => {
                         <span className='fontBold'>{item.company.name}</span>
 
                         {i18n.language === 'en' ?
-                          <span className="text-[11px] font-[500]">    {format(new Date(item.company.createdAt), 'dd MMM. yyyy')}</span>
+                          <span className="text-[11px] font-[500]">{format(new Date(item.company.createdAt), 'dd MMM. yyyy')}</span>
 
                           :
                           <span className="text-[11px] font-[500]">{formatToShamsi(item.company.createdAt)}</span>

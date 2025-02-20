@@ -14,10 +14,9 @@ import InitialSetting from './Dashboard/Analysis/InitialSetting';
 import QuestionList from './Dashboard/Analysis/QuestionList';
 import OverView from './Dashboard/Analysis/questions/OverView';
 import Communications from './Dashboard/Analysis/questions/Communications';
-import Home from './Home'
 import { useTranslation } from 'react-i18next';
 import './i18n'; // Importing the i18n configuration
-import LanguageSwitcher from './components/LanguageSwitcher';
+import { LanguageProvider, useLanguage } from './context/LanguageContext' 
 import Reports from './Dashboard/Report/Reports';
 import ReportSection from './Dashboard/Report/ReportsSection'
 import SalesProcess from './Dashboard/Analysis/questions/SalesProcess'
@@ -75,20 +74,8 @@ function App() {
     }
   }, [userInfo,selectedBrand,selectedBrand,selectedBrandName,setSelectedBrandName]);
 
-  const { i18n } = useTranslation();
 
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('language') || 'en';
-    i18n.changeLanguage(savedLanguage);
-    document.documentElement.dir = savedLanguage === 'fa' ? 'rtl' : 'ltr';
-    document.documentElement.classList.toggle('fa-font', savedLanguage === 'fa');
-    document.documentElement.classList.toggle('en-font', savedLanguage === 'en');
-  }, [i18n]);
-  
-  useEffect(() => {
-    const direction = i18n.language === 'fa' ? 'rtl' : 'ltr';
-    document.documentElement.setAttribute('dir', direction);
-  }, [i18n.language]);
+
   useEffect(() => {
     axios.get(`/api/v1/userProfile/get-guide-info/${userInfo?.id}`)
         .then(response => {
@@ -151,4 +138,10 @@ function App() {
   );
 }
 
-export default App;
+export default function AppWrapper() {
+  return (
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
+  );
+}

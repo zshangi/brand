@@ -71,7 +71,7 @@ const MainInbox = (props) => {
 
        
        
-        <div className='w-full h-[48px]'>
+        <div className='w-full h-[48px] px-[46px]'>
           <InboxMenu   activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
         </div>
         <div className=' relative flex w-full h-[100vh] overflow-y-auto overflow-x-hidden scrollbar-thin'>

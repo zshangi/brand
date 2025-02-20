@@ -70,29 +70,30 @@ const InboxTable = ({ inbox, setInbox }) => {
 
     return (
         <div className='flex flex-col w-[100%] h-[700px] bg-[#FFF] rounded-[12px] pl-[56px] pr-[56px]'>
-            <div className='flex justify-between items-center p-2'>
+            <div className='flex justify-between h-[30px] items-center p-2'>
                 {/* Select All checkbox */}
                 <Form.Check
                     type="checkbox"
                     label={t('inbox:selectAll')}
                     checked={selectedItems.length === inbox.length}
                     onChange={handleSelectAll}
-                    className='flex space-x-[8px] space-x-reverse'
+                    className='flex space-x-[8px] rtl:space-x-reverse text-[#8e54e9]'
                 />
 
                 {/* Delete Selected button */}
                 {selectedItems.length > 0 && (
                     <button className="btn btn-danger" onClick={handleDeleteSelected}>
-                                    <MdDeleteOutline size={20} />
+                                    <MdDeleteOutline size={25} color={'#8e54e9'} />
                                     </button>
                 )}
             </div>
-
-            <div className='flex flex-col w-[100%] h-[800px] border-t border-t-1 border-[#DCD9FF] p-2'>
-                {inbox.map((item, index) => (
+ 
+            <div className="flex flex-col w-full  border border-[#DCD9FF] rounded-lg ">
+            {inbox.map((item, index) => (
                     <div
                         key={item.id}
-                        className={`flex w-full justify-start items-center h-[51px] border-b border-b-1 border-[#DCD9FF] ${item.isReaded ? 'bg-[#F5F4FF]' : 'bg-white'} ${item.isReaded ? null : 'fontBold'} hover:bg-[#DCD9FF]`}
+                        className={`flex w-full justify-start items-center h-[51px] border-b border-[#DCD9FF] last:border-b-0 hover:bg-[#f4f5ff]  `}
+                      
                         onMouseEnter={() => setHoveredIndex(index)}
                         onMouseLeave={() => setHoveredIndex(null)}
                     >
@@ -106,7 +107,7 @@ const InboxTable = ({ inbox, setInbox }) => {
 
                         <div className="flex items-center w-[5%] px-6 py-4">
                             {/* Star icon */}
-                            <button className="text-yellow-400" onClick={() => handleStar(item.id)}>
+                            <button className="text-[15px] text-yellow-400" onClick={() => handleStar(item.id)}>
                                 {item.isStared ? '★' : '☆'}
                             </button>
                         </div>
@@ -130,13 +131,13 @@ const InboxTable = ({ inbox, setInbox }) => {
                         {hoveredIndex === index && (
                             <div className="flex items-center space-x-[16px] rtl:space-x-reverse w-[10%]">
                                 <button onClick={() => handleRead(item.id)}>
-                                    {item.isReaded ? <GoRead /> : <MdOutlineMarkEmailUnread size={15} />}
+                                    {item.isReaded ? <GoRead /> : <MdOutlineMarkEmailUnread size={20} color={'#8e54e9'} />}
                                 </button>
                                 <button onClick={() => handleArchive(item.id)}>
-                                    <MdOutlineArchive size={15} />
+                                    <MdOutlineArchive size={20}  color={'#8e54e9'} />
                                 </button>
                                 <button onClick={() => handleDel(item.id)}>
-                                    <MdDeleteOutline size={15} />
+                                    <MdDeleteOutline size={20}  color={'#8e54e9'}/>
                                 </button>
                             </div>
                         )}

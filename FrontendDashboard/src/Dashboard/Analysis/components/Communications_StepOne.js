@@ -153,7 +153,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'QB15': removeFormatting(QB15),
       'QB16': removeFormatting(QB16),
       'QB17': removeFormatting(QB17),
-      'percentComplete': 20
+      'percentComplete': 50
 
 
     }

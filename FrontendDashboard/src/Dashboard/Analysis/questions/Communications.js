@@ -5,6 +5,7 @@ import OverViewTop from '../components/OverViewTop';
 import QuestionBox from '../../components/questions/QuestionBox';
 import StepOne from '../components/Communications_StepOne'
 import StepTwo from '../components/Communications_StepTwo'
+import StepThree from '../components/Communications_StepThree'
 
 import { useTranslation } from 'react-i18next';
 
@@ -16,7 +17,7 @@ const Communications = (props) => {
 
   const { id } = useParams();
   console.log(id)
-  const stepPages = [StepOne, StepTwo];
+  const stepPages = [StepOne, StepTwo, StepThree];
 
   const brands = props.brands
   const setSelectedBrand = props.setSelectedBrand
@@ -71,7 +72,7 @@ const Communications = (props) => {
 
   {datasery && (
       <QuestionBox
-        steps={[1, 2]}
+        steps={[1, 2, 3]}
         stepPages={stepPages}
         getData={datasery}
         setGetData={setDatasery}

@@ -435,7 +435,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                   </div>
 
                   <div className="flex  w-full flex-col items-center justify-center  rounded-b space-y-3">
-                    <Link to={`/sale-marketing`}
+                    <Link to={`/brands`}
                       className="flex justify-center items-center w-full h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                       type="button"
                     >

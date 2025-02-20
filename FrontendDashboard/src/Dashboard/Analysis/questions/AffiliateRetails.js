@@ -7,7 +7,7 @@ import StepOne from '../components/AffiliateRetails_StepOne'
 import StepTwo from '../components/AffiliateRetails_StepTwo'
 import StepThree from '../components/AffiliateRetails_StepThree'
 import StepFour from '../components/AffiliateRetails_StepFour'
-import StepFive from '../components/AffiliateRetails_StepFive';
+import StepFive from '../components/AffiliateRetails_StepFive'
 
 import { useTranslation } from 'react-i18next';
 

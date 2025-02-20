@@ -51,5 +51,9 @@
     "QB21_submit": " The costs related to market research and brand competitor monitoring in {{QA01}} the past day were {{QB21}} Rials was",
     "QB22_submit": "The cost of your branding activities in {{QA01}} yesterday was {{QB22}} Rials",
     "QB23_submit": "The cost of your marketing activities in {{QA01}} yesterday was {{QB23}} Rials",
-    "QB24_submit": "The total cost of salaries, insurance and taxes for your sales, marketing, branding and advertising department personnel in {{QA01}} yesterday was {{QB24}} Rials"
+    "QB24_submit": "The total cost of salaries, insurance and taxes for your sales, marketing, branding and advertising department personnel in {{QA01}} yesterday was {{QB24}} Rials",
+    "QB56": "9. If you select this option, it means that Your products or services are not sold in a store or exhibition, and you sell your products or services to your customers and contacts through other means",
+    "QB56_help": "Select this option if you sell your products and services through other means than in stores or in-person exhibitions. Such as selling in virtual ways or participating in tenders or ....",
+    "QB57": "10. How much was the cost of your research and development (R&D) activities in {{QA01}} the past day?"
+
 }

@@ -76,7 +76,7 @@ const AddBusiness = (props) => {
   };
 
   const handleSubmit = async (e) => {
-    if (company === '' || brand === '') {
+    if (company === '' || brand === '' || typeCompany === '') {
       setIsAlertModalVisible(true)
     } else {
       e.preventDefault();
@@ -125,7 +125,7 @@ const AddBusiness = (props) => {
         <div className='h-screen overflow-y-auto'>
 
           <div className='flex flex-col px-[48px] space-y-[32px] w-full h-[1200px]'>
-            <div className='flex flex-col    mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
+            <div className='flex flex-col mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
               <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('title')}</span>
               <span className='text-[13px] font-[400] text-[#4d4d4d] ' style={{ lineHeight: '22px' }}>
                 {t('firstText')}

@@ -13,12 +13,14 @@ import { IoLogOutOutline } from "react-icons/io5";
 import { formatNumber } from '../utils/numberUtils';
 import i18n from '../i18n';
 import NotificationModal from './components/NotificationModal';
-import { logout } from "../Services/authService";  // Assuming you already have the logout function
+import { logout } from "../Services/authService";  
+import { useUser } from "../utils/UserContext"; 
 
 const Main = ({ children, brands, banner, percentComplete, image, setImage }) => {
+    const { userInfo } = useUser(); // Access user info
+
     const { t } = useTranslation(['public', 'inbox']);
     const [wideMenu, setWideMenu] = useState(true);
-const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [notificationList, setNotificationList] = useState();
     const [notification, setNotification] = useState(false);
@@ -28,13 +30,15 @@ const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     const [isDropdownOpen, setIsDropdownOpen] = useState(false); // State for dropdown menu
     const dropdownRef = useRef(null); // To track the dropdown
 
-
     // Notification
 
     const [isModalOpen, setIsModalOpen] = useState(false);
     const notificationIconRef = useRef(null);
     const [modalPosition, setModalPosition] = useState({ top: 0, right: 200 });
     const modalRef = useRef(null); // Ref for NotificationModal
+
+
+
 
     const openModal = () => {
         if (notificationIconRef.current) {
@@ -96,99 +100,104 @@ const userInfo = JSON.parse(localStorage.getItem("userInfo"));
         navigate('/profile')
     }
     return (
-        <div className='  w-full   text-[#4d4d4d]  fontRegular overflow-hidden  h-screen '>
+
+        <>
+            <div className='  w-full   text-[#4d4d4d]  fontRegular overflow-hidden  h-screen '>
 
 
 
-            <div className='flex flex-col bg-[#00017b] rtl:float-left float-right  '  style={wideMenu ? { width: 'calc(100% - 224px)' } : { width: 'calc(100% - 80px)', transition: 'width 0.3s ease-in-out' }}>
-                <div className='flex justify-end items-center pr-[48px] pl-[28px] space-x-3 rtl:space-x-reverse' style={{ width: '100%', height: '64px' }}>
+                <div className='flex flex-col bg-[#00017b] rtl:float-left float-right  ' style={wideMenu ? { width: 'calc(100% - 224px)' } : { width: 'calc(100% - 80px)', transition: 'width 0.3s ease-in-out' }}>
+                    <div className='flex justify-end items-center pr-[48px] pl-[28px] space-x-3 rtl:space-x-reverse' style={{ width: '100%', height: '64px' }}>
 
-                    <div
-                        ref={notificationIconRef}
-                        className="w-[28px] h-[28px] relative cursor-pointer"
-                        onClick={openModal}
-                    >
-                        <img src={'/images/icons/notification.svg'} alt="Notification Icon" />
-                        {notification && (
-                            <div className="absolute flex items-center justify-center text-[9px] fontBold w-[18px] h-[18px] rounded-full bg-[#ffd008] top-[-2px] right-[-7px] text-[#00017B]">
-                                {formatNumber(notificationNo, i18n.language)}
-                            </div>
-                        )}
-                    </div>
-                    <div ref={modalRef}>
-                        <NotificationModal
-                            isOpen={isModalOpen}
-                            notifications={notificationList || []}
-                            onClose={closeModal}
-                            position={modalPosition}
-                        />
-                    </div>
-
-                    <LanguageSwitcher />
-                    <span className='text-white text-xs'>|</span>
-
-                    <span className='text-white text-xs'>{userInfo?.username}</span>
-                  
-                   <div ref={dropdownRef} className="relative">
-                        <div onClick={toggleDropdown} className="cursor-pointer">
-                            {isDropdownOpen ? (
-                                <PiCaretUpThin size={15} color="white" />
-                            ) : (
-                                <PiCaretDownThin size={15} color="white" />
+                        <div
+                            ref={notificationIconRef}
+                            className="w-[28px] h-[28px] relative cursor-pointer"
+                            onClick={openModal}
+                        >
+                            <img src={'/images/icons/notification.svg'} alt="Notification Icon" />
+                            {notification && (
+                                <div className="absolute flex items-center justify-center text-[9px] fontBold w-[18px] h-[18px] rounded-full bg-[#ffd008] top-[-2px] right-[-7px] text-[#00017B]">
+                                    {formatNumber(notificationNo, i18n.language)}
+                                </div>
                             )}
                         </div>
-                        {isDropdownOpen && (
-                            <div className="absolute ltr:right-[10px] rtl:left-[10px] mt-4 w-[200px] p-[16px] rounded-md shadow-lg bg-[#F5F4FF] z-10">
-                                <button onClick={hanldeProfile} className="flex p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
-                                    <CgProfile color="#8e54e9" size={20} />
-                                    <span className="pr-[5px] pl-[5px]">{t('public:profile')}</span>
-                                </button>
+                        <div ref={modalRef}>
+                            <NotificationModal
+                                isOpen={isModalOpen}
+                                notifications={notificationList || []}
+                                onClose={closeModal}
+                                position={modalPosition}
+                            />
+                        </div>
 
-                                <button onClick={logoutHandler} className="flex  p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
-                                    <IoLogOutOutline color="#8e54e9"  size={20} />
-                                    <span className="pr-[5px] pl-[5px]">{t('public:logout')}</span>
-                                </button>
+                        <LanguageSwitcher />
+                        <span className='text-white text-xs'>|</span>
+
+                        <span className='text-white text-xs'>{userInfo?.username}</span>
+
+                        <div ref={dropdownRef} className="relative">
+                            <div onClick={toggleDropdown} className="cursor-pointer">
+                                {isDropdownOpen ? (
+                                    <PiCaretUpThin size={15} color="white" />
+                                ) : (
+                                    <PiCaretDownThin size={15} color="white" />
+                                )}
                             </div>
+                            {isDropdownOpen && (
+                                <div className="absolute ltr:right-[10px] rtl:left-[10px] mt-4 w-[200px] p-[16px] rounded-md shadow-lg bg-[#F5F4FF] z-10">
+                                    <button onClick={hanldeProfile} className="flex p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
+                                        <CgProfile color="#8e54e9" size={20} />
+                                        <span className="pr-[5px] pl-[5px]">{t('public:profile')}</span>
+                                    </button>
 
-                        )}
+                                    <button onClick={logoutHandler} className="flex  p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
+                                        <IoLogOutOutline color="#8e54e9" size={20} />
+                                        <span className="pr-[5px] pl-[5px]">{t('public:logout')}</span>
+                                    </button>
+                                </div>
+
+                            )}
+                        </div>
+
+                        {image ?
+                            <img src={image} className='cursor-pointer w-[37px] h-[37px] rounded-full' />
+                            :
+                            <RxAvatar color='white' size={30} />
+                        }
+
                     </div>
 
-                    {image ?
-                        <img src={image} className='cursor-pointer w-[37px] h-[37px] rounded-full' />
-                        :
-                        <RxAvatar color='white' size={30} />
-                    }
-
-                </div>
 
 
-
-                <div className={`flex   float-right bg-white rtl:float-left w-[100%] `}  >
-                    {/* <div className='flex w-[20px] h-[590px]  relative  justify-end items-end'>
+                    <div className={`flex   float-right bg-white rtl:float-left w-[100%] `}  >
+                        {/* <div className='flex w-[20px] h-[590px]  relative  justify-end items-end'>
                         <div onClick={handleMenu} className='flex justify-end items-center absolute w-[50px] h-[50px] rounded-full bg-[#00017B] pr-2 rtl:right-[-30px] left-[-30px] '>
                             {wideMenu ? <HiMiniChevronLeft color={'white'} size={15} /> : <HiMiniChevronRight color={'white'} size={15} />}
                         </div>
                     </div> */}
-                    {children}
+                        {children}
+                    </div>
                 </div>
+
+
+                <div className={`flex  flex-col float-left rtl:float-right justify-start items-start    ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
+                    <div className='flex w-full h-[148px] justify-center items-center bg-[#00017b]'>
+                        {wideMenu ?
+                            <img src={'/images/logowhite.svg'} alt="Logo" />
+                            :
+                            <img src={'/images/logoclosemenu.svg'} alt="Logo" />
+                        }
+                    </div>
+                    <div className='flexoverflow-y-auto  bg-[#00017b] '>
+                        <MenuLeft wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
+
+                    </div>
+                </div>
+
             </div>
 
+        </>
 
-            <div className={`flex  flex-col float-left rtl:float-right justify-start items-start    ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
-                <div className='flex w-full h-[148px] justify-center items-center bg-[#00017b]'>
-                    {wideMenu ?
-                        <img src={'/images/logowhite.svg'} alt="Logo" />
-                        :
-                        <img src={'/images/logoclosemenu.svg'} alt="Logo" />
-                    }
-                </div>
-                <div className='flexoverflow-y-auto  bg-[#00017b] '>
-                    <MenuLeft wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
-
-                </div>
-            </div>
-
-        </div>
     );
 };
 

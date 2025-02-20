@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from django.views.decorators.csrf import csrf_exempt
 import json
-from base.models import BrandProfile,Company,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback
+from base.models import BrandProfile,Company,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,QuestionAffiliateRetails
 from base.serializers import BrandProfileSerializer,DataSeriesSerializer
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
@@ -230,6 +230,43 @@ def save_commiunications(request):
 
             # Find or create the company
             obj, created = QuestionCommiunications.objects.get_or_create(dataseries_id=dataseries_id)
+
+            # Dynamically update all fields that start with QB
+            for key, value in data.items():
+                if key.startswith('QB'):
+                    # Skip updating fields where the value is an empty string and the field expects a number
+                    if value == "":
+                        continue
+                    setattr(obj, key, value)
+
+            # Handle percentComplete field if provided
+            if data.get('percentComplete'):
+                obj.percentComplete = data.get('percentComplete')
+
+            obj.save()
+
+            # Fetch and return updated dataseries data
+            dataseries = DataSeries.objects.get(_id=dataseries_id)
+            dataseries.percentComplete = 40
+            dataseries.save()
+            serializer = DataSeriesSerializer(dataseries)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+    return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
+
+@csrf_exempt
+@api_view(['POST'])
+def save_affiliateretails(request):
+    if request.method == 'POST':
+        try:
+            data = request.data
+            dataseries_id = data.get('dataseries')
+
+            # Find or create the company
+            obj, created = QuestionAffiliateRetails.objects.get_or_create(dataseries_id=dataseries_id)
 
             # Dynamically update all fields that start with QB
             for key, value in data.items():
