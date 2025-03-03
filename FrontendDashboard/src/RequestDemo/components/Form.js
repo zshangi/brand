@@ -108,7 +108,7 @@ function SignUp(props) {
                 }
                 <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[32px] text-[12px]  '>
                    
-                   <div className='flex w-full  space-x-[20px]'>
+                   <div className='flex w-full  space-x-[20px] rtl:space-x-reverse'>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
                         {t('firstname')}
@@ -146,7 +146,7 @@ function SignUp(props) {
 
                     </div>
 
-                    <div className='flex w-full space-x-[20px]'>
+                    <div className='flex w-full space-x-[20px] rtl:space-x-reverse'>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
                         {t('email')}
@@ -185,7 +185,7 @@ function SignUp(props) {
                     </div>
 
 
-                    <div className='flex w-full space-x-[20px]'>
+                    <div className='flex w-full space-x-[20px] rtl:space-x-reverse'>
                     <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
                         {t('country')}
