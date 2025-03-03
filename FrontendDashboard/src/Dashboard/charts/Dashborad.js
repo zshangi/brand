@@ -166,7 +166,6 @@ const Dashborad = (props) => {
 
     useEffect(() => {
 
-        if (selectedBrand){
         axios.post(`api/v1/analysis/fastapi/${selectedBrand}/`)
             .then(response => {
                 setfastApi(true)
@@ -214,7 +213,7 @@ const Dashborad = (props) => {
             .catch(error => {
                 console.error('Error Get data of Charts:', error);
             });
-        }
+        
     }, [selectedBrand]);
 
     const guides = [

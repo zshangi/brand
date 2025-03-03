@@ -215,7 +215,9 @@ def save_overview(request):
             obj.save()
 
             dataseries = DataSeries.objects.get(_id=dataseries_id)
+            print(dataseries.percentComplete)
             dataseries.percentComplete = dataseries.percentComplete + 10
+            print(dataseries.percentComplete)
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             
@@ -292,7 +294,9 @@ def save_affiliateretails(request):
 
             # Fetch and return updated dataseries data
             dataseries = DataSeries.objects.get(_id=dataseries_id)
+            print(dataseries.percentComplete)
             dataseries.percentComplete = dataseries.percentComplete + 18
+            print(dataseries.percentComplete)
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
@@ -546,7 +550,7 @@ def save_feedback(request):
             obj.save()
 
             dataseries = DataSeries.objects.get(_id=dataseries)
-            dataseries.percentComplete = dataseries.percentComplete + 18
+            dataseries.percentComplete = 100
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
