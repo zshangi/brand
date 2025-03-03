@@ -62,7 +62,7 @@ function App() {
     if (userInfo) {
       setSelectedBrand(userInfo?.id);
       if (selectedBrand !== 0){
-        axios.get(`/api/v1/brands/id/3/`)
+        axios.get(`/api/v1/brands/id/${userInfo?.id}/`)
         .then(response => {
           setSelectedBrandName(response.data.name);
           setPercentComplete(response.data.percentComplete)
