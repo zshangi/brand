@@ -142,6 +142,14 @@ def add_data_series(request):
         
     return JsonResponse({'error': 'Invalid request'}, status=400)
 
+@csrf_exempt
+def delete_dataseries(request, pk):
+    dataseries = DataSeries.objects.get(_id=pk)
+
+  
+    dataseries.delete()
+    return JsonResponse({'message': 'dataseries deleted successfully.'}, status=204)
+
 
 @csrf_exempt
 def update_data_series(request):
@@ -207,7 +215,7 @@ def save_overview(request):
             obj.save()
 
             dataseries = DataSeries.objects.get(_id=dataseries_id)
-            dataseries.percentComplete = 20
+            dataseries.percentComplete = dataseries.percentComplete + 10
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             
@@ -247,7 +255,7 @@ def save_commiunications(request):
 
             # Fetch and return updated dataseries data
             dataseries = DataSeries.objects.get(_id=dataseries_id)
-            dataseries.percentComplete = 40
+            dataseries.percentComplete = dataseries.percentComplete + 18
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
@@ -284,7 +292,7 @@ def save_affiliateretails(request):
 
             # Fetch and return updated dataseries data
             dataseries = DataSeries.objects.get(_id=dataseries_id)
-            dataseries.percentComplete = 40
+            dataseries.percentComplete = dataseries.percentComplete + 18
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
@@ -407,7 +415,7 @@ def save_salesprocess(request):
             obj.save()
 
             dataseries = DataSeries.objects.get(_id=dataseries)
-            dataseries.percentComplete = 60
+            dataseries.percentComplete = dataseries.percentComplete + 18
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
@@ -455,7 +463,7 @@ def save_systemcapacity(request):
             obj.save()
 
             dataseries = DataSeries.objects.get(_id=dataseries)
-            dataseries.percentComplete = 80
+            dataseries.percentComplete = dataseries.percentComplete + 18
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
@@ -538,7 +546,7 @@ def save_feedback(request):
             obj.save()
 
             dataseries = DataSeries.objects.get(_id=dataseries)
-            dataseries.percentComplete = 100
+            dataseries.percentComplete = dataseries.percentComplete + 18
             dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
@@ -579,7 +587,8 @@ def fastapi(request, pk):
     salesProcesses = QuestionSalesProcess.objects.filter(dataseries__brandprofile_id=pk)
     salesProcess = QuestionSalesProcess.objects.filter(dataseries__brandprofile_id=pk).first()
     overviews = QuestionOverview.objects.filter(dataseries__brandprofile_id=pk)
-
+    affiliateRetails = QuestionAffiliateRetails.objects.filter(dataseries__brandprofile_id=pk)
+    affiliateRetail = QuestionAffiliateRetails.objects.filter(dataseries__brandprofile_id=pk).first()
 
 
     # Fetch initial settings
@@ -647,28 +656,28 @@ def fastapi(request, pk):
         "QB23": communication.QB23,
         "QB24": communication.QB24,
         "QB25": 0,
-        "QB26": communication.QB26_1 + communication.QB26_2,
-        "QB27": communication.QB27,
-        "QB28": communication.QB28,
-        "QB29": communication.QB29,
-        "QB30": communication.QB30,
-        "QB31": communication.QB31,
+        "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+        "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+        "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+        "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+        "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+        "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
         "QB32": 0,
-        "QB33": communication.QB33_1 + communication.QB33_2,
-        "QB34": communication.QB34,
-        "QB35": communication.QB35,
-        "QB36": communication.QB36,
-        "QB37": communication.QB37,
-        "QB38": communication.QB38,
+        "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+        "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+        "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+        "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+        "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+        "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
         "QB39": 0,
-        "QB40": communication.QB40,
-        "QB41": communication.QB41,
-        "QB42": communication.QB42,
-        "QB43": communication.QB43,
-        "QB44": communication.QB44,
-        "QB45": communication.QB45,
-        "QB46": communication.QB46,
-        "QB47": communication.QB47
+        "QB40": affiliateRetail.QB40,
+        "QB41": affiliateRetail.QB41,
+        "QB42": affiliateRetail.QB42,
+        "QB43": affiliateRetail.QB43,
+        "QB44": affiliateRetail.QB44,
+        "QB45": affiliateRetail.QB45,
+        "QB46": affiliateRetail.QB46,
+        "QB47": affiliateRetail.QB47
 
         }
     else:
@@ -1011,7 +1020,16 @@ def fastapi(request, pk):
         for communication in communications:
 
             lead_sales_cycle_data = {
-            "survey1": survey1,
+            "survey1":  {
+                "QA01": QA01,
+                "QA02": overview.QA02,
+                "QA03": overview.QA03,
+                "QA04": overview.QA04,
+                "QA05": overview.QA05,
+                "QA06": overview.QA06,
+                "QA07": QA07,
+                "QA08": 0
+            },
             "survey2": {
                 "QB01": communication.QB01,
                 "QB02": communication.QB02,
@@ -1038,28 +1056,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": communication.QB26_1 + communication.QB26_2,
-                "QB27": communication.QB27,
-                "QB28": communication.QB28,
-                "QB29": communication.QB29,
-                "QB30": communication.QB30,
-                "QB31": communication.QB31,
+                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
                 "QB32": 0,
-                "QB33": communication.QB33_1 + communication.QB33_2,
-                "QB34": communication.QB34,
-                "QB35": communication.QB35,
-                "QB36": communication.QB36,
-                "QB37": communication.QB37,
-                "QB38": communication.QB38,
+                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
                 "QB39": 0,
-                "QB40": communication.QB40,
-                "QB41": communication.QB41,
-                "QB42": communication.QB42,
-                "QB43": communication.QB43,
-                "QB44": communication.QB44,
-                "QB45": communication.QB45,
-                "QB46": communication.QB46,
-                "QB47": communication.QB47,
+                "QB40": affiliateRetail.QB40,
+                "QB41": affiliateRetail.QB41,
+                "QB42": affiliateRetail.QB42,
+                "QB43": affiliateRetail.QB43,
+                "QB44": affiliateRetail.QB44,
+                "QB45": affiliateRetail.QB45,
+                "QB46": affiliateRetail.QB46,
+                "QB47": affiliateRetail.QB47
                 }
             }
             I2_response = requests.post(
@@ -1078,22 +1096,22 @@ def fastapi(request, pk):
                 })
             else:
                 I2_params = [
-                {"datasery": "summer- 2024", 
+                {"datasery": "2023", 
                 "I2": 3000000},
-                {"datasery": "spring- 2024", 
+                {"datasery": "s2024", 
                 "I2": 2000000},
-                {"datasery": "winter- 2024", 
+                {"datasery": "2025", 
                 "I2": 5000000},
                 ]
                 
     else:
         I2_params = [
-        {"datasery": "summer- 2024", 
-        "I2": 3000000},
-        {"datasery": "spring- 2024", 
-        "I2": 2000000},
-        {"datasery": "winter- 2024", 
-        "I2": 5000000},
+            {"datasery": "2023", 
+                "I2": 3000000},
+                {"datasery": "s2024", 
+                "I2": 2000000},
+                {"datasery": "2025", 
+                "I2": 5000000},
         ]
         
     # End I2 ************************************************************************************************
@@ -1151,28 +1169,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": communication.QB26_1 + communication.QB26_2,
-                "QB27": communication.QB27,
-                "QB28": communication.QB28,
-                "QB29": communication.QB29,
-                "QB30": communication.QB30,
-                "QB31": communication.QB31,
+                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
                 "QB32": 0,
-                "QB33": communication.QB33_1 + communication.QB33_2,
-                "QB34": communication.QB34,
-                "QB35": communication.QB35,
-                "QB36": communication.QB36,
-                "QB37": communication.QB37,
-                "QB38": communication.QB38,
+                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
                 "QB39": 0,
-                "QB40": communication.QB40,
-                "QB41": communication.QB41,
-                "QB42": communication.QB42,
-                "QB43": communication.QB43,
-                "QB44": communication.QB44,
-                "QB45": communication.QB45,
-                "QB46": communication.QB46,
-                "QB47": communication.QB47,
+                "QB40": affiliateRetail.QB40,
+                "QB41": affiliateRetail.QB41,
+                "QB42": affiliateRetail.QB42,
+                "QB43": affiliateRetail.QB43,
+                "QB44": affiliateRetail.QB44,
+                "QB45": affiliateRetail.QB45,
+                "QB46": affiliateRetail.QB46,
+                "QB47": affiliateRetail.QB47
                 }
 
             survey3 = {
@@ -1290,28 +1308,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": communication.QB26_1 + communication.QB26_2,
-                "QB27": communication.QB27,
-                "QB28": communication.QB28,
-                "QB29": communication.QB29,
-                "QB30": communication.QB30,
-                "QB31": communication.QB31,
+                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
                 "QB32": 0,
-                "QB33": communication.QB33_1 + communication.QB33_2,
-                "QB34": communication.QB34,
-                "QB35": communication.QB35,
-                "QB36": communication.QB36,
-                "QB37": communication.QB37,
-                "QB38": communication.QB38,
+                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
                 "QB39": 0,
-                "QB40": communication.QB40,
-                "QB41": communication.QB41,
-                "QB42": communication.QB42,
-                "QB43": communication.QB43,
-                "QB44": communication.QB44,
-                "QB45": communication.QB45,
-                "QB46": communication.QB46,
-                "QB47": communication.QB47,
+                "QB40": affiliateRetail.QB40,
+                "QB41": affiliateRetail.QB41,
+                "QB42": affiliateRetail.QB42,
+                "QB43": affiliateRetail.QB43,
+                "QB44": affiliateRetail.QB44,
+                "QB45": affiliateRetail.QB45,
+                "QB46": affiliateRetail.QB46,
+                "QB47": affiliateRetail.QB47
                 },
             effective_Sales_System_data = {
                 "survey1" : survey1,
@@ -1631,28 +1649,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": communication.QB26_1 + communication.QB26_2,
-                "QB27": communication.QB27,
-                "QB28": communication.QB28,
-                "QB29": communication.QB29,
-                "QB30": communication.QB30,
-                "QB31": communication.QB31,
+                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
                 "QB32": 0,
-                "QB33": communication.QB33_1 + communication.QB33_2,
-                "QB34": communication.QB34,
-                "QB35": communication.QB35,
-                "QB36": communication.QB36,
-                "QB37": communication.QB37,
-                "QB38": communication.QB38,
+                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
                 "QB39": 0,
-                "QB40": communication.QB40,
-                "QB41": communication.QB41,
-                "QB42": communication.QB42,
-                "QB43": communication.QB43,
-                "QB44": communication.QB44,
-                "QB45": communication.QB45,
-                "QB46": communication.QB46,
-                "QB47": communication.QB47,
+                "QB40": affiliateRetail.QB40,
+                "QB41": affiliateRetail.QB41,
+                "QB42": affiliateRetail.QB42,
+                "QB43": affiliateRetail.QB43,
+                "QB44": affiliateRetail.QB44,
+                "QB45": affiliateRetail.QB45,
+                "QB46": affiliateRetail.QB46,
+                "QB47": affiliateRetail.QB47
                 }
 
 
@@ -1723,28 +1741,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": communication.QB26_1 + communication.QB26_2,
-                "QB27": communication.QB27,
-                "QB28": communication.QB28,
-                "QB29": communication.QB29,
-                "QB30": communication.QB30,
-                "QB31": communication.QB31,
+                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
                 "QB32": 0,
-                "QB33": communication.QB33_1 + communication.QB33_2,
-                "QB34": communication.QB34,
-                "QB35": communication.QB35,
-                "QB36": communication.QB36,
-                "QB37": communication.QB37,
-                "QB38": communication.QB38,
+                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
                 "QB39": 0,
-                "QB40": communication.QB40,
-                "QB41": communication.QB41,
-                "QB42": communication.QB42,
-                "QB43": communication.QB43,
-                "QB44": communication.QB44,
-                "QB45": communication.QB45,
-                "QB46": communication.QB46,
-                "QB47": communication.QB47,
+                "QB40": affiliateRetail.QB40,
+                "QB41": affiliateRetail.QB41,
+                "QB42": affiliateRetail.QB42,
+                "QB43": affiliateRetail.QB43,
+                "QB44": affiliateRetail.QB44,
+                "QB45": affiliateRetail.QB45,
+                "QB46": affiliateRetail.QB46,
+                "QB47": affiliateRetail.QB47
                 }
 
             # Prepare survey3 (from sales process) data
@@ -1895,28 +1913,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": communication.QB26_1 + communication.QB26_2,
-                "QB27": communication.QB27,
-                "QB28": communication.QB28,
-                "QB29": communication.QB29,
-                "QB30": communication.QB30,
-                "QB31": communication.QB31,
+                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
                 "QB32": 0,
-                "QB33": communication.QB33_1 + communication.QB33_2,
-                "QB34": communication.QB34,
-                "QB35": communication.QB35,
-                "QB36": communication.QB36,
-                "QB37": communication.QB37,
-                "QB38": communication.QB38,
+                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
                 "QB39": 0,
-                "QB40": communication.QB40,
-                "QB41": communication.QB41,
-                "QB42": communication.QB42,
-                "QB43": communication.QB43,
-                "QB44": communication.QB44,
-                "QB45": communication.QB45,
-                "QB46": communication.QB46,
-                "QB47": communication.QB47,
+                "QB40": affiliateRetail.QB40,
+                "QB41": affiliateRetail.QB41,
+                "QB42": affiliateRetail.QB42,
+                "QB43": affiliateRetail.QB43,
+                "QB44": affiliateRetail.QB44,
+                "QB45": affiliateRetail.QB45,
+                "QB46": affiliateRetail.QB46,
+                "QB47": affiliateRetail.QB47
                 }
 
             # Prepare survey3 (from sales process) data
@@ -2458,6 +2476,7 @@ def fastapi(request, pk):
 
     # I34 calculation
     if feedbacks.exists() and salesProcesses.exists():
+        print ("exits")
         for feedback, sales_process in zip(feedbacks, salesProcesses):
 
             survey5 = {
@@ -2524,12 +2543,13 @@ def fastapi(request, pk):
                     "I34": 5000000},
                 ] 
     else:
+        print("not exits ")
         I34_params = [
-            {"datasery": "summer- 2024", 
+            {"datasery": "2023", 
             "I34": 3000000},
-            {"datasery": "spring- 2024", 
+            {"datasery": "2024", 
             "I34": 2000000},
-            {"datasery": "winter- 2024", 
+            {"datasery": "2025", 
             "I34": 5000000},
         ] 
                    
@@ -2722,28 +2742,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": communication.QB26_1 + communication.QB26_2,
-                "QB27": communication.QB27,
-                "QB28": communication.QB28,
-                "QB29": communication.QB29,
-                "QB30": communication.QB30,
-                "QB31": communication.QB31,
+                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
                 "QB32": 0,
-                "QB33": communication.QB33_1 + communication.QB33_2,
-                "QB34": communication.QB34,
-                "QB35": communication.QB35,
-                "QB36": communication.QB36,
-                "QB37": communication.QB37,
-                "QB38": communication.QB38,
+                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
                 "QB39": 0,
-                "QB40": communication.QB40,
-                "QB41": communication.QB41,
-                "QB42": communication.QB42,
-                "QB43": communication.QB43,
-                "QB44": communication.QB44,
-                "QB45": communication.QB45,
-                "QB46": communication.QB46,
-                "QB47": communication.QB47,
+                "QB40": affiliateRetail.QB40,
+                "QB41": affiliateRetail.QB41,
+                "QB42": affiliateRetail.QB42,
+                "QB43": affiliateRetail.QB43,
+                "QB44": affiliateRetail.QB44,
+                "QB45": affiliateRetail.QB45,
+                "QB46": affiliateRetail.QB46,
+                "QB47": affiliateRetail.QB47
                 },
             "survey5" : {
                 "QE01": feedback.QE01,

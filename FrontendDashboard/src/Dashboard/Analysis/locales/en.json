@@ -109,7 +109,9 @@
   "AverageTimeForSaleValue" : "The approximate average time for a sale is {{QA07}}",
   "AverageTimeForEnterDataValue" : "The “data entry time interval” is {{timeInterval}}",
   "AverageTimeForAnalysisValue" : "The time frame for analyzing the information is {{QA01}}",
-  "BreadcrumbInitialSetting" : "Analysis / Sales and Marketing / Initial Settings"
+  "BreadcrumbInitialSetting" : "Analysis / Sales and Marketing / Initial Settings",
+  "deletedataseries" : "If thedata series is deleted, all information recorded about this series on the site will be unavailable.."
+
 
   
 }

@@ -58,7 +58,13 @@
     "followus" : "Follow us",
     "TermsandPrivacy"  : "Terms & Privacy",
     "footerDesc": "Metrixz helps you stand out and be more successful by providing audit services and preparing personalized recommendations to improve your sales, marketing, and branding structure.",
-    "footerDesc2": " © Metrixz is Proudly Owned by Platformation"
+    "footerDesc2": " © Metrixz is Proudly Owned by Platformation",
+    
+    "namecompay" : "Company"   ,
+    "email" : "Email",
+    "numberofbrand" : "Number of brands/businesses you plan to audit",
+    "desc" : "Description",
+    "sendmore" : "Submit Request"
 
 
 

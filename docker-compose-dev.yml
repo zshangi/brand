@@ -27,6 +27,8 @@ services:
       - "3001:3000"
     environment:
       - NODE_ENV=development
+    volumes:
+      - ./FrontendMetrixz:/app  # Add this line for live updates
 
   backend:
     build:

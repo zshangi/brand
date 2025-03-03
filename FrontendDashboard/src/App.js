@@ -60,9 +60,9 @@ function App() {
 
   useEffect(() => {
     if (userInfo) {
-      setSelectedBrand(userInfo?.name);
+      setSelectedBrand(userInfo?.id);
       if (selectedBrand !== 0){
-        axios.get(`/api/v1/brands/id/${selectedBrand}/`)
+        axios.get(`/api/v1/brands/id/3/`)
         .then(response => {
           setSelectedBrandName(response.data.name);
           setPercentComplete(response.data.percentComplete)
@@ -98,7 +98,7 @@ function App() {
 
 
         <Route path="/dashboard" element={
-          <Main image={image} setImage={setImage} banner="public:dashboardBanner" brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete ={percentComplete}>
+          <Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete ={percentComplete}>
           <Dashboard   />
           </Main>} />
         <Route path="/brands" element={<Main image={image} setImage={setImage} banner = {t('public:brandsBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete ={percentComplete}><Brands brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} /></Main>} />

@@ -10,7 +10,7 @@ import Message from "../../components/Message"
 import Loader from "../../components/Loader"
 
 function SignUp(props) {
-    const { t } = useTranslation('auth');
+    const { t,i18n } = useTranslation('auth');
 
     const activeTab = props.activeTab
     const setActiveTab = props.setActiveTab
@@ -185,11 +185,19 @@ function SignUp(props) {
                         className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('signup')}
                     </Button>
-
-                    <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500]'>
+                    <div className='w-full'>
+                    <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-start'>
                         <span>{t('haveAccount')}</span>
                         <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('login')} > {t('login')}</Button>
                     </div>
+                    {i18n.language === 'fa'&&
+                    <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-end'>
+                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('sms')} >ورود با رمز یکبار مصرف</Button>
+                        </div>
+}
+                    </div>
+              
+
                 </div>
 
 

@@ -3,6 +3,8 @@ import { Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import Signup from './components/Signup';
 import Login from './components/Login';
+import Sms from './components/Sms';
+
 import VerifyCode from './components/VerifyCode';
 import RecoverPass from './components/RecoverPass';
 import { Trans, useTranslation } from 'react-i18next';
@@ -139,6 +141,7 @@ function Auth() {
         <div className='flex flex-col justify-start items-center w-full pr-[10%] pl-[10%] h-[771px]'>
           {/* {children} */}
           {activeTab === 'signup' && <Signup activeTab={activeTab} setActiveTab={setActiveTab} />}
+          {activeTab === 'sms' && <Sms activeTab={activeTab} setActiveTab={setActiveTab} />}
           {activeTab === 'login' && <Login showForgot={showForgot} setShowForgot={setShowForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
           {activeTab === 'verifycode' && <VerifyCode activeTab={activeTab} setActiveTab={setActiveTab} />}
           {activeTab === 'recoverpass' && <RecoverPass showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}

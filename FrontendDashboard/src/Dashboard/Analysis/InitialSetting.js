@@ -159,7 +159,6 @@ const InitialSetting = (props) => {
 
     return (
         <>
-
             <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white    }`} style={{ width: '100%' }}>
                 <div className='w-full bg-[#00017b] h-[50px] '>
                     <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -169,6 +168,8 @@ const InitialSetting = (props) => {
                             <span>Before entering information in this section, make sure you have configured your business/brand settings. You only need to do this once!</span>
                         }
                     </div>
+                    QA01:{QA01} QA07:{QA07}
+
                 </div>
                 <Breadcrumb title={t('analysis:BreadcrumbInitialSetting')}
                     selectedBrand={selectedBrand}
@@ -250,7 +251,7 @@ const InitialSetting = (props) => {
                                         <span className='flex w-[100%] text-[12px] font-[400] text-[#4d4d4d]'>
                                             {t('analysis:q1_days_text', { days: `(${value})` })}
                                         </span>
-                                        <Range value={value} setValue={setValue} />
+                                        <Range value={value} setValue={setValue} setQA07={setQA07} />
                                     </div>
                                 </div>
 
@@ -309,7 +310,7 @@ const InitialSetting = (props) => {
                             <div className='flex w-[100%] justify-end items-start space-x-[40px] rtl:space-x-reverse text-[13px] font-[500]'>
                                 <CustomDropdown
                                     options={timeIntervalList}
-                                    placeholder="Select an option"
+                                    placeholder={t('analysis:initial_q3')}
                                     onChange={handleSelectChange}
                                 />
 

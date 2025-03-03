@@ -40,7 +40,7 @@ const Test = (props) => {
   return (
     <div style={{ width: "100%", direction: "ltr", fontSize: "10px" }}>
       <ResponsiveContainer width="100%" height={200}>
-        <AreaChart margin={{ left: 40,right:40 }}
+        <AreaChart margin={{ left: 40,right:40,top:10 }}
           width={500}
           height={200}
           data={data}

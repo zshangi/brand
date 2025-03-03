@@ -4,7 +4,7 @@ import React, { createContext, useState, useContext, useEffect, ReactNode } from
 import en from '../locales/en/translation.json';
 import fa from  '../locales/fa/translation.json';
 
-type Locale = 'en' | 'fa';
+type Locale = 'fa' | 'en';
 
 interface LanguageContextProps {
     locale: Locale;
@@ -12,7 +12,7 @@ interface LanguageContextProps {
     t: (key: string) => string;
 }
 
-const translations: Record<Locale, Record<string, string>> = { en, fa };
+const translations: Record<Locale, Record<string, string>> = { fa, en };
 
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
@@ -23,11 +23,11 @@ interface LanguageProviderProps {
 const getDefaultLanguage = async (): Promise<Locale> => {
     const res = await fetch('https://ipapi.co/json');
     const data = await res.json();
-    return data.country_name === 'Iran' ? 'fa' : 'en';
+    return data.country_name === 'Iran' ? 'fa' : 'fa';
 };
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
-    const [locale, setLocale] = useState<Locale>('en'); // Default language
+    const [locale, setLocale] = useState<Locale>('fa'); // Default language
 
     useEffect(() => {
         const storedLocale = localStorage.getItem('locale');

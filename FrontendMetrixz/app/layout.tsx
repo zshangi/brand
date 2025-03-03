@@ -17,7 +17,7 @@ export default function RootLayout({
     <LanguageProvider>
      <LanguageWrapper/>
       {/* Dynamically set lang based on the selected language */}
-      <html lang="en"> {/* You can change "en" dynamically here */}
+      <html lang="fa"> {/* You can change "en" dynamically here */}
         <body>
           <Header />
           {children}

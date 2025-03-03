@@ -15,6 +15,7 @@ urlpatterns = [
     path('data-series/submitted-report/<str:pk>/', views.getDataSeriesBySubmittedReport, name='get-data-submitted-Report'),
     path('data-series/byid/<str:pk>/', views.getDataSeriesById, name='get-data-series-by-Id'),
     path('data-series/completed/<str:pk>/', views.getDataSeriesCompleted, name='get-DataSeries-By-completed'),
+    path('data-series/del/<int:pk>/', views.delete_dataseries, name='delete_dataseries'),
 
     path('question/save-overview/', views.save_overview, name='save-oveview'),
     path('question/save-comunications/', views.save_commiunications, name='save-commiunications'),

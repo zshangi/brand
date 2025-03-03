@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { formatToShamsi } from '../../../utils/numberUtils';
 import { Form } from 'react-bootstrap';
-
+import { formatNumber } from '../../../utils/numberUtils';
 const DataSeries = (props) => {
   const { t } = useTranslation(['public', 'analysis']);
   const { i18n } = useTranslation();
@@ -14,6 +14,8 @@ const DataSeries = (props) => {
   const setDataseries = props.setDataseries;
   const selectedBrand = props.selectedBrand;
   const [showEditBox, setShowEditBox] = useState(false)
+  const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
+  const [idDelete, setIdDelete] = useState()
 
   const [requested, setRequested] = useState(Array(dataseries.length).fill(false));
   const [filters, setFilters] = useState({
@@ -24,6 +26,7 @@ const DataSeries = (props) => {
   });
   const [editingRow, setEditingRow] = useState(null);
   const [editedRow, setEditedRow] = useState({});
+  const [editingRowOpen, setEditingRowOpen] = useState(false);
 
 
 
@@ -81,6 +84,7 @@ const DataSeries = (props) => {
   const handleEdit = (row) => {
     setEditingRow(row._id);
     setEditedRow(row);
+    setEditingRowOpen(!setEditingRowOpen)
   };
 
 
@@ -94,10 +98,23 @@ const DataSeries = (props) => {
         );
         setDataseries(updatedData);
         setEditingRow(null);
+        setEditingRowOpen(false)
       })
       .catch((error) => {
         console.error('Error saving row:', error);
       });
+  };
+
+
+  const handleDel = async () => {
+    setIsAlertModalDelete(false)
+    try {
+      await axios.delete(`/api/v1/analysis/data-series/del/${idDelete}/`)
+      setDataseries(dataseries.filter(brand => brand._id !== idDelete));
+    } catch (error) {
+      console.error('There was an error deleting the brand!', error);
+    }
+
   };
 
   const filteredData = dataseries.filter((item) => {
@@ -118,6 +135,7 @@ const DataSeries = (props) => {
   };
 
   return (
+    <>
     <div className="flex flex-col w-full h-[500px] text-[#4d4d4d]">
       <div className="sm:-mx-6 lg:-mx-8">
         <div className="inline-block min-w-full">
@@ -195,7 +213,7 @@ const DataSeries = (props) => {
 
                   <div className="flex justify-center items-center  w-[20%] px-6 py-4">
                     <div className="flex flex-col items-center text-center">
-                      <span className="text-[13px] font-[700] fontBold">{item.percentComplete}%</span>
+                      <span className="text-[13px] font-[700] fontBold">{formatNumber(item.percentComplete, i18n.language)}%</span>
                       <span className="text-[11px] font-[400]">
                         {item.percentComplete === 100 &&
                           <span>{t('public:completed')}</span>
@@ -212,7 +230,7 @@ const DataSeries = (props) => {
                   </div>
 
                   <Link className="flex text-[13px] w-[20%] px-6 py-4 justify-center items-center fontBold">
-                    {item.brandprofile.initialsettingbrand?.timeInterval} {t('public:days')}
+                    {formatNumber(item.brandprofile.initialsettingbrand?.timeInterval, i18n.language)} {t('public:days')}
                   </Link>
 
 
@@ -242,7 +260,7 @@ const DataSeries = (props) => {
                   <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">
 
                     <img src={'/images/icons/edit.svg'} onClick={() => handleEdit(item)} alt="edit icon" className='cursor-pointer' />
-                    <img src={'/images/icons/trash.svg'} alt="trash icon" />
+                    <img src={'/images/icons/trash.svg'} onClick={() => [setIdDelete(item._id),setIsAlertModalDelete(true)]} alt="trash icon"  className='cursor-pointer' />
                   </div>
 
                 </div>
@@ -269,7 +287,7 @@ const DataSeries = (props) => {
                       <button onClick={() => handleSave()} className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
                         {t('submit')}
                       </button>
-                      <button onClick={() => setEditingRow(null)} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                      <button onClick={() => [setEditingRow(null),setEditingRowOpen(false)]} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
                         {t('cancel')}
                       </button>
                     </div>
@@ -283,6 +301,60 @@ const DataSeries = (props) => {
         </div>
       </div>
     </div>
+    
+    
+    
+    
+    
+    
+    {isAlertModalDelete && (
+        <>
+          <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+            <div className="relative w-[445px] h-[344px] " >
+              <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
+                <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[14px] pl-[14px] text-center space-y-[16px]">
+
+
+
+                  <div className='flex flex-col justify-center items-center w-full pl-[34px] pr-[34px] text-[#4d4d4d] space-y-[28px]'>
+                    <img src={'/images/icons/danger.svg'} className='w-[32px] h-auto' />
+
+                    <span className='text-[13px] font-[500]'>
+                      {t('analysis:deletedataseries')}
+                    </span>
+
+                    <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+                      <button
+                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                        onClick={handleDel}>
+                        {t('public:confirm')}
+                      </button>
+                      <button
+                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                        onClick={() => setIsAlertModalDelete(false)}>
+                        {t('public:cancel')}
+                      </button>
+                    </div>
+
+                  </div>
+
+
+
+
+
+
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
+
+        </>
+      )}
+    
+    </>
   );
 };
 

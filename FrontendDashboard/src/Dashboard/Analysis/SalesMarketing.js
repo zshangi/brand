@@ -242,11 +242,11 @@ const Salemarketing = (props) => {
         <div className={`w-full flex flex-col space-y-[24px]`}>
           <div className='flex h-[40px] justify-start items-center space-x-[10px] mr-[48px] ml-[48px]'>
             <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
-              {t('analysis:Dataseriesname')}<span className='text-[#8E54E9] pl-[2px]  pr-[4px]  rtl:pl-[4px]  rtl:pr-[2px]'>*</span>
+              {t('analysis:Dataseriesname')}<span className='text-[#8E54E9] px-[2px]'>*</span>
               <img
                 onClick={handleToggleHelpMono}
-                src={!HelpMono ? '/images/icons/arrow-square-down.svg' : '/images/icons/arrow-square-up.svg'}
-                className={`transition-transform duration-300  pl-[4px] ${HelpMono ? 'rotate-180' : ''}`}
+                src={'/images/icons/arrow-square-down.svg'}
+                className={`transition-transform duration-300  px-[4px] ${HelpMono ? 'rotate-180' : ''}`}
               />
 
             </span>

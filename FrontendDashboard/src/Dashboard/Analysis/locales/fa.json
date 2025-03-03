@@ -60,7 +60,7 @@
   "type": "دسته اطلاعات",
   "BusinessUnitBrand": "کسب و کار/ برند",
   "status": "درصد تکمیل اطلاعات",
-  "Dataentrytimeinterval": "بازه زمانی ورود اطلاعات",
+  "Dataentrytimeinterval": "بازه زمانی ورود اطلاعات ",
   "7days": "۷ روز (هفتگی)",
   "14days": "۱۴ روز(دو هفته)",
   "30days": "۳۰ روز (ماهانه)",
@@ -108,9 +108,9 @@
   "AverageTimeForAnalysis" : "بازه زمانی تحلیل اطلاعات ثبت شد",
   "completeThreeStep" : "قبل از ذخیره نهایی هر سه سوال بایستی ثبت گردد",
   "AverageTimeForSaleValue" : "میانگین متوسط تقریبی زمان برای یک فروش {{QA07}} است ",
-  "AverageTimeForEnterDataValue" : "“بازه زمانی ورود اطلاعات” {{timeInterval}} است",
+  "AverageTimeForEnterDataValue" : "بازه زمانی ورود اطلاعات {{timeInterval}} است",
   "AverageTimeForAnalysisValue" : "بازه زمانی تحلیل اطلاعات {{QA01}} است",
-  "BreadcrumbInitialSetting" : "آنالیز / فروش و بازاریابی / تنظیمات اولیه"
-
+  "BreadcrumbInitialSetting" : "آنالیز / فروش و بازاریابی / تنظیمات اولیه",
+  "deletedataseries" : "در صورت حذف دسته اطلاعات  کلیه اطلاعات ثبت شده در خصوص این دسته در سایت از دسترس خارج می شود."
 
 }

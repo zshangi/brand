@@ -87,7 +87,7 @@ const Questionlist = (props) => {
                                     <span className='text-[14px] font-[400] text-[#4D4D4D]'>{datasery.brandprofile?.company.name}</span>
                                     <div className='flex pt-[16px]'>
                                         <img src={'/images/icons/global.svg'} className='pr-[8px] rtl:pl-[8px]' />
-                                        <span className='text-[11px] font-[400] text-[#4d4d4d]'>+97 432 324 2342</span>
+                                        <span className='text-[11px] font-[400] text-[#4d4d4d]'>{datasery.brandprofile?.company.name}</span>
                                     </div>
                                     <div className='flex'>
                                         <img src={'/images/icons/sms-tracking.svg'} className='pr-[8px]  rtl:pl-[8px]' />

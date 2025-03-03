@@ -13,7 +13,7 @@ import { useLanguage } from '../../context/LanguageContext';
 
 // import charts********************************************
 import LineHorizental from './components/charts/LineHorizental';
-import AreaChart from './components/charts/I34';
+import AreaChart from './components/charts/AreaChart';
 import GuideModal from './components/GuideModal';
 import GaugeChart from './components/charts/Gauge';
 import GaugeGradiant from './components/charts/GaugeGradiant';
@@ -34,12 +34,11 @@ const Dashborad = (props) => {
     const { language } = useLanguage();
 
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-    console.log(userInfo)
     const [brands, setBrands] = useState([]);
     const [selectedBrand, setSelectedBrand] = useState(0);
     const [selectedBrandName, setSelectedBrandName] = useState(null);
     const [percentComplete, setPercentComplete] = useState(0);
-
+    const [data, setData] = useState()
     const [dataLoaded, setDataLoaded] = useState(false);
     const [currentGuide, setCurrentGuide] = useState(20); // Controls which guide is visible
     const [dataseries, setDataseries] = useState('');
@@ -48,6 +47,7 @@ const Dashborad = (props) => {
     const [moreCharts, setMoreCharts] = useState(false)
     const [welcomeModal, setWelcomeModal] = useState(true);
     const [isdefinitionModal,setIsdefinitionModal]= useState(false)
+    
     const [I7, setI7] = useState(0);
     const [I8, setI8] = useState(0);
     const [I27, setI27] = useState(0);
@@ -104,7 +104,6 @@ const Dashborad = (props) => {
 
                 // Find the active brand
                 const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
-                console.log(activeBrand)
                 setSelectedBrand(activeBrand._id);
                 setSelectedBrandName(activeBrand.name)
                 setPercentComplete(activeBrand.percentComplete)
@@ -167,10 +166,11 @@ const Dashborad = (props) => {
 
     useEffect(() => {
 
-
+        if (selectedBrand){
         axios.post(`api/v1/analysis/fastapi/${selectedBrand}/`)
             .then(response => {
                 setfastApi(true)
+                setData(response.data)
                 console.log('charts:', response.data);
                 setI6(response.data.params.I6)
                 setI7(response.data.params.I7)
@@ -214,6 +214,7 @@ const Dashborad = (props) => {
             .catch(error => {
                 console.error('Error Get data of Charts:', error);
             });
+        }
     }, [selectedBrand]);
 
     const guides = [
@@ -286,7 +287,6 @@ const Dashborad = (props) => {
                             }
                         </div>
                     </div>
-
                     <Breadcrumb title={t('public:Breadcrumb_dashboard')}
                         selectedBrand={selectedBrand}
                         setSelectedBrand={setSelectedBrand}
@@ -308,17 +308,14 @@ const Dashborad = (props) => {
                                     <div className='flex space-x-[20px] rtl:space-x-reverse' style={{ width: '100%', height: '125px' }}>
 
                                         {/* I6 ****************************************************/}
-                                       
-                                        <CartChart title={t('chart:salesGrowth')} subTitle={t('chart:I3_text', { SP: `${QA07}` })} value={I6} growValue={I6_grow} color={'#75AAFF'} / >
+                                        <CartChart title={t('chart:salesGrowth')} subTitle={t('chart:I3_text', { SP: `${QA07}` })} value={data.params.I6} growValue={data.params.I6_grow} color={'#75AAFF'} / >
 
                                         {/* I7 ****************************************************/}
-                                        <CartChart title={t('chart:Salesopportunities')} subTitle={t('chart:I3_text', { SP: `${QA07}` })} value={I7} growValue={I7_grow} color={'#FFCC00'} / >
+                                        <CartChart title={t('chart:Salesopportunities')} subTitle={t('chart:I3_text', { SP: `${QA07}` })} value={data.params.I7} growValue={data.params.I7_grow} color={'#FFCC00'} / >
 
                                         {/* I27 ****************************************************/}
-                                        <CartChart title={t('chart:addedvalue')} subTitle={t('chart:I3_text', { SP: `${QA07}` })} value={I27} growValue={I27_grow} color={'#8E54E9'} / >
+                                        <CartChart title={t('chart:addedvalue')} subTitle={t('chart:I3_text', { SP: `${QA07}` })} value={data.params.I27} growValue={data.params.I27_grow} color={'#8E54E9'} / >
                                
-
-
                                     </div>
 
                                     {/* I34 ****************************************************/}
@@ -332,9 +329,10 @@ const Dashborad = (props) => {
                                                 <img src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
-                                        <AreaChart data={I34} dataKey="I34" yLabel={t('public:people')} />
+                                        <AreaChart data={data.I34_params} dataKey="I34" yLabel={t('public:people')} />
                                     </div>
 
+                                    {/*  ****************************************************/}
 
 
 
@@ -381,9 +379,6 @@ const Dashborad = (props) => {
                                         </div>
                                         <BarVerticalTwoLine I33={I33} first_dataKey={"Expected customers"} second_dataKey={"customers"} />
                                     </div>
-
-
-
 
                                     {/* I1 ****************************************************/}
                                     <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '264px' }}>

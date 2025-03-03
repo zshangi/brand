@@ -7,8 +7,11 @@ const DayOfYearRange = (props) => {
 
   const value = props.value;
   const setValue = props.setValue;
+  const setQA07 = props.setQA07
+
   const handleChange = (e) => {
     setValue(parseInt(e.target.value));
+    setQA07(parseInt(e.target.value));
   };
 
   const getMonthDay = (dayOfYear) => {

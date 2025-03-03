@@ -610,6 +610,7 @@ def I31_salesGrowth(survey3: Survey3, survey5: Survey5):
     # data5 = s1mongo.read(id5)
     data3 = survey3.model_dump()
     data5 = survey5.model_dump()
+    print(data5)
     QC05  = data3.get("QC05")
     QE11  = data5.get("QE11")
     I31   = ((QC05-QE11)/QE11)*100
