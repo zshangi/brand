@@ -12,18 +12,14 @@ import Loader from "../../components/Loader"
 function SignUp(props) {
     const { t,i18n } = useTranslation('auth');
 
-    const activeTab = props.activeTab
-    const setActiveTab = props.setActiveTab
-
-
     const [message, setMessage] = useState('')
     const [termsAccepted, setTermsAccepted] = useState(false); // Handle terms checkbox
     const [termsAcceptedModal, setTermsAcceptedModal] = useState(false); // Handle terms checkbox
     const [passwordError, setPasswordError] = useState(''); // Password error state
-    const [emailError, setEmailError] = useState(''); // Email error state
+    const [phoneError, setPhoneError] = useState(''); // Email error state
     const [termsdModal, setTermsModal] = useState(false); // Handle terms checkbox
     const [emailMessage,setEmailMessage] = useState('');
-    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
@@ -32,22 +28,24 @@ function SignUp(props) {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [showModal, setShowModal] = React.useState(false);
 
+    const activeTab = props.activeTab
+    const setActiveTab = props.setActiveTab
 
     const handleRegister = async (e) => {
 
         e.preventDefault();
 
-        setEmailError('');
+        setPhoneError('');
         setPasswordError('');
 
-        if (!email) {
-            setEmailError(t('public:required')); 
+        if (!phone) {
+            setPhoneError(t('public:required')); 
         }
         if (!password) {
             setPasswordError(t('public:required')); 
         }
 
-        if (email && password) {
+        if (phone && password) {
             if (!termsAccepted) {
                 setTermsAcceptedModal(true)
             } else {
@@ -57,14 +55,14 @@ function SignUp(props) {
                     setMessage(t('auth:passwordnotmatch'))
                 } else {
                     try {
-                        await register(email, password, confirmPassword);
-                        localStorage.setItem("userEmail", email); // Store email temporarily
+                        await register(phone, password, confirmPassword);
+                        localStorage.setItem("userphone", phone); // Store phone temporarily
                         setActiveTab('verifycode')
 
                     }  catch (err) {
                         setError(err.message);
                     }                  
-                    setEmail('')
+                    setPhone('')
                     setPassword('')
                     setConfirmPassword('')
                     setMessage('')
@@ -76,32 +74,11 @@ function SignUp(props) {
         }
 
     }
-
-    const togglePasswordVisibility = () => {
-        setShowPassword(!showPassword);
-    };
-
-    const toggleConfirmPasswordVisibility = () => {
-        setShowConfirmPassword(!showConfirmPassword);
-    };
-    useEffect(() => {
-        if (termsdModal) {
-            setTermsModal(true);
-        }
-    }, [termsdModal]);
-
     return (
         <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
 
             <div className={`flex flex-col  w-[100%] max-w-[490px] space-y-[48px] items-center `}>
-                {
-                    loading ? <Loader />
-                        : error ? <Message variant='danger' text={error} />
-                                : message ? <Message variant='danger' text={message} />
-                                    : <></>
-                }
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
+       <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
                             شماره تلفن همراه
@@ -111,13 +88,13 @@ function SignUp(props) {
                             <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
 
                             <Form.Control
-                                type="email"
+                                type="phone"
                                 placeholder="شماره تلفن همراه"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
-                            {emailError && <p className="text-red-500">{emailError}</p>} {/* Show error message for email */}
+                            {phoneError && <p className="text-red-500">{phoneError}</p>} {/* Show error message for phone */}
                         </div>
                     </Form.Group>
 
@@ -144,7 +121,7 @@ function SignUp(props) {
 
                 <div className='flex flex-col  w-[100%] space-y-[16px]'>
 
-                    <Button onClick={handleRegister}
+                    <Button 
                         className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('signup')}
                     </Button>

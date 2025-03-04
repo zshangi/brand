@@ -72,14 +72,10 @@ const businesssmarter = ({ mainBox }: { mainBox: MainBox }) => {
     <div
     className={`flex w-full items-start  `}
   >
-      <Image
-        src={image} // Dynamic image rendering
-        unoptimized
-        alt={title1} // Accessible alt text
-        width={700}
-        height={600}
-        className="drop-shadow-three dark:hidden dark:drop-shadow-none rounded-2xl rounded-b-md"
-      />
+      <video autoPlay loop muted className="w-full rounded-lg bg-[#f4f5ff]">
+        <source src="/video/addbusiness.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
       </div>
   );
   return (

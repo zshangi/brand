@@ -31,6 +31,10 @@ import requests
 from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
+SMS_API_URL = "http://ippanel.com/class/sms/webservice/send_url.php"
+SMS_FROM = "your_sms_sender_number"
+SMS_USERNAME = "brandacademy"
+SMS_PASSWORD = "NimaBrandg@n1400"
 
 def emailSender(data):
     try:
@@ -49,45 +53,67 @@ def emailSender(data):
 
 
 #login and register
+
 @api_view(['POST'])
 def register(request):
-    """Register a new user"""
+    """Register a new user with email or mobile verification"""
     data = request.data
     email = data.get('email')
+    phone = data.get('phone')  # New field for phone registration
     password = data.get('password')
     confirm_password = data.get('confirmPassword')
- 
+
     if password != confirm_password:
         return Response({"error": "Passwords do not match"}, status=status.HTTP_400_BAD_REQUEST)
-
-    if User.objects.filter(username=email).exists():
-        return Response({"error": "Email already exists"}, status=status.HTTP_400_BAD_REQUEST)
-
-    user = User.objects.create_user(username=email, email=email, password=password)
-    user_profile = UserProfile.objects.create(user=user)
-
+    
+    if email:
+        if User.objects.filter(username=email).exists():
+            return Response({"error": "Email already exists"}, status=status.HTTP_400_BAD_REQUEST)
+        user = User.objects.create_user(username=email, email=email, password=password)
+    elif phone:
+        if User.objects.filter(username=phone).exists():
+            return Response({"error": "Phone number already exists"}, status=status.HTTP_400_BAD_REQUEST)
+        user = User.objects.create_user(username=phone, password=password)
+    else:
+        return Response({"error": "Email or phone number is required"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    user_profile = UserProfile.objects.create(user=user, phone=phone if phone else None)
     verification_code = random.randint(100000, 999999)
-
     user_profile.verification_code = str(verification_code)
-    user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)  # Code valid for 10 minutes
+    user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)
     user_profile.save()
-
-    subject = "MetrixZ Activation Email"
-    from_email = 'noreply@metrixz.com'
-    to_email = [user.email]
-
-    html_content = render_to_string('email_templates/activation_email.html', {
-        'username': user.username,
-        'verification_code': verification_code,
-    })
-    text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
-
-    email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-    email.attach_alternative(html_content, "text/html")
-
-    email.send()
-    return Response({"message": "Verification code sent to email"}, status=status.HTTP_201_CREATED)
-
+    
+    if email:
+        # Send verification via email
+        subject = "MetrixZ Activation Email"
+        from_email = 'noreply@metrixz.com'
+        to_email = [user.email]
+        html_content = render_to_string('email_templates/activation_email.html', {
+            'username': user.username,
+            'verification_code': verification_code,
+        })
+        text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
+        email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+        email.attach_alternative(html_content, "text/html")
+        email.send()
+        return Response({"message": "Verification code sent to email"}, status=status.HTTP_201_CREATED)
+    
+    elif phone:
+        # Send verification via SMS
+        sms_params = {
+            "from": SMS_FROM,
+            "to": phone,
+            "msg": f"Your MetrixZ verification code is: {verification_code}",
+            "uname": SMS_USERNAME,
+            "pass": SMS_PASSWORD,
+        }
+        response = requests.get(SMS_API_URL, params=sms_params)
+        if response.status_code == 200:
+            return Response({"message": "Verification code sent to mobile"}, status=status.HTTP_201_CREATED)
+        else:
+            return Response({"error": "Failed to send verification SMS"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    
+    return Response({"error": "Invalid request"}, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['POST'])
 def login(request):
