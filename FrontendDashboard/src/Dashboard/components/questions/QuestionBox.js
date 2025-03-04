@@ -56,6 +56,7 @@ const QuestionBox = (props) => {
             currentStep={currentStep}
             setCurrentStep={setCurrentStep}
             onStepChange={handleStepChange}
+            previousStep={previousStep} setPreviousStep={setPreviousStep}
           />      
             </div>
 

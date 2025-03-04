@@ -3,7 +3,7 @@ import "../../../style/StepBar.css"; // External CSS for styling
 import { useTranslation } from "react-i18next";
 import { formatNumber } from '../../../utils/numberUtils';
 
-const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep }) => {
+const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousStep, setPreviousStep }) => {
   const { t } = useTranslation(['public', 'analysis', 'overview']);
 
   const { i18n } = useTranslation();
@@ -36,7 +36,9 @@ const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep }) => {
     const iconAdjustment = stepWidth / 2;
     return `calc(${stepSpacing * stepIndex}% - ${iconAdjustment - 20}px )`;
   };
-
+  useEffect(() => {
+    setActiveStep(currentStep);
+  }, [currentStep]);
 
   return (
     <div className="step-bar-container mt-[10px] mb-[10px]">

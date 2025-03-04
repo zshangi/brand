@@ -324,9 +324,9 @@ const Dashborad = (props) => {
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                                 <span className='text-[13px] font-[700] fontBold'>{t('chart:I34')}</span>
                                             </div>
-                                            <div className='flex flex-col float-right w-[18px]'>
-                                                <img src={'/images/icons/menu.svg'} />
-                                            </div>
+                                            <div onClick={() => handle_definition_modal("I34")} className='flex flex-col float-right w-[18px]'>
+                                                    <img onClick={() => handle_definition_modal("I34")} src={'/images/icons/menu.svg'} />
+                                                </div>
                                         </div>
                                         <AreaChart data={data.I34_params} dataKey="I34" yLabel={t('public:people')} />
                                     </div>

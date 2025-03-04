@@ -37,10 +37,21 @@ const DefinitionModal = ({ data, onClose }) => {
           
           <img src={"/images/icons/message-text.svg"} className='w-[30px] h-[30px]'/>
 </div>
+{i18n.language == 'En'?
+<>
                 <span className="flex w-full justify-center px-[32px] text-center font-bold text-[15px]">{data["titleEn"]}</span>
                 <span className='flex w-full space-x-[8px] px-[32px] rtl:space-x-reverse justify-start items-start text-justify leading-[32px]'>
                   <span>{data["descEn"]}</span>
                   </span>
+                  </>
+                  :
+                  <>
+                    <span className="flex w-full justify-center px-[32px] text-center font-bold text-[15px]">{data["titleFa"]}</span>
+                <span className='flex w-full space-x-[8px] px-[32px] rtl:space-x-reverse justify-start items-start text-justify leading-[32px]'>
+                  <span>{data["descFa"]}</span>
+                  </span>
+                  </>
+}
           </div>
         </div>
       </div>
