@@ -31,10 +31,10 @@ function SignUp(props) {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [showModal, setShowModal] = React.useState(false);
-
+    const [enableRegister,setEnableRegister] = useState(true)
 
     const handleRegister = async (e) => {
-
+        setEnableRegister(false)
         e.preventDefault();
 
         setEmailError('');
@@ -130,14 +130,14 @@ function SignUp(props) {
                             <img src={'/images/icons/lock.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
 
                             <Form.Control
-                type={showConfirmPassword ? "text" : "password"}
+                type={showPassword ? "text" : "password"}
                 placeholder={t('passwordInput')}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
                             <span onClick={togglePasswordVisibility} className='absolute ltr:right-[16px] rtl:left-[16px] top-[8px] cursor-pointer'  >
-                                {showConfirmPassword ? <img src={'/images/icons/eye.svg'} /> : <img src={'/images/icons/eye-slash.svg'} />}
+                                {showPassword ? <img src={'/images/icons/eye.svg'} /> : <img src={'/images/icons/eye-slash.svg'} />}
                             </span>
                             {passwordError && <p className="text-red-500">{passwordError}</p>} {/* Show error message for password */}
                         </div>
@@ -180,11 +180,16 @@ function SignUp(props) {
                 </Form>
 
                 <div className='flex flex-col  w-[100%] space-y-[16px]'>
+                <Button 
+    onClick={handleRegister}
+    disabled={!enableRegister}
+    className={`w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8] disabled:bg-gray-400 disabled:cursor-not-allowed`}
+>
+    {t('signup')}
+</Button>
 
-                    <Button onClick={handleRegister}
-                        className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
-                        {t('signup')}
-                    </Button>
+
+
                     <div className='w-full'>
                     <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-start'>
                         <span>{t('haveAccount')}</span>
