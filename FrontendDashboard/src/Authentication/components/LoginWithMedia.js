@@ -14,7 +14,7 @@ const LoginWithMedia = () => {
       client_id: "REDACTED_GOOGLE_CLIENT_ID",
       scope: "https://www.googleapis.com/auth/userinfo.email",
       // redirect_uri: "http://dashboard.metrixz.com/oauth2/google/", 
-      redirect_uri: "http://localhost:3000/oauth2/google/",  
+      redirect_uri: "http://dashboard.metrixz.com/oauth2/google/",  
       response_type: "code",
       state: "zohreh",
     };

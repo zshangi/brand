@@ -474,7 +474,7 @@ const Dashborad = (props) => {
                                                 <img src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
-                                        <BarSimpel data={I4} dataKey={'I4'} color={'#8E54E9'} yLabel={t('chart:costcurrency')} />
+                                        <BarSimpel data={I12} dataKey={'I12'} color={'#8E54E9'} yLabel={t('chart:costcurrency')} />
                                     </div>
 
 
@@ -722,7 +722,7 @@ const Dashborad = (props) => {
                                                         <img src={'/images/icons/menu.svg'} />
                                                     </div>
                                                 </div>
-                                                <BarSimpel data={I26} dataKey={'I26'} color={'#04D826'} />
+                                                <BarSimpel data={I12} dataKey={'I12'} color={'#04D826'} />
                                             </div>
 
 
