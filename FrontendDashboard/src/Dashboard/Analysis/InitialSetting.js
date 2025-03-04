@@ -168,7 +168,6 @@ const InitialSetting = (props) => {
                             <span>Before entering information in this section, make sure you have configured your business/brand settings. You only need to do this once!</span>
                         }
                     </div>
-                    QA01:{QA01} QA07:{QA07}
 
                 </div>
                 <Breadcrumb title={t('analysis:BreadcrumbInitialSetting')}
