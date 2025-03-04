@@ -6,7 +6,7 @@ import { RxAvatar } from "react-icons/rx";
 import { useSelector } from 'react-redux'
 
 const ProfileTop = (props) => {
-    const { t } = useTranslation(['public', 'pricing']);
+    const { t,i18n } = useTranslation(['public', 'pricing']);
    
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
@@ -94,11 +94,19 @@ const ProfileTop = (props) => {
                     <div className='w-[100%]  flex flex-col  h-[65px] mt-[16px]'>
                         <div className='flex justify-start items-center space-x-[8px] rtl:space-x-reverse h-[20px]'>
                             <div className='w-[7px] h-[7px] bg-[#A9A1FF] rounded-full'></div>
+                            {i18n.language === "fa" ?
                             <span>یک کسب و کار</span>
+                            :
+                            <span> One Business</span>
+}
                         </div>
                         <div className='flex space-x-[8px]  justify-start items-center rtl:space-x-reverse'>
                             <div className='w-[7px] h-[7px] bg-[#A9A1FF] rounded-full'></div>
+                            {i18n.language === "fa" ?
                             <span>دریافت گزارش ۳۶۰ درجه</span>
+                            :
+                            <span> Full Report </span>
+}
                         </div>
 
                
