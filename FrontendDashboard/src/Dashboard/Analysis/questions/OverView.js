@@ -65,11 +65,13 @@ const OverView = (props) => {
        }
       </div>
  
-      <div className='flex w-full overflow-y-auto pb-[300px] '>
+      <div className='flex flex-col h-screen space-y-[32px]'>
+        <div className='flex w-full overflow-y-auto pb-[600px] '>
 
       {datasery &&
         <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} />
       }
+    </div>
     </div>
     </div>
   );
