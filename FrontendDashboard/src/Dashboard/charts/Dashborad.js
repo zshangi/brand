@@ -251,8 +251,7 @@ const Dashborad = (props) => {
         { step: 5, content: t('public:fifthGuide'), top: 525 },
         { step: 6, content: t('public:sixthGuide'), top: 610 },
         { step: 7, content: t('public:seventhGuide'), top: 690 },
-        { step: 8, content: t('public:eighthGuide'), top: 770 },
-        { step: 9, content: t('public:ninthGuide'), top: 130 },
+        { step: 8, content: t('public:ninthGuide'), top: 130 },
 
     ];
 

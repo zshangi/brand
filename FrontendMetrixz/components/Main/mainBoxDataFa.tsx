@@ -18,11 +18,13 @@ const mainBoxData: MainBox[] = [
         title: "راه کارهای شخصی سازی شده",
         desc: "ما متناسب با وضعیت سازمان شما راهکارهای بهبود را ارایه می دهیم",
         image: "/images/icons/smartbusinessIcon_1.png",
+        href:""
       },
       {
         title: "مدیریت یکپارچه بازاریابی",
         desc: "با در اختیار داشتن گزارش های بازاریابی ۳۶۰ درجه, سازمان خود را بهتر مدیریت کنید",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:""
       },
     ],
   },
@@ -58,46 +60,63 @@ const mainBoxData: MainBox[] = [
         title: "ممیزی کسب‌وکار",
         desc: "ما راه‌حل‌های سفارشی برای بهبود کسب‌وکار شما ارائه می‌دهیم",
         image: "/images/icons/smartbusinessIcon_1.png",
+        href:"BusinessAudit"
       },
       {
         title: "آنالیز فروش",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"SalesAnalysis"
+
+
       },
       {
         title: "محاسبه بازده سرمایه گذاری در بازاریابی",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"MarketingROI"
+
       },
       {
         title: "ممیزی بازاریابی",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"MarketingAudit"
+
       },
       {
         title: "اثربخشی آفریندهای فروش",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"BrandingActivitiesProductivity"
       },
       {
         title: "اثربخشی فعالیتهای برندسازی",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"SalesProcessDiagnostics"
+
       },
       {
         title: "محاسبه بازدهی تبلیغات",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"AdvertisingEfficiency"
+
       },
       {
         title: " تشخیص دقت هدف گذاری",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"TargetingAccuracy"
+
       },
       {
         title: "اثربخشی قیف فروش",
         desc: "سازمان خود را بهتر مدیریت کنید با گزارش‌های بازاریابی ۳۶۰ درجه",
         image: "/images/icons/smartbusinessIcon_2.png",
+        href:"SalesFunnelEffectiveness"
+
       },
     ],
   },

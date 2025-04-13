@@ -89,54 +89,80 @@ const Services = ({ mainBox }: { mainBox: MainBox }) => {
           <div className="flex items-start space-x-[30px] rtl:space-x-reverse md:space-x-[50px] md:space-y-[0px] md:rtl:space-x-reverse">
             <div className="flex w-full flex-col  space-y-[30px]">
               <div className="flex h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#7777fc] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+              <Link href={`/services?service=${subtitle[0]["href"]}`}>
                 <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[0]["title"]}
                 </h3>
+                </Link>
               </div>
 
               <div className="flex  h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#bebefd] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+              <Link href={`/services?service=${subtitle[1]["href"]}`}>
                 <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
+
                   {subtitle[1]["title"]}
                 </h3>
+                </Link>
               </div>
               <div className="flex h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#7777fc] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
-                <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
+               
+              <Link href={`/services?service=${subtitle[2]["href"]}`}>
+              <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[2]["title"]}
                 </h3>
+                </Link>
               </div>
               <div className="flex  h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#bebefd] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+              <Link href={`/services?service=${subtitle[3]["href"]}`}>
+
                 <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[3]["title"]}
                 </h3>
+                </Link>
               </div>
               <div className="flex h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#7777fc] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+              <Link href={`/services?service=${subtitle[4]["href"]}`}>
+
                 <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[4]["title"]}
                 </h3>
+                </Link>
               </div>
             </div>
 
             <div className="flex w-full flex-col   space-y-[30px]">
             <div className="flex  h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#bebefd] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+            <Link href={`/services?service=${subtitle[5]["href"]}`}>
+
             <h3 className="text-[12px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[5]["title"]}
                 </h3>
+                </Link>
               </div>
 
               <div className="flex h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#7777fc] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+              <Link href={`/services?service=${subtitle[6]["href"]}`}>
+
                 <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[6]["title"]}
                 </h3>
+                </Link>
               </div>
               <div className="flex  h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#bebefd] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+              <Link href={`/services?service=${subtitle[7]["href"]}`}>
+
                 <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[7]["title"]}
                 </h3>
+                </Link>
               </div>
               <div className="flex h-[70px] w-[140px] items-center justify-center rounded-[8px] bg-[#7777fc] p-[12px] text-[#fff] md:h-[70px] md:w-[230px]">
+              <Link href={`/services?service=${subtitle[8]["href"]}`}>
+
                 <h3 className="text-[15px] font-bold text-[#fff]  md:text-[15px]">
                   {subtitle[8]["title"]}
                 </h3>
+                </Link>
               </div>
             </div>
           </div>

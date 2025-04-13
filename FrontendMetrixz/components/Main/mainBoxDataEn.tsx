@@ -18,12 +18,15 @@ const mainBoxData: MainBox[] = [
       title: "Customized solutions",
       desc: "We offer customised solutions to improve your business",
       image: "/images/icons/smartbusinessIcon_1.png",
+      href : ""
 
      },
      {
       title: "Integrated marketing management",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      }
     ],
@@ -61,54 +64,72 @@ const mainBoxData: MainBox[] = [
       title: "Business Audit",
       desc: "We offer customised solutions to improve your business",
       image: "/images/icons/smartbusinessIcon_1.png",
+      href : ""
+
 
      },
      {
       title: "Sales Analysis",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      },
      {
       title: "Marketing ROI",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      },
      {
       title: "Marketing Audit",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      },
      {
       title: "Sales Process Diagnostics",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      },
      {
       title: "Branding activities productivity",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      },
      {
       title: "Advertising Efficiency",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      },
      {
       title: "Targeting Accuracy",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      },
      {
       title: "Sales Funnel Effectiveness",
       desc: "Manage your organization better with 360 degree marketing reports",
       image: "/images/icons/smartbusinessIcon_2.png",
+      href : ""
+
 
      }
     ],     
