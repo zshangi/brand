@@ -47,7 +47,6 @@ const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
               <Cell key={`cell-${index}`} fill={slice.color} />
             ))}
           </Pie>
-          <Tooltip />
         </PieChart>
       </ResponsiveContainer>
 

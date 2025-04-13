@@ -4,7 +4,7 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,setGetData,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'addBusiness']);
   const { i18n } = useTranslation();
@@ -29,6 +29,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const [linkedin, setLinkedin] = useState('');
   const [haveLinkedin, setHaveLinkedin] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
+  const [percentComplete, setPercentComplete] = useState()
 
   const fileInputRef = useRef(null);
   const fileInputRefResume = useRef(null);
@@ -84,7 +85,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         setBrandProfileId(getData._id);
         setOrganizationPostBox(getData.organization_post_box);
         setPostalAddress(getData.postal_address || '')
-        setWorkPhone(getData.workPhone || '')
+        setWorkPhone(getData.work_phone || '')
         setFacebook(getData.facebook)
         setInstagram(getData.instagram)
         setYoutube(getData.youtube);
@@ -92,6 +93,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         setWebsite(getData.website);
         setLogoImage(getData.logo_image)
         setResume(getData.resume)
+        setPercentComplete(getData.percentComplete)
+
         setDataLoaded(true);
       }
     }, 1000);
@@ -111,54 +114,77 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       setCurrentStep(currentStep - 1);
     }
   };
-  
   const validateFields = () => {
-    if ((!haveWebsite && website === '') ||
-        (!haveFacebook && facebook === '') ||
-        (!haveInstagram && instagram === '') ||
-        (!haveLinkedin && linkedin === '') ||
-        (!haveYoutube && youtube === '')) {
+    if ((haveWebsite == false && website === '') ||
+        (haveFacebook == false && facebook === '') ||
+        (haveInstagram == false && instagram === '') ||
+        (haveLinkedin == false && linkedin === '') ||
+        (haveYoutube == false && youtube === '')) {
       return false;
     }
     return true;
   };
+  
 
-const handleNextStep = () => {
-  if (validateFields()) {
-    setIsAlertModalVisible(true)
-    console.log("text2s")
-    const url = '/api/v1/brands/stepone-brand-profile/'
-    const data = {
-      'brandProfileId': brandProfileId,
-      'logo_image': logoImage,
-      'resume': resume,
-      'organization_post_box': organizationPostBox,
-      'work_phon': workPhone,
-      'postal_address': postalAddress,
-      'website': website,
-      'facebook': facebook,
-      'instagram': instagram,
-      'youtube': youtube,
-      'linkedin': linkedin,
-      'percentComplete': 60
+  const handleNextStep = () => {
+    const fields = [
+      logoImage,
+      resume,
+      organizationPostBox,
+      workPhone,
+      postalAddress,
+      !haveWebsite && website,
+      !haveFacebook && facebook,
+      !haveInstagram && instagram,
+      !haveYoutube && youtube,
+      !haveLinkedin && linkedin,
+    ];
+  
+    // Count non-empty fields
+    const filledFieldsCount = fields.filter(Boolean).length;
+  
+    // 5% for each field
+    let newPercent = Math.min(filledFieldsCount * 5, 100);
+    if (percentComplete == 30){
+      newPercent = newPercent + 30
+      setPercentComplete(newPercent);
     }
-
-    axios.post(url, data)
-      .then(response => {
-        console.log('Brand profile Added Step One:', response.data);
-      })
-      .catch(error => {
-        console.error('Error creating brand profile:', error);
-      });
-    if (currentStep < steps.length - 1) {
-      setPreviousStep(currentStep);
-      setCurrentStep(currentStep + 1);
+    if (percentComplete == 100){
+      setPercentComplete(percentComplete);
     }
-  } else {
-    setIsAlertModalVisible(true)
-    console.log("text3s")
-
-  }
+    if (validateFields()) {
+      const url = '/api/v1/brands/stepone-brand-profile/';
+      const data = {
+        brandProfileId,
+        logo_image: logoImage,
+        resume,
+        organization_post_box: organizationPostBox,
+        work_phone: workPhone,
+        postal_address: postalAddress,
+        website,
+        facebook,
+        instagram,
+        youtube,
+        linkedin,
+        percentComplete: newPercent
+      };
+  
+      axios.post(url, data)
+        .then(response => {
+          console.log('Brand profile Added Step One:', response.data);
+          setGetData(response.data);
+        })
+        .catch(error => {
+          console.error('Error creating brand profile:', error);
+        });
+  
+      if (currentStep < steps.length - 1) {
+        setPreviousStep(currentStep);
+        setCurrentStep(currentStep + 1);
+      }
+    } else {
+      setIsAlertModalVisible(true);
+    }
   };
 
 

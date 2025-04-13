@@ -8,7 +8,7 @@ import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import AlertModal from '../../../Dashboard/components/AlertModal'
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, showModalSubmit, setShowModalSubmit,getAnimationClass }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,datasery,setDatasery, showModalSubmit, setShowModalSubmit,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'overview']);
 
@@ -25,10 +25,10 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (getData) {
-        setQA04(getData.questionoverview?.QA04 || '');
-        setQA05(getData.questionoverview?.QA05 || '');
-        setQA06(getData.questionoverview?.QA06 || '');
+      if (datasery) {
+        setQA04(datasery.questionoverview?.QA04 || '');
+        setQA05(datasery.questionoverview?.QA05 || '');
+        setQA06(datasery.questionoverview?.QA06 || '');
 
         setDataLoaded(true)
       }

@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from django.views.decorators.csrf import csrf_exempt
 import json
-from base.models import BrandProfile,Company,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,QuestionAffiliateRetails
+from base.models import BrandProfile,Company,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,QuestionAffiliateRetails,UserProfile
 from base.serializers import BrandProfileSerializer,DataSeriesSerializer
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
@@ -211,16 +211,19 @@ def save_overview(request):
 
             if data.get('percentComplete'):
                 obj.percentComplete = data.get('percentComplete')
-
             obj.save()
-
+            print('id',data.get('userinfo'))
+            user_profile = UserProfile.objects.filter(user_id=data.get('userinfo')).first()
+            if user_profile:
+                user_profile.exampleChart_shown = True
+                user_profile.save()
+ 
             dataseries = DataSeries.objects.get(_id=dataseries_id)
-            print(dataseries.percentComplete)
-            dataseries.percentComplete = dataseries.percentComplete + 10
-            print(dataseries.percentComplete)
-            dataseries.save()
+            if data.get('percentComplete') == 100:
+                dataseries.percentComplete = dataseries.percentComplete + 10
+                dataseries.save()
+                
             serializer = DataSeriesSerializer(dataseries)
-            
             return Response(serializer.data, status=status.HTTP_200_OK)
 
         except Exception as e:
@@ -254,11 +257,12 @@ def save_commiunications(request):
                 obj.percentComplete = data.get('percentComplete')
 
             obj.save()
-
-            # Fetch and return updated dataseries data
+            
             dataseries = DataSeries.objects.get(_id=dataseries_id)
-            dataseries.percentComplete = dataseries.percentComplete + 18
-            dataseries.save()
+            if data.get('percentComplete') == 100:
+
+                dataseries.percentComplete = dataseries.percentComplete + 18
+                dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -292,12 +296,12 @@ def save_affiliateretails(request):
 
             obj.save()
 
+            if data.get('percentComplete') == 100:
+
             # Fetch and return updated dataseries data
-            dataseries = DataSeries.objects.get(_id=dataseries_id)
-            print(dataseries.percentComplete)
-            dataseries.percentComplete = dataseries.percentComplete + 18
-            print(dataseries.percentComplete)
-            dataseries.save()
+                dataseries = DataSeries.objects.get(_id=dataseries_id)
+                dataseries.percentComplete = dataseries.percentComplete + 18
+                dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -417,10 +421,11 @@ def save_salesprocess(request):
         
                     
             obj.save()
+            if data.get('percentComplete') == 100:
 
-            dataseries = DataSeries.objects.get(_id=dataseries)
-            dataseries.percentComplete = dataseries.percentComplete + 18
-            dataseries.save()
+                dataseries = DataSeries.objects.get(_id=dataseries)
+                dataseries.percentComplete = dataseries.percentComplete + 18
+                dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -466,11 +471,14 @@ def save_systemcapacity(request):
 
             obj.save()
 
-            dataseries = DataSeries.objects.get(_id=dataseries)
-            dataseries.percentComplete = dataseries.percentComplete + 18
-            dataseries.save()
+            if data.get('percentComplete') == 100:
+
+                dataseries = DataSeries.objects.get(_id=dataseries)
+                dataseries.percentComplete = dataseries.percentComplete + 18
+                dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
+            
         except Exception as e:
             return JsonResponse({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -549,9 +557,11 @@ def save_feedback(request):
 
             obj.save()
 
-            dataseries = DataSeries.objects.get(_id=dataseries)
-            dataseries.percentComplete = 100
-            dataseries.save()
+            if data.get('percentComplete') == 100:
+
+                dataseries = DataSeries.objects.get(_id=dataseries)
+                dataseries.percentComplete = dataseries.percentComplete + 18
+                dataseries.save()
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
         except Exception as e:
@@ -559,8 +569,7 @@ def save_feedback(request):
 
     return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
 
-
-
+# chartdata
 @csrf_exempt
 def fastapi(request, pk):
     params = {}
@@ -583,16 +592,16 @@ def fastapi(request, pk):
     I37_params = []
 
 
-
-    communication = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk).first()
-    communications = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk)
-    feedback = QuestionFeedback.objects.filter(dataseries__brandprofile_id=pk).first()
-    feedbacks = QuestionFeedback.objects.filter(dataseries__brandprofile_id=pk)
-    salesProcesses = QuestionSalesProcess.objects.filter(dataseries__brandprofile_id=pk)
-    salesProcess = QuestionSalesProcess.objects.filter(dataseries__brandprofile_id=pk).first()
-    overviews = QuestionOverview.objects.filter(dataseries__brandprofile_id=pk)
-    affiliateRetails = QuestionAffiliateRetails.objects.filter(dataseries__brandprofile_id=pk)
-    affiliateRetail = QuestionAffiliateRetails.objects.filter(dataseries__brandprofile_id=pk).first()
+    overview = QuestionOverview.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
+    overviews = QuestionOverview.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100)
+    communication = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
+    communications = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100)
+    feedback = QuestionFeedback.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
+    feedbacks = QuestionFeedback.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100)
+    salesProcesses = QuestionSalesProcess.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100)
+    salesProcess = QuestionSalesProcess.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
+    affiliateRetails = QuestionAffiliateRetails.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100)
+    affiliateRetail = QuestionAffiliateRetails.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
 
 
     # Fetch initial settings
@@ -607,14 +616,12 @@ def fastapi(request, pk):
         QA08 = 2
     
     # Fetch overview details
-    overview = QuestionOverview.objects.filter(dataseries__brandprofile_id=pk).first()
     if overview:
         QA02 = overview.QA02
         QA03 = overview.QA03
         QA04 = overview.QA04
         QA05 = overview.QA05
         QA06 = overview.QA06
-
     else:
         QA02 = 40000000
         QA03 = 32
@@ -633,7 +640,8 @@ def fastapi(request, pk):
         "QA07": QA07,
         "QA08": 0
     }
-    if communication:
+    
+    if communication and affiliateRetail:
         survey2 = {
         "QB01": communication.QB01 ,
         "QB02": communication.QB02,
@@ -735,6 +743,7 @@ def fastapi(request, pk):
         "QB47": 100000000
 
         }
+    
     if feedback:
         survey5 ={
         "QE01": feedback.QE01,
@@ -891,16 +900,17 @@ def fastapi(request, pk):
     "survey3":survey3,
     "survey5": survey5
     }
-    I27_response = requests.post(
-        'http://backendapi:8085/survey/brandNetworkInMarket',
-        data=json.dumps(brand_Network_In_Market_data),
-        headers=headers
-    )
-    if I27_response.status_code == 200:
-        I27_response_data = I27_response.json()  
-        I27_value = I27_response_data.get('I27', None)  
+    if overview and salesProcess and feedback:
+        I27_response = requests.post(
+            'http://backendapi:8085/survey/brandNetworkInMarket',
+            data=json.dumps(brand_Network_In_Market_data),
+            headers=headers
+        )
+        if I27_response.status_code == 200:
+            I27_response_data = I27_response.json()  
+            I27_value = I27_response_data.get('I27', None)  
     else:
-        I27_value = 48
+        I27_value = ''
 
     
     
@@ -1000,27 +1010,28 @@ def fastapi(request, pk):
     # End I27 ********************************************************************************************    
 
     # I1 ************************************************************************************************
-    I1_response = requests.post(
-        'http://backendapi:8085/survey/speedSalesCycle', 
-        data=json.dumps(survey1), 
-        headers=headers
-    )
-    if I1_response:
+    if overview:
+        I1_response = requests.post(
+            'http://backendapi:8085/survey/speedSalesCycle', 
+            data=json.dumps(survey1), 
+            headers=headers
+        )
+        if I1_response:
 
-        if I1_response.status_code == 200:
-            I1_response_data = I1_response.json()  # Convert the response body to JSON
-            I1_value = I1_response_data.get('I1', None)  # Get 'I2' from the response if it exists
-        else: 
-            I1_value = 6
+            if I1_response.status_code == 200:
+                I1_response_data = I1_response.json()  # Convert the response body to JSON
+                I1_value = I1_response_data.get('I1', None)  # Get 'I2' from the response if it exists
+            else: 
+                I1_value = ''
 
     else:
-        I1_value = 6
+        I1_value = ''
 
     # End I1 ************************************************************************************************
 
 
     # I2 ************************************************************************************************
-    if communications.exists() and survey1:
+    if communications.exists() and survey1 and affiliateRetail:
         for communication in communications:
 
             lead_sales_cycle_data = {
@@ -1127,7 +1138,7 @@ def fastapi(request, pk):
     "survey2": survey2,
     "survey5": survey5
     }
-    if survey1 and communication and feedback :
+    if overview and communication and feedback :
         I3_response = requests.post(
             'http://backendapi:8085/survey/salesEffectCoefficient', 
             data=json.dumps(salesEffectCoefficient_data), 
@@ -1137,9 +1148,9 @@ def fastapi(request, pk):
             I3_response_data = I3_response.json()  # Convert the response body to JSON
             I3_value = I3_response_data.get('I3', None) 
         else:
-            I3_value = 30
+            I3_value = '20'
     else :
-        I3_value = 30
+        I3_value = ''
     # END Fetch I3 data ******************************************************************************************
     
     
@@ -1434,28 +1445,39 @@ def fastapi(request, pk):
 
 
     # I6 *********************************************************************************************************
-
     growth_Decline_InSP_data = {
     "survey1": survey1,
     "survey5": survey5
     }
-    I6_response = requests.post(
-        'http://backendapi:8085/survey/growthDeclineInSP',
-        data=json.dumps(growth_Decline_InSP_data),
-        headers=headers
-    )
-    if I6_response.status_code == 200:
-        I6_response_data = I6_response.json()  
-        I6_value = I6_response_data.get('I6', None)  
+    if overview and feedback:
+        print("overview exists")
+        print("feedback exists")
+        try:
+            print("Sending data to I6 API:", growth_Decline_InSP_data)
+            I6_response = requests.post(
+                'http://backendapi:8085/survey/growthDeclineInSP',
+                data=json.dumps(growth_Decline_InSP_data),
+                headers=headers
+            )
+            print("I6 response status:", I6_response.status_code)
+            print("I6 raw response:", I6_response.text)
+            if I6_response.status_code == 200:
+                I6_response_data = I6_response.json()
+                I6_value = I6_response_data.get('I6', None)
+            else:
+                I6_value = ''
+        except Exception as e:
+            print("Exception in I6 fetch:", e)
+            I6_value = ''
     else:
-        I6_value = 30
-
+        print("Either overview or feedback is missing")
+        I6_value = ''
     
     
     # Percent I6
     # Ensure both have at least two items
-    overviews_last_two = QuestionOverview.objects.filter(dataseries__brandprofile_id=pk).order_by('_id')[:2]
-    feedbacks_last_two = QuestionFeedback.objects.filter(dataseries__brandprofile_id=pk).order_by('_id')[:2]
+    overviews_last_two = QuestionOverview.objects.filter(dataseries__brandprofile_id = pk).order_by('_id')[:2]
+    feedbacks_last_two = QuestionFeedback.objects.filter(dataseries__brandprofile_id = pk).order_by('_id')[:2]
     if overviews_last_two.count() == 2 and feedbacks_last_two.count() == 2:
         previous_I6_grow = None
         last_I6_grow = None
@@ -1524,7 +1546,7 @@ def fastapi(request, pk):
         else:
             I6_grow = 0 
     else:
-        I6_grow = 0
+        I6_grow = ''
     
     # End I6 ********************************************************************************************    
 
@@ -1533,17 +1555,19 @@ def fastapi(request, pk):
 
     #  I7 ********************************************************************************************    
 
-    effective_Sales_System_data = survey3
-    I7_response = requests.post(
-        'http://backendapi:8085/survey/effectiveSalesSystem',
-        data=json.dumps(effective_Sales_System_data),
-        headers=headers
-    )
-    if I7_response.status_code == 200:
-        I7_response_data = I7_response.json()  
-        I7_value = I7_response_data.get('I7', None)  
+    if salesProcess:
+        print("i7")
+        I7_response = requests.post(
+            'http://backendapi:8085/survey/effectiveSalesSystem',
+            data=json.dumps(survey3),
+            headers=headers
+        )
+        if I7_response.status_code == 200:
+            I7_response_data = I7_response.json()  
+            I7_value = I7_response_data.get('I7', None)  
     else:
-        I7_value = 40
+        print("not I 7")
+        I7_value = ''            
         
         # Percent I7
     # Ensure both have at least two items
@@ -1595,13 +1619,13 @@ def fastapi(request, pk):
                 elif growth_or_decline_percentage < 0:
                     I7_grow = f"-{abs(growth_or_decline_percentage):.2f}"
                 else:
-                    I7_grow = 0
+                    I7_grow = ''
             else:
-                I7_grow = 0
+                I7_grow = ''
         else:
-            I7_grow = 0
+            I7_grow = ''
     else:
-        I7_grow = 0
+        I7_grow = ''
 
     # End I7 ********************************************************************************************    
 
@@ -1625,7 +1649,7 @@ def fastapi(request, pk):
 
 
     #  I9 ********************************************************************************************    
-    if communications.exists() :
+    if communications.exists() and affiliateRetail :
         for communication in  communications:
             survey2 = {
                 "QB01": communication.QB01,
@@ -1889,7 +1913,7 @@ def fastapi(request, pk):
 
 
     # I12 ********************************************************************************
-    if communications.exists() and salesProcesses.exists():
+    if communications.exists() and salesProcesses.exists() and affiliateRetail:
         for communication, sales_process in zip(communications, salesProcesses):
             survey2 = {
                 "QB01": communication.QB01,
@@ -1958,6 +1982,8 @@ def fastapi(request, pk):
                 "QC13": 0,
             }
 
+            
+            
             clue_Capital_data = {
                 "survey2": survey2,
                 "survey3": survey3
@@ -1977,23 +2003,9 @@ def fastapi(request, pk):
                     "I12": I12_value,
                 })
             else:
-                I12_params = [
-                    {"datasery": "summer- 2024", 
-                    "I12": 3000000},
-                    {"datasery": "spring- 2024", 
-                    "I12": 2000000},
-                    {"datasery": "winter- 2024", 
-                    "I12": 5000000},
-                    ]
+                I12_params = ''
     else:
-        I12_params = [
-        {"datasery": "summer- 2024", 
-        "I12": 3000000},
-        {"datasery": "spring- 2024", 
-        "I12": 2000000},
-        {"datasery": "winter- 2024", 
-        "I12": 5000000},
-        ]
+        I12_params = ''
     # End I12  ********************************************************************************    
 
 
@@ -2327,17 +2339,7 @@ def fastapi(request, pk):
                     "customers": overviews.QA05
                 })
     else:
-        I33_params = [
-            {"datasery": "summer- 2024", 
-            "Expected customers": 30,
-            "ًReal customers": 50},
-            {"datasery": "spring- 2024", 
-            "Expected customers": 20,
-            "customers": 40},
-            {"datasery": "winter- 2024", 
-            "Expected customers": 10,
-            "customers": 30},
-        ]
+        I33_params = ''
 
 
     # I35 *********************************************************************************************************
@@ -2466,21 +2468,23 @@ def fastapi(request, pk):
         "survey3":survey3,
         "survey5": survey5
         }
-    I30_response = requests.post(
-        'http://backendapi:8085/survey/fertilityIndex',
-        data=json.dumps(fertilityIndex_data),
-        headers=headers
-    )
-    if I30_response.status_code == 200:
-        I30_response_data = I30_response.json()  
-        I30_value = I30_response_data.get('I30', None)  
+    if overview and salesProcess and feedback:
+        I30_response = requests.post(
+            'http://backendapi:8085/survey/fertilityIndex',
+            data=json.dumps(fertilityIndex_data),
+            headers=headers
+        )
+        if I30_response.status_code == 200:
+            I30_response_data = I30_response.json()  
+            I30_value = I30_response_data.get('I30', None)  
 
     else:
-        I30_value = 30
+        I30_value = ''
 
+    
+    
     # I34 calculation
     if feedbacks.exists() and salesProcesses.exists():
-        print ("exits")
         for feedback, sales_process in zip(feedbacks, salesProcesses):
 
             survey5 = {
@@ -2547,15 +2551,7 @@ def fastapi(request, pk):
                     "I34": 5000000},
                 ] 
     else:
-        print("not exits ")
-        I34_params = [
-            {"datasery": "2023", 
-            "I34": 3000000},
-            {"datasery": "2024", 
-            "I34": 2000000},
-            {"datasery": "2025", 
-            "I34": 5000000},
-        ] 
+        I34_params = ''
                    
     # I31 calculation
     if feedbacks.exists() and salesProcesses.exists():
@@ -2694,27 +2690,13 @@ def fastapi(request, pk):
                     "I36": I36_value,
                 })
             else:
-                I36_params = [
-                    {"datasery": "summer- 2024", 
-                    "I36": 3000000},
-                    {"datasery": "spring- 2024", 
-                    "I36": 2000000},
-                    {"datasery": "winter- 2024", 
-                    "I36": 5000000},
-                ]
+                I36_params = ''
     else:
-        I36_params = [
-            {"datasery": "summer- 2024", 
-            "I36": 3000000},
-            {"datasery": "spring- 2024", 
-            "I36": 2000000},
-            {"datasery": "winter- 2024", 
-            "I36": 5000000},
-        ]
+        I36_params = ''
 
  
     # I26
-    if communications.exists() and feedbacks.exists() and survey1:
+    if communications.exists() and feedbacks.exists() and survey1 and affiliateRetail:
         for communication, feedback in zip(communications, feedbacks):
             # Convert communication instance to dictionary
             # Use the communication_data as survey2
@@ -2954,6 +2936,10 @@ def fastapi(request, pk):
         "I20": I20_value,
         "I24": I24_value
     }
+    if communication and affiliateRetail:
+        survey2 = survey2
+    else:
+        survey2 = ''
 
     # Return JSON response
     return JsonResponse({

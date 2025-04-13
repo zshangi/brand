@@ -88,6 +88,7 @@ export const verifyCode = async (email, code) => {
 export const logout = () => {
     localStorage.removeItem("userToken");
     localStorage.removeItem("userInfo"); // Remove user info on logout
+
 };
 
 // Function to Get User ID

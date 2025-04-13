@@ -13,6 +13,15 @@ router = APIRouter()
 
 # ######################################################################################################################
 
+@router.post("/survey/speedSalesCycle")
+def I1_speedSalesCycle(survey1: Survey1):
+    # data1 = s1mongo.read(id1)
+    data1 = survey1.model_dump()
+    QA01 = data1.get("QA01")
+    QA07 = data1.get("QA07")
+    I1 = QA01/QA07
+    typeplot ="" 
+    return {"I1": I1, "typeplot":typeplot}
 
 @router.post("/survey/leadSalesCycle")
 def I2_leadSalesCycle(survey1: Survey1, survey2: Survey2):
@@ -44,6 +53,7 @@ def I3_salesEffectCoefficient(survey1: Survey1, survey2: Survey2, survey5: Surve
     data1 = survey1.model_dump()
     data2 = survey2.model_dump()
     data5 = survey5.model_dump()
+    print(data2)
     QA01  = data1.get("QA01")
     QA07  = data1.get("QA07")
     I1 = QA01/QA07
@@ -54,8 +64,10 @@ def I3_salesEffectCoefficient(survey1: Survey1, survey2: Survey2, survey5: Surve
                 s = s+data2.get("QB0"+str(n))
             else:
                 s = s+data2.get("QB" + str(n))
+    print(s)           
     I2 = s/I1
     QE11 = data5.get("QE11")
+    print(QE11)
     I3 = (QE11/I2)*100
     I3 = round(I3)
     typeplot =""

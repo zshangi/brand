@@ -33,11 +33,13 @@ const MainForm = (props) => {
   const stepPages = [StepOne, StepTwo, StepThree];
 
   const [brand, setBrand] = useState()
+  const [getData, setGetData] = useState()
   useEffect(() => {
     // Fetch companies related to the user
     axios.get(`/api/v1/brands/id/${id}/`)
       .then(response => {
         setBrand(response.data);
+        setGetData(response.data)
       })
       .catch(error => {
         console.error('Error fetching companies:', error);
@@ -55,7 +57,7 @@ const MainForm = (props) => {
 
 
   return (
-      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]   }`} >
+      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]  }`} >
 
         <div className='w-full bg-[#00017b] h-[50px] '>
           <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -66,15 +68,16 @@ const MainForm = (props) => {
             }
           </div>
         </div>
-
+            <div className='flex flex-col  overflow-y-auto space-y-[16px]'>
       <Breadcrumb title={t('addBusiness:Breadcrumb')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} selectedBrandName={selectedBrandName} setSelectedBrandName={setSelectedBrandName} />
      <div className='flex flex-col h-screen space-y-[32px]'>
     <div className='flex px-[48px]'>
       <Attention title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
       </div>
-      <div className='flex w-full overflow-y-auto pb-[300px] '>
+      <div className='flex w-full  pb-[300px] '>
 
-        <QuestionBox steps={[1, 2, 3]} getData={brand} stepPages={stepPages} brandProfileId={id} />
+        <QuestionBox steps={[1, 2, 3]} getData={getData} setGetData={setGetData} stepPages={stepPages} brandProfileId={id} />
+      </div>
       </div>
       </div>
     </div>

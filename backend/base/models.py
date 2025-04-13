@@ -26,6 +26,10 @@ class UserProfile(models.Model):
     resume = models.TextField(blank=True, null=True)
     guide_shown = models.BooleanField(default=False)
     guideAnalysis_shown = models.BooleanField(default=False)
+    exampleChart_shown = models.BooleanField(default=False)
+    have_subscription = models.BooleanField(default=False)
+    percentComplete =models.IntegerField(default=0,blank=True, null=True)
+
 
     # New field to track the login method
     LOGIN_METHOD_CHOICES = [

@@ -9,7 +9,7 @@ import CustomDropdown from '../components/CustomDropdown'
 
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,setGetData, getAnimationClass }) => {
   const { t } = useTranslation(['public', 'addBusiness']);
   const { i18n } = useTranslation();
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -25,7 +25,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const [years_in_operation, setYears_in_operation] = useState('');
   const [years_in_business_unit, setYears_in_business_unit] = useState('');
   const [employee_count, setEmployee_count] = useState('');
-
+  const [percentComplete,setPercentComplete] = useState()
 
   const [HelpMono1, setHelpMono1] = useState(false);
   const [HelpMono2, setHelpMono2] = useState(false);
@@ -150,6 +150,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         setYears_in_operation(getData.years_in_operation || '');
         setEmployee_count(getData.employee_count || '');
         setCurrency(getData.currency || '');
+        setPercentComplete(getData.percentComplete || 0)
 
         setDataLoaded(true);
         console.log(getData)
@@ -184,7 +185,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   const validateFields = () => {
-    if (!offering_type || !years_in_operation || !business_type.length || !business_operation_type.length || !industry.length || !employee_count) {
+    if (!offering_type || !years_in_operation || !business_type.length || !business_operation_type.length || !industry.length || !employee_count || !currency) {
       return false;
     }
     return true;
@@ -193,6 +194,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
   const handleNext = () => {
     if (validateFields()) {
+      let newPercent = percentComplete > 30 ? percentComplete : 30;
+      setPercentComplete(newPercent);
       const url = '/api/v1/brands/stepone-brand-profile/';
       const data = {
         'brandProfileId': brandProfileId,
@@ -203,12 +206,13 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         'years_in_operation': years_in_operation,
         'employee_count': employee_count,
         'currency': currency,
-        'percentComplete': 30,
+        'percentComplete': percentComplete,
       };
 
       axios.post(url, data)
         .then(response => {
           console.log('Brand profile Added Step One:', response.data);
+          setGetData(response.data)
         })
         .catch(error => {
           console.error('Error creating brand profile:', error);
@@ -448,7 +452,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
               <div className='flex w-full'>
                 {HelpMono3 && (
-                  <div className='flex w-fit h-[40px] text-justify bg-[#F5F4FF] p-[16px] rounded-[8px] h-[30px]'>
+                  <div className='flex w-fit  text-justify bg-[#F5F4FF] p-[16px] rounded-[8px] h-[30px]'>
                     <span className='text-[12px] font-[400] text-[#8E54E9]'>
                       {t('addBusiness:hintmultiple')}
                     </span>
@@ -525,7 +529,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex  justify-start items-center text-[14px] w-[calc(100%-430px)] font-[500] z-40 ' >
+              <div className='flex  justify-start items-center text-[14px] w-[calc(100%-430px)] font-[500] ' >
                 <Dropdown
                   show={dropdownOpenCu}
                   onToggle={(isOpen) => setDropdownOpenCu(isOpen)} // Properly set toggle state

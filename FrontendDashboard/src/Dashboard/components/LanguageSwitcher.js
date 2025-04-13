@@ -32,7 +32,7 @@ const LanguageSwitcher = () => {
     }, []);
 
     return (
-        <div ref={dropdownRef} className="relative inline-block text-left">
+        <div ref={dropdownRef} className="relative inline-block text-left ">
             <div>
                 {/* Dropdown toggle button */}
                 <button 
@@ -42,7 +42,7 @@ const LanguageSwitcher = () => {
                     <img
                         src={i18n.language === 'en' ? '/images/icons/uk-flag-round-circle-icon.svg' : '/images/icons/iran-flag-round-circle-icon.svg'}
                         alt={i18n.language === 'en' ? 'English' : 'Persian'}
-                        className="h-5 w-5 mr-2 rtl:ml-2"
+                        className="h-5 w-5 mr-1 rtl:ml-1"
                     />
                     {/* Toggle between PiCaretDownThin and PiCaretUpThin based on isOpen state */}
                     {isOpen ? (

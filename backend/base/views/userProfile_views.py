@@ -44,49 +44,32 @@ def edit_image(request,pk):
     return Response(serializer.data)
 
 @api_view(['POST'])       
-def edit_userProfile(request,pk):
-    
+def edit_userProfile(request, pk):
     data = json.loads(request.body)
+    user_profile = UserProfile.objects.get(user_id=pk)
 
-    user_profile = UserProfile.objects.get(user_id = pk)
+    fields = [
+        'firstName', 'lastName', 'Mobile', 'workPhone', 'education',
+        'jobPosition', 'resume', 'organization', 'country', 'city',
+        'address', 'professionalBio', 'postBox'
+    ]
 
-    if data.get('firstName'):
-        user_profile.firstName = data.get('firstName')
+    for field in fields:
+        if field in data and data.get(field):
+            setattr(user_profile, field, data.get(field))
 
-    if data.get('lastName'):
-        user_profile.lastName = data.get('lastName')
-    
-    if data.get('Mobile'):
-        user_profile.Mobile = data.get('Mobile')
+    # Calculate profile completion percentage
+    completed_fields = 0
+    total_fields = len(fields)
 
-    if data.get('workPhone'):
-        user_profile.workPhone = data.get('workPhone')
- 
-    if data.get('education'):
-        user_profile.education = data.get('education')
+    for field in fields:
+        if getattr(user_profile, field):
+            completed_fields += 1
 
-    if data.get('jobPosition'):
-        user_profile.jobPosition = data.get('jobPosition')
+    percent_complete = int((completed_fields / total_fields) * 100)
+    user_profile.percentComplete = percent_complete  # Assuming this field exists in the model
 
-    if data.get('resume'):
-        user_profile.resume = data.get('resume')
-
-    if data.get('organization'):
-        user_profile.organization = data.get('organization')
-    
-    if data.get('country'):
-        user_profile.country = data.get('country')
-    
-    if data.get('city'):
-        user_profile.city = data.get('city')
-    
-    if data.get('address'):
-        user_profile.address = data.get('address')
-
-    if data.get('professionalBio'):
-        user_profile.professionalBio = data.get('professionalBio')
-    
     user_profile.save()
-    
+
     serializer = UserProfileSerializer(user_profile, many=False)
     return Response(serializer.data)

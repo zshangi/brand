@@ -15,8 +15,11 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom';
 import { BsCheck2Square } from "react-icons/bs";
 import { MdClose } from "react-icons/md";
+import {  useLanguage } from '../context/LanguageContext'
 
 function Auth() {
+  const location = useLocation();
+
   const [ payload ] = useSearchParams()
 
      const navigate = useNavigate();
@@ -33,6 +36,21 @@ function Auth() {
   const [isMobile, setIsMobile] = useState(false);
   const [termsModal,setTermsModal] = useState(false)
   const [supportModal,setSupportModal] = useState(false)
+  
+
+  
+
+  const { setLanguage } = useLanguage(); // Get setLanguage from context
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const lang = params.get("lang") || "en";
+  
+    if (lang !== i18n.language) {
+      setLanguage(lang); // Update context
+    }
+  }, [location.search]);
+
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
@@ -47,8 +65,7 @@ function Auth() {
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-  
-  const location = useLocation();
+
   const searchParams = new URLSearchParams(location.search);
   const tokenResult = searchParams.get('type') || "";
   

@@ -112,7 +112,7 @@ def edit_brand_profile(request):
 @api_view(['POST'])
 def save_stepOne_brand_profile(request):
     if request.method == 'POST':
-        data = request.data  # Use DRF's request.data for parsing JSON automatically
+        data = request.data
         brandProfileId = data.get('brandProfileId')
         
         try:
@@ -120,18 +120,28 @@ def save_stepOne_brand_profile(request):
         except BrandProfile.DoesNotExist:
             return Response({'error': 'Brand profile not found'}, status=404)
 
-        # Update the brand profile fields
-        fields_to_update = [
+        # 1. Update all fields from the request (safe approach)
+        for field, value in data.items():
+            if hasattr(brandprofile, field):
+                setattr(brandprofile, field, value)
+
+        # 2. Fields that affect percentComplete
+        completion_fields = [
             'offering_type', 'business_type', 'business_operation_type', 'industry',
-            'years_in_operation', 'years_in_business_unit', 'employee_count',
-            'percentComplete', 'logo_image', 'resume', 'organization_post_box',
-            'work_phone', 'postal_address', 'website', 'facebook', 'instagram',
-            'youtube', 'linkedin', 'business_market_description', 'serious_competitors_count','currency'
+            'years_in_operation',  'employee_count',
+            'logo_image', 'resume', 'organization_post_box', 'work_phone',
+            'postal_address', 'business_market_description', 'serious_competitors_count', 'currency'
         ]
 
-        for field in fields_to_update:
-            if data.get(field):
-                setattr(brandprofile, field, data.get(field))
+        filled_count = 0
+        for field in completion_fields:
+            value = getattr(brandprofile, field)
+            if value not in [None, '', []]:
+                filled_count += 1
+
+        total_fields = len(completion_fields)
+        percent_complete = int((filled_count / total_fields) * 100)
+        brandprofile.percentComplete = percent_complete
 
         brandprofile.save()
 
@@ -139,6 +149,7 @@ def save_stepOne_brand_profile(request):
         return Response(serializer.data, status=200)
 
     return Response({'error': 'Invalid request'}, status=400)
+
 
 # @require_http_methods(["DELETE"])
 # @login_required

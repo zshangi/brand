@@ -8,7 +8,7 @@ import { removeFormatting } from '../../../utils/numberUtils'; // Import the fun
 import AlertModal from '../../../Dashboard/components/AlertModal'
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep,getAnimationClass,datasery,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
@@ -26,7 +26,6 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const [QB24, setQB24] = useState()
 
   const { id } = useParams();
-  console.log(id)
 
   const handleBack = () => {
     if (currentStep > 0) {
@@ -38,23 +37,22 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
+      if (datasery) {
 
-        setQB18(getData?.questioncommiunications?.QB18 || '');
-        setQB19(getData?.questioncommiunications?.QB19 || '')
-        setQB20(getData?.questioncommiunications?.QB20 || '');
-        setQB21(getData?.questioncommiunications?.QB21 || '')
-        setQB22(getData?.questioncommiunications?.QB22 || '');
-        setQB23(getData?.questioncommiunications?.QB23 || '');
-        setQB24(getData?.questioncommiunications?.QB24 || '');
+        setQB18(datasery?.questioncommiunications?.QB18 || '');
+        setQB19(datasery?.questioncommiunications?.QB19 || '')
+        setQB20(datasery?.questioncommiunications?.QB20 || '');
+        setQB21(datasery?.questioncommiunications?.QB21 || '')
+        setQB22(datasery?.questioncommiunications?.QB22 || '');
+        setQB23(datasery?.questioncommiunications?.QB23 || '');
+        setQB24(datasery?.questioncommiunications?.QB24 || '');
         
         setDataLoaded(true);
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
 
   const validateFields = () => {
     if (!QB23 || !QB24 ) {
@@ -84,22 +82,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand profile Added Step One:', response.data);
+        setDatasery(response.data)
       })
       .catch(error => {
         console.error('Error creating brand profile:', error);
       });
-    axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
-      .then(response => {
-        setResponseData(response.data);
-        console.log(responseData)
-        console.log('test')
-      })
-      .catch(error => {
-        console.error('Error fetching DataSery:', error);
-        console.log('test')
 
-      });
       setPreviousStep(currentStep);
       setCurrentStep((prev) => Math.min(prev + 1, steps.length));
   } else {
@@ -116,7 +104,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div className={`flex flex-col w-[100%]   text-[#4d4d4d]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
-            question={t('commiunications:QB18', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('commiunications:QB18', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={t('commiunications:QB18_help')}
             sizeInput={117}
@@ -128,7 +116,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
           <QuestionOneInput
-            question={t('commiunications:QB19', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('commiunications:QB19', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={t('commiunications:QB19_help')}
             sizeInput={117}
@@ -138,7 +126,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             setValue={setQB19} />
 
           <QuestionOneInput
-            question={t('commiunications:QB20', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('commiunications:QB20', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={''}
             sizeInput={117}
@@ -149,7 +137,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           />
 
           <QuestionOneInput
-            question={t('commiunications:QB21', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('commiunications:QB21', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={''}
             sizeInput={117}
@@ -159,7 +147,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             setValue={setQB21} />
 
           <QuestionOneInput
-            question={t('commiunications:QB22', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('commiunications:QB22', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={t('commiunications:QB22_help')}
             sizeInput={117}
@@ -170,7 +158,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           />
 
           <QuestionOneInput
-            question={t('commiunications:QB23', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('commiunications:QB23', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={t('commiunications:QB23_help')}
             sizeInput={117}
@@ -180,7 +168,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             setValue={setQB23} />
 
           <QuestionOneInput
-            question={t('commiunications:QB24', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('commiunications:QB24', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={''}
             sizeInput={117}

@@ -14,7 +14,7 @@ import { Link } from 'react-router-dom'
 
 const AddBusiness = (props) => {
   const { t } = useTranslation('addBusiness');
-  const secondStepQuestion = t('secondStepQuestion');
+  // const secondStepQuestion = t('secondStepQuestion');
   const { i18n } = useTranslation();
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -107,7 +107,7 @@ const AddBusiness = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]   }`} >
+      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]  h-screen overflow-y-auto }`} >
 
         <div className='w-full bg-[#00017b] h-[50px] '>
           <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>

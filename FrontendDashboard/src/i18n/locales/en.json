@@ -51,7 +51,7 @@
   "submitMessage_2": "After submission, this information cannot be changed.",
   "year": "Year",
   "Breadcrumb_dashboard": "Dashboard",
-  "Breadcrumb_1": "Select Your Business/Brand Unit",
+  "Breadcrumb_1": "Select Your Business/Brand",
   "Breadcrumb_2": "Your business information is complete",
   "search": "Search",
   "meter": "Meter",
@@ -59,6 +59,7 @@
   "more": "More",
   "confirmData": "Your information has been successfully submitted.",
   "thanksSubmitData": "Thank you for completing the information.",
+  "thanksSubmitDataProfile" : "Your user profile has been successfully submitted. Thank you for completing your profile",
   "dashboard": "Dashboard",
   "addBusiness": "Add Business",
   "analysis": "Analysis",
@@ -71,5 +72,6 @@
   "required_text": "Answering starred questions is required.",
   "save": "Save",
   "logout": "Logout",
-  "profile": "Profile"
+  "profile": "Profile",
+"examplechartmodal_1" : "The charts you see on this page are all filled with sample data. In order to view charts related to your business, first define it in the ``Add Business`` section and answer the questions related to it."
 }

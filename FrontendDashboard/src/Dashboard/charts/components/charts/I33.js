@@ -11,11 +11,10 @@ import {
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
 
-const I33 = (props) => {
+const BarVerticalTwoLine = (props) => {
   const { t } = useTranslation(['public', 'chart']);
-  const I33 = props.I33;
-  const first_dataKey = props.first_dataKey;
-  const second_dataKey = props.second_dataKey;
+  const { data, first_dataKey, second_dataKey, first_label, second_label } = props;
+
 
   const CustomLabel = ({ x, y, width, height, value }) => {
     return (
@@ -32,21 +31,27 @@ const I33 = (props) => {
     );
   };
 
-  const CustomTooltip = (props) => {
-    if (props.active && props.payload) {
+  const CustomTooltip = ({ active, payload, label, first_dataKey, second_dataKey, first_label, second_label }) => {
+    if (active && payload && payload.length) {
       return (
         <div style={{ backgroundColor: '#fff', padding: '10px', borderRadius: '5px' }}>
-          <p>{`${props.label}`}</p>
-          {props.payload.map((item, index) => (
-            <p key={index} style={{ color: item.color }}>
-              {`${item.name}: ${item.value}`}
-            </p>
-          ))}
+          <p>{label}</p>
+          {payload.map((item, index) => {
+            let displayName = item.name;
+            if (item.name === first_dataKey) displayName = first_label;
+            else if (item.name === second_dataKey) displayName = second_label;
+            return (
+              <p key={index} style={{ color: item.color }}>
+                {`${displayName}: ${item.value}`}
+              </p>
+            );
+          })}
         </div>
       );
     }
     return null;
   };
+  
 
   const CustomBarShape = (props) => {
     const { x, y, width, height, fill } = props;
@@ -101,7 +106,7 @@ const I33 = (props) => {
       <BarChart
         width={500}
         height={300}
-        data={I33}
+        data={data}
         margin={{
           top: 5,
           right: 30,
@@ -112,8 +117,35 @@ const I33 = (props) => {
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="datasery" tick={{ dy: 10 }} />
         <YAxis />
-        <Tooltip content={<CustomTooltip />} />
-        <Legend content={<CustomLegend />} />
+        <Tooltip
+  content={(tooltipProps) => (
+    <CustomTooltip
+      {...tooltipProps}
+      first_dataKey={first_dataKey}
+      second_dataKey={second_dataKey}
+      first_label={first_label}
+      second_label={second_label}
+    />
+  )}
+/>
+        <Legend
+  payload={[
+    {
+      value: first_label,
+      type: 'square',
+      id: 'ID01',
+      color: '#8e54e9',
+    },
+    {
+      value: second_label,
+      type: 'square',
+      id: 'ID02',
+      color: '#FF9800',
+    },
+  ]}
+  content={<CustomLegend />}
+/>
+
         <Bar
           dataKey={first_dataKey}
           barSize={25}
@@ -131,4 +163,4 @@ const I33 = (props) => {
   );
 };
 
-export default I33;
+export default BarVerticalTwoLine;

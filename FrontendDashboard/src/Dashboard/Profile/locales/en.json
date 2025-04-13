@@ -13,6 +13,7 @@
     "workPhone": "Work Phone",
     "education": "Education",
     "select": "Select",
+    "postdoc" : "Post Doc",
     "dr": "Phd",
     "DBA": "DBA",
     "MBA": "MBA",
@@ -34,5 +35,8 @@
     "changepasswordmodal": "Password changed successfully",
     "emailAddress": "Email Address",
     "newEmaiAddress": "New Email Address",
-    "Currentpasswordisincorrect": "Current password is incorrect"
+    "Currentpasswordisincorrect": "Current password is incorrect",
+    "Breadcrumb_2" : "Your profile is completed"
+
+
 }

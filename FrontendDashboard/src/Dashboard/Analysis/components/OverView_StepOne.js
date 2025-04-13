@@ -8,7 +8,7 @@ import { removeFormatting } from '../../../utils/numberUtils'; // Import the fun
 import AlertModal from '../../../Dashboard/components/AlertModal'
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery }) => {
  
   const { t } = useTranslation(['public', 'analysis', 'overview']);
 
@@ -21,16 +21,16 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (getData) {
-        console.log(getData)
-        setQA02(getData?.questionoverview?.QA02 || '');
-        setQA03(getData?.questionoverview?.QA03 || '');
+      if (datasery) {
+        console.log(datasery)
+        setQA02(datasery?.questionoverview?.QA02 || '');
+        setQA03(datasery?.questionoverview?.QA03 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
 
   const validateFields = () => {
     if (!QA02 || !QA03 ) {
@@ -40,6 +40,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   };
   
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
   const handleNext = () => {
     if (validateFields()) {
@@ -48,13 +49,14 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'dataseries': id,
       'QA02': removeFormatting(QA02),
       'QA03': QA03,
-      'percentComplete' : 50
+      'percentComplete' : 50,
+      'userinfo' : userInfo?.id
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand profile Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand profile:', error);

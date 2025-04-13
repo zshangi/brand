@@ -76,6 +76,7 @@ const Communications = (props) => {
         stepPages={stepPages}
         getData={datasery}
         setGetData={setDatasery}
+        datasery={datasery} setDatasery={setDatasery}
       />
   )}
 </div>

@@ -348,11 +348,11 @@ def updateUsername(request):
 
 
     # Strip HTML to create plain text fallback
-    text_content = username
+    text_content = "username change request sent to admin. Result will be sent to new email. "
     # Prepare email subject and recipient details
     subject = "Request update Email"
     from_email = 'noreply@matrixz.com'
-    to_email = ['zshangi@gmail.com']
+    to_email = username
 
     # Create the email object and attach both HTML and plain-text versions
     email = EmailMultiAlternatives(subject, text_content, from_email, to_email)

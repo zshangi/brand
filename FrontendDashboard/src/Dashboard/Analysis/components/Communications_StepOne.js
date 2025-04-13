@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import QuestionOneInput from '../../components/questions/QuestionOneInput'
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,setGetData,getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,setDatasery,getAnimationClass }) => {
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
   const { id } = useParams();
@@ -71,65 +71,65 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        setQB01(getData?.questioncommiunications?.QB01 || '');
-        setQB01_check(!!getData?.questioncommiunications?.QB01); // If QB01 has a value, set the checkbox to true
+      console.log('Simulated datasery:', datasery);
+      if (datasery) {
+        setQB01(datasery?.questioncommiunications?.QB01 || '');
+        setQB01_check(!!datasery?.questioncommiunications?.QB01); // If QB01 has a value, set the checkbox to true
 
-        setQB02(getData?.questioncommiunications?.QB02 || '');
-        setQB02_check(!!getData?.questioncommiunications?.QB02); // If QB01 has a value, set the checkbox to true
+        setQB02(datasery?.questioncommiunications?.QB02 || '');
+        setQB02_check(!!datasery?.questioncommiunications?.QB02); // If QB01 has a value, set the checkbox to true
   
-        setQB03(getData?.questioncommiunications?.QB03 || '');
-        setQB03_check(!!getData?.questioncommiunications?.QB03); // If QB01 has a value, set the checkbox to true
+        setQB03(datasery?.questioncommiunications?.QB03 || '');
+        setQB03_check(!!datasery?.questioncommiunications?.QB03); // If QB01 has a value, set the checkbox to true
   
-        setQB04(getData?.questioncommiunications?.QB04 || '');
-        setQB04_check(!!getData?.questioncommiunications?.QB04); // If QB01 has a value, set the checkbox to true
+        setQB04(datasery?.questioncommiunications?.QB04 || '');
+        setQB04_check(!!datasery?.questioncommiunications?.QB04); // If QB01 has a value, set the checkbox to true
   
-        setQB05(getData?.questioncommiunications?.QB05 || '');
-        setQB05_check(!!getData?.questioncommiunications?.QB05); // If QB01 has a value, set the checkbox to true
+        setQB05(datasery?.questioncommiunications?.QB05 || '');
+        setQB05_check(!!datasery?.questioncommiunications?.QB05); // If QB01 has a value, set the checkbox to true
   
-        setQB06(getData?.questioncommiunications?.QB06 || '');
-        setQB06_check(!!getData?.questioncommiunications?.QB06); // If QB01 has a value, set the checkbox to true
+        setQB06(datasery?.questioncommiunications?.QB06 || '');
+        setQB06_check(!!datasery?.questioncommiunications?.QB06); // If QB01 has a value, set the checkbox to true
        
-        setQB07(getData?.questioncommiunications?.QB07 || '');
-        setQB07_check(!!getData?.questioncommiunications?.QB07); // If QB01 has a value, set the checkbox to true
+        setQB07(datasery?.questioncommiunications?.QB07 || '');
+        setQB07_check(!!datasery?.questioncommiunications?.QB07); // If QB01 has a value, set the checkbox to true
   
-        setQB08(getData?.questioncommiunications?.QB08 || '');
-        setQB08_check(!!getData?.questioncommiunications?.QB08); // If QB01 has a value, set the checkbox to true
+        setQB08(datasery?.questioncommiunications?.QB08 || '');
+        setQB08_check(!!datasery?.questioncommiunications?.QB08); // If QB01 has a value, set the checkbox to true
   
-        setQB09(getData?.questioncommiunications?.QB09 || '');
-        setQB09_check(!!getData?.questioncommiunications?.QB09); // If QB01 has a value, set the checkbox to true
+        setQB09(datasery?.questioncommiunications?.QB09 || '');
+        setQB09_check(!!datasery?.questioncommiunications?.QB09); // If QB01 has a value, set the checkbox to true
   
-        setQB10(getData?.questioncommiunications?.QB10 || '');
-        setQB10_check(!!getData?.questioncommiunications?.QB10); // If QB01 has a value, set the checkbox to true
+        setQB10(datasery?.questioncommiunications?.QB10 || '');
+        setQB10_check(!!datasery?.questioncommiunications?.QB10); // If QB01 has a value, set the checkbox to true
 
-        setQB11(getData?.questioncommiunications?.QB11 || '');
-        setQB11_check(!!getData?.questioncommiunications?.QB11); // If QB01 has a value, set the checkbox to true
+        setQB11(datasery?.questioncommiunications?.QB11 || '');
+        setQB11_check(!!datasery?.questioncommiunications?.QB11); // If QB01 has a value, set the checkbox to true
 
-        setQB12(getData?.questioncommiunications?.QB12 || '');
-        setQB12_check(!!getData?.questioncommiunications?.QB12); // If QB01 has a value, set the checkbox to true
+        setQB12(datasery?.questioncommiunications?.QB12 || '');
+        setQB12_check(!!datasery?.questioncommiunications?.QB12); // If QB01 has a value, set the checkbox to true
 
-        setQB13(getData?.questioncommiunications?.QB13 || '');
-        setQB13_check(!!getData?.questioncommiunications?.QB13); // If QB01 has a value, set the checkbox to true
+        setQB13(datasery?.questioncommiunications?.QB13 || '');
+        setQB13_check(!!datasery?.questioncommiunications?.QB13); // If QB01 has a value, set the checkbox to true
 
-        setQB14(getData?.questioncommiunications?.QB14 || '');
-        setQB14_check(!!getData?.questioncommiunications?.QB14); // If QB01 has a value, set the checkbox to true
+        setQB14(datasery?.questioncommiunications?.QB14 || '');
+        setQB14_check(!!datasery?.questioncommiunications?.QB14); // If QB01 has a value, set the checkbox to true
 
-        setQB15(getData?.questioncommiunications?.QB15 || '');
-        setQB15_check(!!getData?.questioncommiunications?.QB15); // If QB01 has a value, set the checkbox to true
+        setQB15(datasery?.questioncommiunications?.QB15 || '');
+        setQB15_check(!!datasery?.questioncommiunications?.QB15); // If QB01 has a value, set the checkbox to true
 
-        setQB16(getData?.questioncommiunications?.QB16 || '');
-        setQB16_check(!!getData?.questioncommiunications?.QB16); // If QB01 has a value, set the checkbox to true
+        setQB16(datasery?.questioncommiunications?.QB16 || '');
+        setQB16_check(!!datasery?.questioncommiunications?.QB16); // If QB01 has a value, set the checkbox to true
 
-        setQB17(getData?.questioncommiunications?.QB17 || '');
-        setQB17_check(!!getData?.questioncommiunications?.QB17); // If QB01 has a value, set the checkbox to true
+        setQB17(datasery?.questioncommiunications?.QB17 || '');
+        setQB17_check(!!datasery?.questioncommiunications?.QB17); // If QB01 has a value, set the checkbox to true
 
         setDataLoaded(true);
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData,setGetData]);
+  }, [datasery,setDatasery]);
 
 
   const handleNext = () => {
@@ -161,7 +161,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     axios.post(url, data)
       .then(response => {
         console.log('Brand profile Added Step One:', response.data);
-        setGetData(response.data)
+        setDatasery(response.data)
       })
       .catch(error => {
         console.error('Error creating brand profile:', error);
@@ -252,7 +252,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           <div className='flex flex-col w-[100%] h-auto space-y-[16px] '>
 
             <div className='flex  justify-start items-center w-[100%] h-[18px] text-[14px] font-[700] '>
-              {t('commiunications:QB', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+              {t('commiunications:QB', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
 
 
 
@@ -267,7 +267,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 <Form.Check className={`flex justify-start items-center space-x-[6px] rtl:space-x-reverse `}>
                   <Form.Check.Input
                     type="checkbox"
-                    id={t('commiunications:QB01_ckeck')}
+                    key={t('commiunications:QB01_ckeck')}
                     value={t('commiunications:QB01_check')}
                     checked={QB01_check}
                     onChange={handle_QB01_check}
@@ -277,7 +277,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB01_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB01', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB01', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -304,7 +304,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB02_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB02', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB02', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -331,7 +331,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB03_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB03', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB03', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -358,7 +358,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB04_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB04', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB04', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -386,7 +386,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB05_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB05', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB05', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -414,7 +414,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB06_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB06', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB06', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -442,7 +442,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB07_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB07', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB07', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -470,7 +470,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB08_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB08', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB08', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -497,7 +497,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB09_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB09', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB09', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -524,7 +524,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB10_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB10', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB10', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -551,7 +551,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB11_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB11', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB11', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -578,7 +578,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB12_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB12', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB12', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -605,7 +605,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB13_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB13', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB13', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -633,7 +633,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB14_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB14', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB14', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -660,7 +660,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB15_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB15', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB15', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -687,7 +687,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB16_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB16', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB16', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}
@@ -714,7 +714,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </Form.Check>
                 {QB17_check &&
                   <QuestionOneInput
-                    question={t('commiunications:QB17', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                    question={t('commiunications:QB17', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                     star={0}
                     help={''}
                     sizeInput={117}

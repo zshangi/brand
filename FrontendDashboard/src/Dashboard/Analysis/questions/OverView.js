@@ -69,7 +69,7 @@ const OverView = (props) => {
         <div className='flex w-full overflow-y-auto pb-[600px] '>
 
       {datasery &&
-        <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} />
+        <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} />
       }
     </div>
     </div>

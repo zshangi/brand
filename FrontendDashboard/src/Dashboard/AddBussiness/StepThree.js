@@ -22,6 +22,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   const [serious_competitors_count, setSerious_competitors_count] = useState('');
   const [serious_competitors_num, setSerious_competitors_num] = useState('')
   const [business_operation_type, setBusiness_operation_type] = useState('')
+  const [percentComplete, setPercentComplete] = useState()
 
   const [dataLoaded, setDataLoaded] = useState(false);
   const [showModalSubmit, setShowModalSubmit] = useState(false)
@@ -37,6 +38,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         setBrandProfileId(getData._id);
         setBusiness_market_description(getData.business_market_description || '');
         setSerious_competitors_count(getData.serious_competitors_count || '');
+        setPercentComplete(getData.percentComplete)
 
         setOffering_type(getData.offering_type || '');
         setLogoImage(getData.logo_image || '');
@@ -92,36 +94,37 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
   const handleSubmit = () => {
     if (validateFields()) {
-
-      const url = '/api/v1/brands/stepone-brand-profile/'
+      let newPercent = percentComplete === 100 ? 100 : percentComplete + 20;
+      setPercentComplete(newPercent);
+      console.log('New percentComplete:', newPercent);
+  
+      const url = '/api/v1/brands/stepone-brand-profile/';
       const data = {
-        'brandProfileId': brandProfileId,
-        'business_market_description': business_market_description,
-        'serious_competitors_count': serious_competitors_count,
-        'serious_competitors_num': serious_competitors_num,
-        'percentComplete': 100
-      }
+        brandProfileId,
+        business_market_description,
+        serious_competitors_count,
+        serious_competitors_num,
+        percentComplete: newPercent
+      };
+  
       axios.post(url, data)
         .then(response => {
-          setResponseData(response.data)
+          setResponseData(response.data);
+          setBrand(response.data);
+
         })
         .catch(error => {
           console.error('Error creating brand profile:', error);
         });
+  
 
-      axios.get(`/api/v1/brands/id/${brandProfileId}/`)
-        .then(response => {
-          setBrand(response.data);
-        })
-        .catch(error => {
-          console.error('Error fetching companies:', error);
-        });
-
-      setShowModalSubmit(true)
+  
+      setShowModalSubmit(true);
     } else {
       setIsAlertModalVisible(true);
     }
   };
+  
   const [HelpMono_a17_1_hint, setHelpMono_a17_1_hint] = useState(false)
   const [HelpMono_a17_2_hint, setHelpMono_a17_2_hint] = useState(false)
   const [HelpMono_a17_3_hint, setHelpMono_a17_3_hint] = useState(false)
@@ -138,7 +141,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     <>
       {dataLoaded ? (
         <>
-          <div className={`flex flex-col w-[100%] p-[32px] h-[1400px] text-[#4d4d4d] space-y-[48px] ${getAnimationClass}`}>
+          <div className={`flex flex-col w-[100%] p-[32px] text-[#4d4d4d] space-y-[48px] ${getAnimationClass}`}>
 
             <div className='flex  w-[100%] '>
 

@@ -59,7 +59,8 @@ const ChangeUsetName = () => {
     <div className='flex items-center w-full space-x-[16px]'>
         <span className='w-[250px]'>{t('profile:newusername')}<span className='text-[#8E54E9] pl-[4px]'>*</span> </span>
             <Form.Control className='w-[490px] h-[37px] float-left bg-[#F5F4FF] 
-            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0' type="text"
+            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0 text-left' type="text"
+            placeholder={'example@gmail.com'}
             onChange={(e) => setUsername(e.target.value)}  />
 
     </div>
@@ -67,19 +68,22 @@ const ChangeUsetName = () => {
     <div className='flex items-center w-full space-x-[16px]'>
         <span className='w-[250px]'>{t('profile:newusernameconfirm')}<span className='text-[#8E54E9] pl-[4px]'>*</span> </span>
             <Form.Control className='w-[490px] h-[37px] float-left bg-[#F5F4FF] 
-            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0' type="text"
+            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0 text-left' type="text" 
+            placeholder={'example@gmail.com'}
+
             onChange={(e) => setUsernameconfirm(e.target.value)} />
 
     </div>
     <div className='flex justify-end space-x-[24px] rtl:space-x-reverse items-center w-[639px] '>
+    <button className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'>
+        {t('public:cancel')}
+        </button>
         <button
             className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
             onClick={handleChnageUsername}>
               {t('public:submit')}
         </button>
-        <button className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'>
-        {t('public:cancel')}
-        </button>
+  
     </div>
 
 </div>

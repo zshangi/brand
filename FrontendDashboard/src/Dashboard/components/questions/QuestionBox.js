@@ -12,6 +12,8 @@ const QuestionBox = (props) => {
   const setBrandProfileId = props.setBrandProfileId
   const getData = props.getData
   const setGetData = props.setGetData
+  const datasery = props.datasery
+  const setDatasery = props.setDatasery
   const showModalSubmit = props.showModalSubmit
   const setShowModalSubmit = props.setShowModalSubmit
 
@@ -65,7 +67,7 @@ const QuestionBox = (props) => {
     {StepComponent && <StepComponent
       brandProfileId={brandProfileId} setBrandProfileId={setBrandProfileId} getAnimationClass ={getAnimationClass()}
       data={data} setData={setData} url={url} setUrl={setUrl} getData={getData} setGetData={setGetData}
-      steps={steps} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit}
+      steps={steps} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit}  datasery={datasery} setDatasery={setDatasery}
       currentStep={currentStep} setCurrentStep={setCurrentStep} previousStep={previousStep} setPreviousStep={setPreviousStep}
     />}
   </div>

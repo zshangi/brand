@@ -1,5 +1,5 @@
 import React, { useState, useEffect} from 'react'
-import Breadcrumb from '../components/Breadcrumb_Simple'
+import Breadcrumb from './components/Breadcrumb'
 import ProfileTop from './components/ProfileTop'
 import ProfileMenu from './components/ProfileMenu'
 import PersonalInfo from './components/Professional_Info'
@@ -27,6 +27,7 @@ const EditProfile = (props) => {
         .then(response => {
           console.log('Fetched user profile:', response.data);
           setUserProfile(response.data);
+          console.log(userProfile)
         })
         .catch(error => {
           console.error('Error fetching user profile:', error);
@@ -53,11 +54,11 @@ const EditProfile = (props) => {
                         </div>
                         </div>
      
-      <Breadcrumb title={t('profile:Breadcrumb')}
+      <Breadcrumb title={t('profile:Breadcrumb')} userProfile={userProfile} 
                          />
 <div className='h-screen overflow-y-auto'>
 
-        <div className='flex flex-col space-y-[32px] px-[48px] h-[1300px]  '>
+        <div className='flex flex-col space-y-[32px] px-[16px] md:px-[48px] h-[1300px]  '>
         <div className='w-full h-[194px]'>
             {/* Render ProfileTop only if userProfile is available */}
       {userProfile ? (

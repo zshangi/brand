@@ -21,6 +21,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
 
     const { t } = useTranslation(['public', 'inbox']);
     const [wideMenu, setWideMenu] = useState(true);
+    const [activeItem, setActiveItem] = useState(1)
 
     const [notificationList, setNotificationList] = useState();
     const [notification, setNotification] = useState(false);
@@ -106,7 +107,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
 
 
 
-                <div className='flex flex-col bg-[#00017b] rtl:float-left float-right  ' style={wideMenu ? { width: 'calc(100% - 224px)' } : { width: 'calc(100% - 80px)', transition: 'width 0.3s ease-in-out' }}>
+                <div className={`flex flex-col bg-[#00017b] rtl:float-left float-right  w-[100%] ${wideMenu ? 'md:w-[calc(100%-224px)] ' : 'md:w-[calc(100%-80px)]'} `} >
                     <div className='flex justify-end items-center pr-[48px] pl-[28px] space-x-3 rtl:space-x-reverse' style={{ width: '100%', height: '64px' }}>
 
                         <div
@@ -179,8 +180,8 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                     </div>
                 </div>
 
-
-                <div className={`flex  flex-col float-left rtl:float-right justify-start items-start    ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
+                
+                <div className={`hidden md:flex  flex-col  float-left rtl:float-right justify-start items-start    ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
                     <div className='flex w-full h-[148px] justify-center items-center bg-[#00017b]'>
                         {wideMenu ?
                             <img src={'/images/logowhite.svg'} alt="Logo" />
@@ -189,7 +190,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                         }
                     </div>
                     <div className='flexoverflow-y-auto  bg-[#00017b] '>
-                        <MenuLeft wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
+                        <MenuLeft  activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
 
                     </div>
                 </div>

@@ -13,14 +13,18 @@ const LoginWithMedia = () => {
     const payload = {
       client_id: "REDACTED_GOOGLE_CLIENT_ID",
       scope: "https://www.googleapis.com/auth/userinfo.email",
-      // redirect_uri: "http://dashboard.metrixz.com/oauth2/google/", 
       redirect_uri: "http://dashboard.metrixz.com/oauth2/google/",  
       response_type: "code",
       state: "zohreh",
+      prompt: "select_account",  // 👈 This forces account picker
     };
-    const str = Object.entries(payload).map(([key, val]) => `${key}=${val}`).join('&');
+    
+    const str = Object.entries(payload)
+      .map(([key, val]) => `${encodeURIComponent(key)}=${encodeURIComponent(val)}`)
+      .join('&');
+    
     window.location.replace("https://accounts.google.com/o/oauth2/v2/auth?" + str);
-  };
+  }
 
   return (
     <div className="w-[100%] max-w-[490px]">

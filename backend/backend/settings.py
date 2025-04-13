@@ -48,9 +48,10 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
 
     'corsheaders',
-
+    'ckeditor',
     # my apps
     'base.apps.BaseConfig',
+    'mainwebsite.apps.MainwebsiteConfig'
 
 ]
 
