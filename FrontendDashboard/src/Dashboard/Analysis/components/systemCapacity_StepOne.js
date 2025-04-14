@@ -7,7 +7,7 @@ import axios from 'axios';
 import { Form } from 'react-bootstrap';
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'systemCapacity']);
 
@@ -20,17 +20,16 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQD01(getData?.questionsystemcapacity?.QD01 || '');
-        setQD02(getData?.questionsystemcapacity?.QD02 || '');
+      console.log('Simulated datasery:', datasery);
+      if (datasery) {
+        setQD01(datasery?.questionsystemcapacity?.QD01 || '');
+        setQD02(datasery?.questionsystemcapacity?.QD02 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
 
   const handleBack = () => {
     setPreviousStep(currentStep);
@@ -42,13 +41,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'dataseries': id,
       'QD01': QD01,
       'QD02': QD02,
-      'percentComplete': 30
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand SalesProcess StepOne Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);

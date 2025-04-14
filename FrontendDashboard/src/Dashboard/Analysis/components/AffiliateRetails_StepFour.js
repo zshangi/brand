@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 
-const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass }) => {
+const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass,datasery,setDatasery  }) => {
   const { t } = useTranslation(['public', 'analysis', 'affiliateretails']);
   const [dataLoaded, setDataLoaded] = useState(false);
 
@@ -32,13 +32,12 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        setQB46(getData?.QB46 || '');
-        setQB47(getData?.QB47 || '');
-        setQB48(getData?.QB48 || '');
-        setQB49(getData?.QB49 || '');
-        setQB50(getData?.QB50 || '');
+      if (datasery) {
+        setQB46(datasery?.QB46 || '');
+        setQB47(datasery?.QB47 || '');
+        setQB48(datasery?.QB48 || '');
+        setQB49(datasery?.QB49 || '');
+        setQB50(datasery?.QB50 || '');
         setDataLoaded(true);
       }
     }, 500);
@@ -55,27 +54,18 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       QB48,
       QB49: removeFormatting(QB49),
       QB50: removeFormatting(QB50),
-      percentComplete: 80,
     };
 
     axios
       .post(url, data)
       .then((response) => {
-        console.log('Brand profile Added Step One:', response.data);
+        setDatasery(response.data)
       })
       .catch((error) => {
         console.error('Error creating brand profile:', error);
       });
 
-    axios
-      .get(`/api/v1/analysis/data-series/byid/${id}/`)
-      .then((response) => {
-        setResponseData(response.data);
-        console.log(responseData);
-      })
-      .catch((error) => {
-        console.error('Error fetching DataSeries:', error);
-      });
+
 
     setPreviousStep(currentStep);
     setCurrentStep((prev) => Math.min(prev + 1, steps.length));
@@ -108,7 +98,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
           {QB46 === t('public:yes') && (
             <>
               <QuestionOneInput
-                question={t('affiliateretails:QB47', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB47', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}
@@ -118,7 +108,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 setValue={setQB47}
               />
                        <QuestionOneInput
-                question={t('affiliateretails:QB48', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB48', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}
@@ -129,7 +119,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
               />
           
           <QuestionOneInput
-                question={t('affiliateretails:QB49', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB49', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}
@@ -139,7 +129,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 setValue={setQB49}
               />
               <QuestionOneInput
-                question={t('affiliateretails:QB50', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB50', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}

@@ -59,12 +59,7 @@ const OverViewTop = (props) => {
                                 </span>
                                 </span>
                             </div>
-                            <div className=' flex items-center space-x-[8px] rtl:space-x-reverse'>
-                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]' />
-                                <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('analysis:top_question_timeInterval')}: <span className='text-[#8E54E9]'>
-                                    {brand.initialsettingbrand.timeInterval} {t('days')}
-                                </span> </span>
-                            </div>
+
                             <div className=' flex items-center space-x-[8px] rtl:space-x-reverse'>
                                 <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]' />
                                 <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('analysis:top_question_QA07')}: <span className='text-[#8E54E9]'>
@@ -75,7 +70,7 @@ const OverViewTop = (props) => {
                         </div>
                     </div>
 
-                    <Attention title={t('analysis:questionlst_attention', { brand: `”${brand.name}“`, sp: `${brand.initialsettingbrand?.timeInterval}` })} />
+                    <Attention title={t('analysis:questionlst_attention', { brand: `”${brand.name}“`, sp: `${brand?.initialsettingbrand?.QA07}`, ap: `${brand?.initialsettingbrand?.QA01}` })} />
 
                 </div>
                 :

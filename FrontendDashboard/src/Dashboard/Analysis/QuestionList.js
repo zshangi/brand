@@ -61,7 +61,8 @@ const Questionlist = (props) => {
                     </div>
                     </div>
 
-                    <Breadcrumb title={t('analysis:questionlst_Breadcrumb')} brands={brands} selectedBrand={datasery.brandprofile._id} selectedBrandName={datasery.brandprofile.name} />
+                    <Breadcrumb title={t('analysis:questionlst_Breadcrumb')} brands={brands} 
+                    selectedBrand={datasery.brandprofile._id} selectedBrandName={datasery.brandprofile.name} />
 
 
                     <div className='flex overflow-y-auto'>
@@ -115,7 +116,7 @@ const Questionlist = (props) => {
                         </div>
 
 
-                        <Attention title={t('analysis:questionlst_attention', { brand: `”${datasery.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })} />
+                        <Attention title={t('analysis:questionlst_attention', { brand: `”${datasery.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA07}`, ap: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })} />
                         <div className='h-screen  pb-[30px] px-[20px]'>
 
                         <div className="grid grid-cols-3  xxl:grid-cols-4  gap-[32px] w-full  h-[500px]">

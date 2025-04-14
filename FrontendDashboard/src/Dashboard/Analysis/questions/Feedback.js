@@ -21,7 +21,7 @@ import { useTranslation } from 'react-i18next';
 const Feedback = (props) => {
   const { id } = useParams();
   console.log(id)
-  const stepPages = [StepOne, StepTwo,StepThree,StepFour,StepFive,StepSix,StepSeven,StepEight,StepNine];
+  const stepPages = [StepOne, StepTwo, StepThree, StepFour, StepFive, StepSix, StepSeven, StepEight, StepNine];
   const { t } = useTranslation(['public', 'feedback']);
 
   const brands = props.brands
@@ -43,40 +43,42 @@ const Feedback = (props) => {
         console.error('Error fetching DataSery:', error);
       });
   }, [id]);
-  
+
   // Set the brand when datasery updates
   useEffect(() => {
     if (datasery) {
       setBrand(datasery.brandprofile);
     }
   }, [datasery]);
-  
+
 
 
   return (
     <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
 
-              
-    <div className='w-full bg-[#00017b] h-[50px]  '>
-   <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-   {t('analysis:banner', { brand: `”${datasery?.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
 
-    </div>
-    </div> 
-              <Breadcrumb title={t('feedback:Breadcrumb')}/>
-       
-      <div className='w-full  px-[48px] h-[250px]'>
-      <OverViewTop brand={brand} title={t('analysis:questlist_5_title')} />
+      <div className='w-full bg-[#00017b] h-[50px]  '>
+        <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
+          {t('analysis:banner', { brand: `”${datasery?.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+
+        </div>
       </div>
-      <div className='flex flex-col h-screen space-y-[32px]'>
-        <div className='flex w-full overflow-y-auto pb-[600px] '>
+      <Breadcrumb title={t('feedback:Breadcrumb')} />
+      <div className='flex flex-col space-y-[6px] overflow-y-auto max-h-[600px]'>
 
-      {datasery &&
+        <div className='w-full  px-[48px] h-[250px]'>
+          <OverViewTop brand={brand} title={t('analysis:questlist_5_title')} />
+        </div>
+        <div className='flex w-full pb-[600px] '>
 
-      <QuestionBox steps={[1,2,3,4,5,6,7,8,9]}  stepPages = {stepPages} getData={datasery}/>
-}
-</div>
-</div>
+          {datasery &&
+
+            <QuestionBox steps={[1, 2, 3, 4, 5, 6, 7, 8, 9]} stepPages={stepPages} getData={datasery} />
+          }
+        </div>
+
+        
+      </div>
     </div>
   );
 };

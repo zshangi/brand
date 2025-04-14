@@ -7,7 +7,7 @@ import axios from 'axios';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
@@ -22,19 +22,17 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQE01(getData?.questionfeedback?.QE01 || '');
-        setQE02(getData?.questionfeedback?.QE02 || '');
-        setQE03(getData?.questionfeedback?.QE03 || '');
+      if (datasery) {
+        setQE01(datasery?.questionfeedback?.QE01 || '');
+        setQE02(datasery?.questionfeedback?.QE02 || '');
+        setQE03(datasery?.questionfeedback?.QE03 || '');
 
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
 
 
   const handleNext = () => {
@@ -44,13 +42,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'QE01': QE01,
       'QE02': QE02,
       'QE03': removeFormatting(QE03),
-      'percentComplete' :10
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand SalesProcess StepOne Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);
@@ -67,7 +64,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
-            question={t('feedback:QE01', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE01', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}
@@ -78,7 +75,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           />
 
 <QuestionOneInput
-            question={t('feedback:QE02', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE02', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={t('feedback:QE02_help')}
             sizeInput={117}
@@ -89,7 +86,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           />
 
 <QuestionOneInput
-            question={t('feedback:QE03', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE03', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={t('feedback:QE03_help')}
             sizeInput={117}

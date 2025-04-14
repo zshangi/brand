@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
 
-const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
@@ -19,16 +19,15 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQE10(getData?.questionfeedback?.QE10 || '');
+      if (datasery) {
+        console.log(datasery)
+        setQE10(datasery?.questionfeedback?.QE10 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,,setDatasery]);
   const handleBack = () => {
     if (currentStep > 0) {
       setPreviousStep(currentStep);
@@ -41,13 +40,12 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     const data = {
       'dataseries': id,
       'QE10': QE10,
-      'percentComplete' :50
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand SalesProcess StepOne Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);
@@ -64,7 +62,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
-            question={t('feedback:QE10', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE10', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={t('feedback:QE10_help')}
             sizeInput={117}

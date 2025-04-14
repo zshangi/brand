@@ -59,12 +59,12 @@ const SalesProcess = (props) => {
     </div>
     </div>     
          <Breadcrumb title={t('systemCapacity:Breadcrumb')} />
-     
+         <div className='flex flex-col space-y-[6px] overflow-y-auto max-h-[600px]'>
+
       <div className='w-full  px-[48px]  h-[250px]'>
       <OverViewTop brand={brand} title={t('analysis:questlist_4_title')} />
       </div>
-      <div className='flex flex-col h-screen space-y-[32px]'>
-        <div className='flex w-full overflow-y-auto pb-[400px] '>
+        <div className='flex w-full  pb-[400px] '>
 
       {datasery &&
       <QuestionBox steps={[1,2,3]}  stepPages = {stepPages} getData={datasery}/>

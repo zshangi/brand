@@ -84,12 +84,12 @@ const InitialSetting = (props) => {
             });
     }, [selectedBrand]);
 
-    const handleSelectChange = (selectedValue) => {
-        const selectedTime = timeIntervalList.find((item) => item.value === selectedValue);
-        if (selectedTime) {
-            setTimeIntervl(selectedTime.value);
-        }
-    };
+    // const handleSelectChange = (selectedValue) => {
+    //     const selectedTime = timeIntervalList.find((item) => item.value === selectedValue);
+    //     if (selectedTime) {
+    //         setTimeIntervl(selectedTime.value);
+    //     }
+    // };
 
     const handleSelectChangeFarmeAnalysis = (selectedValue) => {
         const selectedTime = timeIntervalList.find((item) => item.value === selectedValue);
@@ -120,7 +120,7 @@ const InitialSetting = (props) => {
     ];
 
     const handleSubmit = async () => {
-        if (!stepOne || !stepTwo || !stepThree) {
+        if (!stepOne  || !stepThree) {
             setIsAlertModalVisible(true);
             setTextMesssage(t('analysis:completeThreeStep'));
         } else if (QA01 < QA07) {
@@ -130,7 +130,6 @@ const InitialSetting = (props) => {
             const postData = {
                 brandIdSelected: selectedBrand,
                 QA07: QA07,
-                timeInterval: timeInterval,
                 QA01: QA01,
                 QA08: QA08,
                 typeQA07: typeQA07,
@@ -294,7 +293,7 @@ const InitialSetting = (props) => {
 
                         </div>
 
-                        {/* question 2 */}
+                        {/* question 2
                         <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
                             <span className='flex text-[13px] font-[700] text-[#4d4d4d]'>
                                 {t('analysis:initial_q2')}  <span className='text-[#8E54E9] pl-[4px]'>*</span>
@@ -323,7 +322,7 @@ const InitialSetting = (props) => {
 
                             </div>
                             <Hint text={t('analysis:q2_hint_1')} />
-                        </div>
+                        </div> */}
 
                         {/* question 3 */}
                         <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
@@ -408,12 +407,7 @@ const InitialSetting = (props) => {
                                             <span className=' text-[12px] font-[700]'>{t('analysis:AverageTimeForAnalysisValue', { QA01: `${QA01}` })}</span>
 
                                         </div>
-                                        <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                            <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                            <span className=' text-[12px] font-[700]'>{t('analysis:AverageTimeForEnterDataValue', { timeInterval: `${timeInterval}` })}</span>
-
-                                        </div>
-
+                             
 
 
 

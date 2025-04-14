@@ -7,7 +7,7 @@ import axios from 'axios';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 
 
-const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
@@ -21,17 +21,15 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQE11(getData?.questionfeedback?.QE11 || '');
-        setQE12(getData?.questionfeedback?.QE12 || '');
+      if (datasery) {
+        setQE11(datasery?.questionfeedback?.QE11 || '');
+        setQE12(datasery?.questionfeedback?.QE12 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
   const handleBack = () => {
     if (currentStep > 0) {
       setPreviousStep(currentStep);
@@ -43,15 +41,14 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     const url = '/api/v1/analysis/question/save-feedback/'
     const data = {
       'dataseries': id,
-      'QE11': QE11,
+      'QE11': removeFormatting(QE11),
       'QE12': removeFormatting(QE12),
-      'percentComplete' :20
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand SalesProcess StepOne Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);
@@ -66,9 +63,9 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     <>
       {dataLoaded ?
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
-          {QE11}
+          
           <QuestionOneInput
-            question={t('feedback:QE11', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE11', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}
@@ -77,9 +74,8 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             value={QE11}
             setValue={setQE11}
           />
-
 <QuestionOneInput
-            question={t('feedback:QE12', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE12', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}

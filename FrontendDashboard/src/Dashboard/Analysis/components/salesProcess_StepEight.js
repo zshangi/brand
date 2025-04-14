@@ -8,7 +8,7 @@ import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'salesProcess']);
 
@@ -74,56 +74,56 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQC08_email(getData?.questionsaleProcess?.QC08_email || '');
-        setQC09_email(getData?.questionsaleProcess?.QC09_email || '');
-        setQC10_email(getData?.questionsaleProcess?.QC10_email || '');
-        setQC11_email(getData?.questionsaleProcess?.QC11_email || '');
-        setQC12_email(getData?.questionsaleProcess?.QC11_email || '');
+      console.log('Simulated datasery:', datasery);
+      if (datasery) {
+        console.log(datasery)
+        setQC08_email(datasery?.questionsaleProcess?.QC08_email || '');
+        setQC09_email(datasery?.questionsaleProcess?.QC09_email || '');
+        setQC10_email(datasery?.questionsaleProcess?.QC10_email || '');
+        setQC11_email(datasery?.questionsaleProcess?.QC11_email || '');
+        setQC12_email(datasery?.questionsaleProcess?.QC11_email || '');
 
-        setQC08_virtualMessanger(getData?.questionsaleProcess?.QC08_virtualMessanger || '');
-        setQC09_virtualMessanger(getData?.questionsaleProcess?.QC09_virtualMessanger || '');
-        setQC10_virtualMessanger(getData?.questionsaleProcess?.QC10_virtualMessanger || '');
-        setQC11_virtualMessanger(getData?.questionsaleProcess?.QC11_virtualMessanger || '');
-        setQC12_virtualMessanger(getData?.questionsaleProcess?.QC11_virtualMessanger|| '');
+        setQC08_virtualMessanger(datasery?.questionsaleProcess?.QC08_virtualMessanger || '');
+        setQC09_virtualMessanger(datasery?.questionsaleProcess?.QC09_virtualMessanger || '');
+        setQC10_virtualMessanger(datasery?.questionsaleProcess?.QC10_virtualMessanger || '');
+        setQC11_virtualMessanger(datasery?.questionsaleProcess?.QC11_virtualMessanger || '');
+        setQC12_virtualMessanger(datasery?.questionsaleProcess?.QC11_virtualMessanger|| '');
 
-        setQC08_tel(getData?.questionsaleProcess?.QC08_tel || '');
-        setQC09_tel(getData?.questionsaleProcess?.QC09_tel || '');
-        setQC10_tel(getData?.questionsaleProcess?.QC10_tel || '');
-        setQC11_tel(getData?.questionsaleProcess?.QC11_tel || '');
-        setQC12_tel(getData?.questionsaleProcess?.QC11_tel || '');
+        setQC08_tel(datasery?.questionsaleProcess?.QC08_tel || '');
+        setQC09_tel(datasery?.questionsaleProcess?.QC09_tel || '');
+        setQC10_tel(datasery?.questionsaleProcess?.QC10_tel || '');
+        setQC11_tel(datasery?.questionsaleProcess?.QC11_tel || '');
+        setQC12_tel(datasery?.questionsaleProcess?.QC11_tel || '');
 
-        setQC08_sms(getData?.questionsaleProcess?.QC08_sms || '');
-        setQC09_sms(getData?.questionsaleProcess?.QC09_sms || '');
-        setQC10_sms(getData?.questionsaleProcess?.QC10_sms || '');
-        setQC11_sms(getData?.questionsaleProcess?.QC11_sms || '');
-        setQC12_sms(getData?.questionsaleProcess?.QC11_sms || '');
+        setQC08_sms(datasery?.questionsaleProcess?.QC08_sms || '');
+        setQC09_sms(datasery?.questionsaleProcess?.QC09_sms || '');
+        setQC10_sms(datasery?.questionsaleProcess?.QC10_sms || '');
+        setQC11_sms(datasery?.questionsaleProcess?.QC11_sms || '');
+        setQC12_sms(datasery?.questionsaleProcess?.QC11_sms || '');
 
-        setQC08_inperson(getData?.questionsaleProcess?.QC08_inperson || '');
-        setQC09_inperson(getData?.questionsaleProcess?.QC09_inperson || '');
-        setQC10_inperson(getData?.questionsaleProcess?.QC10_inperson || '');
-        setQC11_inperson(getData?.questionsaleProcess?.QC11_inperson || '');
-        setQC12_inperson(getData?.questionsaleProcess?.QC11_inperson || '');
+        setQC08_inperson(datasery?.questionsaleProcess?.QC08_inperson || '');
+        setQC09_inperson(datasery?.questionsaleProcess?.QC09_inperson || '');
+        setQC10_inperson(datasery?.questionsaleProcess?.QC10_inperson || '');
+        setQC11_inperson(datasery?.questionsaleProcess?.QC11_inperson || '');
+        setQC12_inperson(datasery?.questionsaleProcess?.QC11_inperson || '');
 
-        setQC08_socialMedia(getData?.questionsaleProcess?.QC08_socialMedia || '');
-        setQC09_socialMedia(getData?.questionsaleProcess?.QC09_socialMedia || '');
-        setQC10_socialMedia(getData?.questionsaleProcess?.QC10_socialMedia || '');
-        setQC11_socialMedia(getData?.questionsaleProcess?.QC11_socialMedia || '');
-        setQC12_socialMedia(getData?.questionsaleProcess?.QC11_socialMedia || '');
+        setQC08_socialMedia(datasery?.questionsaleProcess?.QC08_socialMedia || '');
+        setQC09_socialMedia(datasery?.questionsaleProcess?.QC09_socialMedia || '');
+        setQC10_socialMedia(datasery?.questionsaleProcess?.QC10_socialMedia || '');
+        setQC11_socialMedia(datasery?.questionsaleProcess?.QC11_socialMedia || '');
+        setQC12_socialMedia(datasery?.questionsaleProcess?.QC11_socialMedia || '');
 
-        setQC08_siteForm(getData?.questionsaleProcess?.QC08_siteForm || '');
-        setQC09_siteForm(getData?.questionsaleProcess?.QC09_siteForm || '');
-        setQC10_siteForm(getData?.questionsaleProcess?.QC10_siteForm || '');
-        setQC11_siteForm(getData?.questionsaleProcess?.QC11_siteForm || '');
-        setQC12_siteForm(getData?.questionsaleProcess?.QC11_siteForm || '');
+        setQC08_siteForm(datasery?.questionsaleProcess?.QC08_siteForm || '');
+        setQC09_siteForm(datasery?.questionsaleProcess?.QC09_siteForm || '');
+        setQC10_siteForm(datasery?.questionsaleProcess?.QC10_siteForm || '');
+        setQC11_siteForm(datasery?.questionsaleProcess?.QC11_siteForm || '');
+        setQC12_siteForm(datasery?.questionsaleProcess?.QC11_siteForm || '');
 
-        setQC08_other(getData?.questionsaleProcess?.QC08_other || '');
-        setQC09_other(getData?.questionsaleProcess?.QC09_other || '');
-        setQC10_other(getData?.questionsaleProcess?.QC10_other || '');
-        setQC11_other(getData?.questionsaleProcess?.QC11_other || '');
-        setQC12_other(getData?.questionsaleProcess?.QC11_other || '');
+        setQC08_other(datasery?.questionsaleProcess?.QC08_other || '');
+        setQC09_other(datasery?.questionsaleProcess?.QC09_other || '');
+        setQC10_other(datasery?.questionsaleProcess?.QC10_other || '');
+        setQC11_other(datasery?.questionsaleProcess?.QC11_other || '');
+        setQC12_other(datasery?.questionsaleProcess?.QC11_other || '');
 
 
         setDataLoaded(true)
@@ -131,7 +131,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery]);
 
   const handleBack = () => {
     if (currentStep > 0) {
@@ -197,24 +197,13 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     }
 
     axios.post(url, data)
-      .then(reQA07onse => {
-        console.log('Brand salesProcess StepOne Added Step One:', reQA07onse.data);
+      .then(response => {
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand salesProcess StepOne:', error);
       });
 
-
-      axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
-      .then(reQA07onse => {
-        setresponseData(reQA07onse.data);
-        console.log('test')
-      })
-      .catch(error => {
-        console.error('Error fetching DataSery:', error);
-        console.log('test')
-
-      });
 
    setShowModalSubmit(true)
 
@@ -227,7 +216,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div className={`flex flex-col w-[100%] h-[1800px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
 <div className='flex  justify-start items-center w-[100%] h-[18px] text-[14px] font-[700] '>
-              {t('salesProcess:QC08', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+              {t('salesProcess:QC08', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
           
 
 
@@ -249,7 +238,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_email &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -259,7 +248,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_email} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -269,7 +258,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_email} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -279,7 +268,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_email} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -309,7 +298,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_virtualMessanger &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -319,7 +308,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_virtualMessanger} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -329,7 +318,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_virtualMessanger} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -339,7 +328,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_virtualMessanger} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -369,7 +358,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_tel &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -379,7 +368,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_tel} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -389,7 +378,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_tel} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -399,7 +388,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_tel} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -430,7 +419,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_sms &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -440,7 +429,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_sms} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -450,7 +439,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_sms} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -460,7 +449,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_sms} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -490,7 +479,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_inperson &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -500,7 +489,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_inperson} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -510,7 +499,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_inperson} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -520,7 +509,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_inperson} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -551,7 +540,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_socialMedia &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -561,7 +550,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_socialMedia} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -571,7 +560,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_socialMedia} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -581,7 +570,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_socialMedia} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -611,7 +600,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_siteForm &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -621,7 +610,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_siteForm} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -631,7 +620,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_siteForm} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -641,7 +630,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_siteForm} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -672,7 +661,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {QC08_other &&
             <>
               <QuestionOneInput
-                question={t('salesProcess:QC09', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC09', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -682,7 +671,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC09_other} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC10', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC10', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -692,7 +681,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC10_other} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC11', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC11', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}
@@ -702,7 +691,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 setValue={setQC11_other} />
 
                 <QuestionOneInput
-                question={t('salesProcess:QC12', { QA07: `(${getData?.brandprofile?.initialsettingbrand?.QA07})` })}
+                question={t('salesProcess:QC12', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
                 star={0}
                 help={''}
                 sizeInput={117}

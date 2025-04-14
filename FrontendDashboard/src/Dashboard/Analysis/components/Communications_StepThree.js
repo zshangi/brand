@@ -56,6 +56,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     const data = {
       'dataseries': id,
       'QB57': removeFormatting(QB57),
+      'QB56': QB56,
+
       'percentComplete': 100
 
 

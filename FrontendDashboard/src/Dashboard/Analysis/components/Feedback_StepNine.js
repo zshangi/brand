@@ -8,7 +8,7 @@ import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
-const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
@@ -26,18 +26,16 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQE15(getData?.questionfeedback?.QE15 || '');
-        setQE15_type(getData?.questionfeedback?.QE15_type || '');
-        setQE16(getData?.questionfeedback?.QE16 || '');
+      if (datasery) {
+        setQE15(datasery?.questionfeedback?.QE15 || '');
+        setQE15_type(datasery?.questionfeedback?.QE15_type || '');
+        setQE16(datasery?.questionfeedback?.QE16 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
   const handleBack = () => {
     setPreviousStep(currentStep);
     setCurrentStep((prev) => Math.max(prev - 1, 1));
@@ -50,13 +48,12 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       'QE15': QE15,
       'QE15_type' : QE15_type,
       'QE16': QE16,
-      'percentComplete': 100
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand profile Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand profile:', error);
@@ -83,7 +80,7 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
           <div className='flex flex-col space-y-[16px]'>
             <QuestionOneInput
-              question={t('feedback:QE15', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+              question={t('feedback:QE15', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
               star={1}
               help={''}
               sizeInput={117}
@@ -107,7 +104,7 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             </div>
           </div>
           <QuestionOneInput
-            question={t('feedback:QE16', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE16', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}

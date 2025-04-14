@@ -201,28 +201,47 @@ def save_overview(request):
             data = request.data
             dataseries_id = data.get('dataseries')
 
-            # Find or create the company
+            # Find or create the QuestionOverview for the given DataSeries
             obj, created = QuestionOverview.objects.get_or_create(dataseries_id=dataseries_id)
 
-            # Dynamically update all fields that start with QB
+            # Update fields dynamically
             for key, value in data.items():
                 if key.startswith('Q') and value is not None:
                     setattr(obj, key, value)
 
-            if data.get('percentComplete'):
-                obj.percentComplete = data.get('percentComplete')
+            # Calculate completion percentage for QuestionOverview
+            overview_fields = ['QA02', 'QA03', 'QA04', 'QA05', 'QA06']
+            filled_fields = sum(1 for field in overview_fields if getattr(obj, field))
+            total_fields = len(overview_fields)
+            obj.percentComplete = int((filled_fields / total_fields) * 100)
+
             obj.save()
-            print('id',data.get('userinfo'))
+
+            # Mark the user's chart as shown
             user_profile = UserProfile.objects.filter(user_id=data.get('userinfo')).first()
             if user_profile:
                 user_profile.exampleChart_shown = True
                 user_profile.save()
- 
+
+            # Update the total percentComplete in DataSeries
             dataseries = DataSeries.objects.get(_id=dataseries_id)
-            if data.get('percentComplete') == 100:
-                dataseries.percentComplete = dataseries.percentComplete + 10
-                dataseries.save()
-                
+
+            # Each of the 6 questionnaires contributes equally
+            # You need to retrieve all of them to calculate total percentComplete
+            questionnaires = [
+                QuestionOverview.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionCommiunications.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionAffiliateRetails.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSalesProcess.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSystemCapacity.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionFeedback.objects.filter(dataseries_id=dataseries_id).first(),
+            ]
+
+            # Safely sum up the percentComplete of each questionnaire (0 if not present)
+            total = sum(q.percentComplete if q and q.percentComplete else 0 for q in questionnaires)
+            dataseries.percentComplete = int(total / 6)
+            dataseries.save()
+
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -230,7 +249,6 @@ def save_overview(request):
             return JsonResponse({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
     return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
-
 
 
 @csrf_exempt
@@ -241,35 +259,54 @@ def save_commiunications(request):
             data = request.data
             dataseries_id = data.get('dataseries')
 
-            # Find or create the company
+            if not dataseries_id:
+                return JsonResponse({"error": "Missing dataseries ID"}, status=400)
+
+            # Get or create the communication entry
             obj, created = QuestionCommiunications.objects.get_or_create(dataseries_id=dataseries_id)
 
-            # Dynamically update all fields that start with QB
+            # Update all QB fields dynamically
             for key, value in data.items():
-                if key.startswith('QB'):
-                    # Skip updating fields where the value is an empty string and the field expects a number
-                    if value == "":
-                        continue
+                if key.startswith('QB') and value != "":
                     setattr(obj, key, value)
 
-            # Handle percentComplete field if provided
-            if data.get('percentComplete'):
-                obj.percentComplete = data.get('percentComplete')
+            # Fields relevant to percentComplete calculation
+            comm_fields = ['QB18', 'QB19', 'QB20', 'QB21', 'QB22', 'QB23', 'QB24', 'QB57']
 
+            filled_fields = 0
+            for field in comm_fields:
+                value = getattr(obj, field, None)
+                if isinstance(value, str) and value.strip():
+                    filled_fields += 1
+                elif value not in [None, ""]:
+                    filled_fields += 1
+
+            obj.percentComplete = int((filled_fields / len(comm_fields)) * 100)
             obj.save()
-            
-            dataseries = DataSeries.objects.get(_id=dataseries_id)
-            if data.get('percentComplete') == 100:
 
-                dataseries.percentComplete = dataseries.percentComplete + 18
-                dataseries.save()
+            # Recalculate total percentComplete for DataSeries
+            dataseries = DataSeries.objects.get(_id=dataseries_id)
+
+            questionnaires = [
+                QuestionOverview.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionCommiunications.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionAffiliateRetails.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSalesProcess.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSystemCapacity.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionFeedback.objects.filter(dataseries_id=dataseries_id).first(),
+            ]
+
+            total_complete = sum(q.percentComplete or 0 for q in questionnaires)
+            dataseries.percentComplete = int(total_complete / 6)
+            dataseries.save()
+
             serializer = DataSeriesSerializer(dataseries)
-            return Response(serializer.data, status=status.HTTP_200_OK)
+            return Response(serializer.data, status=200)
 
         except Exception as e:
-            return JsonResponse({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+            return JsonResponse({"error": str(e)}, status=400)
 
-    return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
+    return JsonResponse({"error": "Invalid method"}, status=405)
 
 @csrf_exempt
 @api_view(['POST'])
@@ -279,29 +316,48 @@ def save_affiliateretails(request):
             data = request.data
             dataseries_id = data.get('dataseries')
 
-            # Find or create the company
+            # Get or create the affiliate retail questionnaire entry
             obj, created = QuestionAffiliateRetails.objects.get_or_create(dataseries_id=dataseries_id)
 
-            # Dynamically update all fields that start with QB
+            # Dynamically update all QB fields
             for key, value in data.items():
                 if key.startswith('QB'):
-                    # Skip updating fields where the value is an empty string and the field expects a number
                     if value == "":
                         continue
                     setattr(obj, key, value)
 
-            # Handle percentComplete field if provided
-            if data.get('percentComplete'):
-                obj.percentComplete = data.get('percentComplete')
+            # Calculate percentComplete for QuestionAffiliateRetails
+            affiliate_fields = [
+                'QB25', 'QB32', 
+                'QB39', 'QB46', 
+                'QB51'
+            ]
+
+            filled_fields = sum(
+                1 for field in affiliate_fields
+                if getattr(obj, field) not in [None, '', 0]
+            )
+            total_fields = len(affiliate_fields)
+            obj.percentComplete = int((filled_fields / total_fields) * 100)
 
             obj.save()
 
-            if data.get('percentComplete') == 100:
+            # Recalculate DataSeries completion from all questionnaires
+            dataseries = DataSeries.objects.get(_id=dataseries_id)
 
-            # Fetch and return updated dataseries data
-                dataseries = DataSeries.objects.get(_id=dataseries_id)
-                dataseries.percentComplete = dataseries.percentComplete + 18
-                dataseries.save()
+            questionnaires = [
+                QuestionOverview.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionCommiunications.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionAffiliateRetails.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSalesProcess.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSystemCapacity.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionFeedback.objects.filter(dataseries_id=dataseries_id).first(),
+            ]
+
+            total_completion = sum(q.percentComplete if q and q.percentComplete else 0 for q in questionnaires)
+            dataseries.percentComplete = int(total_completion / 6)
+            dataseries.save()
+
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -309,6 +365,7 @@ def save_affiliateretails(request):
             return JsonResponse({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
     return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
+
 
 @csrf_exempt
 def save_salesprocess(request):
@@ -415,17 +472,42 @@ def save_salesprocess(request):
                 obj.QC11_other = data.get('QC11_other')
             if data.get('QC12_other'):
                 obj.QC12_other = data.get('QC12_other')
+            dataseries_id = data.get('dataseries')
+           
+            # Calculate percentComplete for QuestionAffiliateRetails
+            
+            affiliate_fields = [
+                'QC01', 'QC02', 
+                'QC03', 'QC04', 
+                'QC05', 'QC06',
+                'QC07'
+            ]
 
-            if data.get('percentComplete'):
-                obj.percentComplete = data.get('percentComplete')
-        
-                    
+            filled_fields = sum(
+                1 for field in affiliate_fields
+                if getattr(obj, field) not in [None, '', 0]
+            )
+            total_fields = len(affiliate_fields)
+            obj.percentComplete = int((filled_fields / total_fields) * 100)
+
             obj.save()
-            if data.get('percentComplete') == 100:
 
-                dataseries = DataSeries.objects.get(_id=dataseries)
-                dataseries.percentComplete = dataseries.percentComplete + 18
-                dataseries.save()
+            # Recalculate DataSeries completion from all questionnaires
+            dataseries = DataSeries.objects.get(_id=dataseries_id)
+
+            questionnaires = [
+                QuestionOverview.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionCommiunications.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionAffiliateRetails.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSalesProcess.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionSystemCapacity.objects.filter(dataseries_id=dataseries_id).first(),
+                QuestionFeedback.objects.filter(dataseries_id=dataseries_id).first(),
+            ]
+
+            total_completion = sum(q.percentComplete if q and q.percentComplete else 0 for q in questionnaires)
+            dataseries.percentComplete = int(total_completion / 6)
+            dataseries.save()
+
             serializer = DataSeriesSerializer(dataseries)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -441,133 +523,111 @@ def save_systemcapacity(request):
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
+            dataseries_id = data.get('dataseries')
+            if not dataseries_id:
+                return JsonResponse({"error": "dataseries is required"}, status=400)
 
-            dataseries = data.get('dataseries')
+            # Get or create the QuestionSystemCapacity instance
+            obj, created = QuestionSystemCapacity.objects.get_or_create(dataseries_id=dataseries_id)
 
+            # Update fields if provided
+            for field in ['QD01', 'QD02', 'QD03', 'QD04', 'QD05']:
+                if field in data:
+                    setattr(obj, field, data[field])
 
-            # Find or create the company
-            obj = QuestionSystemCapacity.objects.filter(dataseries_id = dataseries).first()
-            
-            if obj is None :
-                obj = QuestionSystemCapacity.objects.create(dataseries_id = dataseries)
-            
-            if data.get('QD01'):
-                obj.QD01 = data.get('QD01')
-            
-            if data.get('QD02'):    
-                obj.QD02 = data.get('QD02')
-            
-            if data.get('QD03'):
-                obj.QD03 = data.get('QD03')
-            
-            if data.get('QD04'):
-                obj.QD04 = data.get('QD04')
-
-            if data.get('QD05'):
-                obj.QD05 = data.get('QD05')
-            
-            if data.get('percentComplete'):
-                obj.percentComplete = data.get('percentComplete')
-
+            # Recalculate percentComplete for QuestionSystemCapacity
+            total_fields = 5
+            filled_fields = sum(1 for field in ['QD01',  'QD03',  'QD05'] if getattr(obj, field))
+            obj.percentComplete = int((filled_fields / total_fields) * 100)
             obj.save()
 
-            if data.get('percentComplete') == 100:
+            # Update the DataSeries percentComplete based on this questionnaire
+            dataseries = DataSeries.objects.get(_id=dataseries_id)
 
-                dataseries = DataSeries.objects.get(_id=dataseries)
-                dataseries.percentComplete = dataseries.percentComplete + 18
+            # Check if this is the first time it reaches 100% to avoid overcounting
+            if obj.percentComplete == 100:
+                # Check if this section wasn't previously completed
+                previously_complete = QuestionSystemCapacity.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists()
+                # Count how many of the 6 questionnaires are complete
+                complete_sections = 0
+                complete_sections += int(QuestionOverview.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionCommiunications.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionAffiliateRetails.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionSalesProcess.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionSystemCapacity.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionFeedback.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+
+                dataseries.percentComplete = int((complete_sections / 6) * 100)
                 dataseries.save()
+
             serializer = DataSeriesSerializer(dataseries)
-            return Response(serializer.data, status=status.HTTP_200_OK)
-            
+            return JsonResponse(serializer.data, status=200)
+
         except Exception as e:
-            return JsonResponse({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+            return JsonResponse({"error": str(e)}, status=400)
 
-    return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
-
+    return JsonResponse({"error": "Invalid method"}, status=405)
 
 @csrf_exempt
 def save_feedback(request):
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
+            dataseries_id = data.get('dataseries')
+            if not dataseries_id:
+                return JsonResponse({"error": "dataseries is required"}, status=400)
 
-            dataseries = data.get('dataseries')
+            # Get or create the QuestionFeedback instance
+            obj, created = QuestionFeedback.objects.get_or_create(dataseries_id=dataseries_id)
 
+            # Update fields if present
+            for field in [
+                'QE01', 'QE02', 'QE03', 'QE04', 'QE05', 'QE06', 'QE07', 'QE08',
+                'QE09', 'QE10', 'QE11', 'QE12', 'QE13', 'QE14', 'QE15', 'QE15_type', 'QE16'
+            ]:
+                if field in data:
+                    setattr(obj, field, data[field])
 
-            # Find or create the company
-            obj = QuestionFeedback.objects.filter(dataseries_id = dataseries).first()
-            
-            if obj is None :
-                obj = QuestionFeedback.objects.create(dataseries_id = dataseries)
-            
-            if data.get('QE01'):
-                obj.QE01 = data.get('QE01')
-            
-            if data.get('QE02'):    
-                obj.QE02 = data.get('QE02')
-            
-            if data.get('QE03'):
-                obj.QE03 = data.get('QE03')
-            
-            if data.get('QE04'):
-                obj.QE04 = data.get('QE04')
+            # Recalculate percentComplete
+            total_fields = 17
+            filled_fields = 0
+            for field in [
+                'QE01', 'QE02', 'QE03', 'QE04', 'QE05', 'QE06', 'QE07', 'QE08',
+                'QE09', 'QE10', 'QE11', 'QE12', 'QE13', 'QE14', 'QE15', 'QE15_type', 'QE16'
+            ]:
+                value = getattr(obj, field)
+                if isinstance(value, int):
+                    if value != 0 and value is not None:
+                        filled_fields += 1
+                elif isinstance(value, str):
+                    if value.strip():
+                        filled_fields += 1
 
-            if data.get('QE05'):
-                obj.QE05 = data.get('QE05')
-
-            if data.get('QE06'):
-                obj.QE06 = data.get('QE06')
-            
-            if data.get('QE07'):    
-                obj.QE07 = data.get('QE07')
-            
-            if data.get('QE08'):
-                obj.QE08 = data.get('QE08')
-            
-            if data.get('QE09'):
-                obj.QE09 = data.get('QE09')
-
-            if data.get('QE10'):
-                obj.QE10 = data.get('QE10') 
-
-            if data.get('QE11'):
-                obj.QE11 = data.get('QE11')
-
-            if data.get('QE12'):
-                obj.QE12 = data.get('QE12')
-            
-            if data.get('QE13'):    
-                obj.QE13 = data.get('QE13')
-            
-            if data.get('QE14'):
-                obj.QE14 = data.get('QE14')
-            
-            if data.get('QE15'):
-                obj.QE15 = data.get('QE15')
-            
-            if data.get('QE15_type'):
-                obj.QE15_type = data.get('QE15_type')    
-
-            if data.get('QE16'):
-                obj.QE16 = data.get('QE16')         
-            
-            if data.get('percentComplete'):
-                obj.percentComplete = data.get('percentComplete')
-
-
+            obj.percentComplete = int((filled_fields / total_fields) * 100)
             obj.save()
 
-            if data.get('percentComplete') == 100:
+            # Update DataSeries completion if necessary
+            dataseries = DataSeries.objects.get(_id=dataseries_id)
 
-                dataseries = DataSeries.objects.get(_id=dataseries)
-                dataseries.percentComplete = dataseries.percentComplete + 18
+            if obj.percentComplete == 100:
+                complete_sections = 0
+                complete_sections += int(QuestionOverview.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionCommiunications.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionAffiliateRetails.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionSalesProcess.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionSystemCapacity.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+                complete_sections += int(QuestionFeedback.objects.filter(dataseries_id=dataseries_id, percentComplete=100).exists())
+
+                dataseries.percentComplete = int((complete_sections / 6) * 100)
                 dataseries.save()
-            serializer = DataSeriesSerializer(dataseries)
-            return Response(serializer.data, status=status.HTTP_200_OK)
-        except Exception as e:
-            return JsonResponse({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
-    return JsonResponse({"error": "Invalid method"}, status=status.HTTP_405_METHOD_NOT_ALLOWED)
+            serializer = DataSeriesSerializer(dataseries)
+            return JsonResponse(serializer.data, status=200)
+
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=400)
+
+    return JsonResponse({"error": "Invalid method"}, status=405)
 
 # chartdata
 @csrf_exempt

@@ -22,7 +22,6 @@ const DataSeries = (props) => {
     name: '',
     brand: '',
     status: '',
-    timeInterval: '',
   });
   const [editingRow, setEditingRow] = useState(null);
   const [editedRow, setEditedRow] = useState({});
@@ -123,11 +122,9 @@ const DataSeries = (props) => {
       ?.toLowerCase()
       .includes(filters.brand?.toLowerCase());
     const matchesStatus = item?.percentComplete?.toString().includes(filters.status);
-    const matchesTimeInterval = item?.brandprofile?.initialsettingbrand?.timeInterval
-      ?.toString()
-      .includes(filters.timeInterval);
 
-    return matchesName && matchesBrand && matchesStatus && matchesTimeInterval;
+
+    return matchesName && matchesBrand && matchesStatus ;
   });
 
   const getUniqueOptions = (key) => {
@@ -185,9 +182,6 @@ const DataSeries = (props) => {
 
             </div>
 
-            <div className="flex flex-col items-center w-[20%] px-6 py-2">
-              <span>{t('analysis:Dataentrytimeinterval')}</span>
-            </div>
 
 
           </div>
@@ -229,9 +223,7 @@ const DataSeries = (props) => {
                     </div>
                   </div>
 
-                  <Link className="flex text-[13px] w-[20%] px-6 py-4 justify-center items-center fontBold">
-                    {formatNumber(item.brandprofile.initialsettingbrand?.timeInterval, i18n.language)} {t('public:days')}
-                  </Link>
+             
 
 
                   <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">

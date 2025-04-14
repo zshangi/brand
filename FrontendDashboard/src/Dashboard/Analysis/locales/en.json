@@ -74,7 +74,7 @@
   "questionlst_title": "In this section of MetrixZ, the marketing and sales system of {{brand}} is analyzed from various perspectives.",
   "questionlst_text_1": "Based on the business/brand you have selected, multiple questionnaires will be provided. By answering all the questions in these questionnaires, you can gain a comprehensive analysis of the state of your marketing and sales system. Upon completing each questionnaire, you can view the related analysis charts in the `Dashboard` section.Additionally, once all questionnaires are completed, you can submit a `Report Request` to receive a detailed, customized analysis tailored to your business and market from MetrixZ.",
   "questionlst_text_2": "We recommend completing the questionnaires in sequence—for instance, start with Questionnaire 1, then move on to 2, and so on.",
-  "questionlst_attention": "Please note that all the following questions must be answered specifically for the business/brand {{brand}} and within the past of {{sp}} days. This means that data related to the past {{sp}} days for {{brand}} must be entered in response to the questions below.",
+  "questionlst_attention": "Please note that all the following questions must be answered specifically for the business/brand {{brand}} and within the past of {{sp}} days. This means that data related to the past {{ap}} days for {{brand}} must be entered in response to the questions below.",
   
   "questlist_1_title": "Overview",
   "questlist_1_text":"This questionnaire consists of 5 questions and aims to gather general and detailed information about the marketing and sales system of your business/brand.",

@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'salesProcess']);
 
@@ -18,16 +18,14 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQC01(getData?.questionsaleProcess?.QC01 || '');
+      if (datasery) {
+        setQC01(datasery ?.questionsaleProcess?.QC01 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
 
 
   const handleNext = () => {
@@ -40,8 +38,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     }
 
     axios.post(url, data)
-      .then(reQA07onse => {
-        console.log('Brand salesProcess StepOne Added Step One:', reQA07onse.data);
+      .then(response => {
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand salesProcess StepOne:', error);
@@ -58,7 +56,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
-            question={t('salesProcess:QC01', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('salesProcess:QC01', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}

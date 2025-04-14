@@ -7,7 +7,7 @@ import axios from 'axios';
 import { Form } from 'react-bootstrap';
 
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass ,setDatasery}) => {
 
   const { t } = useTranslation(['public', 'analysis', 'systemCapacity']);
 
@@ -20,17 +20,16 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQD03(getData?.questionsystemcapacity?.QD03 || '');
-        setQD04(getData?.questionsystemcapacity?.QD04 || '');
+      console.log('Simulated datasery:', datasery);
+      if (datasery) {
+        setQD03(datasery?.questionsystemcapacity?.QD03 || '');
+        setQD04(datasery?.questionsystemcapacity?.QD04 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
 
   const handleBack = () => {
     if (currentStep > 0) {
@@ -44,13 +43,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'dataseries': id,
       'QD03': QD03,
       'QD04': QD04,
-      'percentComplete': 60
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand SalesProcess StepOne Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);
@@ -65,9 +63,6 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     <>
       {dataLoaded ?
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
-
-
-
 
           {/* QD03 */}
           <div className='flex flex-col w-[100%] space-y-[16px]'>

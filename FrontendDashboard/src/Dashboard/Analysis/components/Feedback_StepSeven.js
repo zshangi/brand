@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
 
-const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
@@ -19,16 +19,14 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQE13(getData?.questionfeedback?.QE13 || '');
+      if (datasery) {
+        setQE13(datasery?.questionfeedback?.QE13 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
   const handleBack = () => {
     if (currentStep > 0) {
       setPreviousStep(currentStep);
@@ -40,13 +38,12 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     const data = {
       'dataseries': id,
       'QE13': QE13,
-      'percentComplete' :70
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand SalesProcess StepOne Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);
@@ -63,7 +60,7 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         <div className='flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px]'>
 
           <QuestionOneInput
-            question={t('feedback:QE13', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE13', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}

@@ -47,7 +47,7 @@ const OverView = (props) => {
   
 
   return (
-    <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
+    <div className={`flex flex-col space-y-[32px]   bg-white  overflow-y-auto  }`} style={{ width: '100%' }}>
 
               
     <div className='w-full bg-[#00017b] h-[50px]  '>
@@ -57,6 +57,7 @@ const OverView = (props) => {
     </div>
     </div>
       <Breadcrumb title={t('analysis:questionlst_Breadcrumb')} />
+      <div className='flex flex-col space-y-[6px] overflow-y-auto max-h-[600px]'>
 
       <div className='w-full h-[250px] px-[48px] '>
    
@@ -65,8 +66,7 @@ const OverView = (props) => {
        }
       </div>
  
-      <div className='flex flex-col h-screen space-y-[32px]'>
-        <div className='flex w-full overflow-y-auto pb-[600px] '>
+        <div className='flex w-full  pb-[600px] '>
 
       {datasery &&
         <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} />

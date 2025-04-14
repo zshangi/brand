@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
@@ -20,17 +20,15 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated getData:', getData);
-      if (getData) {
-        console.log(getData)
-        setQE04(getData?.questionfeedback?.QE04 || '');
-        setQE05(getData?.questionfeedback?.QE05 || '');
+      if (datasery) {
+        setQE04(datasery?.questionfeedback?.QE04 || '');
+        setQE05(datasery?.questionfeedback?.QE05 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [getData]);
+  }, [datasery,setDatasery]);
 
   const handleBack = () => {
     if (currentStep > 0) {
@@ -44,13 +42,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'dataseries': id,
       'QE04': QE04,
       'QE05': QE05,
-      'percentComplete' :20
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand SalesProcess StepOne Added Step One:', response.data);
+        setDatasery(response.data);
       })
       .catch(error => {
         console.error('Error creating brand SalesProcess StepOne:', error);
@@ -67,7 +64,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
-            question={t('feedback:QE04', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE04', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={t('feedback:QE04_help')}
             sizeInput={117}
@@ -78,7 +75,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           />
 
 <QuestionOneInput
-            question={t('feedback:QE05', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE05', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={t('feedback:QE05_help')}
             sizeInput={117}

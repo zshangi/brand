@@ -28,60 +28,62 @@ const Communications = (props) => {
   const [datasery, setDatasery] = useState()
 
 
-      
-    useEffect(() => {
-      // Fetch companies related to the user
-      axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
-        .then(response => {
-          setDatasery(response.data);
-        })
-        .catch(error => {
-          console.error('Error fetching DataSery:', error);
-        });
-    }, [id]);
-    
-    // Set the brand when datasery updates
-    useEffect(() => {
-      if (datasery) {
-        setBrand(datasery.brandprofile);
-      }
-    }, [datasery]);
-    
- 
+
+  useEffect(() => {
+    // Fetch companies related to the user
+    axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
+      .then(response => {
+        setDatasery(response.data);
+      })
+      .catch(error => {
+        console.error('Error fetching DataSery:', error);
+      });
+  }, [id]);
+
+  // Set the brand when datasery updates
+  useEffect(() => {
+    if (datasery) {
+      setBrand(datasery.brandprofile);
+    }
+  }, [datasery]);
+
+
 
   return (
     <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
 
-              
-    <div className='w-full bg-[#00017b] h-[50px]  '>
-   <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-   {t('analysis:banner', { brand: `”${datasery?.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
 
-    </div>
-    </div>
+      <div className='w-full bg-[#00017b] h-[50px]  '>
+        <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
+          {t('analysis:banner', { brand: `”${datasery?.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+
+        </div>
+      </div>
       <Breadcrumb title={t('commiunications:Breadcrumb')} />
 
-  <div className='w-full  px-[48px]  ' style={{ minHeight: '200px' }}>
+      <div className='flex flex-col space-y-[6px] overflow-y-auto max-h-[600px]'>
 
-  {datasery &&
-        <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} />
-       } 
+      <div className='w-full  px-[48px]  ' >
+
+        {datasery &&
+          <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} />
+        }
+      </div>
+      
+        <div className='flex w-full   '>
+
+          {datasery && (
+            <QuestionBox
+              steps={[1, 2, 3]}
+              stepPages={stepPages}
+              getData={datasery}
+              setGetData={setDatasery}
+              datasery={datasery} setDatasery={setDatasery}
+            />
+          )}
         </div>
-        <div className='flex flex-col h-screen space-y-[32px]'>
-        <div className='flex w-full overflow-y-auto pb-[600px] '>
-
-  {datasery && (
-      <QuestionBox
-        steps={[1, 2, 3]}
-        stepPages={stepPages}
-        getData={datasery}
-        setGetData={setDatasery}
-        datasery={datasery} setDatasery={setDatasery}
-      />
-  )}
-</div>
-</div>
-</div>
+      </div>
+    </div>
   );
 };
 
