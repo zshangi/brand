@@ -2163,16 +2163,19 @@ def fastapi(request, pk):
         I19_value = 60
     
     # I20
-    I20_response = requests.post(
-        'http://backendapi:8085/survey/consumptionIndexPromote',
-        data=json.dumps(survey2),
-        headers=headers
-    )
-    if I20_response.status_code == 200:
-        I20_response_data = I20_response.json()  
-        I20_value = I20_response_data.get('I20', None) 
-    else:
-        I20_value = 20
+    if communication :
+        I20_response = requests.post(
+            'http://backendapi:8085/survey/consumptionIndexPromote',
+            data=json.dumps(survey2),
+            headers=headers
+        )
+        if I20_response.status_code == 200:
+            I20_response_data = I20_response.json()  
+            I20_value = I20_response_data.get('I20', None) 
+        else:
+            I20_value = '30'
+    else : 
+        I20_value = '20'        
 
     # I24
     I24_response = requests.post(
@@ -2392,11 +2395,11 @@ def fastapi(request, pk):
 
     # I33 ******************************************************************************************************
     if overviews.exists():
-        for overviews in overviews:
+        for overview in overviews:
           I33_params.append({
-                    "datasery": overviews.dataseries.name,  # Assuming there's a name field
-                    "Expected customers": overviews.QA03,
-                    "customers": overviews.QA05
+                    "datasery": overview.dataseries.name,  # Assuming there's a name field
+                    "Expected customers": overview.QA03,
+                    "Real customers": overview.QA05
                 })
     else:
         I33_params = ''
@@ -2404,16 +2407,20 @@ def fastapi(request, pk):
 
     # I35 *********************************************************************************************************
 
-    I35_response = requests.post(
-        'http://backendapi:8085/survey/repurchaseRate',
-        data=json.dumps(survey5),
-        headers=headers
-    )
-    if I35_response.status_code == 200:
-        I35_response_data = I35_response.json()  
-        I35_value = I35_response_data.get('I35', None)  
+    if feedback:
+        I35_response = requests.post(
+            'http://backendapi:8085/survey/repurchaseRate',
+            data=json.dumps(survey5),
+            headers=headers
+        )
+        if I35_response.status_code == 200:
+            I35_response_data = I35_response.json()  
+            I35_value = I35_response_data.get('I35', None)  
+        else:
+            I35_value = ''
     else:
-        I35_value = 30
+        I35_value = ''
+                
 
     
     
@@ -2857,20 +2864,21 @@ def fastapi(request, pk):
 
     # I39 *********************************************************************************************************
 
-    customerCancellationRate_data = {
-    "survey3": survey3,
-    "survey5": survey5
-    }
-    I39_response = requests.post(
-        'http://backendapi:8085/survey/customerCancellationRate',
-        data=json.dumps(customerCancellationRate_data),
-        headers=headers
-    )
-    if I39_response.status_code == 200:
-        I39_response_data = I39_response.json()  
-        I39_value = I39_response_data.get('I39', None)  
-    else:
-        I39_value = 30
+    if salesProcess and feedback :
+        customerCancellationRate_data = {
+        "survey3": survey3,
+        "survey5": survey5
+        }
+        I39_response = requests.post(
+            'http://backendapi:8085/survey/customerCancellationRate',
+            data=json.dumps(customerCancellationRate_data),
+            headers=headers
+        )
+        if I39_response.status_code == 200:
+            I39_response_data = I39_response.json()  
+            I39_value = I39_response_data.get('I39', None)  
+        else:
+            I39_value = ''
 
     
     

@@ -43,18 +43,18 @@ export const sampleChartData = {
       fa: [
         {
           datasery: "تابستان ۱۴۰۳",
-          "مشتریان مورد انتظار": 40,
-          "مشتریان واقعی": 50,
+          "Expected customers": 40,
+          "Real customers": 50,
         },
         {
           datasery: "بهار ۱۴۰۳",
-          "مشتریان مورد انتظار": 30,
-          "مشتریان واقعی": 20,
+          "Expected customers": 30,
+          "Real customers": 20,
         },
         {
           datasery: "پاییز ۱۴۰۳",
-          "مشتریان مورد انتظار": 10,
-          "مشتریان واقعی": 60,
+          "Expected customers": 10,
+          "Real customers": 60,
         },
       ],
       en: [
