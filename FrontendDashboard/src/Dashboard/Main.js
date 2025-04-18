@@ -26,7 +26,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
     const [notificationList, setNotificationList] = useState();
     const [notification, setNotification] = useState(false);
     const [notificationNo, setNotificationNo] = useState(0);
-
+    const [username,setUsername]=useState()
     const navigate = useNavigate();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false); // State for dropdown menu
     const dropdownRef = useRef(null); // To track the dropdown
@@ -65,7 +65,8 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                     console.error('Error fetching inbox:', error);
                 });
         }
-    }, []);
+        setUsername(userInfo?.username)
+    }, [userInfo]);
 
 
     // Close the dropdown when clicking outside of it
@@ -134,7 +135,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                         <LanguageSwitcher />
                         <span className='text-white text-xs'>|</span>
 
-                        <span className='text-white text-xs'>{userInfo?.username}</span>
+                        <span className='text-white text-xs'>{username}</span>
 
                         <div ref={dropdownRef} className="relative">
                             <div onClick={toggleDropdown} className="cursor-pointer">
