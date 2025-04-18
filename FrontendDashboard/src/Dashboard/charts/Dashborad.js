@@ -194,7 +194,7 @@ const Dashborad = (props) => {
     useEffect(() => {
         axios.post(`api/v1/analysis/fastapi/${selectedBrand}/`)
             .then(response => {
-                setfastApi(true)
+                // setfastApi(true)
                 setData(response.data)
                 console.log('charts:', response.data);
                 setI6(response.data.params.I6)
@@ -289,7 +289,7 @@ const Dashborad = (props) => {
 
     return (
         <>
-            {dataLoaded && fastApi ?
+            {dataLoaded ?
                 <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]    }`} >
 
                     <div className='w-full bg-[#00017b] h-[50px] '>
