@@ -17,7 +17,7 @@ import { logout } from "../Services/authService";
 import { useUser } from "../utils/UserContext"; 
 
 const Main = ({ children, brands, banner, percentComplete, image, setImage }) => {
-    const { userInfo } = useUser(); // Access user info
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const { t } = useTranslation(['public', 'inbox']);
     const [wideMenu, setWideMenu] = useState(true);

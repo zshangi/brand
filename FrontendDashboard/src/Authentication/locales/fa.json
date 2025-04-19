@@ -14,6 +14,7 @@
     "usernameInput" : "آدرس ایمیل",
     "password" : "رمز عبور ",
     "passwordInput" : "رمز عبور ",
+    "passwordCurrent" : "پسورد فعلی",
     "passwordConfirm" : "تکرار رمز عبور" ,
     "passwordConfirmInput" : "تکرار رمز عبور ",
     "newpassword" : "رمزعبور جدید",

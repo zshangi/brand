@@ -1,22 +1,33 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Form from 'react-bootstrap/Form';
 import { useTranslation } from 'react-i18next';
 import { getUserDetailsAction, updateUserProfileAction, userLogoutAction } from '../../../actions/userActions'
 import { useSelector, useDispatch } from 'react-redux'
- 
-const ChangePassword = () => {
+
+const ChangePassword = (props) => {
+
     const { t, i18n } = useTranslation(['public', 'profile', 'auth']);
     const dispatch = useDispatch()
 
     const userLogin = useSelector(state => state.userLogin)
     const { userInfo } = userLogin
+    console.log(userInfo)
+    const userProfile = props.userProfile
+    const setUserProfile = props.setUserProfile
+
     const [password, setPassword] = useState('')
     const [newPassword, setNewPassword] = useState('')
     const [confirmPassword, setConfirmPassword] = useState('')
     const [message, setMessage] = useState('')
     const [ModalChangePassword, setModalChangePassword] = useState(false)
-    
-    
+
+    useEffect(() => {
+        if (userProfile?.user?.has_password) {
+            console.log('has password')
+        } else {
+            console.log(userProfile)
+        }
+    }, [userProfile]);
 
     const handleSubmit = async () => {
         if (newPassword !== confirmPassword) {
@@ -30,13 +41,13 @@ const ChangePassword = () => {
                 'newPassword': newPassword,
                 'confirmPassword': confirmPassword
             }))
-            if (response.data.detail === 'Current password is incorrect.'){
-                setMessage(t('auth:Currentpasswordisincorrect'))  
-            }else{
+            if (response.data.detail === 'Current password is incorrect.') {
+                setMessage(t('auth:Currentpasswordisincorrect'))
+            } else {
                 setModalChangePassword(true)
             }
 
-   
+
         } catch (error) {
             if (error.response && error.response.data.detail === 'Current password is incorrect.') {
                 setMessage(t('auth:Currentpasswordisincorrect')); // Use translation key here
@@ -54,7 +65,7 @@ const ChangePassword = () => {
                     </div>
                 )}
                 <div className='flex items-center w-full space-x-[16px]'>
-                    <span className='w-[135px]'>{t('auth:password')}<span className='text-[#8E54E9] pl-[4px]'>*</span> </span>
+                    <span className='w-[135px]'>{t('auth:passwordCurrent')}<span className='text-[#8E54E9] pl-[4px]'>*</span> </span>
                     <Form.Control className='w-[490px] h-[37px] float-left bg-[#F5F4FF] 
             rounded-[8px] font-[500] p-2 focus:outline-none  focus:ring-0' type="password"
                         placeholder={t('auth:password')} controlId="validationCustom01"

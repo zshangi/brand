@@ -11,10 +11,11 @@ class UserSerializer(serializers.ModelSerializer):
     name = serializers.SerializerMethodField(read_only=True)
     _id = serializers.SerializerMethodField(read_only=True)
     isAdmin = serializers.SerializerMethodField(read_only=True)
+    has_password = serializers.SerializerMethodField()
 
     class Meta:
         model = User
-        fields = ['id', '_id', 'username', 'email', 'name', 'isAdmin']
+        fields = ['id', '_id', 'username', 'email', 'name', 'isAdmin','has_password']
 
     def get_name(self, obj):
         name = obj.first_name
@@ -29,18 +30,23 @@ class UserSerializer(serializers.ModelSerializer):
     def get_isAdmin(self, obj):
         return obj.is_staff
 
-
+    def get_has_password(self, obj):
+        return obj.has_usable_password()  # returns True if password is set
+    
 class UserSerializerWithToken(UserSerializer):
     token = serializers.SerializerMethodField(read_only=True)
+    has_password = serializers.SerializerMethodField()
 
     class Meta:
         model = User
-        fields = ['id', '_id', 'username', 'email', 'name', 'isAdmin', 'token']
+        fields = ['id', '_id', 'username', 'email', 'name', 'isAdmin', 'token','has_password']
 
     def get_token(self, obj):
         token = RefreshToken.for_user(obj)
         return str(token.access_token)
-
+    
+    def get_has_password(self, obj):
+        return obj.has_usable_password()  # returns True if password is set
 class CompanySerializer(serializers.ModelSerializer):
 
     class Meta:

@@ -55,7 +55,7 @@ const AddBusiness = (props) => {
       .catch((error) => {
         console.error('Error fetching companies:', error);
       });
-  }, [userInfo]);
+  }, []);
 
 
   useEffect(() => {
@@ -115,7 +115,7 @@ const AddBusiness = (props) => {
               <span>با اشتراکی که شما خریداری کرده اید، می توانید تنها 2 کسب و کار / برند را در این بخش تعریف کنید. اگر مایل به تحلیل کسب و کارها/ برندهای بیشتری هستید، از <Link className='text-[#8e54e9] font-bold' to={'/pricing'}>اینجا</Link>، پلن اشتراک خود را ارتقا دهید</span>
               :
               <span>With the subscription you have purchased, you can only define 2 businesses/brands in this section. If you would like to analyze more businesses/brands, upgrade your subscription plan from <Link className='text-[#8e54e9] font-bold' to={'/pricing'}>here</Link></span>
-            }{userInfo?.username}
+            }
           </div>
         </div>
         <Breadcrumb title={t('addBusiness:Breadcrumb')}

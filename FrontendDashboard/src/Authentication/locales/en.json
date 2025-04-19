@@ -14,6 +14,7 @@
   "usernameInput": "Email Address",
   "password": "Password",
   "passwordInput": "Password",
+  "passwordCurrent" : "Current Password",
   "passwordConfirm": "Confirm Password",
   "passwordConfirmInput": "Confirm Password",
   "newpassword": "New Password",
