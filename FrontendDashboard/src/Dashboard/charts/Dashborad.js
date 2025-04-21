@@ -336,6 +336,7 @@ const Dashborad = (props) => {
                                             }
 
                                             color={'#75AAFF'}
+                                            onClick = {() => handle_definition_modal("I6")}
                                         />
                                         {/* I7 ****************************************************/}
                                         <CartChart
@@ -351,6 +352,8 @@ const Dashborad = (props) => {
                                                     '-5'
                                             }
                                             color={'#FFCC00'}
+                                            onClick = {() => handle_definition_modal("I7")}
+
                                         />
                                         {/* I27 ****************************************************/}
                                         <CartChart
@@ -365,6 +368,8 @@ const Dashborad = (props) => {
                                                 '-23'
                                             }
                                             color={'#FFCC00'}
+                                            onClick = {() => handle_definition_modal("I27")}
+
                                         />
                                     </div>
 
@@ -375,8 +380,8 @@ const Dashborad = (props) => {
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                                 <span className='text-[13px] font-[700] fontBold'>{t('chart:I34')}</span>
                                             </div>
-                                            <div onClick={() => handle_definition_modal("I34")} className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I34")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
+                                            <div onClick={() => handle_definition_modal("I34")}  className='flex flex-col float-right w-[18px] cursor-pointer'>
+                                                <img  className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <AreaChart
@@ -451,7 +456,7 @@ const Dashborad = (props) => {
                                                     <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I1_text', { AP: `${QA01}` })}</span>
                                                 </div>
                                                 <div onClick={() => handle_definition_modal("I1")} className='flex flex-col float-right w-[18px]'>
-                                                    <img onClick={() => handle_definition_modal("I1")} src={'/images/icons/menu.svg'} />
+                                                    <img onClick={() => handle_definition_modal("I1")}  className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                                 </div>
                                             </div>
                                             <GaugeChart percentage={exampleChart_shown ? Number(data.params?.I1)?.toFixed(0) || '' : '60'} grayColor={'#EBEBEE'} purpleColor={'#B441CA'} />
@@ -500,7 +505,7 @@ const Dashborad = (props) => {
                                                 <span className='text-[11px] font-[400] text-[#7F8184]'></span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
-                                            <img onClick={() => handle_definition_modal("I12")} src={'/images/icons/menu.svg'} />
+                                            <img onClick={() => handle_definition_modal("I12")}  className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <BarSimpel data={exampleChart_shown ? data.I12_params || '' : sampleChartData.I12[lang]}
