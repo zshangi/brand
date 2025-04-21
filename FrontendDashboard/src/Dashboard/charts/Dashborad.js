@@ -376,7 +376,7 @@ const Dashborad = (props) => {
                                                 <span className='text-[13px] font-[700] fontBold'>{t('chart:I34')}</span>
                                             </div>
                                             <div onClick={() => handle_definition_modal("I34")} className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I34")} src={'/images/icons/menu.svg'} />
+                                                <img onClick={() => handle_definition_modal("I34")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <AreaChart
@@ -398,7 +398,7 @@ const Dashborad = (props) => {
                                                     <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                                 </div>
                                                 <div className='flex flex-col float-right w-[18px]'>
-                                                    <img src={'/images/icons/menu.svg'} />
+                                                <img onClick={() => handle_definition_modal("I30")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                                 </div>
                                             </div>
                                             <GaugeGradiant percentage={exampleChart_shown ? data.params?.I30 || '' : '30'} grayColor={'#EBEBEE'} purpleColor={'#1d887e'} />
@@ -411,7 +411,7 @@ const Dashborad = (props) => {
                                                     <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                                 </div>
                                                 <div className='flex flex-col float-right w-[18px]'>
-                                                    <img src={'/images/icons/menu.svg'} />
+                                                <img onClick={() => handle_definition_modal("I36")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                                 </div>
                                             </div>
                                             <BarHorizental data={exampleChart_shown ? data.I36_params || '' : sampleChartData.I36[lang]}
@@ -429,7 +429,7 @@ const Dashborad = (props) => {
                                                 {/* <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span> */}
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
-                                                <img src={'/images/icons/menu.svg'} />
+                                            <img onClick={() => handle_definition_modal("I33")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <BarVerticalTwoLine
@@ -465,7 +465,7 @@ const Dashborad = (props) => {
                                                     <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                                 </div>
                                                 <div className='flex flex-col float-right w-[18px]'>
-                                                    <img src={'/images/icons/menu.svg'} />
+                                                <img onClick={() => handle_definition_modal("I3")} src={'/images/icons/menu.svg'} />
                                                 </div>
                                             </div>
                                             <GaugeChart percentage={exampleChart_shown ? Number(data.params?.I3)?.toFixed(0) || '' : '20'} grayColor={'#EBEBEE'} purpleColor={'#04D826'} />
@@ -500,7 +500,7 @@ const Dashborad = (props) => {
                                                 <span className='text-[11px] font-[400] text-[#7F8184]'></span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
-                                                <img src={'/images/icons/menu.svg'} />
+                                            <img onClick={() => handle_definition_modal("I12")} src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <BarSimpel data={exampleChart_shown ? data.I12_params || '' : sampleChartData.I12[lang]}
