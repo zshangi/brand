@@ -3,6 +3,7 @@ from .models import *
 from django.core.files.storage import default_storage
 from django import forms
 from django.conf import settings
+import base64
 
 admin.site.register(RequestDemo)
 admin.site.register(Company)
@@ -58,7 +59,7 @@ admin.site.register(ReportSection)
 admin.site.register(Inbox)
 
 class IndexAdminForm(forms.ModelForm):
-    upload = forms.ImageField(required=False)
+    upload = forms.ImageField(required=False, label="Upload image (will be converted to base64)")
 
     class Meta:
         model = Index
@@ -69,9 +70,10 @@ class IndexAdminForm(forms.ModelForm):
 
         upload = self.cleaned_data.get('upload')
         if upload:
-            # Save uploaded file to media/index_images/
-            path = default_storage.save(f'index_images/{upload.name}', upload)
-            instance.image = settings.MEDIA_URL + path  # Save path in TextField
+            file_content = upload.read()
+            file_type = upload.content_type  # e.g., 'image/jpeg'
+            encoded_string = base64.b64encode(file_content).decode('utf-8')
+            instance.image = f"data:{file_type};base64,{encoded_string}"
 
         if commit:
             instance.save()
