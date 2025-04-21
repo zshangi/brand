@@ -151,6 +151,22 @@ def save_stepOne_brand_profile(request):
     return Response({'error': 'Invalid request'}, status=400)
 
 
+
+@api_view(['POST'])
+def confirm_data(request):
+    if request.method == 'POST':
+        data = request.data
+        brandProfileId = data.get('brandProfileId')
+        brandprofile = BrandProfile.objects.get(_id=brandProfileId)
+        brandprofile.is_submitted = True
+        brandprofile.save()
+
+        serializer = BrandProfileSerializer(brandprofile, many=False)
+        return Response(serializer.data, status=200)
+
+    return Response({'error': 'Invalid request'}, status=400)
+
+
 # @require_http_methods(["DELETE"])
 # @login_required
 @csrf_exempt

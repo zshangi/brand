@@ -510,12 +510,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           </div>
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse pr-[80px] rtl:pl-[80px]'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'
+              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8e54e9] text-[13px] font-[700]'
               onClick={handlePreviousStep} disabled={currentStep === 0}>
               {t('public:back')}
             </button>
             <button
-              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[13px] font-[700]'
+              className='w-[78px] h-[37px] border bg-[#8E54E9] rounded-[4px] text-[#ffffff] text-[13px] font-[700]'
               onClick={handleNextStep} >
               {t('public:next')}
             </button>

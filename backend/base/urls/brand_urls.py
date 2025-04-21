@@ -10,6 +10,7 @@ urlpatterns = [
     path('active-brand/',views.active_brand,name='active-brand'),
     path('stepone-brand-profile/',views.save_stepOne_brand_profile,name='add-stepone-brand-profile'),
     path('del/<int:pk>/', views.delete_brand_profile, name='delete_brand_profile'),
+    path('confirm-data/',views.confirm_data,name='confirm-data'),
 
 
 ]

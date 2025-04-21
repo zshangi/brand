@@ -139,6 +139,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   // Simulate data arrival with a 5-second delay
+  const [isDisabled, setIsDisabled] = useState(false);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       if (getData) {
@@ -150,13 +152,16 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         setYears_in_operation(getData.years_in_operation || '');
         setEmployee_count(getData.employee_count || '');
         setCurrency(getData.currency || '');
-        setPercentComplete(getData.percentComplete || 0)
-
+        setPercentComplete(getData.percentComplete || 0);
+  
         setDataLoaded(true);
-        console.log(getData)
+        if (getData.is_submitted){
+        setIsDisabled(true);
+        } // Disable changes here
+        console.log(getData);
       }
     }, 500);
-
+  
     return () => clearTimeout(timer);
   }, [getData]);
 
@@ -193,7 +198,6 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   const handleNext = () => {
-    if (validateFields()) {
       let newPercent = percentComplete > 30 ? percentComplete : 30;
       setPercentComplete(newPercent);
       const url = '/api/v1/brands/stepone-brand-profile/';
@@ -221,10 +225,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       // Move to the next step if everything is valid
       setPreviousStep(currentStep);
       setCurrentStep((prev) => Math.min(prev + 1, steps.length));
-    } else {
-      // Show the alert modal if validation fails
-      setIsAlertModalVisible(true);
-    }
+
   };
 
 
@@ -247,7 +248,9 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     <>
       {dataLoaded ? (
         <>
-          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[48px] overflow-auto ${getAnimationClass}`}>
+        <fieldset disabled={isDisabled}>
+
+          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] overflow-auto ${getAnimationClass}`}>
 
             {/* offering type */}
             <div className='flex  w-[100%] '>
@@ -299,7 +302,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
                 </div>
-                <div className="flex justify-start items-start text-[14px] h-[60px] w-[calc(100%-430px)] font-[500] z-50">
+                <div className="flex justify-start items-start text-[14px] h-[60px] w-[calc(100%-430px)] font-[500] z-10">
                   <Dropdown
                     className="bg-[#F5F4FF] rounded-[8px]"
                     show={dropdownOpen}
@@ -441,6 +444,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   </div>
 
                 </div>
+              
                 <div className='flex w-[calc(100%-400px)]'>
                   <QuestionCheckBox listOptions={industryOptions} listChecked={industry} setListhecked={setIndustry} />
                 </div>
@@ -452,7 +456,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
               <div className='flex w-full'>
                 {HelpMono3 && (
-                  <div className='flex w-fit  text-justify bg-[#F5F4FF] p-[16px] rounded-[8px] h-[30px]'>
+                  <div className='flex w-fit  text-justify items-center bg-[#F5F4FF] p-[16px] rounded-[8px] h-[30px]'>
                     <span className='text-[12px] font-[400] text-[#8E54E9]'>
                       {t('addBusiness:hintmultiple')}
                     </span>
@@ -562,7 +566,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   >
                     <InputGroup className="w-[300px]">
                       <FormControl
-                        placeholder={'Search currency...'}
+                        placeholder={t('addBusiness:SearchCurrency')}
                         value={searchCurrency}
                         onChange={(e) => setSearchCurrency(e.target.value)}
                         className="bg-[#dcd9ff] rounded-md w-[270px] p-2 my-1 border-0 focus:border-0 focus:outline-none focus:ring-0 placeholder-white"
@@ -605,6 +609,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
           </div>
+          </fieldset>
         </>
       ) : (
         <div>Loading...</div>

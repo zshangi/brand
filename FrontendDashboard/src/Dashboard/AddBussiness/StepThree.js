@@ -4,8 +4,10 @@ import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
+import { useNavigate } from 'react-router-dom';
 
 const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+     const navigate = useNavigate();
 
   const { t } = useTranslation(['public', 'addBusiness']);
 
@@ -23,6 +25,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   const [serious_competitors_num, setSerious_competitors_num] = useState('')
   const [business_operation_type, setBusiness_operation_type] = useState('')
   const [percentComplete, setPercentComplete] = useState()
+  const [currency, setCurrency] = useState('');
 
   const [dataLoaded, setDataLoaded] = useState(false);
   const [showModalSubmit, setShowModalSubmit] = useState(false)
@@ -36,6 +39,13 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     const timer = setTimeout(() => {
       if (getData) {
         setBrandProfileId(getData._id);
+        setOffering_type(getData.offering_type);
+        setBusiness_type(JSON.parse(getData.business_type) || []);
+        setBusiness_operation_type(JSON.parse(getData.business_operation_type) || []);
+        setIndustry(JSON.parse(getData.industry) || []);
+        setYears_in_operation(getData.years_in_operation || '');
+        setEmployee_count(getData.employee_count || '');
+        setCurrency(getData.currency || '');
         setBusiness_market_description(getData.business_market_description || '');
         setSerious_competitors_count(getData.serious_competitors_count || '');
         setPercentComplete(getData.percentComplete)
@@ -86,7 +96,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
   const validateFields = () => {
-    if (!business_market_description || !serious_competitors_count) {
+    if (!business_market_description || !serious_competitors_count || !offering_type || !years_in_operation || !business_type.length || !business_operation_type.length || !industry.length || !employee_count || !currency) {
       return false;
     }
     return true;
@@ -124,6 +134,29 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
       setIsAlertModalVisible(true);
     }
   };
+  const confirmData = () =>{
+      
+    const url = '/api/v1/brands/confirm-data/';
+    const data = {
+      brandProfileId,
+    };
+
+    axios.post(url, data)
+      .then(response => {
+        setResponseData(response.data);
+        setBrand(response.data);
+
+      })
+      .catch(error => {
+        console.error('Error creating brand profile:', error);
+      });
+
+
+    setShowModalSubmit(false);
+    navigate('/brands')
+  } 
+
+  
   
   const [HelpMono_a17_1_hint, setHelpMono_a17_1_hint] = useState(false)
   const [HelpMono_a17_2_hint, setHelpMono_a17_2_hint] = useState(false)
@@ -198,7 +231,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                     <Form.Check.Label>{t('addBusiness:a17-5').charAt(0).toUpperCase() + t('addBusiness:a17-5').slice(1)}</Form.Check.Label>
                     <img
                       onClick={handleToggleHelpMono_a17_3_hint}
-                      src={'/images/icons/arrow-square-up.svg'}
+                      src={'/images/icons/arrow-square-down.svg'}
                       className={`transition-transform duration-300  ${HelpMono_a17_3_hint ? 'rotate-180' : ''}`}
                       alt="Toggle"
                     />
@@ -214,7 +247,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                     <Form.Check.Label>{t('addBusiness:a17-4').charAt(0).toUpperCase() + t('addBusiness:a17-4').slice(1)}</Form.Check.Label>
                     <img
                       onClick={handleToggleHelpMono_a17_4_hint}
-                      src={'/images/icons/arrow-square-up.svg'}
+                      src={'/images/icons/arrow-square-down.svg'}
                       className={`transition-transform duration-300 ${HelpMono_a17_4_hint ? 'rotate-180' : ''}`}
                       alt="Toggle"
                     />
@@ -326,12 +359,12 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
             <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
               <button
-                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8e54e9] text-[14px] font-[700]'
                 onClick={handleBack}>
                 {t('public:back')}
               </button>
               <button
-                className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#ffffff] text-[14px] font-[700]'
                 onClick={handleSubmit}>
                 {t('public:submit')}
               </button>
@@ -368,7 +401,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                     <div className='flex flex-col w-full items-center space-y-[16px] pb-[20px]'>
                       <img src={'/images/icons/danger.svg'} />
                       <span className='text-[18px] font-[700]'>{t('public:submitMessage_1')}</span>
-                      <span className='text-[12px] font-[500]'>{t('public:submitMessage_2')}</span>
+                      <span className='text-[16px] font-[900]'>{t('public:submitMessage_2')}</span>
 
                     </div>
 
@@ -438,12 +471,12 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                   </div>
 
                   <div className="flex  w-full flex-col items-center justify-center  rounded-b space-y-3">
-                    <Link to={`/brands`}
+                    <button onClick={confirmData}
                       className="flex justify-center items-center w-full h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                       type="button"
                     >
                       {t('public:confirm')}
-                    </Link>
+                    </button>
                     <Link onClick={() => setShowModalSubmit(false)} to="" className="flex w-full h-[37px] justify-center items-center  rounded-[4px] text-[#8E54E9]  font-[700] tex-[14px] border border-[#8E54E9]"
                       type="button"
                     >

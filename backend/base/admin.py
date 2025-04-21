@@ -6,7 +6,7 @@ admin.site.register(Company)
 admin.site.register(InitialSettingBrand)
 admin.site.register(UserProfile)
 class BrandProfileAdmin(admin.ModelAdmin):
-    list_display = ('name', 'company', 'business_type', 'industry', 'createdAt')
+    list_display = ('name', 'company', 'business_type', 'industry', 'createdAt','is_submitted')
     search_fields = ('name', 'business_type', 'industry')
     list_filter = ('company', 'business_type', 'industry')
 

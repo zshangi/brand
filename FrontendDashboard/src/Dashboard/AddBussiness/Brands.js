@@ -256,7 +256,7 @@ const AddBusiness = (props) => {
 
                 <div>
                   <Form.Control
-                    className={`flex justify-center items-center p-2   w-[269px] h-[37px]  bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[13px] font-[300] custom-placeholder`}
+                    className={`flex justify-center items-center p-2   w-[290px] h-[37px]  bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[13px] font-[300] custom-placeholder`}
                     placeholder={t('OrganizationCompanyFormplaceholder')}
                     key={company._id}
                     list="company-list"
@@ -269,7 +269,7 @@ const AddBusiness = (props) => {
                     className='bg-[#F5F4FF] w-[290px]'
                     id="company-list">
                     {companies.map(company => (
-                      <option className='bg-[#F5F4FF] w-[290px]'
+                      <option className='bg-[#F5F4FF] w-[190px]'
                         key={company._id} value={company.name} />
                     ))}
                   </datalist>

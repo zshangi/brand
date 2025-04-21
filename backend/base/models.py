@@ -83,6 +83,7 @@ class BrandProfile(models.Model):
     serious_competitors_count = models.CharField(blank=True, null=True,max_length=100)
     serious_competitors_num = models.CharField(blank=True, null=True,max_length=100)
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
+    is_submitted = models.BooleanField(default=False)
     activeBrand = models.BooleanField(default=False)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
 
@@ -466,6 +467,7 @@ class Index(models.Model):
     descEn = models.TextField(blank=True, null=True)
     titleFa = models.CharField(max_length=200, null=True)
     descFa = models.TextField(blank=True, null=True)
+    image = models.ImageField(blank=True)
     createdAt = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.name    

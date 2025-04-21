@@ -32,7 +32,7 @@ const QuestionCheckBox = (props) => {
     };
 
     return (
-        <div className='flex flex-col w-full h-[60px]'>
+        <div className='flex flex-col w-full h-[60px] '>
             <div className={` ${listOptions.length < 9 ? 'flex space-x-[40px] rtl:space-x-reverse' : 'grid grid-cols-2 gap-[10px]'} w-full h-[20px]`}>
                 {/* Checkbox List */}
                 {listOptions.map((option, index) => (
@@ -54,7 +54,7 @@ const QuestionCheckBox = (props) => {
                         {option.hint && (
                             <img
                                 onClick={() => handleToggleHelpMono(index)}
-                                src={'/images/icons/arrow-square-up.svg' }
+                                src={'/images/icons/arrow-square-down.svg' }
                                 className={`cursor-pointer transition-transform duration-300 ${activeHintIndex === index ? 'rotate-180' : ''}`}
                                 alt="Hint toggle"
                             />
