@@ -69,6 +69,8 @@ services:
     depends_on:
       - db
       - backendapi
+    volumes:
+      - ./media:/app/media
 
   backendapi:
     build:
