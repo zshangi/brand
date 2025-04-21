@@ -59,7 +59,7 @@ const DefinitionModal = ({ data, onClose }) => {
                       {data["descEn"]}
                     </span>
                     :
-                    <span className="flex w-full justify-start text-justify text-[15px]">
+                    <span className="flex w-full justify-start text-start text-[15px]">
                       {data["descFa"]}
                     </span>
                   }

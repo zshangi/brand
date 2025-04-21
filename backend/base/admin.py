@@ -1,5 +1,8 @@
 from django.contrib import admin
 from .models import *
+from django.core.files.storage import default_storage
+from django import forms
+from django.conf import settings
 
 admin.site.register(RequestDemo)
 admin.site.register(Company)
@@ -53,7 +56,31 @@ admin.site.register(Report)
 admin.site.register(ReportSection)
 
 admin.site.register(Inbox)
-admin.site.register(Index)
 
+class IndexAdminForm(forms.ModelForm):
+    upload = forms.ImageField(required=False)
+
+    class Meta:
+        model = Index
+        fields = ['name', 'titleEn', 'descEn', 'titleFa', 'descFa', 'image', 'upload']
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+
+        upload = self.cleaned_data.get('upload')
+        if upload:
+            # Save uploaded file to media/index_images/
+            path = default_storage.save(f'index_images/{upload.name}', upload)
+            instance.image = settings.MEDIA_URL + path  # Save path in TextField
+
+        if commit:
+            instance.save()
+        return instance
+
+class IndexAdmin(admin.ModelAdmin):
+    form = IndexAdminForm
+    readonly_fields = ['image']
+
+admin.site.register(Index, IndexAdmin)
 
 

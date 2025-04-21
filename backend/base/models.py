@@ -467,7 +467,7 @@ class Index(models.Model):
     descEn = models.TextField(blank=True, null=True)
     titleFa = models.CharField(max_length=200, null=True)
     descFa = models.TextField(blank=True, null=True)
-    image = models.ImageField(blank=True)
+    image = models.TextField(blank=True)  # Now it's just a URL or path
     createdAt = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.name    
