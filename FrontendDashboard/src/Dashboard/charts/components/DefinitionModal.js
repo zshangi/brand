@@ -28,22 +28,22 @@ const DefinitionModal = ({ data, onClose }) => {
         {/* Modal Box */}
         <div ref={modalRef} className="relative w-[800px] h-[250px]">
 
-          <div className="flex flex-col space-y-[16px] rounded-[20px] shadow-lg justify-center items-center py-[30px] px-[16px] bg-[#F5F4FF] outline-none focus:outline-none">
+          <div className="flex flex-col space-y-[16px] rounded-[20px] shadow-lg justify-center items-center p-[32px]  bg-[#F5F4FF] outline-none focus:outline-none">
             <div className='w-full flex justify-end items-center h-[20px]'>
               <img onClick={onClose} src={"/images/icons/close-square.svg"} className='w-[17px] h-[17px]' />
 
             </div>
 
-            <div className='flex w-full space-x-[32px] '>
+            <div className='flex w-full space-x-[24px] rtl:space-x-reverse '>
 
-              <div className='flex justify-center items-center w-[200px]'>
+              <div className='flex justify-center items-start w-[300px]'>
                 <img src={data["image"]}></img>
 
               </div>
 
 
 
-              <div className='flex flex-col  space-y-[32px] px-[16px] justify-center items-center w-[600px]'>
+              <div className='flex flex-col  space-y-[32px] justify-center items-center w-[500px]'>
 
               {i18n.language === 'en' ?
                     <span className="flex w-full justify-start  text-start font-bold text-[15px]">

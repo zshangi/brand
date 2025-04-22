@@ -367,7 +367,7 @@ const Dashborad = (props) => {
                                                 :
                                                 '-23'
                                             }
-                                            color={'#FFCC00'}
+                                            color={'#8E54E9'}
                                             onClick = {() => handle_definition_modal("I27")}
 
                                         />
@@ -470,7 +470,7 @@ const Dashborad = (props) => {
                                                     <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                                 </div>
                                                 <div className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I3")} src={'/images/icons/menu.svg'} />
+                                                <img onClick={() => handle_definition_modal("I3")} className='cursor-pointer' src={'/images/icons/menu.svg'} />
                                                 </div>
                                             </div>
                                             <GaugeChart percentage={exampleChart_shown ? Number(data.params?.I3)?.toFixed(0) || '' : '20'} grayColor={'#EBEBEE'} purpleColor={'#04D826'} />
@@ -494,9 +494,6 @@ const Dashborad = (props) => {
 
                                     </div>
 
-
-
-
                                     {/* I4 ****************************************************/}
                                     <div className='flex flex-col w-[100%] h-[335px]   space-y-[16px] bg-[#F5F4FF] rounded-[20px] p-5'>
                                         <div className='flex w-[100%]'>
@@ -512,11 +509,7 @@ const Dashborad = (props) => {
                                             dataKey="I12" color={'#8E54E9'} yLabel={t('chart:costcurrency')} />
                                     </div>
 
-
-
                                 </div>
-
-
 
                             </div>
 
@@ -551,6 +544,8 @@ const Dashborad = (props) => {
                                             }
 
                                             color={'#75AAFF'}
+                                            onClick = {() => handle_definition_modal("I35")}
+
                                         />
 
                                                 {/* I39 ****************************************************/}
@@ -567,6 +562,8 @@ const Dashborad = (props) => {
                                             }
 
                                             color={'#FFCC00'}
+                                            onClick = {() => handle_definition_modal("I39")}
+
                                         />
 
                                                 {/* I20 ****************************************************/}
@@ -583,12 +580,11 @@ const Dashborad = (props) => {
                                                     }
 
                                                     color={'#8E54E9'}
+                                                    onClick = {() => handle_definition_modal("I20")}
+
                                                 />
 
-
                                             </div>
-
-
 
                                             {/* I2 ****************************************************/}
 

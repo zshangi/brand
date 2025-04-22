@@ -9,6 +9,8 @@ const LanguageSwitcher = () => {
 
     const handleLanguageChange = (lng) => {
         i18n.changeLanguage(lng);
+        localStorage.setItem('language', lng);
+
         document.documentElement.dir = lng === 'fa' ? 'rtl' : 'ltr';
         setIsOpen(false); // Close the dropdown after selection
     };

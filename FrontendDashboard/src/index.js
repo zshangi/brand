@@ -14,18 +14,19 @@ import { UserProvider } from "./utils/UserContext";  // Import the provider
 i18n
   .use(Backend)
   .init({
-    lng: localStorage.getItem('language') || 'en', // Get the language from localStorage or default to 'en'
-    fallbackLng: 'en', // Fallback language if the current language is unavailable
-    debug: true, // Optional: Turn on debugging for development
-
-    // Backend settings to load the JSON files dynamically
+    fallbackLng: 'en',
+    debug: true,
     backend: {
-      loadPath: '/locales/{{lng}}/{{ns}}.json', // Path to your translation files
+      loadPath: '/locales/{{lng}}/{{ns}}.json',
     },
-
     react: {
-      useSuspense: false, // Avoid Suspense dependency issues
+      useSuspense: false,
     },
+  })
+  .then(() => {
+    const language = localStorage.getItem('language') || 'en';
+    i18n.changeLanguage(language);
+    setDocumentDirection(language);
   });
 
 // Set the document direction based on the language
