@@ -59,7 +59,7 @@
     "doNotRecieveEmail" : "ایمیل را دریافت نکرده اید؟",
     "resendCode" : "ارسال دوباره",
     "recoveryError" : "کاربری با ایمیل یافت نشد",
-    "failLogin": "نام کاربری یا رمزعبور شما اشتباه است.",
+    "failLogin": "با مشخصات وارد شده کاربردی یافت نشد",
     "enterEmail": "ایمیل را وارد نمایید",
     "invalidEmailFormat": "فرمت ایمیل صحیح نمی باشد",
     "firstname" : "نام ",

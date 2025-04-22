@@ -51,7 +51,7 @@ function LogIn(props, { history }) {
   const [errorRecovery, setErrorRecovery] = useState('');
   const [successRecovery, setSuccessRecovery] = useState('');
   const [emptyInput, setEmptyInput] = useState('');
-
+  const [loading, setLoading] = useState(false)
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -59,12 +59,16 @@ function LogIn(props, { history }) {
 
 
     const handleLogin = async (e) => {
+      setLoading(true)
       e.preventDefault();
       try {
         const userData = await login(email, password);
         console.log("User data after login:", userData);
+        setLoading(false)
         navigate("/dashboard");
       } catch (err) {
+        setLoading(false)
+        setError(true)
         console.error("Login failed:", err.message);
         setError(err.message);
       }
@@ -130,11 +134,11 @@ function LogIn(props, { history }) {
     return (
       <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
         <div className='flex items-center justify-center h-[25px] text-[#EE6002]'>
-          {/* {loading ? <span>Loading</span> :
+          {loading ? <span>Loading</span> :
             error ? <span variant='danger' >{t('auth:failLogin')}</span> :
               tokenResult === 'success' ? <span variant='success' text={activationMessage} /> :
                 tokenResult === 'fail' ? <span variant='danger' text={activationMessage} /> : <></>
-          } */}
+          }
         </div>
         <div className={`flex flex-col  w-[100%] max-w-[490px] space-y-[48px]`}>
 

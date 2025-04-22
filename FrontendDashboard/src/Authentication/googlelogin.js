@@ -28,16 +28,22 @@ const GoogleLogin = () => {
 
   console.log(code)
   useEffect(() => {
-    if (code) {
-      try {
-        const userData = loginwithcgoogle(code);
-        console.log("User data after login:", userData);
-        navigate("/dashboard");
-      } catch (err) {
-        console.error("Login failed:", err.message);
-        setError(err.message);
-      }    }
+    const handleLogin = async () => {
+      if (code) {
+        try {
+          const userData = await loginwithcgoogle(code);
+          console.log("User data after login:", userData);
+          navigate("/dashboard");
+        } catch (err) {
+          console.error("Login failed:", err.message);
+          setError(err.message);
+        }
+      }
+    };
+  
+    handleLogin(); // <--- You forgot to call it
   }, [code]);
+  
 
 
 

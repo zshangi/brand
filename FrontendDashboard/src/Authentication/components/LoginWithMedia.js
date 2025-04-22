@@ -36,7 +36,7 @@ const LoginWithMedia = () => {
         </div>
 
         <div className="space-y-4 text-[#4D4D4D] font-[700] text-[12px]">
-          <div onClick={handlegoogle} className="flex justify-start items-center space-x-2 rtl:space-x-reverse border border-[#DCD9FF] rounded-[4px] h-[44px] pl-2 rtl:pr-2 hover:bg-[#F5F4FF]">
+          <div onClick={handlegoogle} className="flex justify-start items-center space-x-2 rtl:space-x-reverse border border-[#DCD9FF] cursor-pointer rounded-[4px] h-[44px] pl-2 rtl:pr-2 hover:bg-[#F5F4FF]">
             <FcGoogle size={'25'}  />
             <span className="text-[12px] font-[400] text-[#4d4d4d]">{t('JoinWithGoogle')}</span>
           </div>
