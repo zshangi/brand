@@ -13,7 +13,7 @@ const AlertModal = (props) => {
         <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
             <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[24px] pl-[24px] text-center space-y-[16px]">
 
-                <div className='flex ltr:justify-end rtl:justify-start w-full h-[20px]'>
+                <div className='flex ltr:justify-end rtl:justify-start w-full h-[20px] cursor-pointer'>
                     <img onClick={onClick}
                     src={'/images/icons/close-square.svg'} />
                 </div>

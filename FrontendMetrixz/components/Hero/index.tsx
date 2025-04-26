@@ -62,12 +62,12 @@ const Hero: React.FC = () => {
       </h3>
       <div className="flex items-center justify-center space-x-4 pt-[50px] rtl:space-x-reverse">
         <Link
-          href="http://dashboard.metrixz.com"
+          href= {`https://dashboard.metrixz.com?lang=${locale}`}
           className="flex h-[40px] w-[150px] items-center justify-center rounded-[8px] border border-[#5a3aff] bg-[#5a3aff] px-8 py-4 text-[15px] font-semibold text-[#FFF] duration-300 ease-in-out hover:border hover:border-[#5a3aff] hover:bg-[#00017b] md:h-[50px] md:w-[170px]"
         >
           {t("dashboard")}
         </Link>
-        <Link   href="https://dashboard.metrixz.com/request-demo"
+        <Link   href= {`https://dashboard.metrixz.com/request-demo?lang=${locale}`}
           
           className="flex h-[40px] w-[150px] items-center justify-center space-x-[10px] rounded-[8px] border border-[#5a3aff] px-4 py-4 text-[14px] md:text-[15px] font-semibold text-[#FFF] duration-300 ease-in-out hover:bg-[#5a3aff] md:h-[50px] md:w-[170px] rtl:space-x-reverse"
         >

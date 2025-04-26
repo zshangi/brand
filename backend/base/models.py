@@ -413,7 +413,7 @@ class RequestDemo(models.Model):
     createdAt = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.name 
+        return self.email 
     
     
 #plan and order

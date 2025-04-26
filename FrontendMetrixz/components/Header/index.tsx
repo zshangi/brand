@@ -98,7 +98,7 @@ const Header: React.FC = () => {
           {/* Sign-in Link */}
           <div className="hidden w-auto justify-end md:flex">
             <Link
-              href="http://dashboard.metrixz.com/"
+             href= {`http://dashboard.metrixz.com?lang=${locale}`}
               className="hidden h-[40px] w-fit items-center justify-center space-x-[10px] rounded-[8px] border border-[#5a3aff] bg-[#5a3aff] p-[16px] text-[15px] font-semibold text-[#FFF] duration-300 ease-in-out hover:border hover:border-[#5a3aff] hover:bg-[#00017b] md:flex rtl:space-x-reverse"
             >
               <span>{t("signin")}</span>

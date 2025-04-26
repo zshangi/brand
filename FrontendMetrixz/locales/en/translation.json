@@ -64,7 +64,11 @@
     "email" : "Email",
     "numberofbrand" : "Number of brands/businesses you plan to audit",
     "desc" : "Description",
-    "sendmore" : "Submit Request"
+    "sendmore" : "Submit Request",
+    "confrimTitle" : "Your request has been confirmed",
+    "confrimText" : "Our colleagues will contact you via email  after reviewing your request",
+    "multiBusinessAlertText" : "You will not be able to purchase multiple businesses until you have analyzed a business in the Metrics dashboard",
+    "multiBusinessAlertTitle" : "We are currently analyzing only one business"
 
 
 

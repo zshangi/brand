@@ -7,8 +7,19 @@ export const useLanguage = () => useContext(LanguageContext);
 
 export const LanguageProvider = ({ children }) => {
   const { i18n } = useTranslation();
-  const [language, setLanguage] = useState(localStorage.getItem('language') || 'en');
-  
+  const [language, setLanguage] = useState('en');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    let lang = params.get('lang');
+
+    if (lang !== 'fa' && lang !== 'en') {
+      lang = localStorage.getItem('language') || 'en';
+    }
+
+    setLanguage(lang);
+  }, []);
+
   useEffect(() => {
     i18n.changeLanguage(language);
     document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';

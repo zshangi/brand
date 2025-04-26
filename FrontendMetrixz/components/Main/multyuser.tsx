@@ -43,13 +43,13 @@ const Mutyuser = ({ mainBox }: { mainBox: MainBox }) => {
 
 
 <Link
-                    className="flex h-[40px] space-x-[8px] rtl:space-x-reverse w-fit items-center justify-center rounded-[8px] border border-[#5a3aff]  px-4 py-4 text-[15px] font-semibold text-[#5a3aff] duration-300 ease-in-out hover:border hover:bg-[#5a3aff] hover:text-[#fff] md:h-[50px] md:w-fit"
+                    className="flex h-[40px] space-x-[8px] rtl:space-x-reverse w-fit items-center justify-center rounded-[8px] border border-[#5a3aff]  px-4 py-4 text-[15px] font-semibold text-[#5a3aff]  duration-300 ease-in-out hover:border hover:bg-[#5a3aff] hover:text-[#fff] md:h-[50px] md:w-fit"
                     href={"/services"}>
                       <span>{t("learnmore")}</span>
           {locale === "en" ? (
-            <FaArrowRightLong size={20} color="#5a3aff" />
+            <FaArrowRightLong size={20}  />
           ) : (
-            <FaArrowLeftLong size={20} color="5a3aff" />
+            <FaArrowLeftLong size={20}  />
           )}
         </Link>
 </div>

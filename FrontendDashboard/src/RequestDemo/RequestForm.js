@@ -105,7 +105,6 @@ function Auth() {
 
       <div className={`flex flex-col justify-content-center justify-start bg-white h-[1074px]`} style={{ float: isMobile ? 'none' : 'right', width: isMobile ? '100%' : 'calc(100% - 572px)' }}>
 
-        <LanguageSwitcher />
 
 
         <div className={`flex justify-center items-center w-full h-[223px] ${showForgot && 'blur-sm'}`}>

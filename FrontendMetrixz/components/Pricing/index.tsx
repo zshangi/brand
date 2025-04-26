@@ -40,6 +40,8 @@ const Pricing: React.FC = () => {
   const [withConsultant, setWithConsultant] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<any>(mainBoxDataMulti[0] || null);
   const [showModal, setShowModal] = useState(false); // Modal state
+  const [showModalConfirm, setShowModalConfirm] = useState(false); // Modal state
+
   const [showModalMore, setShowModalMore] = useState(false); // Modal state
 
   useEffect(() => {
@@ -273,7 +275,17 @@ const Pricing: React.FC = () => {
       <Modal
         isOpen={showModal}
         onClose={() => setShowModal(false)}
-        message={t("multiBusinessWarning")}
+
+        title={t("multiBusinessAlertTitle")}
+        text={t("multiBusinessAlertText")}
+
+      />
+
+<Modal
+        isOpen={showModalConfirm}
+        onClose={() => setShowModalConfirm(false)}
+        title={t("confrimTitle")}
+        text={t("confrimText")}
       />
 
 
@@ -362,7 +374,7 @@ const Pricing: React.FC = () => {
                 </div>
 
                 <div className="w-full h-[40px] flex items-center">
-                  <button 
+                  <button   onClick={() => [setShowModalMore(false),setShowModalConfirm(true)]}
                         className=' w-[100%] h-[37px] mt-[32px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('sendmore')}
                     </button>

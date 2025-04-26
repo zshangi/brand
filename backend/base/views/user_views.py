@@ -376,11 +376,11 @@ def recoveryVerify(request, token):
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, ['HS256'])
         user = User.objects.get(id=payload['user_id'])
-        # return HttpResponseRedirect('http://localhost:3000/#/recover-pass?token=recover')
+        # return HttpResponseRedirect('https://dashboard.metrixz.com/#/recover-pass?token=recover')
         return HttpResponseRedirect('https://brandamooz.ir/#/recover-pass?token=recover')
 
     except:
-        # return HttpResponseRedirect('http://localhost:3000/recover-pass?token=fail')
+        # return HttpResponseRedirect('https://dashboard.metrixz.com/recover-pass?token=fail')
         return HttpResponseRedirect('https://brandamooz.ir/#/recover-pass?token=fail')
 
 
