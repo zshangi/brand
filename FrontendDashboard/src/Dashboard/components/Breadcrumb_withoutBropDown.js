@@ -59,7 +59,7 @@ const Breadcrumb = (props) => {
                 <span className='text-[#8E54E9]'> - </span> 
                 <span className='text-[#8E54E9] text-[11px] font-[700] fontBold'>
                   {percentComplete === 0 ?
-                    <span>{t('public:start')}</span>
+                      <Link to={`/brands`}>{t('public:start')}</Link>
                     :
                     percentComplete === 100 ?
                       <Link to={`/add-business/${selectedBrand}`}>{t('public:view')}</Link>

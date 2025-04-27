@@ -59,19 +59,18 @@ const Professional_Info = (props) => {
         "iran", "iraq", "italy", "jamaica", "japan", "jordan", "kazakhstan", "kenya",
         "korea", "kosovo", "kuwait", "kyrgyzstan", "laos", "latvia", "lebanon", "liberia",
         "libya", "lithuania", "luxembourg", "macedonia", "madagascar", "malawi", "malaysia",
-        "maldives", "mali", "malta", "marshall islands", "mexico", "micronesia", "moldova",
+        "maldives", "mali", "malta", "mexico", "micronesia", "moldova",
         "monaco", "mongolia", "montenegro", "morocco", "mozambique", "myanmar", "namibia",
-        "nauru", "nepal", "netherlands", "new zealand", "nicaragua", "niger", "nigeria",
+        "nauru", "nepal", "netherlands", "newzealand", "nicaragua", "niger", "nigeria",
         "norway", "oman", "pakistan", "palau", "panama", "papua new guinea", "paraguay", "peru",
         "philippines", "poland", "portugal", "qatar", "romania", "russia", "rwanda",
-        "saint kitts and nevis", "saint lucia", "saint vincent and the grenadines", "samoa",
-        "san marino", "sao tome and principe", "saudi arabia", "senegal", "serbia", "seychelles",
-        "sierra leone", "singapore", "sint maarten", "slovakia", "slovenia", "solomon islands",
-        "somalia", "south africa", "south korea", "south sudan", "spain", "sri lanka", "sudan",
+        "saint kitts and nevis", "saint lucia", "saudiarabia", "senegal", "serbia", "seychelles",
+        "sierra leone", "singapore", "sint maarten", "slovakia", "slovenia", "solomonislands",
+        "somalia", "southafrica", "southkorea", "southsudan", "spain", "sudan",
         "suriname", "swaziland", "sweden", "switzerland", "syria", "tajikistan", "tanzania",
         "thailand", "timor-leste", "togo", "tonga", "trinidad and tobago", "tunisia", "turkey",
-        "turkmenistan", "tuvalu", "uganda", "ukraine", "uk", "united arab emirates",
-        "united states", "uruguay", "uzbekistan", "vanuatu", "vatican city", "venezuela",
+        "turkmenistan", "tuvalu", "uganda", "ukraine", "uk", "unitedarabemirates",
+        "unitedstates", "uruguay", "uzbekistan", "vanuatu", "venezuela",
         "vietnam", "yemen", "zambia", "zimbabwe", "north macedonia", "cambodia"
     ];
     const filteredOptions = countryKeys
@@ -196,7 +195,7 @@ const Professional_Info = (props) => {
 
                         <div className='flex  flex-col  items-center w-[100%] md:w-[1000px] float-left rtl:float-right space-y-[32px]'>
 
-                         
+
                             <div className='flex w-[100%]'>
 
                                 <div className='flex items-center w-[515px]'>
@@ -209,7 +208,7 @@ const Professional_Info = (props) => {
                                         <Form.Control
                                             className={`p-2 w-[380px] h-[37px] float-left rtl:float-right ${(!firstName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={firstName}
-                                            placeholder={'0XXX - XXX - XXXX'} // Placeholder format when mobile is empty
+                                            placeholder={t('profile:firstName')}
                                             onChange={(e) => setFirstName(e.target.value)}
                                         />
 
@@ -222,7 +221,7 @@ const Professional_Info = (props) => {
                                         <Form.Control
                                             className={`p-2 w-[380px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] ${(!lastName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={lastName}
-                                            placeholder={'0XX - XXX - XXXX'}
+                                            placeholder={t('profile:lastName')}
                                             onChange={(e) => setLastName(e.target.value)}
                                         />
                                     </div>
@@ -385,34 +384,35 @@ const Professional_Info = (props) => {
 
                                         <div className='flex  w-[100%]'>
 
+
+
+
                                             <Dropdown
-                                                className="bg-[#F5F4FF] rounded-[8px]"
+                                                className='w-[240px] bg-[#F5F4FF] rounded-[8px] text-[13px] font-[500] z-10 '
                                                 show={dropdownCountryOpen}
                                                 onToggle={() => setDropdownCountryOpen(!dropdownCountryOpen)}
                                             >
                                                 <Dropdown.Toggle
                                                     as={Button}
                                                     variant="link"
-                                                    className="w-[380px] h-[37px] bg-[#F5F4FF] rounded-[8px] flex justify-start items-center pl-[12px] pr-[12px] text-left rtl:text-right text-[#7F8184] text-[10px] font-[300]"
+                                                    className="p-2 items-center w-[240px] bg-[#F5F4FF] rounded-[8px] text-[#7F8184] text-[12px] font-[300]"
                                                 >
-                                                    <span className="text-[11px] w-[380px]">
-                                                        {selectedCountry ? t(`country:${selectedCountry}`) : t("country", { ns: "profile" })}
+                                                    <span className='flex items-center float-left rtl:float-right px-[16px]'>
+                                                        <span className='text-[#9da3ae]'>
+                                                            {selectedCountry ? t(`country:${selectedCountry}`) : t("country", { ns: "profile" })}
+
+                                                        </span>
                                                     </span>
                                                     <img
-                                                        className="ltr:float-left rtl:float-right"
+                                                        className='float-right rtl:float-left m-2'
                                                         onClick={() => setDropdownCountryOpen(!dropdownCountryOpen)}
-
-                                                        src={
-                                                            dropdownCountryOpen
-                                                                ? "/images/icons/arrow-up-purple.svg"
-                                                                : "/images/icons/arrow-down-purple.svg"
-                                                        }
+                                                        src={dropdownCountryOpen ? '/images/icons/arrow-up-purple.svg' : '/images/icons/arrow-down-purple.svg'}
                                                         alt="Toggle Dropdown"
                                                     />
                                                 </Dropdown.Toggle>
 
-                                                <Dropdown.Menu className="w-[380px] h-[170px] bg-[#F5F4FF] overflow-y-scroll overflow-x-hidden p-[16px] shadow-lg">
-                                                    <InputGroup className="mb-1 bg-[#DCD9FF] rounded-[8px]">
+                                                <Dropdown.Menu className="flex flex-col w-[240px] p-[10px] h-[200px] overflow-y-auto overflow-x-hidden  bg-[#F5F4FF]  shadow-lg" style={{ display: !dropdownCountryOpen && 'none' }}>
+                                                    <InputGroup className="mb-1  rounded-[8px]">
                                                         <FormControl
                                                             className="p-[8px] bg-[#DCD9FF] w-[350px] border-0 focus:outline-none placeholder-white rounded-[4px]"
                                                             placeholder={t("search", { ns: 'public' })}
@@ -420,9 +420,8 @@ const Professional_Info = (props) => {
                                                             onChange={(e) => setSearchTerm(e.target.value)}
                                                         />
                                                     </InputGroup>
-
                                                     {filteredOptions.map((option) => (
-                                                        <div key={option.value} className="flex items-center mb-4 ">
+                                                        <div key={option.value} className="flex items-center mb-4 px-[16px] py-[5px]">
                                                             <Form.Check type="radio" className="flex items-center space-x-[8px] rtl:space-x-reverse">
                                                                 <Form.Check.Input
                                                                     type="radio"
@@ -440,7 +439,6 @@ const Professional_Info = (props) => {
                                                     ))}
                                                 </Dropdown.Menu>
                                             </Dropdown>
-
 
 
                                         </div>

@@ -71,19 +71,18 @@ function SignUp(props) {
         "iran", "iraq", "italy", "jamaica", "japan", "jordan", "kazakhstan", "kenya",
         "korea", "kosovo", "kuwait", "kyrgyzstan", "laos", "latvia", "lebanon", "liberia",
         "libya", "lithuania", "luxembourg", "macedonia", "madagascar", "malawi", "malaysia",
-        "maldives", "mali", "malta", "marshall islands", "mexico", "micronesia", "moldova",
+        "maldives", "mali", "malta", "mexico", "micronesia", "moldova",
         "monaco", "mongolia", "montenegro", "morocco", "mozambique", "myanmar", "namibia",
-        "nauru", "nepal", "netherlands", "new zealand", "nicaragua", "niger", "nigeria",
+        "nauru", "nepal", "netherlands", "newzealand", "nicaragua", "niger", "nigeria",
         "norway", "oman", "pakistan", "palau", "panama", "papua new guinea", "paraguay", "peru",
         "philippines", "poland", "portugal", "qatar", "romania", "russia", "rwanda",
-        "saint kitts and nevis", "saint lucia", "saint vincent and the grenadines", "samoa",
-        "san marino", "sao tome and principe", "saudi arabia", "senegal", "serbia", "seychelles",
-        "sierra leone", "singapore", "sint maarten", "slovakia", "slovenia", "solomon islands",
-        "somalia", "south africa", "south korea", "south sudan", "spain", "sri lanka", "sudan",
+        "saint kitts and nevis", "saint lucia", "saudiarabia", "senegal", "serbia", "seychelles",
+        "sierra leone", "singapore", "sint maarten", "slovakia", "slovenia", "solomonislands",
+        "somalia", "southafrica", "southkorea", "southsudan", "spain", "sudan",
         "suriname", "swaziland", "sweden", "switzerland", "syria", "tajikistan", "tanzania",
         "thailand", "timor-leste", "togo", "tonga", "trinidad and tobago", "tunisia", "turkey",
-        "turkmenistan", "tuvalu", "uganda", "ukraine", "uk", "united arab emirates",
-        "united states", "uruguay", "uzbekistan", "vanuatu", "vatican city", "venezuela",
+        "turkmenistan", "tuvalu", "uganda", "ukraine", "uk", "unitedarabemirates",
+        "unitedstates", "uruguay", "uzbekistan", "vanuatu", "venezuela",
         "vietnam", "yemen", "zambia", "zimbabwe", "north macedonia", "cambodia"
     ];
     const filteredOptions = countryKeys
@@ -236,8 +235,15 @@ function SignUp(props) {
                                             />
                                         </Dropdown.Toggle>
 
-                                        <Dropdown.Menu className="flex flex-col w-[240px] h-[200px] overflow-y-auto  bg-[#F5F4FF]  shadow-lg" style={{ display: !dropdownCountryOpen && 'none' }}>
-                                            {filteredOptions.map((option) => (
+    <Dropdown.Menu className="flex flex-col w-[240px] p-[10px] h-[200px] overflow-y-auto overflow-x-hidden  bg-[#F5F4FF]  shadow-lg" style={{ display: !dropdownCountryOpen && 'none' }}>
+                                                    <InputGroup className="mb-1  rounded-[8px]">
+                                                        <FormControl
+                                                            className="p-[8px] bg-[#DCD9FF] w-[350px] border-0 focus:outline-none placeholder-white rounded-[4px]"
+                                                            placeholder={t("search", { ns: 'public' })}
+                                                            value={searchTerm}
+                                                            onChange={(e) => setSearchTerm(e.target.value)}
+                                                        />
+                                                    </InputGroup>                                            {filteredOptions.map((option) => (
                                                 <div key={option.value} className="flex items-center mb-4 px-[16px] py-[5px]">
                                                     <Form.Check type="radio" className="flex items-center space-x-[8px] rtl:space-x-reverse">
                                                         <Form.Check.Input

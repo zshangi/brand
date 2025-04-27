@@ -9,7 +9,8 @@ import { HiMiniChevronLeft, HiMiniChevronRight } from "react-icons/hi2";
 
 const MenuLeft = (props) => {
     const { t, i18n } = useTranslation(['public', 'analysis']);
-   
+    const location = useLocation();
+
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [activeItem, setActiveItem] = useState(1)
@@ -21,7 +22,15 @@ const MenuLeft = (props) => {
     const setWideMenu = props.setWideMenu
     let navigate = useNavigate();
     const dispatch = useDispatch()
-
+    useEffect(() => {
+        const foundItem = menuItems.find(item => 
+            item.link === location.pathname || 
+            (item.subMenu && item.subMenu.link === location.pathname)
+        );
+        if (foundItem) {
+            setActiveItem(foundItem.id);
+        }
+    }, [location.pathname]);
 
     useEffect(() => {
         axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
