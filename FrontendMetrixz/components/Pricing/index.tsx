@@ -81,28 +81,27 @@ const Pricing: React.FC = () => {
           </div>
           <h2 className="h2-dark flex flex-col text-center md:text-start ">
             <span>{t('pricingtitle1')}</span>
-            <span>{t('pricingtitle2')}</span>
             <span >{t('pricingtitle3')}</span>
           </h2>
 
 
 
-          <h3 className="flex flex-col  text-center md:text-start text-[15px] leading-[30px] text-[#6c6c6c]">
+          <h3 className="flex flex-col  text-center md:text-justify text-[15px] leading-[30px] text-[#6c6c6c]">
             <span>{t('pricingdesc1')} <span className="text-[#7777fc] font-semibold">{t('pricingdesc11')} </span>{t('pricingdesc12')} <span className="text-[#7777fc] font-semibold"> {t('pricingdesc13')} </span>{t('pricingdesc14')}</span>
           </h3>
 
-          <h3 className="flex flex-col text-[15px] leading-[30px] text-[#6c6c6c]">
+          <h3 className="flex flex-col text-[15px] md:text-justify leading-[30px] text-[#6c6c6c]">
             <span>{t('pricingdesc3')} <span className="text-[#7777fc] font-semibold">{t('pricingdesc31')} </span><span>{t('pricingdesc4')}</span>
             </span>
           </h3>
 
-          <button onClick={() => setShowModalMore(true)} className="flex  p-[16px] text-[#7777fc] h-[40px] border border-[#7777fc] w-fit rounded-[8px] space-x-[8px] rtl:space-x-reverse items-center">
+          <button onClick={() => setShowModalMore(true)} className="flex  p-[16px] text-[#7777fc] h-[40px] border border-[#7777fc] hover:bg-[#7777fc] hover:text-[#fff] w-fit rounded-[8px] space-x-[8px] rtl:space-x-reverse items-center">
             <span>{t('7andmore')}</span>
 
             {locale === "en" ? (
-              <FaArrowRightLong size={20} color="#7777fc" />
+              <FaArrowRightLong size={20} />
             ) : (
-              <FaArrowLeftLong size={20} color="#7777fc" />
+              <FaArrowLeftLong size={20} />
             )}
           </button>
         </div>
@@ -126,8 +125,8 @@ const Pricing: React.FC = () => {
                 {t('oneBusiness')}
               </button>
               <button
-                // onClick={() => setSelectedTab("multiBusiness")}
-                onClick={() => setShowModal(true)}
+                onClick={() => setSelectedTab("multiBusiness")}
+                // onClick={() => setShowModal(true)}
                 className={`px-4 py-2 text-[15px] rounded-lg transition ${selectedTab === "multiBusiness" ? "bg-[#7777fc] text-white" : "text-[#7777fc]  border  border-[#7777fc]"
                   }`}
               >
@@ -247,7 +246,7 @@ const Pricing: React.FC = () => {
                             <span>{selectedPlan.price}</span>
 
                             <div className="flex w-[170px] h-[50px] text-[#fff]  text-[15px] font-normal justify-center items-center rounded-[8px] bg-[#6666ff] hover:bg-[#f5f5ff] hover:text-[#6666ff] border border-[#6666ff] ">
-                              <Link href="http://dashboard.metrixz.com/">{t('createaccount')}</Link>
+                              <Link href="https://dashboard.metrixz.com/?redirect=pricing">{t('createaccount')}</Link>
                             </div>
                           </div>
                         </div>

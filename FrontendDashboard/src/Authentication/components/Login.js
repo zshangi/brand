@@ -58,17 +58,29 @@ function LogIn(props, { history }) {
     const navigate = useNavigate();
 
 
+
     const handleLogin = async (e) => {
-      setLoading(true)
+      setLoading(true);
       e.preventDefault();
+
       try {
         const userData = await login(email, password);
         console.log("User data after login:", userData);
-        setLoading(false)
-        navigate("/dashboard");
+        setLoading(false);
+    
+        // اینجا چک میکنیم اگر ریدایرکت مشخص شده بود
+        const params = new URLSearchParams(location.search);
+        const redirect = params.get('redirect');
+    
+        if (redirect) {
+          navigate(`/${redirect}`);
+        } else {
+          navigate("/dashboard");
+        }
+    
       } catch (err) {
-        setLoading(false)
-        setError(true)
+        setLoading(false);
+        setError(true);
         console.error("Login failed:", err.message);
         setError(err.message);
       }

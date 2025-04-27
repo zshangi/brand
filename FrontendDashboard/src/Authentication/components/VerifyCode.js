@@ -26,6 +26,7 @@ function VerifyCode(props) {
     const [error, setError] = useState("");
     const navigate = useNavigate();
     const email = localStorage.getItem("userEmail"); // Get email stored during registration
+    const location = useLocation()
 
 
     const handleSubmit = async () => {
@@ -33,7 +34,14 @@ function VerifyCode(props) {
             console.log("code",code)
             await verifyCode(email, otp);
             localStorage.removeItem("userEmail"); // Remove email from localStorage
-            navigate("/dashboard"); // Redirect after successful verification
+            const params = new URLSearchParams(location.search);
+            const redirect = params.get('redirect');
+        
+            if (redirect) {
+              navigate(`/${redirect}`);
+            } else {
+              navigate("/dashboard");
+            } // Redirect after successful verification
         } catch (err) {
             setError(err.message);
             setIsAlertModalVisible(true)

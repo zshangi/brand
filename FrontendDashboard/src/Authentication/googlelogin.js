@@ -33,7 +33,14 @@ const GoogleLogin = () => {
         try {
           const userData = await loginwithcgoogle(code);
           console.log("User data after login:", userData);
-          navigate("/dashboard");
+          const params = new URLSearchParams(location.search);
+          const redirect = params.get('redirect');
+      
+          if (redirect) {
+            navigate(`/${redirect}`);
+          } else {
+            navigate("/dashboard");
+          }
         } catch (err) {
           console.error("Login failed:", err.message);
           setError(err.message);

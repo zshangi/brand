@@ -99,7 +99,7 @@ const PricingBoxx = ({ pricingBox }: { pricingBox: PricingBox }) => {
 
         <div className="m-[32px] flex h-[50px] items-center  justify-center">
           <div className="boreder-2 flex h-[45px] w-[130px] items-center justify-center rounded-[8px] border border-[#7777fc] text-[#7777fc] hover:bg-[#7777fc] hover:text-white ">
-            <Link href="http://dashboard.metrixz.com/">{t("createaccount")}</Link>
+            <Link href="https://dashboard.metrixz.com/?redirect=pricing">{t("createaccount")}</Link>
           </div>
         </div>
       </div>

@@ -49,7 +49,7 @@ const Services: React.FC = () => {
   const isRTL = locale === "fa";
 
   return (
-    <div className="containerHero fa-font relative h-fit w-full pt-[180px] md:pt-[200px]  pb-[50px]">
+    <div className="containerHero fa-font relative h-fit w-full pt-[180px] md:pt-[150px]  pb-[50px]">
       {/* Background Image */}
       <div className="absolute inset-0 z-0 h-[480px] w-full">
         <Image
@@ -67,7 +67,7 @@ const Services: React.FC = () => {
         {t("oursercies")}
           </div>
 
-          <div className="flex flex-col w-full md:flex-row md:space-x-[56px] md:rtl:space-x-reverse h-fit rounded-[8px] bg-[#f4f5ff] px-[16px] s py-[80px] ">
+          <div className="flex flex-col w-full md:flex-row md:space-x-[56px] md:rtl:space-x-reverse h-fit rounded-[8px] bg-[#f4f5ff] px-[16px]  py-[50px] ">
         
             <div className="flex w-full md:w-[420px] flex-nowrap overflow-x-auto md:overflow-hidden   md:px-[80px] space-x-[12px]  rtl:space-x-reverse md:space-x-0 md:flex-col md:space-y-[20px] items-start py-[10px]">
               {servicesData.map((service, index) => (
@@ -98,7 +98,7 @@ const Services: React.FC = () => {
                         height={400}
                       />
                     </div>
-                    <div className="flex flex-col w-full md:w-[calc(100%-500px)] rounded-[16px] space-y-[20px] md:space-y-[30px] p-[16px] md:p-[64px] text-[15px] md:text-[17px] text-[#343b4e] justify-center items-center md:items-start">
+                    <div className="flex flex-col w-full md:w-[calc(100%-500px)] rounded-[16px] space-y-[20px] md:space-y-[30px] p-[16px] md:px-[50px] d:py-0 text-[15px] md:text-[17px] text-[#343b4e] justify-center items-center md:items-start">
                       <span className="text-[#7777fc] text-[20px] md:text-[30px] font-bold leading-[30px]">
                         {service.title}
                       </span>
@@ -108,16 +108,16 @@ const Services: React.FC = () => {
                       <span className="leading-[24px] md:leading-[30px]  text-justify">
                         {service.paragraph2}
                       </span>
-                      <div className="flex w-[130px] h-[50px] border border-[#7777fc] text-[#7777fc] items-center justify-center rounded-[8px] space-x-[8px] rtl:space-x-reverse">
+                      <div className="flex w-[130px] h-[50px] border border-[#7777fc] text-[#7777fc] hover:bg-[#7777fc] hover:text-[#ffffff] items-center justify-center rounded-[8px] space-x-[8px] rtl:space-x-reverse">
                         <button
                           onClick={() => [setShowDetails(false), setShowDetailsPage(true), setServiceLink(service.href as ServiceLink)]} // Narrow to valid ServiceLink
                           className="flex justify-center items-center h-[50px] w-full space-x-[8px] rtl:space-x-reverse"
                         >
                           <span>{t("more")}</span>
                           {locale === "en" ? (
-                            <FaArrowRightLong size={20} color="#7777fc" />
+                            <FaArrowRightLong size={20} />
                           ) : (
-                            <FaArrowLeftLong size={20} color="#7777fc" />
+                            <FaArrowLeftLong size={20}  />
                           )}
                         </button>
                       </div>
