@@ -2,8 +2,8 @@ const path = require('path');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export', // Ensure static export
-  trailingSlash: true, // Helps with static hosting 404 issues
+  // output: 'export',  <-- REMOVE or COMMENT this line ❌
+  trailingSlash: true,
   images: {
     domains: ["localhost"],
     remotePatterns: [

@@ -37,6 +37,7 @@ class BlogPost(models.Model):
     image = models.ImageField(upload_to="blog_images/",null=True)  # Blog post image
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="blogs")
     tags = models.ManyToManyField(Tag, related_name="blogs")
+    typeLang = models.CharField(max_length=2, choices=(('1','En'), ('2','Fa'), ('3','Both')), default = 1)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
