@@ -28,6 +28,7 @@ const SalesProcess = (props) => {
   const selectedBrand = props.selectedBrand
   const selectedBrandName = props.selectedBrandName
 
+  const [showModalSubmit, setShowModalSubmit] = useState(false)
 
   const [brand, setBrand] = useState()
   const [datasery, setDatasery] = useState()
@@ -69,7 +70,8 @@ const SalesProcess = (props) => {
         <div className='flex w-full  pb-[300px] '>
 
       {datasery &&
-      <QuestionBox steps={[1,2,3,4,5,6,7,8]}  stepPages = {stepPages} getData={datasery}/>
+      <QuestionBox steps={[1,2,3,4,5,6,7,8]}  stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} />
+
 }
 </div>
 </div>
