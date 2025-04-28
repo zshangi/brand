@@ -39,7 +39,7 @@ const Blog: React.FC = () => {
       <div className="flex w-full space-x-[40px] justify-center rtl:space-x-reverse overflow-x-auto overflow-y-hidden">
         {blogs.map((blog) => (
           <div key={blog.id} className="w-[350px]">
-        {blog.category}
+            <SingleBlog blog={blog} withDivider={false} width="w-[350px]" />
           </div>
         ))}
       </div>
