@@ -45,7 +45,6 @@ const Blog: React.FC = () => {
                     blog={blog}
                     withDivider={true}
                     width="w-full"
-                    lang={locale}
 
                   />
                 ))}
