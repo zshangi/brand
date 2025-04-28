@@ -43,7 +43,6 @@ const Blog: React.FC = () => {
                   <SingleBlog
                     key={blog.id}
                     blog={blog}
-                    backgroundColor="#fff"
                     withDivider={true}
                     width="w-full"
                     lang={locale}
