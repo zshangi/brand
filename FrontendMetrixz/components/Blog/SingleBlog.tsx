@@ -8,11 +8,11 @@ import { IoMdArrowDropright } from "react-icons/io";
 interface BlogPost {
   id: number;
   title: string;
-  slug: string;
-  created_at: string;
+  slug?: string;
+  created_at?: string;
   image: string;
-  category: string;
-  content: string;  // Added content to the interface
+  category?: string;
+  content?: string;
 }
 
 interface SingleBlogProps {
