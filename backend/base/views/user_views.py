@@ -73,7 +73,7 @@ def register(request):
     user_profile.save()
 
     subject = "MetrixZ Activation Email"
-    from_email = 'noreply@metrixz.com'
+    from_email = 'metrixz.site@gmail.com'
     to_email = [user.email]
 
     html_content = render_to_string('email_templates/activation_email.html', {
