@@ -49,11 +49,11 @@ const Services: React.FC = () => {
   const isRTL = locale === "fa";
 
   return (
-    <div className="containerHero fa-font relative h-fit w-full pt-[180px] md:pt-[150px]  pb-[50px]">
+    <div className="containerHero fa-font relative h-fit w-full pt-[180px] md:pt-[200px]  pb-[50px] ">
       {/* Background Image */}
-      <div className="absolute inset-0 z-0 h-[480px] w-full">
+      <div className="absolute inset-0 z-0 h-[335px]  w-full ">
         <Image
-          src={isRTL ? "/images/common/backinsidepagesrtl.png" : "/images/common/backinsidepages.png"}
+          src={isRTL ? "/images/common/backtop_rtl_pricing.png" : "/images/common/backtop_pricing.png"}
           unoptimized
           fill
           alt="Background Image"
@@ -61,15 +61,13 @@ const Services: React.FC = () => {
         />
       </div>
 
-      <div className="flex w-full flex-col items-start space-y-[50px] h-fit">
-        <div className="z-20 flex w-full flex-col items-center text-justify space-y-[30px] ltr:md:items-start ltr:md:text-left rtl:md:items-start rtl:md:text-right">
-        <div className="flex h-[40px] w-[150px] items-center justify-center rounded-[18px] border-[1px] border-[#9999ff] text-[15px] text-[#fff]">
-        {t("oursercies")}
-          </div>
+      <div className="flex w-full flex-col items-start space-y-[50px]  h-fit ">
 
-          <div className="flex flex-col w-full md:flex-row md:space-x-[56px] md:rtl:space-x-reverse h-fit rounded-[8px] bg-[#f4f5ff] px-[16px]  py-[50px] ">
+       
+
+          <div className="flex flex-col w-full md:py-[200px] md:flex-row md:space-x-[56px] md:rtl:space-x-reverse h-fit rounded-[8px]   ">
         
-            <div className="flex w-full md:w-[420px] flex-nowrap overflow-x-auto md:overflow-hidden   md:px-[80px] space-x-[12px]  rtl:space-x-reverse md:space-x-0 md:flex-col md:space-y-[20px] items-start py-[10px]">
+            <div className="flex w-full md:w-[420px]  flex-nowrap overflow-x-auto md:overflow-hidden   md:px-[24px] space-x-[12px]  rtl:space-x-reverse md:space-x-0 md:flex-col md:space-y-[20px] items-start ">
               {servicesData.map((service, index) => (
                 <div
                   key={index}
@@ -86,9 +84,9 @@ const Services: React.FC = () => {
                 servicesData.map((service, index) => (
                   <div
                     key={index}
-                    className={`w-full transition-opacity duration-500 ease-in-out ${selectedServiceIndex === index ? "block" : "hidden"}`}
+                    className={`flex w-full transition-opacity duration-500 ease-in-out ${selectedServiceIndex === index ? "block" : "hidden"}`}
                   >
-                    <div className="hidden md:flex w-full md:w-[500px] h-[600px] justify-center items-center float-left">
+                    <div className="hidden md:flex w-full md:w-[500px] h-[600px] justify-center items-start  ">
                       <Image
                         src={`/images/services/${service.href}.png`}
                         unoptimized
@@ -98,7 +96,7 @@ const Services: React.FC = () => {
                         height={400}
                       />
                     </div>
-                    <div className="flex flex-col w-full md:w-[calc(100%-500px)] rounded-[16px] space-y-[20px] md:space-y-[30px] p-[16px] md:px-[50px] d:py-0 text-[15px] md:text-[17px] text-[#343b4e] justify-center items-center md:items-start">
+                    <div className="flex flex-col w-full md:w-[calc(100%-500px)] rounded-[16px] space-y-[20px] md:space-y-[30px] px-[16px]  md:px-[50px] d:py-0 text-[15px] md:text-[17px] text-[#343b4e] justify-start items-center md:items-start">
                       <span className="text-[#7777fc] text-[20px] md:text-[30px] font-bold leading-[30px]">
                         {service.title}
                       </span>
@@ -132,7 +130,8 @@ const Services: React.FC = () => {
               )}
             </div>
           </div>
-        </div>
+
+
       </div>
     </div>
   );

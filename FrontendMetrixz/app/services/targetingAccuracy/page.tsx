@@ -15,17 +15,16 @@ const TargetingAccuracy: React.FC = () => {
 
   return (
 
-    <div className="flex w-full flex-col text-justify space-y-[30px] h-[600px] overflow-y-auto  scrollbar md:px-[50px] ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
+    <div className="flex w-full flex-col text-justify space-y-[30px]   scrollbar md:px-[50px] ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
 
-      <div className=" w-full  h-fit rounded-[8px] bg-[#f4f5ff] py-[16px] px-[8px] ">
 
         <div className="flex w-full items-center flex-col space-y-[16px]">
           <div className="flex h-fit w-full flex-col space-y-[32px]">
 
 
-          <div className="w-full flex auto-rows-fr items-stretch">
+          <div className="w-full flex auto-rows-fr items-stretch ">
 
-              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 float-left rtl:float-right p-[12px]">
+              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 float-left rtl:float-right">
 
                 <h1 className=" h1-services">
                   {isRTL ?
@@ -50,7 +49,7 @@ const TargetingAccuracy: React.FC = () => {
 
 
               </div>
-              <div className="flex items-start w-full md:w-1/2 float-right rtl:float-left p-[12px]">
+              <div className="flex items-start w-full md:w-1/2 float-right rtl:float-left">
                 <Image src="/images/services/TargetingAccuracy_1.png" unoptimized className="rounded-[8px]" width={500} height={400} alt="business audit" />
               </div>
             </div>
@@ -118,7 +117,7 @@ const TargetingAccuracy: React.FC = () => {
             <div className="w-full">
               {/* Benefits of Business Audit */}
               <div className="flex flex-col space-y-[16px] w-full p-[12px]">
-                <h2 className="text-[20px] md:text-[30px] font-extrabold text-[#7777fc]">
+                <h2 className="h2-services">
                   {isRTL ?
                     <> ابعادِ مختلفی از هدفگذاری که می بایست با دقت انتخاب شوند  </>
                     :
@@ -186,7 +185,7 @@ const TargetingAccuracy: React.FC = () => {
             <div className="w-full">
               {/* Different Types of Business Audit */}
               <div className="flex flex-col space-y-[16px] w-full p-[12px]">
-                <h2 className="text-[20px] md:text-[30px] font-extrabold text-[#7777fc]">
+                <h2 className="h2-services">
                   {isRTL ? 
                   <>چه استراتژی‌هایی برای تضمین دقت بالای هدف‌گذاری وجود دارد؟   </> 
                   : 
@@ -229,7 +228,6 @@ const TargetingAccuracy: React.FC = () => {
         </div>
 
 
-      </div>
 
     </div>
   );

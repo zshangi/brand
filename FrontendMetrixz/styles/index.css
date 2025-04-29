@@ -33,13 +33,13 @@
   
   @layer utilities {
     .h1-text {
-      @apply flex space-x-[8px]   font-extrabold  rtl:space-x-reverse text-[25px] rtl:text-[20px] text-[#343b4e] ltr:md:text-[40px] rtl:md:text-[30px];
+      @apply flex space-x-[8px]   font-extrabold  rtl:space-x-reverse text-[23px] rtl:text-[18px] text-[#343b4e] ltr:md:text-[38px] rtl:md:text-[28px];
     }
     .h1-services {
-      @apply text-[20px] md:ltr:text-[34px] md:rtl:text-[30px] font-extrabold text-[#7777fc] ;
+      @apply text-[20px] md:ltr:text-[25px] md:rtl:text-[25px] font-extrabold text-[#7777fc] ;
     }
     .h2-services {
-      @apply text-[20px] md:ltr:text-[30px] md:rtl:text-[30px] font-extrabold text-[#7777fc] ;
+      @apply text-[18px] md:ltr:text-[23px] md:rtl:text-[23px] font-extrabold text-[#7777fc] ;
     }
     .h3-services {
       @apply text-[17px] md:text-[24px] font-extrabold text-[#7777fc] ;
@@ -56,11 +56,11 @@
 
     }
     .span-services{
-      @apply text-[15px] md:text-[17px]  text-[#343b4e] leading-[32px] ;
+      @apply text-[14px] md:text-[15px]  text-[#343b4e] leading-[40px] ;
 
     }
     .cart-services{
-      @apply text-[15px] md:text-[15px]  text-[#343b4e] leading-[25px] ;
+      @apply text-[15px] md:text-[15px]  text-[#343b4e] leading-[32px] ;
 
     }
     .ul-services{

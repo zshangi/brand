@@ -16,11 +16,9 @@ const AdvertisingEfficiency: React.FC = () => {
 
   return (
 
-    <div className="flex w-full flex-col text-justify space-y-[30px] h-[600px] overflow-y-auto  scrollbar md:px-[50px] ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
+    <div className="flex w-full flex-col text-justify space-y-[30px]  scrollbar md:px-[50px] ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
 
-      <div className=" w-full  h-fit rounded-[8px] bg-[#f4f5ff] py-[16px] px-[8px] ">
 
-        <div className="flex w-full items-center flex-col space-y-[16px]">
           <div className="flex h-fit w-full flex-col space-y-[32px]">
 
 
@@ -295,10 +293,8 @@ const AdvertisingEfficiency: React.FC = () => {
 
 
           </div>
-        </div>
 
 
-      </div>
 
     </div>
   );

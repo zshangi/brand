@@ -15,11 +15,10 @@ const MarketingAudit: React.FC = () => {
 
   return (
 
-    <div className="flex w-full flex-col text-justify space-y-[30px] h-[600px] overflow-y-auto  scrollbar md:px-[50px] ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
+    <div className="flex w-full flex-col text-justify space-y-[30px]  scrollbar ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
 
-      <div className=" w-full  h-fit rounded-[8px] bg-[#f4f5ff] px-[8px] ">
 
-        <div className="flex w-full items-center flex-col space-y-[16px]">
+        <div className="flex w-full items-center ">
           <div className="flex h-fit w-full flex-col space-y-[32px]">
 
 
@@ -87,7 +86,7 @@ const MarketingAudit: React.FC = () => {
 <div className="w-full">
   {/* Benefits of Business Audit */}
   <div className="flex flex-col space-y-[16px] w-full p-[12px]">
-    <h2 className="text-[20px] md:text-[30px] font-extrabold text-[#7777fc]">
+    <h2 className="h1-services">
       {isRTL ? (
         <>انواع مختلف ممیزی بازاریابی چیست؟</>
       ) : (
@@ -180,11 +179,11 @@ const MarketingAudit: React.FC = () => {
   <div className="flex flex-col md:flex-row w-full auto-rows-fr items-stretch">
     {/* Left Section: Text Content */}
     <div className="flex flex-col space-y-[16px] w-full md:w-1/2 float-left p-[12px] ">
-      <h1 className="text-[#7777fc] text-[30px] font-bold">
+      <h2 className="h2-services">
         {isRTL
           ? <>ما در متریکس چگونه سیستم بازاریابی شما را ممیزی می کنیم؟</>
           : <>How to conduct a marketing audit?</>}
-      </h1>
+      </h2>
       <span className="span-services">
         {isRTL
           ? <>
@@ -253,7 +252,6 @@ const MarketingAudit: React.FC = () => {
 
 
 
-      </div>
 
     </div>
   );

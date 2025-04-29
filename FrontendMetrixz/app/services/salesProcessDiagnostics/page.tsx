@@ -15,11 +15,9 @@ const SalesProcessDiagnostics: React.FC = () => {
 
   return (
 
-    <div className="flex w-full flex-col text-justify space-y-[30px] h-[600px] overflow-y-auto  scrollbar md:px-[50px] ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
+    <div className="flex w-full flex-col text-justify space-y-[30px]  scrollbar md:px-[50px] ltr:md:items-start ltr:md:text-justify rtl:md:items-start rtl:md:text-justify">
 
-      <div className=" w-full  h-fit rounded-[8px] bg-[#f4f5ff] px-[8px] ">
 
-        <div className="flex w-full items-center flex-col space-y-[16px]">
           <div className="flex h-fit w-full flex-col space-y-[32px]">
 
 
@@ -54,7 +52,7 @@ const SalesProcessDiagnostics: React.FC = () => {
 
             <div className="w-full">
               <div className="flex flex-col space-y-[16px] w-full px-[12px]">
-                <h1 className="h1-services">
+                <h1 className="h2-services">
                   {isRTL
                     ? "آسیب شناسیِ فرآیندهای فروش چگونه می‌تواند به رشدِ کسب و کارِ شما کمک کند؟"
                     : "How can sales process diagnostics help you?"}
@@ -72,7 +70,7 @@ const SalesProcessDiagnostics: React.FC = () => {
 
             <div className="w-full">
               <div className="flex flex-col space-y-[16px] w-full px-[12px]">
-                <h1 className="h1-services">
+                <h1 className="h2-services">
                   {isRTL
                     ? "چه زمانی باید آسیب شناسیِ فرآیندهای فروش انجام شود؟"
                     : "When do you need to run a Sales processes diagnostics?"}
@@ -90,7 +88,7 @@ const SalesProcessDiagnostics: React.FC = () => {
 
             <div className="w-full">
               <div className="flex flex-col space-y-[16px] w-full px-[12px]">
-                <h1 className="h1-services">
+                <h1 className="h2-services">
                   {isRTL
                     ? "چرا آسیب شناسی فرآیندهای فروش حیاتی است؟"
                     : "Why is sales processes diagnostics critical?"}
@@ -109,7 +107,7 @@ const SalesProcessDiagnostics: React.FC = () => {
 
             <div className="w-full">
               <div className="flex flex-col space-y-[16px] w-full px-[12px]">
-                <h1 className="h1-services">
+                <h1 className="h2-services">
                   {isRTL
                     ? "مراحل اصلی آسیب شناسی و بهبودِ فرآیندهای فروش چیست؟"
                     : "What are the main steps in Sales processes diagnostics?"}
@@ -191,11 +189,9 @@ const SalesProcessDiagnostics: React.FC = () => {
 
 
           </div>
-        </div>
 
 
 
-      </div>
 
     </div>
   );

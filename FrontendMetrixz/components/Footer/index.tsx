@@ -31,17 +31,18 @@ const Footer: React.FC = () => {
 
           </div>
 
-          <div className="w-full">
+          <div className="flex flex-col w-full">
 
 
             <div className="w-full items-center space-x-[32px] h-[70px] p-[16px]  justify-center ">
               {isRTL &&
-              <Link target="_blank" href="https://trustseal.enamad.ir/?id=565170&Code=Kbr2n0yD97LaHmAmT526m74QQOcVXz58" className="float-end">
-                <Image src="/images/common/logo-enamad.png" alt="" unoptimized width={60} height={30} />
-              </Link>
-}
-              
-              <div className="flex items-center h-[70px]  space-x-[32px] rtl:space-x-reverse float-start">
+                <Link target="_blank" href="https://trustseal.enamad.ir/?id=565170&Code=Kbr2n0yD97LaHmAmT526m74QQOcVXz58" className="float-end">
+                  <Image src="/images/common/logo-enamad.png" alt="" unoptimized width={60} height={30} />
+                </Link>
+              }
+
+              <div className="flex items-center h-[70px]  space-x-[16px] rtl:space-x-reverse float-start">
+
                 <Link href="/" >
                   <Image
                     src="/images/logo/logo-2.svg"
@@ -50,20 +51,22 @@ const Footer: React.FC = () => {
                     height={10}
                   />
                 </Link>
+
                 <button onClick={() => setIsModalOpen(true)}>{t('TermsandPrivacy')}</button>
+
+                <div className="flex  items-center  h-[70px]  justify-center  w-[2px]">|</div>
+
+                <p className="text-center text-[14px] text-body-color">
+                  {t('footerDesc')}
+                </p>
               </div>
-              <div className="flex  items-center  h-[70px]  justify-center  md:float-center">
-            <p className="text-center text-[14px] text-body-color">
-               {t('footerDesc')}
-              </p>
-             
-            </div>
+
             </div>
 
             <div className="flex flex-col items-center space-y-[12px] h-[70px] p-[16px] justify-center  md:float-center">
-            
+
               <p className="text-center text-[12px] text-body-color">
-               {t('footerDesc2')}
+                {t('footerDesc2')}
               </p>
             </div>
 
@@ -80,18 +83,18 @@ const Footer: React.FC = () => {
               onClick={() => setIsModalOpen(false)}
               className="absolute ltr:right-2 rtl:left-2 top-2 m-[20px] text-gray-600 hover:text-black"
             >
-              <MdClose size={20}  color="#7777fc"/>
+              <MdClose size={20} color="#7777fc" />
             </button>
             {isRTL ?
               <div className="flex flex-col space-y-[16px] items-start w-full h-[800px] overflow-y-auto scrollbar p-[56px] text-left rtl:text-right ">
-    <div className="flex w-full justify-center items-center p-[32px]">
-     <Image
-                src={"/images/logo/logo-2.svg"}
-                alt="logo"
-                width={80}
-                height={100}
-              /> </div>
-                             <p className="text-[16px] font-[700]">
+                <div className="flex w-full justify-center items-center p-[32px]">
+                  <Image
+                    src={"/images/logo/logo-2.svg"}
+                    alt="logo"
+                    width={80}
+                    height={100}
+                  /> </div>
+                <p className="text-[16px] font-[700]">
                   سیاست حفظ اطلاعات و محرمانگی اطلاعات کاربران در MetrixZ
                 </p>
                 <span className="text-[13px] leading-[30px]">
@@ -109,17 +112,17 @@ const Footer: React.FC = () => {
                 <ul className="ul-services">
                   <li className="text-[13px] leading-[30px]">
                     <span className="font-bold">• `سرویس` یا `داشبورد`: </span>
-                   	به معنای پلتفرم تحلیلی MetrixZ ؛ شامل تمام ویژگی‌ها، ابزارها، رابط‌های کاربری، APIها و خدمات مرتبط است.
+                    به معنای پلتفرم تحلیلی MetrixZ ؛ شامل تمام ویژگی‌ها، ابزارها، رابط‌های کاربری، APIها و خدمات مرتبط است.
                   </li>
                   <li className="text-[13px] leading-[30px]">
-                  <span className="font-bold">• کاربر:  </span>
-                     هر شخص حقیقی یا حقوقی که در سایت و یا داشبورد Metrixz حساب کاربری ایجاد کرده و از خدماتِ آن استفاده می‌کند.
+                    <span className="font-bold">• کاربر:  </span>
+                    هر شخص حقیقی یا حقوقی که در سایت و یا داشبورد Metrixz حساب کاربری ایجاد کرده و از خدماتِ آن استفاده می‌کند.
                   </li>
                   <li className="flex flex-col text-[13px] leading-[30px]">
-                  <span>
-                    <span className="font-bold">• داده ها: </span>
+                    <span>
+                      <span className="font-bold">• داده ها: </span>
 
-                    شامل تمام اطلاعات وارد شده توسط کاربر، از جمله اما نه محدود به
+                      شامل تمام اطلاعات وارد شده توسط کاربر، از جمله اما نه محدود به
                     </span>
                     <ul className="pt-[17px] ul-services">
 
@@ -151,8 +154,8 @@ const Footer: React.FC = () => {
 
                   </li>
                   <li className="text-[13px] leading-[30px]">
-                  <span className="font-bold">• محتوا:</span>
-                     هرگونه متن، تصویر، گزارش، تحلیل یا خروجی تولید شده توسط سرویس MetrixZ
+                    <span className="font-bold">• محتوا:</span>
+                    هرگونه متن، تصویر، گزارش، تحلیل یا خروجی تولید شده توسط سرویس MetrixZ
                   </li>
 
 
@@ -260,23 +263,23 @@ const Footer: React.FC = () => {
 
                 </ul>
                 <span className="text-[13px] leading-[30px] pt-[32px]">
-                در صورت داشتن هرگونه سؤال یا نگرانی در مورد این شرایط و ضوابط یا سیاست حفظ حریم خصوصی، لطفاً با ما تماس بگیرید.
+                  در صورت داشتن هرگونه سؤال یا نگرانی در مورد این شرایط و ضوابط یا سیاست حفظ حریم خصوصی، لطفاً با ما تماس بگیرید.
                 </span>
                 <span className="text-[13px] leading-[30px]">
-                این شرایط و ضوابط و سیاست حفظ حریم خصوصی مطابق با مقررات عمومی حفاظت از داده‌ها تنظیم شده‌اند و از تاریخ انتشار معتبر و لازم الاجرا هستند.
-                  </span>
+                  این شرایط و ضوابط و سیاست حفظ حریم خصوصی مطابق با مقررات عمومی حفاظت از داده‌ها تنظیم شده‌اند و از تاریخ انتشار معتبر و لازم الاجرا هستند.
+                </span>
 
               </div>
               :
               <div className="flex flex-col space-y-[16px] items-start w-full h-[800px] overflow-y-auto scrollbar p-[56px] text-left rtl:text-right ">
-                      <div className="flex w-full justify-center items-center p-[32px]">
+                <div className="flex w-full justify-center items-center p-[32px]">
 
-                   <Image
-                src={"/images/logo/logo-2.svg"}
-                alt="logo"
-                width={80}
-                height={100}
-              /> </div>
+                  <Image
+                    src={"/images/logo/logo-2.svg"}
+                    alt="logo"
+                    width={80}
+                    height={100}
+                  /> </div>
                 <p className="h3-services">
                   Privacy Policy and Confidentiality of User Information at MetrixZ
                 </p>
@@ -293,16 +296,16 @@ const Footer: React.FC = () => {
                 </span>
                 <ul className="ul-services">
                   <li className="text-[13px] leading-[30px]">
-                  <span>
-                     <span className="font-bold">•	Service or Dashboard:</span>
+                    <span>
+                      <span className="font-bold">•	Service or Dashboard:</span>
                       Refers to the MetrixZ analytical platform, including all features, tools, user interfaces, APIs, and related services.
-                 </span>
+                    </span>
                   </li>
                   <li className="text-[13px] leading-[30px]">
-                  <span className="font-bold">•	User: </span> Any individual or entity that creates an account on the MetrixZ website or dashboard and utilizes its services.
+                    <span className="font-bold">•	User: </span> Any individual or entity that creates an account on the MetrixZ website or dashboard and utilizes its services.
                   </li>
                   <li className="flex flex-col text-[13px] leading-[30px]">
-                  <span><span className="font-bold">•	Data:</span> Includes all information entered by the user, such as but not limited to:
+                    <span><span className="font-bold">•	Data:</span> Includes all information entered by the user, such as but not limited to:
                     </span>
                     <ul className="ul-services">
 
@@ -334,8 +337,8 @@ const Footer: React.FC = () => {
 
                   </li>
                   <li className="text-[13px] leading-[30px]">
-                  <span><span className="font-bold"> •	Content:</span> Any text, image, report, analysis, or output produced by the MetrixZ service.
-                  </span></li>
+                    <span><span className="font-bold"> •	Content:</span> Any text, image, report, analysis, or output produced by the MetrixZ service.
+                    </span></li>
 
 
                 </ul>
@@ -395,23 +398,23 @@ const Footer: React.FC = () => {
                 <span className="text-[13px] leading-[30px]">
                   By registering on the MetrixZ website, you provide your private information, such as name, address, email address, and more, to the platform.
 
-                    </span>
-                  <span className="text-[13px] leading-[30px]">
+                </span>
+                <span className="text-[13px] leading-[30px]">
                   Once you log in to the MetrixZ website and dashboard, you are no longer an anonymous user. Information about your service usage, including orders, transactions, personal information, and more, is retained.
-                    </span>
-               <span className="text-[13px] leading-[30px]">
-                      We collect and store all your transactions on the dashboard, including financial transactions. MetrixZ also automatically gathers and retains information such as your IP address, cookies, and viewed pages after you log in.
-                    </span>
-                    <span className="text-[13px] leading-[30px]">
-                      The collected information is used to assess your business status and provide improvement solutions. We are committed to maintaining the confidentiality of your information and will not share it with third parties without your consent unless required by law.
-                    </span>
+                </span>
+                <span className="text-[13px] leading-[30px]">
+                  We collect and store all your transactions on the dashboard, including financial transactions. MetrixZ also automatically gathers and retains information such as your IP address, cookies, and viewed pages after you log in.
+                </span>
+                <span className="text-[13px] leading-[30px]">
+                  The collected information is used to assess your business status and provide improvement solutions. We are committed to maintaining the confidentiality of your information and will not share it with third parties without your consent unless required by law.
+                </span>
 
-                  <span className="text-[13px] leading-[30px]">
+                <span className="text-[13px] leading-[30px]">
                   We employ appropriate security measures to protect your information from unauthorized access, alteration, or disclosure. However, no data transmission method on the internet or electronic storage is entirely secure, and we cannot guarantee absolute security.
-                    </span>
-                    <span className="text-[13px] leading-[30px]">
-We may use cookies to enhance your user experience. You can configure your browser to reject cookies, but this may impact some features of MetrixZ.
-</span>
+                </span>
+                <span className="text-[13px] leading-[30px]">
+                  We may use cookies to enhance your user experience. You can configure your browser to reject cookies, but this may impact some features of MetrixZ.
+                </span>
                 <p className="text-[14px] text-[#8e54e9]">
                   Terms and Conditions of Use for MetrixZ:
                 </p>
@@ -428,15 +431,15 @@ We may use cookies to enhance your user experience. You can configure your brows
                   </li>
                   <li className="text-[13px] leading-[30px]">
                     MetrixZ is provided `as is,` and we do not guarantee its performance, accuracy, or reliability. We are not liable for any direct or indirect damages resulting from the use or inability to use the software. Furthermore, all recommendations by MetrixZ are advisory and do not guarantee business results or outcomes based on your decisions.
-                    </li>
-                    <li className="text-[13px] leading-[30px]">
-                      We reserve the right to modify the terms in this document at any time. Changes will take effect upon their publication on the website. Your continued use of MetrixZ after changes are implemented constitutes acceptance of those changes.
-                    </li>
-                    <li className="text-[13px] leading-[30px]">
-                      You have full access to your data and can modify, update, or delete it at any time.
-                    </li>
-                    <li className="text-[13px] leading-[30px]">
-                      MetrixZ may contain links to other websites (`Linked Sites`). We are not responsible for these sites, and the privacy policies of MetrixZ do not govern them. We strongly recommend reviewing the privacy and security policies of linked sites.                  </li>
+                  </li>
+                  <li className="text-[13px] leading-[30px]">
+                    We reserve the right to modify the terms in this document at any time. Changes will take effect upon their publication on the website. Your continued use of MetrixZ after changes are implemented constitutes acceptance of those changes.
+                  </li>
+                  <li className="text-[13px] leading-[30px]">
+                    You have full access to your data and can modify, update, or delete it at any time.
+                  </li>
+                  <li className="text-[13px] leading-[30px]">
+                    MetrixZ may contain links to other websites (`Linked Sites`). We are not responsible for these sites, and the privacy policies of MetrixZ do not govern them. We strongly recommend reviewing the privacy and security policies of linked sites.                  </li>
 
                 </ul>
 
