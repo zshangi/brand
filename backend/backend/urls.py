@@ -32,6 +32,7 @@ urls = [
     path('index/', include('base.urls.index_urls')),
     path('requestDemo/', include('base.urls.requestDemo_urls')),
     path('blog/', include('mainwebsite.urls.blog_urls')),
+    path('alert/', include('mainwebsite.urls.alert_urls')),
 
 
 

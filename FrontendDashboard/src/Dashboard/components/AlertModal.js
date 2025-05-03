@@ -1,19 +1,32 @@
-import React from 'react'
+import React, { useRef, useEffect } from 'react';
 
 const AlertModal = (props) => {
     const title = props.title
     const text = props.text
     const onClick = props.onClick
     const icon = props.icon || ''
+    const modalRef = useRef(null);
 
+    useEffect(() => {
+      const handleClickOutside = (event) => {
+        if (modalRef.current && !modalRef.current.contains(event.target)) {
+          onClick(); // close the modal
+        }
+      };
+  
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }, [onClick]);
   return (
     <>
                         <div className={`flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D] `}>
-                        <div className="relative w-[445px] h-[344px] " >
+                        <div  ref={modalRef} className="relative w-[445px] h-[344px] " >
         <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
             <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[24px] pl-[24px] text-center space-y-[16px]">
 
-                <div className='flex ltr:justify-end rtl:justify-start w-full h-[20px] cursor-pointer'>
+                <div className='flex justify-end w-full h-[20px] cursor-pointer'>
                     <img onClick={onClick}
                     src={'/images/icons/close-square.svg'} />
                 </div>

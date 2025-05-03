@@ -31,6 +31,7 @@ import requests
 from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
+from django.utils.text import slugify  # Optional, if you need to parse names
 
 def emailSender(data):
     try:
@@ -141,7 +142,6 @@ def verify_code(request):
     
     
     
-
 class GoogleLoginView(APIView):
     def post(self, request):
         code = request.data.get("code")
@@ -154,7 +154,7 @@ class GoogleLoginView(APIView):
             "code": code,
             "client_id": settings.GOOGLE_CLIENT_ID,
             "client_secret": settings.GOOGLE_CLIENT_SECRET,
-            "redirect_uri": "http://dashboard.metrixz.com/oauth2/google/",  # Change this as necessary
+            "redirect_uri": "http://dashboard.metrixz.com/oauth2/google/",
             "grant_type": "authorization_code"
         }
         token_response = requests.post(token_url, data=token_data)
@@ -173,26 +173,48 @@ class GoogleLoginView(APIView):
         if "email" not in user_info:
             return Response({"error": "Failed to obtain user information"}, status=status.HTTP_400_BAD_REQUEST)
 
-    
         user, created = User.objects.get_or_create(email=user_info["email"], defaults={'username': user_info["email"]})
 
-        if created:
-            user_profile, created = UserProfile.objects.get_or_create(user=user)
+        user_profile, _ = UserProfile.objects.get_or_create(user=user)
 
-            if created:
-                user_profile.login_method = 'google'  # Store Google as the login method
-                user_profile.save()
+        # Update profile fields if available
+        user_profile.login_method = 'google'
+
+        # Optional fields from Google (may not always exist)
+        if 'name' in user_info:
+            full_name = user_info['name'].split()
+            user_profile.firstName = full_name[0] if len(full_name) > 0 else ''
+            user_profile.lastName = full_name[1] if len(full_name) > 1 else ''
+        
+        if 'picture' in user_info:
+            user_profile.image = user_info['picture']
+        
+        people_api_url = "https://people.googleapis.com/v1/people/me?personFields=names,emailAddresses,photos,phoneNumbers"
+        people_response = requests.get(people_api_url, headers={"Authorization": f"Bearer {access_token}"})
+        people_info = people_response.json()
+
+        # Safely extract the mobile number if available
+        mobile_number = None
+        if 'phoneNumbers' in people_info:
+            for phone in people_info['phoneNumbers']:
+                if phone.get('type') == 'mobile' or phone.get('canonicalForm'):  # Try to identify mobile
+                    mobile_number = phone.get('value')
+                    break
+
+# Save it to the user profile if found
+        if mobile_number:
+            user_profile.mobile = mobile_number
+
+        user_profile.save()
+
         token, _ = Token.objects.get_or_create(user=user)
         user_info = {
-                'id': user.id,
-                'email': user.email,
-                'username': user.username,
-                }
-        
-        return Response({"message": "Verification successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
+            'id': user.id,
+            'email': user.email,
+            'username': user.username,
+        }
 
-      
-
+        return Response({"message": "Verification successful", "token": token.key, "user": user_info}, status=status.HTTP_200_OK)
         
 #----------------------
 

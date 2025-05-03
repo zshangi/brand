@@ -27,7 +27,7 @@ const LoginWithMedia = () => {
   }
 
   return (
-    <div className="w-[100%] max-w-[490px]">
+    <div className="w-[100%] max-w-[490px] pb-[100px]">
       <div>
         <div className="flex w-[100%] max-w-[490px] items-center mt-10 mb-10">
           <div className="flex-1 h-[1px] w-[50%] bg-[#DCD9FF]"></div>

@@ -141,7 +141,12 @@ function LogIn(props, { history }) {
         };
       }
     }
-
+    useEffect(() => {
+      if (props.activeTab === 'login') {
+        setEmail('');
+        setPassword('');
+      }
+    }, [props.activeTab]);
 
     return (
       <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
@@ -164,7 +169,6 @@ function LogIn(props, { history }) {
                   type="email"
                   placeholder={t('usernameInput')}
 
-                  value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus focus:outline-none  focus:ring-0  "
                 />
@@ -178,7 +182,6 @@ function LogIn(props, { history }) {
                 <Form.Control
                   type={showPassword ? "text" : "password"}
                   placeholder={t('passwordInput')}
-                  value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none  focus:ring-0  "
                 />
