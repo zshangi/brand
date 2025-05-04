@@ -53,12 +53,7 @@ const NotificationModal = ({ isOpen, notifications, onClose, position }) => {
 Stay up to date with our latest features and announcements. Check out our blog for more details!          </p>
         )}
       </div>
-      <button
-        className="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
-        onClick={onClose}
-      >
-        ✕
-      </button>
+     
     </div>
   );
 };

@@ -129,17 +129,13 @@ const Dashborad = (props) => {
     }, []);
 
     useEffect(() => {
+        setWelcomeModal(true)
         if (brands) {
             setDataLoaded(true);
 
         }
-        if (brands.length > 0) {
-            setWelcomeModal(false);
-            setCurrentGuide(20)
-        }
-        if (brands.length === 0) {
-            setWelcomeModal(true);
-        }
+    
+        
     }, [brands]);
 
 
@@ -148,12 +144,16 @@ const Dashborad = (props) => {
 
     const handleClose = () => {
         setWelcomeModal(false)
+        
 
         axios.get(`/api/v1/userProfile/get-guide-info/${userInfo?.id}`)
             .then(response => {
                 console.log(response.data)
                 if (response.data.guide_shown) {
                     setCurrentGuide(20)
+                    if (brands.length === 0) {
+                        setExampleChartModal(true)
+                    }
                 } else {
                     setCurrentGuide(1)
                 }

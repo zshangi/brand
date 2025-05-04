@@ -74,5 +74,4 @@
   "save": "Save",
   "logout": "Logout",
   "profile": "Profile",
-"examplechartmodal_1" : "The charts you see on this page are all filled with sample data. In order to view charts related to your business, first define it in the ``Add Business`` section and answer the questions related to it."
-}
+"examplechartmodal_1" : "The data used in the charts on this page are all sample data. Enter your actual data here to analyze the status of your organization."}

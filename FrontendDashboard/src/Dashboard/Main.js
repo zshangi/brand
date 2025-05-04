@@ -13,8 +13,9 @@ import { IoLogOutOutline } from "react-icons/io5";
 import { formatNumber } from '../utils/numberUtils';
 import i18n from '../i18n';
 import NotificationModal from './components/NotificationModal';
-import { logout } from "../Services/authService";  
-import { useUser } from "../utils/UserContext"; 
+import { logout } from "../Services/authService";
+import { useUser } from "../utils/UserContext";
+import NotificationBell from './components/NotificationBell'; // adjust path if needed
 
 const Main = ({ children, brands, banner, percentComplete, image, setImage }) => {
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
@@ -26,7 +27,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
     const [notificationList, setNotificationList] = useState();
     const [notification, setNotification] = useState(false);
     const [notificationNo, setNotificationNo] = useState(0);
-    const [username,setUsername]=useState()
+    const [username, setUsername] = useState()
     const navigate = useNavigate();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false); // State for dropdown menu
     const dropdownRef = useRef(null); // To track the dropdown
@@ -116,8 +117,13 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                             className="w-[28px] h-[28px] relative cursor-pointer"
                             onClick={openModal}
                         >
-                            <img src={'/images/icons/notification.svg'} alt="Notification Icon" />
-                            {notification && (
+                         <img
+  src="/images/icons/notification.svg"
+  alt="Notification Icon"
+  className={`w-6 h-6 ${notification ? 'animate-wiggleTwice' : ''}`}
+/>
+
+                             {notification && (
                                 <div className="absolute flex items-center justify-center text-[9px] fontBold w-[18px] h-[18px] rounded-full bg-[#ffd008] top-[-2px] right-[-7px] text-[#00017B]">
                                     {formatNumber(notificationNo, i18n.language)}
                                 </div>
@@ -181,7 +187,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                     </div>
                 </div>
 
-                
+
                 <div className={`hidden md:flex  flex-col  float-left rtl:float-right justify-start items-start    ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
                     <div className='flex w-full h-[148px] justify-center items-center bg-[#00017b]'>
                         {wideMenu ?
@@ -191,7 +197,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                         }
                     </div>
                     <div className='flexoverflow-y-auto  bg-[#00017b] '>
-                        <MenuLeft  activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
+                        <MenuLeft activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
 
                     </div>
                 </div>

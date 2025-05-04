@@ -10,6 +10,8 @@ module.exports = {
     extend: {
       animation: {
         bounce: 'bounce 1s infinite',
+        wiggleTwice: 'wiggleTwice 2s ease-in-out infinite',
+
       },
       keyframes: {
         bounce: {
@@ -21,6 +23,14 @@ module.exports = {
             transform: 'none',
             animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)',
           },
+        },
+        wiggleTwice: {
+          '0%, 100%': { transform: 'rotate(0deg)' },
+          '10%': { transform: 'rotate(-15deg)' },
+          '20%': { transform: 'rotate(15deg)' },
+          '30%': { transform: 'rotate(-10deg)' },
+          '40%': { transform: 'rotate(10deg)' },
+          '50%': { transform: 'rotate(0deg)' },
         },
       },
     },
