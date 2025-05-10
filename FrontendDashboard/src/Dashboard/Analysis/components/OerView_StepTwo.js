@@ -14,7 +14,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   const { id } = useParams();
-
+  const [QA03_1, setQA03_1] = useState()
   const [QA04, setQA04] = useState()
   const [QA05, setQA05] = useState()
   const [QA06, setQA06] = useState()
@@ -26,6 +26,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   useEffect(() => {
     const timer = setTimeout(() => {
       if (datasery) {
+        setQA03_1(datasery.questionoverview?.QA03_1 || '');
         setQA04(datasery.questionoverview?.QA04 || '');
         setQA05(datasery.questionoverview?.QA05 || '');
         setQA06(datasery.questionoverview?.QA06 || '');
@@ -47,11 +48,22 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   };
 
   // Submit Part **************************************
+  
+  const [errors, setErrors] = useState({
+    QA03_1:false,
+    QA04: false,
+    QA05: false,
+    QA06: false,
+  });
   const validateFields = () => {
-    if (!QA04 || !QA05 || !QA06) {
-      return false;
-    }
-    return true;
+    const newErrors = {
+      QA03_1:!QA03_1,
+      QA04: !QA04,
+      QA05: !QA05,
+      QA06: !QA06,
+    };
+    setErrors(newErrors);
+    return !newErrors.QA03_1 && !newErrors.QA04 && !newErrors.QA05 && !newErrors.QA06 ;
   };
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -62,6 +74,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       const url = '/api/v1/analysis/question/save-overview/'
       const data = {
         'dataseries': id,
+        'QA03_1': removeFormatting(QA03_1),
         'QA04': removeFormatting(QA04),
         'QA05': removeFormatting(QA05),
         'QA06': removeFormatting(QA06),
@@ -102,7 +115,19 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   return (
     <>
       {dataLoaded ?
-        <div className={`flex flex-col w-[100%]   h-[800px] text-[#4d4d4d]  space-y-[48px] ${getAnimationClass}`}>
+        <div className={`flex flex-col w-[100%]    text-[#4d4d4d]  space-y-[48px] ${getAnimationClass}`}>
+
+<QuestionOneInput
+            question={t('overview:QA03_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            star={1}
+            help={''}
+            sizeInput={117}
+            textInside={t('public:currency')}
+            placeholder={t('overview:howmuch')}
+            value={QA03_1}
+            setValue={setQA03_1}
+            hasError={errors.QA03_1}
+            />
 
 
           <QuestionOneInput
@@ -113,7 +138,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('public:currency')}
             placeholder={t('overview:howmuch')}
             value={QA04}
-            setValue={setQA04} />
+            setValue={setQA04}
+            hasError={errors.QA04}
+            />
 
           <QuestionOneInput
             question={t('overview:QA05', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -123,7 +150,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('overview:persons')}
             placeholder={t('overview:howmany')}
             value={QA05}
-            setValue={setQA05} />
+            setValue={setQA05}
+            hasError={errors.QA05}
+            />
 
           <QuestionOneInput
             question={t('overview:QA06', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -133,17 +162,19 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('overview:persons')}
             placeholder={t('overview:howmany')}
             value={QA06}
-            setValue={setQA06} />
+            setValue={setQA06}
+            hasError={errors.QA06}
+            />
 
 
           <div className='flex  justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              className='w-[78px] h-[37px]   border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
               onClick={handleSubmit}>
               {t('public:submit')}
             </button>

@@ -7,7 +7,7 @@ import axios from 'axios';
 import { Form } from 'react-bootstrap';
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'systemCapacity']);
 
@@ -21,9 +21,9 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   useEffect(() => {
     const timer = setTimeout(() => {
       console.log('Simulated datasery:', datasery);
-      if (datasery) {
-        setQD01(datasery?.questionsystemcapacity?.QD01 || '');
-        setQD02(datasery?.questionsystemcapacity?.QD02 || '');
+      if (getData) {
+        setQD01(getData?.questionsystemcapacity?.QD01 || '');
+        setQD02(getData?.questionsystemcapacity?.QD02 || '');
         setDataLoaded(true)
       }
     }, 500);

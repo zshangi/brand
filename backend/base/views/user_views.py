@@ -464,10 +464,7 @@ def updatePassword(request):
         if not user.check_password(data['password']):
             return Response({'detail': 'Current password is incorrect.'}, status=status.HTTP_400_BAD_REQUEST)
         
-        # Ensure new password matches confirmation
-        if data['newPassword'] != data['confirmPassword']:
-            return Response({'detail': 'New password and confirmation do not match.'}, status=status.HTTP_400_BAD_REQUEST)
-        
+ 
         # Update user's password
         user.set_password(data['newPassword'])
     
@@ -523,3 +520,26 @@ def updatePassword(request):
 #             return JsonResponse({"error": str(e)}, status=400)
 
 #     return JsonResponse({"error": "Invalid request method"}, status=405)
+
+
+@api_view(['POST'])
+def change_password(request):
+    email = request.data.get('email')
+    current_password = request.data.get('currentPassword')
+    new_password = request.data.get('newPassword')
+    confirm_password = request.data.get('confirmPassword')
+
+    if not all([email, current_password, new_password, confirm_password]):
+        return Response({'error': 'All fields are required'}, status=status.HTTP_400_BAD_REQUEST)
+
+    if new_password != confirm_password:
+        return Response({'error': 'New passwords do not match'}, status=status.HTTP_400_BAD_REQUEST)
+
+    user = authenticate(username=email, password=current_password)
+    if user is None:
+        return Response({'error': 'Invalid email or current password'}, status=status.HTTP_401_UNAUTHORIZED)
+
+    user.set_password(new_password)
+    user.save()
+
+    return Response({'message': 'Password changed successfully'}, status=status.HTTP_200_OK)

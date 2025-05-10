@@ -29,7 +29,7 @@
     "signupNotif" : "برای آدرس ایمیل  {{email}}",
     "enterCode" : "ثبت کد تایید",
     "signupNotif_linetwo" : "کد تایید ارسال شده است لطفا ایمیل خود را چک بفرمایید",
-    "passwordnotmatch" : "رمز عبور و رمز عبور تأیید مطابقت ندارند!",
+    "passwordnotmatch" : "رمز عبور و تاییدیه رمزعبور مطابقت ندارند!",
     "verificationcodetext" : "یک کد تأیید به {{email}} ارسال شده است، کد را در اینجا وارد کنید",
     "verify" : "تایید",
     "recovery" : "بازیابی",
@@ -80,7 +80,13 @@
     "namefamily" : "نام و نام خانوادگی",
     "sendsupport" : "درخواست پشتیبانی",
     "modalSuportSubmitTitle" : "درخواست پشتیبانی شما با موفقیت ثبت شد",
-    "modalSuportSubmitText" : "همکارانِ بخش پشتیبانیِ ما به زودی با شما در ارتباط خواهند بود"
+    "modalSuportSubmitText" : "همکارانِ بخش پشتیبانیِ ما به زودی با شما در ارتباط خواهند بود",
+    "Currentpasswordisincorrect" : "رمزعبوری که به عنوان رمزعبور فعلی وارد کرده اید اشتباه است",
+    "passwordChangeSuccessTitle" : "رمزعبور با موفقیت تغییر پیدا کرد.",
+    "passwordChangeSuccessText" : "رمزعبور جدید با موفقیت جایگزین رمزعبور قبلی شد.",
+    "requestChangeEmailTitle" : "درخواست تغییر ایمیل شما با موفقیت ثبت شد",
+    "requestChangeEmailText" : "درخواست شما مورد بررسی قرار خواهد گرفت و در صورت تایید لینک  تغییر  برای   ایمیل   جدید ارسال خواهد شد "
+
 
 
 

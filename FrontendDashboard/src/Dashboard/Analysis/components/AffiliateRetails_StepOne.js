@@ -6,18 +6,19 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
+import AlertModal from '../../../Dashboard/components/AlertModal'
 
-const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass,datasery,setDatasery }) => {
+const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass, datasery, setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'affiliateretails']);
 
   const [dataLoaded, setDataLoaded] = useState(false);
 
 
-  const [showModalSubmit, setShowModalSubmit] = useState(false)
-  const [responseData, setResponseData] = useState(null);  // New state to store response data
 
   const [QB25, setQB25] = useState()
+  const [QB251, setQB251] = useState()
+
   const [QB26_1, setQB26_1] = useState()
   const [QB26_2, setQB26_2] = useState()
   const [QB27_1, setQB27_1] = useState()
@@ -41,12 +42,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   const { id } = useParams();
   console.log(id)
 
-  const handleBack = () => {
-    if (currentStep > 0) {
-      setPreviousStep(currentStep);
-      setCurrentStep(currentStep - 1);
-    }
-  };
+
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -74,10 +70,40 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
     return () => clearTimeout(timer);
   }, [datasery]);
+  const [errors, setErrors] = useState({});
 
-
+  const validateFields = () => {
+    const newErrors = {};
+  
+    if (QB25 === t('public:yes')) {
+      if (!QB26_1) newErrors.QB26_1 = true;
+      if (!QB27_1) newErrors.QB27_1 = true;
+      if (!QB28_1) newErrors.QB28_1 = true;
+      if (!QB29_1) newErrors.QB29_1 = true;
+      if (!QB30_1) newErrors.QB30_1 = true;
+      if (!QB31_1) newErrors.QB31_1 = true;
+      if (!QB31_3) newErrors.QB31_3 = true;
+    }
+  
+    if (QB251 === t('public:yes')) {
+      if (!QB26_2) newErrors.QB26_2 = true;
+      if (!QB27_2) newErrors.QB27_2 = true;
+      if (!QB28_2) newErrors.QB28_2 = true;
+      if (!QB29_2) newErrors.QB29_2 = true;
+      if (!QB30_2) newErrors.QB30_2 = true;
+      if (!QB31_2) newErrors.QB31_2 = true;
+      if (!QB31_4) newErrors.QB31_4 = true;
+    }
+  
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+    const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  
 
   const handleNext = () => {
+    if (validateFields()) {
+    
     const url = '/api/v1/analysis/question/save-affiliateretails/'
     const data = {
       'dataseries': id,
@@ -88,7 +114,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
       'QB27_2': QB27_2,
       'QB28_1': QB28_1,
       'QB28_2': QB28_2,
-    
+
       'QB29_1': removeFormatting(QB29_1),
       'QB29_2': removeFormatting(QB29_2),
 
@@ -105,17 +131,22 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     }
 
     axios.post(url, data)
-    .then(response => {
-      console.log('Brand profile Added Step One:', response.data);
-      setDatasery(response.data)
-    })
-    .catch(error => {
-      console.error('Error creating brand profile:', error);
-    });
+      .then(response => {
+        console.log('Brand profile Added Step One:', response.data);
+        setDatasery(response.data)
+      })
+      .catch(error => {
+        console.error('Error creating brand profile:', error);
+      });
+    
 
     setPreviousStep(currentStep);
     setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    }else{
+      setIsAlertModalVisible(true)
+    }
   };
+
   return (
 
     <>
@@ -155,17 +186,11 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={''}
                 placeholder={t('public:howmany')}
                 value={QB26_1}
-                setValue={setQB26_1} />
+                setValue={setQB26_1}
+                hasError={errors.QB26_1}
+                />
 
-              <QuestionOneInput
-                question={t('affiliateretails:QB26_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={t('affiliateretails:QB26_help')}
-                sizeInput={117}
-                textInside={''}
-                placeholder={t('public:howmany')}
-                value={QB26_2}
-                setValue={setQB26_2} />
+
 
 
 
@@ -177,17 +202,11 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={t('public:meter')}
                 placeholder={t('public:howmuch')}
                 value={QB27_1}
-                setValue={setQB27_1} />
+                setValue={setQB27_1} 
+                hasError={errors.QB27_1}
+/>
 
-              <QuestionOneInput
-                question={t('affiliateretails:QB27_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={t('affiliateretails:QB27_help')}
-                sizeInput={117}
-                textInside={t('public:meter')}
-                placeholder={t('public:howmuch')}
-                value={QB27_2}
-                setValue={setQB27_2} />
+
 
 
 
@@ -199,19 +218,9 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={t('public:people')}
                 placeholder={''}
                 value={QB28_1}
-                setValue={setQB28_1} />
-
-              <QuestionOneInput
-                question={t('affiliateretails:QB28_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={t('affiliateretails:QB28_help')}
-                sizeInput={117}
-                textInside={t('public:people')}
-                placeholder={''}
-                value={QB28_2}
-                setValue={setQB28_2} />
-
-
+                setValue={setQB28_1} 
+                hasError={errors.QB28_1}
+/>
               <QuestionOneInput
                 question={t('affiliateretails:QB29_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
@@ -220,18 +229,9 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB29_1}
-                setValue={setQB29_1} />
-
-              <QuestionOneInput
-                question={t('affiliateretails:QB29_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={t('affiliateretails:QB29_help')}
-                sizeInput={117}
-                textInside={t('public:currency')}
-                placeholder={t('public:howmuch')}
-                value={QB29_2}
-                setValue={setQB29_2} />
-
+                setValue={setQB29_1}
+                hasError={errors.QB29_1}
+                />
 
               <QuestionOneInput
                 question={t('affiliateretails:QB30_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -241,18 +241,12 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB30_1}
-                setValue={setQB30_1} />
-              <QuestionOneInput
-                question={t('affiliateretails:QB30_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={t('affiliateretails:QB30_help')}
-                sizeInput={117}
-                textInside={t('public:currency')}
-                placeholder={t('public:howmuch')}
-                value={QB30_2}
-                setValue={setQB30_2} />
+                setValue={setQB30_1}
+                hasError={errors.QB30_1}
+                />
 
-              <QuestionOneInput
+
+                <QuestionOneInput
                 question={t('affiliateretails:QB31_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
@@ -260,17 +254,9 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB31_1}
-                setValue={setQB31_1} />
-
-              <QuestionOneInput
-                question={t('affiliateretails:QB31_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={''}
-                sizeInput={117}
-                textInside={t('public:currency')}
-                placeholder={t('public:howmuch')}
-                value={QB31_2}
-                setValue={setQB31_2} />
+                setValue={setQB31_1} 
+                hasError={errors.QB31_1}
+/>
 
               <QuestionOneInput
                 question={t('affiliateretails:QB31_3', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -280,7 +266,119 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB31_3}
-                setValue={setQB31_3} />
+                setValue={setQB31_3} 
+                hasError={errors.QB31_3}
+/>
+
+           
+
+
+
+          </>
+
+:
+null
+}
+<div className='flex flex-col w-[100%] space-y-[16px]'>
+            <div className='flex justify-start items-center w-[100%] h-[18px] text-[14px] font-[700]'>
+              {t('affiliateretails:QB251')}<span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
+            </div>
+
+            <div className='flex w-[100%] justify-start items-center space-x-[52px]  rtl:space-x-reverse text-[14px] font-[500]'>
+              {[t('public:yes'), t('public:no')].map((type) => (
+                <Form.Check key={type} name='store' className='flex items-center space-x-1 rtl:space-x-reverse'>
+                  <Form.Check.Input
+                    onChange={() => setQB251(type)}
+                    checked={QB251 === type}
+                    type='radio'
+                    className='custom-radio'
+                  />
+                  <Form.Check.Label>{type.charAt(0).toUpperCase() + type.slice(1)}</Form.Check.Label>
+                </Form.Check>
+              ))}
+            </div>
+          </div>
+          {QB251 == t('public:yes') ?
+  <>      
+              <QuestionOneInput
+                question={t('affiliateretails:QB26_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB26_help')}
+                sizeInput={117}
+                textInside={''}
+                placeholder={t('public:howmany')}
+                value={QB26_2}
+                setValue={setQB26_2} 
+                hasError={errors.QB26_2}
+/>
+            
+              <QuestionOneInput
+                question={t('affiliateretails:QB27_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB27_help')}
+                sizeInput={117}
+                textInside={t('public:meter')}
+                placeholder={t('public:howmuch')}
+                value={QB27_2}
+                setValue={setQB27_2} 
+                hasError={errors.QB27_2}
+/>
+            
+              <QuestionOneInput
+                question={t('affiliateretails:QB28_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB28_help')}
+                sizeInput={117}
+                textInside={t('public:people')}
+                placeholder={''}
+                value={QB28_2}
+                setValue={setQB28_2} 
+                hasError={errors.QB28_2}
+/>
+
+
+
+              <QuestionOneInput
+                question={t('affiliateretails:QB29_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB29_help')}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB29_2}
+                setValue={setQB29_2} 
+                hasError={errors.QB29_2}
+/>
+
+
+
+              <QuestionOneInput
+                question={t('affiliateretails:QB30_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={t('affiliateretails:QB30_help')}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB30_2}
+                setValue={setQB30_2}
+                hasError={errors.QB30_2}
+                />
+
+       
+
+              <QuestionOneInput
+                question={t('affiliateretails:QB31_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={''}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB31_2}
+                setValue={setQB31_2} 
+                hasError={errors.QB31_2}
+/>
+
+
 
               <QuestionOneInput
                 question={t('affiliateretails:QB31_4', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -290,22 +388,19 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB31_4}
-                setValue={setQB31_4} />
+                setValue={setQB31_4}
+                hasError={errors.QB31_4}
+                />
+                </>
+                :
+                null
+}
 
-            </>
-
-            :
-            null
-          }
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
+           
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
-              onClick={handleBack}>
-              {t('public:back')}
-            </button>
-            <button
-              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+              className='w-[78px] h-[37px] bg-[#8E54E9]  rounded-[4px] text-[#fff] text-[14px] font-[700]'
               onClick={handleNext}>
               {t('public:next')}
             </button>
@@ -317,7 +412,13 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         <div>Loading...</div>
       }
 
-
+{isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
     </>
 
   );

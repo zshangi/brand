@@ -125,7 +125,9 @@ class QuestionOverview(models.Model):
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
     
     QA02 = models.CharField(blank=True, null=True,max_length=100)
+    QA02_1 = models.CharField(blank=True, null=True,max_length=100)
     QA03 = models.CharField(blank=True, null=True,max_length=100)
+    QA03_1 = models.CharField(blank=True, null=True,max_length=100)
     QA04 = models.CharField(blank=True, null=True,max_length=100)
     QA05 = models.CharField(blank=True, null=True,max_length=100)
     QA06 = models.CharField(blank=True, null=True,max_length=100)
@@ -166,7 +168,6 @@ class QuestionCommiunications(models.Model):
     QB22 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB23 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB24 =  models.BigIntegerField(blank=True, null=True,default=0)
-    QB56 =  models.CharField(blank=True, null=True,max_length=100)
     QB57 =  models.BigIntegerField(blank=True, null=True,default=0)
  
    
@@ -234,7 +235,8 @@ class QuestionAffiliateRetails(models.Model):
     QB53 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB54 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB55 =  models.BigIntegerField(blank=True, null=True,default=0)
-     
+    QB56 =  models.CharField(blank=True, null=True,max_length=100)
+
 
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
@@ -348,6 +350,7 @@ class QuestionFeedback(models.Model):
     QE15 = models.CharField(blank=True, null=True,max_length=100)
     QE15_type = models.CharField(blank=True, null=True,max_length=100)
     QE16 = models.IntegerField(blank=True, null=True,default=0)
+    QE17 = models.IntegerField(blank=True, null=True,default=0)
 
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)

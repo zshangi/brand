@@ -1,14 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import Breadcrumb from '../../components/Breadcrumb_Simple';
-import Attention from '../../components/Attention';
 import OverViewTop from '../components/OverViewTop';
 import QuestionBox from '../../components/questions/QuestionBox';
 import StepOne from '../components/Communications_StepOne'
 import StepTwo from '../components/Communications_StepTwo'
 import StepThree from '../components/Communications_StepThree'
-
 import { useTranslation } from 'react-i18next';
-
 import { Link, useParams } from 'react-router-dom';
 import axios from 'axios';
 

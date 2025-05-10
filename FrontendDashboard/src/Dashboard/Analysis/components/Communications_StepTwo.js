@@ -54,12 +54,30 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     return () => clearTimeout(timer);
   }, [datasery,setDatasery]);
 
-  const validateFields = () => {
-    if (!QB23 || !QB24 ) {
-      return false;
-    }
-    return true;
-  };
+
+    const [errors, setErrors] = useState({
+      QB18: false,
+      QB19: false, 
+      QB20: false,
+      QB21: false,
+      QB22: false,
+      QB23: false,
+      QB24: false,
+    });
+    const validateFields = () => {
+      const newErrors = {
+        QB18: !QB18,
+        QB19: !QB19,
+        QB20: !QB20,
+        QB21: !QB21,
+        QB22: !QB22,
+        QB23: !QB23,
+        QB24: !QB24,
+
+      };
+      setErrors(newErrors);
+      return !newErrors.QB18 && !newErrors.QB19 && !newErrors.QB20 && !newErrors.QB21 && !newErrors.QB22  && !newErrors.QB24 ;
+    };
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
   const handleNext = () => {
@@ -111,7 +129,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('public:currency')}
             placeholder={t('public:howmuch')}
             value={QB18}
-            setValue={setQB18} />
+            setValue={setQB18}
+            hasError={errors.QB18}
+            />
 
 
 
@@ -123,7 +143,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('public:currency')}
             placeholder={t('public:howmuch')}
             value={QB19}
-            setValue={setQB19} />
+            setValue={setQB19}
+            hasError={errors.QB19}
+            />
 
           <QuestionOneInput
             question={t('commiunications:QB20', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -134,6 +156,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             placeholder={t('public:howmuch')}
             value={QB20}
             setValue={setQB20}
+            hasError={errors.QB20}
+
           />
 
           <QuestionOneInput
@@ -144,7 +168,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('public:currency')}
             placeholder={t('public:howmuch')}
             value={QB21}
-            setValue={setQB21} />
+            setValue={setQB21}
+            hasError={errors.QB21}
+            />
 
           <QuestionOneInput
             question={t('commiunications:QB22', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -155,6 +181,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             placeholder={t('public:howmuch')}
             value={QB22}
             setValue={setQB22}
+            hasError={errors.QB22}
+
           />
 
           <QuestionOneInput
@@ -165,7 +193,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('public:currency')}
             placeholder={t('public:howmuch')}
             value={QB23}
-            setValue={setQB23} />
+            setValue={setQB23}
+            hasError={errors.QB23}
+            />
 
           <QuestionOneInput
             question={t('commiunications:QB24', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -175,12 +205,14 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('public:currency')}
             placeholder={t('public:howmuch')}
             value={QB24}
-            setValue={setQB24} />
+            setValue={setQB24} 
+            hasError={errors.QB24}
+/>
 
 
 <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
           <button
-            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] border  border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
             onClick={handleBack}>
             {t('public:back')}
           </button>

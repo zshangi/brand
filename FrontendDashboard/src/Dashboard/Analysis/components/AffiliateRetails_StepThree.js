@@ -6,6 +6,7 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
+import AlertModal from '../../../Dashboard/components/AlertModal'
 
 const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery  }) => {
 
@@ -14,9 +15,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   const [dataLoaded, setDataLoaded] = useState(false);
 
 
-  const [showModalSubmit, setShowModalSubmit] = useState(false)
-  const [responseData, setResponseData] = useState(null);  // New state to store response data
-
+  
   const [QB39, setQB39] = useState()
   const [QB40, setQB40] = useState()
   const [QB41, setQB41] = useState()
@@ -56,8 +55,31 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   }, [datasery,setDatasery]);
 
 
+  const [errors, setErrors] = useState({});
+
+  const validateFields = () => {
+    const newErrors = {};
+  
+    if (QB39 === t('public:yes')) {
+      if (!QB40) newErrors.QB40 = true;
+      if (!QB41) newErrors.QB41 = true;
+      if (!QB42) newErrors.QB42 = true;
+      if (!QB43) newErrors.QB43 = true;
+      if (!QB44) newErrors.QB44 = true;
+      if (!QB45) newErrors.QB45 = true;
+    }
+  
+
+  
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+    const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  
 
   const handleNext = () => {
+    if (validateFields()) {
+    
     const url = '/api/v1/analysis/question/save-affiliateretails/'
     const data = {
       'dataseries': id,
@@ -83,6 +105,10 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
     setPreviousStep(currentStep);
     setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    }
+    else{
+      setIsAlertModalVisible(true)
+    }
     // setShowModalSubmit(true)
   };
   return (
@@ -123,7 +149,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={''}
                 placeholder={t('public:howmany')}
                 value={QB40}
-                setValue={setQB40} />
+                setValue={setQB40}
+                hasError={errors.QB40}
+                />
 
               <QuestionOneInput
                 question={t('affiliateretails:QB41', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -133,7 +161,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:meter')}
                 placeholder={''}
                 value={QB41}
-                setValue={setQB41} />
+                setValue={setQB41} 
+                hasError={errors.QB41}
+/>
 
               <QuestionOneInput
                 question={t('affiliateretails:QB42', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -143,7 +173,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:people')}
                 placeholder={t('public:howmany')}
                 value={QB42}
-                setValue={setQB42} />
+                setValue={setQB42}
+                hasError={errors.QB42}
+                />
 
               <QuestionOneInput
                 question={t('affiliateretails:QB43', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -153,7 +185,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB43}
-                setValue={setQB43} />
+                setValue={setQB43}
+                hasError={errors.QB43}
+                />
 
 
               <QuestionOneInput
@@ -164,7 +198,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB44}
-                setValue={setQB44} />
+                setValue={setQB44} 
+                hasError={errors.QB44}
+/>
 
               <QuestionOneInput
                 question={t('affiliateretails:QB45', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -174,7 +210,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB45}
-                setValue={setQB45} />
+                setValue={setQB45} 
+                hasError={errors.QB45}
+/>
 
             </>
             :
@@ -183,12 +221,12 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              className='w-[78px] h-[37px] border border-[#8E54E9]  rounded-[4px] text-[#8e54e9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
             onClick={handleNext}>
               {t('public:next')}
             </button>
@@ -199,7 +237,13 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         :
         <div>Loading...</div>
       }
-
+{isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
 
     </>
 

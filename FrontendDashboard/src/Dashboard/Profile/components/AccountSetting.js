@@ -41,7 +41,7 @@ const AccountSetting = () => {
 
             <div className='flex  justify-start items-center w-[665px]  h-[239px] float-right rtl:float-left pl-[56px]' >
                 {activeMenu === 1 &&
-                    <div className={` inset-0 w-[665px] h-[176px]  ${getAnimationClass(1)}`}>
+                    <div className={` inset-0 w-[665px] h-[176px] `}>
                         <ChangeUserName/>
                     </div>
                 }
@@ -53,7 +53,7 @@ const AccountSetting = () => {
                 } */}
 
                 {activeMenu === 3 &&
-                      <div className={` inset-0 w-[665px] h-[176px]  ${getAnimationClass(3)}`}>
+                      <div className={` inset-0 w-[665px] h-[176px]  `}>
                       <ChangePassword/>
                   </div>
                 }

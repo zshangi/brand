@@ -9,7 +9,7 @@ const Breadcrumb = (props) => {
   const { t,i18n } = useTranslation(['public']);
 
   const title = props.title;
-  const percentComplete = props.userProfile?.percentComplete || '';
+  const percentComplete = props.percentComplete || 0;
 
 
 
@@ -21,7 +21,7 @@ const Breadcrumb = (props) => {
 
   return (
     <>
-        <div className='flex w-full h-[35px] items-center text-[11px] px-[64px]  text-[#4d4d4d]'>
+        <div className='flex w-full h-[35px] items-center text-[11px] px-[24px] md:px-[64px]  text-[#4d4d4d]'>
 
           <div className='w-[30%] items-center text-[12px] '>{title}</div>
 

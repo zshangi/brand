@@ -8,7 +8,7 @@ import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
-const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
+const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
@@ -17,6 +17,7 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   const [QE15, setQE15] = useState()
   const [QE15_type, setQE15_type] = useState()
   const [QE16, setQE16] = useState()
+  const [QE17, setQE17] = useState()
 
   const [showModalSubmit, setShowModalSubmit] = useState(false)
   const [responseData, setResponseData] = useState(null);  // New state to store response data
@@ -26,10 +27,12 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (datasery) {
-        setQE15(datasery?.questionfeedback?.QE15 || '');
-        setQE15_type(datasery?.questionfeedback?.QE15_type || '');
-        setQE16(datasery?.questionfeedback?.QE16 || '');
+      if (getData) {
+        setQE15(getData?.questionfeedback?.QE15 || '');
+        setQE15_type(getData?.questionfeedback?.QE15_type || '');
+        setQE16(getData?.questionfeedback?.QE16 || '');
+        setQE17(getData?.questionfeedback?.QE17 || '');
+
         setDataLoaded(true)
       }
     }, 500);
@@ -48,6 +51,7 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       'QE15': QE15,
       'QE15_type' : QE15_type,
       'QE16': QE16,
+      'QE17': QE17,   
 
     }
 
@@ -79,7 +83,8 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       {dataLoaded ?
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
           <div className='flex flex-col space-y-[16px]'>
-            <QuestionOneInput
+          <div className='flex flex-col'>
+          <QuestionOneInput
               question={t('feedback:QE15', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
               star={1}
               help={''}
@@ -89,7 +94,9 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
               value={QE15}
               setValue={setQE15}
             />
-            <div className='flex w-[50%] justify-start items-center space-x-[52px]  rtl:space-x-reverse text-[14px] font-[500]'>
+          <div className='flex w-[100%]  items-center space-x-[52px]  rtl:space-x-reverse text-[14px]  font-[500]'>
+            <div className='w-[70%]'></div>
+            <div className='flex w-[30%] space-x-[4px] space-x-reverse'>
               {[t('public:days'), t('public:hours'), t('public:min')].map((type) => (
                 <Form.Check key={type} name='offering' className='flex items-center space-x-1 rtl:space-x-reverse'>
                   <Form.Check.Input
@@ -101,7 +108,11 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                   <Form.Check.Label>{type.charAt(0).toUpperCase() + type.slice(1)}</Form.Check.Label>
                 </Form.Check>
               ))}
+              </div>
             </div>
+          </div>
+      
+
           </div>
           <QuestionOneInput
             question={t('feedback:QE16', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
@@ -114,15 +125,24 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             setValue={setQE16}
           />
 
-
+<QuestionOneInput
+            question={t('feedback:QE17', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+            star={1}
+            help={''}
+            sizeInput={117}
+            textInside={t('public:times')}
+            placeholder={''}
+            value={QE17}
+            setValue={setQE17}
+          />
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse  ltr:pr-[50px] rtl:pl-[50px]'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF]   text-[14px] font-[700]'
             onClick={handleSubmit}>
               {t('public:submit')}
             </button>

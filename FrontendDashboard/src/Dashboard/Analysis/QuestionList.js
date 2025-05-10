@@ -29,10 +29,10 @@ const Questionlist = (props) => {
     
                 setquestionItems([
                     { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: `/overview/${id}`, percentComplete: `${updatedData?.questionoverview?.percentComplete}` },
-                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#FFC701', link: `/communication/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
-                    { id: 3, title: `3:  ${t('analysis:questlist_6_title')}`, desc: `${t('analysis:questlist_6_text')}`, color: '#9e9e9e', link: `/affiliateRetails/${id}`, percentComplete: `${updatedData?.questionaffiliateretails?.percentComplete}` },
+                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#8e54e9', link: `/communication/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
+                    { id: 3, title: `3:  ${t('analysis:questlist_6_title')}`, desc: `${t('analysis:questlist_6_text')}`, color: '#D81B60', link: `/affiliateRetails/${id}`, percentComplete: `${updatedData?.questionaffiliateretails?.percentComplete}` },
                     { id: 4, title: `4:  ${t('analysis:questlist_4_title')}`, desc: `${t('analysis:questlist_4_text')}`, color: '#04D826', link: `/systemCapacity/${id}`, percentComplete: `${updatedData?.questionsystemcapacity?.percentComplete}` },
-                    { id: 5, title: `5:  ${t('analysis:questlist_3_title')}`, desc: `${t('analysis:questlist_3_text')}`, color: '#8E54E9', link: `/salesProcess/${id}`, percentComplete: `${updatedData?.questionsalesprocess?.percentComplete}` },
+                    { id: 5, title: `5:  ${t('analysis:questlist_3_title')}`, desc: `${t('analysis:questlist_3_text')}`, color: '#FFC701', link: `/salesProcess/${id}`, percentComplete: `${updatedData?.questionsalesprocess?.percentComplete}` },
                     { id: 6, title: `6:  ${t('analysis:questlist_5_title')}`, desc: `${t('analysis:questlist_5_text')}`, color: '#b441ca', link: `/feedback/${id}`, percentComplete: `${updatedData?.questionfeedback?.percentComplete}` },
                 ]);
     
@@ -122,11 +122,14 @@ const Questionlist = (props) => {
                         <div className="grid grid-cols-3  xxl:grid-cols-4  gap-[32px] w-full  h-[500px]">
 
                             {questionItems.map((item, index) =>
-                                <div
-                                    key={index}
-                                    className={`flex flex-col w-[100%] h-[210px] ${item.percentComplete === '100' ?  'bg-[#dad1e4]' : 'bg-[#f4f5ff]' }  space-y-[16px] rounded-[20px] p-[24px] text-[#4d4d4d] text-[12px] font-[400] ltr:border-l-[8px] rtl:border-r-[8px] ltr:border-l-[${item.color}] rtl:border-r-[${item.color}]`}
-
-                                >
+                            <div
+                            key={index}
+                            className={`flex flex-col w-[100%] h-[210px] ${item.percentComplete === '100' ?  'bg-[#EBEBEE]' : 'bg-[#f4f5ff]' }  space-y-[16px] rounded-[20px] p-[24px] text-[#4d4d4d] text-[12px] font-[400] ltr:border-l-[8px] rtl:border-r-[8px]`}
+                            style={{
+                              borderLeftColor: item.color,
+                              borderRightColor: item.color,
+                            }}
+                          >
                                     <span className='text-[14px] font-[700]'>{item.title}</span>
                                     <span className='text-[12px] font-[400] leading-[25px] text-[#7F8184] h-[80px]'>{item.desc}</span>
                                     <div className='w-[100%] flex  items-start'>

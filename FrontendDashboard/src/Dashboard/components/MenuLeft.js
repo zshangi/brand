@@ -56,7 +56,7 @@ const MenuLeft = (props) => {
     const menuItems = [
         { id: 1, link: '/dashboard', name: t('public:dashboard'), icon: '/images/icons/home-white.svg', activeIcon: '/images/icons/home-2.svg', hasLine: '0', notification: '0' },
         { id: 2, link: '/brands', name: t('public:addBusiness'), icon: '/images/icons/add-square.svg', activeIcon: '/images/icons/add-square-white.svg', hasLine: '0', notification: '0', subMenu: {} },
-        { id: 3, link: '', name: t('public:analysis'), icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/sale-marketing' } },
+        { id: 3, link: '/sale-marketing', name: t('public:analysis'), icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/sale-marketing' } },
         { id: 4, link: '/report', name: i18n.language === 'en' ? 'Report' : 'گزارش ها', icon: '/images/icons/clipboard-text.svg', activeIcon: '/images/icons/clipboard-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         { id: 5, link: '/pricing', name: i18n.language === 'en' ? 'Pricing' : 'اشتراک ها', icon: '/images/icons/wallet.svg', activeIcon: '/images/icons/wallet-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         { id: 6, link: '/inbox', name: i18n.language === 'en' ? 'Inbox' : 'پیام ها', icon: '/images/icons/inbox.svg', activeIcon: '/images/icons/sms-inbox.svg', hasLine: '1', notification: '0', subMenu: {} },
@@ -140,7 +140,7 @@ const MenuLeft = (props) => {
                                                 ) : (
                                                     <>
                                                         {item.id === 3 ? (
-                                                            <span onClick={() => [setArrowdown(true),handleClick(item.id)]}> {item.name}</span>
+                                                            <Link to="/sale-marketing" onClick={() => [setArrowdown(true),handleClick(item.id)]}> {item.name}</Link>
 
                                                         )
                                                             : (

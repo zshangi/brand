@@ -1,10 +1,16 @@
 import React, { useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom'
 
 const AlertModal = (props) => {
     const title = props.title
     const text = props.text
     const onClick = props.onClick
     const icon = props.icon || ''
+    const cancleButton = props.cancleButton || false
+    const submitButton = props.submitButton || ''
+  const { t } = useTranslation(['public', 'addBusiness']);
+
     const modalRef = useRef(null);
 
     useEffect(() => {
@@ -48,6 +54,18 @@ const AlertModal = (props) => {
                     </span>
                 
                 </div>
+                {submitButton != '' &&
+               
+                <div className='flex justify-center items-center w-full    space-x-[28px] rtl:space-x-reverse'>
+                
+                <Link to={submitButton} className='flex justify-center items-center w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                          {t('confirm')}
+                        </Link>
+                        <button onClick={onClick} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                          {t('cancel')}
+                        </button>
+                        </div>
+                }
 
 
 

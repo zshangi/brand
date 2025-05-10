@@ -66,7 +66,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
           <QuestionOneInput
             question={t('feedback:QE06', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
-            help={t('feedback:QE06_help')}
+            help={t('feedback:QE06_help', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             sizeInput={117}
             textInside={t('public:people')}
             placeholder={t('public:howmany')}
@@ -88,13 +88,13 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse  ltr:pr-[50px] rtl:pl-[50px]'>
-          <button
-            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+           <button
+            className='w-[78px] h-[37px] text-[14px] font-[700] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] '
             onClick={handleBack}>
             {t('public:back')}
           </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF]  text-[14px] font-[700] '
             onClick={handleNext}>
               {t('public:next')}
             </button>

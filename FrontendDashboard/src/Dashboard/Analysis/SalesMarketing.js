@@ -14,7 +14,7 @@ import { formatNumber } from '../../utils/numberUtils'
 
 const Salemarketing = (props) => {
   const { t, i18n } = useTranslation(['public', 'analysis']);
- 
+
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [dataseries_name, setDataseries_name] = useState('')
   const [dataseries, setDataseries] = useState('')
@@ -178,17 +178,17 @@ const Salemarketing = (props) => {
 
 
       <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white    }`} style={{ width: '100%' }}>
- 
+
 
         <div className='w-full bg-[#00017b] h-[50px] '>
-                   <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-                   {i18n.language === "fa" ?
-                <span>پیش از ورود اطلاعات در این قسمت، مطمئن شوید تنظیمات مربوط کسب و کار/ برند خود را انجام داده باشید. فقط کافی است این تنظیمات را یکبار انجام دهید! </span>
-                :
-                <span>Before entering information in this section, make sure you have configured your business/brand settings. You only need to do this once!</span>
-              }
-                    </div>
-                    </div>
+          <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
+            {i18n.language === "fa" ?
+              <span>پیش از ورود اطلاعات در این قسمت، مطمئن شوید تنظیمات مربوط کسب و کار/ برند خود را انجام داده باشید. فقط کافی است این تنظیمات را یکبار انجام دهید! </span>
+              :
+              <span>Before entering information in this section, make sure you have configured your business/brand settings. You only need to do this once!</span>
+            }
+          </div>
+        </div>
         <Breadcrumb title={t('analysis:Breadcrumb_saleMarketing')}
           selectedBrand={selectedBrand}
           setSelectedBrand={setSelectedBrand}
@@ -201,89 +201,92 @@ const Salemarketing = (props) => {
         />
         <div className={`flex flex-col space-y-[32px] px-[48px] }`} style={{ width: '100%' }}>
 
-        {/* Attention */}
-        <div className=' w-[100%] h-[50px]   bg-[#DCD9FF]  p-[16px]  rounded-[8px]'  >
-          <div className='flex float-left rtl:float-right'>
-            <img src={'/images/icons/danger.svg'} className='w-[21px] h-[20px]' />
-            <span className='text-[13px] font-[700] pr-[16px] pl-[8px]'>{t('public:attention')}</span>
-            <span className='text-[12px] font-[700] h-full '>
-              {t('analysis:salemerketingAttention', { brand: `”${selectedBrandName}“` })}
-            </span>
-          </div>
-          <div className='flex w-[100px] h-full justify-end float-right rtl:float-left items-center'>
-            {selectedBrand ?
-
-              <Link to={`/initial-setting`} className=' flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                {t('public:setting')}
-              </Link>
-              :
-              <button onClick={() => setSelectedBrandModal(true)} className=' flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                {t('public:setting')}
-              </button>
-
-            }
-
-          </div>
-        </div>
-
-
-        <Hint mr={48} ml={48} text={t('analysis:salemerketingHint')} />
-
-        <div className={` flex flex-col w-full space-y-[25px] px-[48px] text-[13px] font-[400] `}>
-          <span className='leading-[30px]'>
-            {t('analysis:salemerketing_text_1')}
-          </span>
-          <span>
-            {t('analysis:salemerketing_text_2')}
-          </span>
-        </div>
-
-
-        <div className={`w-full flex flex-col space-y-[24px]`}>
-          <div className='flex h-[40px] justify-start items-center space-x-[10px] mr-[48px] ml-[48px]'>
-            <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
-              {t('analysis:Dataseriesname')}<span className='text-[#8E54E9] px-[2px]'>*</span>
-              <img
-                onClick={handleToggleHelpMono}
-                src={'/images/icons/arrow-square-down.svg'}
-                className={`transition-transform duration-300  px-[4px] ${HelpMono ? 'rotate-180' : ''}`}
-              />
-
-            </span>
-            <Form.Control
-              className='p-2 h-[37px] float-left bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
-              style={{ width: 'calc(100% - 265px)' }}
-              placeholder={t('analysis:Enteryourdataseriesname')}
-              onChange={(e) => setDataseries_name(e.target.value)}
-              value={dataseries_name}
-            />
-
-            <button onClick={handle_add_Dataseries} className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-              {t('public:add')}
-            </button>
-
-          </div>
-          {HelpMono && (
-            <div className='flex flex-col w-full space-y-[10px]  mt-[16px] text-justify bg-[#F5F4FF] px-[20px] py-[15px]  rounded-[8px]'>
-              <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                {t('analysis:salemerketing_help_1')}  {t('analysis:salemerketing_help_2')}
-              </span>
-
-              <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                {t('analysis:salemerketing_help_3')}
+          {/* Attention */}
+          <div className=' w-[100%] h-[50px]   bg-[#DCD9FF]  p-[16px]  rounded-[8px]'  >
+            <div className='flex float-left rtl:float-right'>
+              <img src={'/images/icons/danger.svg'} className='w-[21px] h-[20px]' />
+              <span className='text-[13px] font-[700] pr-[16px] pl-[8px]'>{t('public:attention')}</span>
+              <span className='text-[12px] font-[700] h-full '>
+                {t('analysis:salemerketingAttention', { brand: `”${selectedBrandName}“` })}
               </span>
             </div>
-          )}
-          <div className='flex  justify-center  w-[100%]  px-[48px] '  >
-            {dataseries ?
-              <DataSeries dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
-              :
-              <div>Loading</div>
-            }
+            <div className='flex w-[100px] h-full justify-end float-right rtl:float-left items-center'>
+              {selectedBrand ?
+
+                <Link to={`/initial-setting`} className=' flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                  {t('public:setting')}
+                </Link>
+                :
+                <button onClick={() => setSelectedBrandModal(true)} className=' flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                  {t('public:setting')}
+                </button>
+
+              }
+
+            </div>
           </div>
-        </div>
+
+
+          <Hint mr={48} ml={48} text={t('analysis:salemerketingHint')} />
+          <div className='flex flex-col text-[13px] space-y-[10px] font-[400] text-[#4d4d4d]'>
+  <span className="leading-[32px]">
+    {t('analysis:salemerketing_text_1')}
+  </span>
+          <div className="flex items-center space-x-[2px] rtl:space-x-reverse">
+
+          <span>{t('addBusiness:secondStepQuestion_2')}</span>
+                          <span className='flex'>(<img src={'/images/icons/edit.svg'} />)</span>
+                          <span>{t('analysis:salemerketing_text_11')}</span>
+</div>
 
 </div>
+
+
+          <div className={`w-full flex flex-col space-y-[24px]`}>
+            <div className='flex h-[40px] justify-start items-center space-x-[10px] mr-[48px] ml-[48px]'>
+              <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
+                {t('analysis:Dataseriesname')}<span className='text-[#8E54E9] px-[2px]'>*</span>
+                <img
+                  onClick={handleToggleHelpMono}
+                  src={'/images/icons/arrow-square-down.svg'}
+                  className={`transition-transform duration-300  px-[4px] ${HelpMono ? 'rotate-180' : ''}`}
+                />
+
+              </span>
+              <Form.Control
+                className='p-2 h-[37px] float-left bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
+                style={{ width: 'calc(100% - 265px)' }}
+                placeholder={t('analysis:Enteryourdataseriesname')}
+                onChange={(e) => setDataseries_name(e.target.value)}
+                value={dataseries_name}
+              />
+
+              <button onClick={handle_add_Dataseries} className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                {t('public:add')}
+              </button>
+
+            </div>
+            {HelpMono && (
+              <div className='flex flex-col w-full space-y-[10px]  mt-[16px] text-justify bg-[#F5F4FF] px-[20px] py-[15px]  rounded-[8px]'>
+                <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                  {t('analysis:salemerketing_help_1')}  {t('analysis:salemerketing_help_2')}
+                </span>
+
+                <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                  {t('analysis:salemerketing_help_3')}
+                </span>
+              </div>
+            )}
+            <div className='flex  justify-center  w-[100%]  px-[48px] '  >
+              {dataseries ?
+                <DataSeries dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
+                :
+                <div>Loading</div>
+              }
+            </div>
+          </div>
+
+        </div>
       </div>
 
 

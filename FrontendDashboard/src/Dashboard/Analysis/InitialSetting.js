@@ -25,6 +25,7 @@ const InitialSetting = (props) => {
 
 
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+    const [isAlertModalEmpty, setIsAlertModalEmpty] = useState(false);
 
     const [stepOne, setStepOne] = useState(false)
     const [stepTwo, setStepTwo] = useState(false)
@@ -121,7 +122,7 @@ const InitialSetting = (props) => {
 
     const handleSubmit = async () => {
         if (!stepOne  || !stepThree) {
-            setIsAlertModalVisible(true);
+            setIsAlertModalEmpty(true);
             setTextMesssage(t('analysis:completeThreeStep'));
         } else if (QA01 < QA07) {
             setIsAlertModalVisible(true);
@@ -283,8 +284,8 @@ const InitialSetting = (props) => {
                             </div>
                             <div className='flex justify-end'>
                                 <button onClick={() =>
-                                    [setTextMesssage(t('analysis:AverageTimeForSale')),
-                                    setIsAlertModalVisible(true), setStepOne(true)]
+                                    QA07? [setTextMesssage(t('analysis:AverageTimeForSale')),
+                                    setIsAlertModalVisible(true),setStepOne(true)] : setIsAlertModalEmpty(true)
                                 }
                                     className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
                                     {t('public:submit')}
@@ -343,11 +344,14 @@ const InitialSetting = (props) => {
                                             onChange={handleSelectChangeFarmeAnalysis}
                                         />
 
-                                        <button onClick={() =>
-                                            [setTextMesssage(t('analysis:AverageTimeForAnalysis')),
-                                            setIsAlertModalVisible(true), setStepThree(true)]}
-                                            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                                            {t('public:submit')}
+                                        <button 
+
+                                            onClick={() =>
+                                    QA01? [setTextMesssage(t('analysis:AverageTimeForAnalysis')),
+                                    setIsAlertModalVisible(true),setStepThree(true)] : setIsAlertModalEmpty(true)
+                                }
+                                    className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                                    {t('public:submit')}
                                         </button>
                                     </div>
                                 </div>
@@ -446,6 +450,15 @@ const InitialSetting = (props) => {
                     text={textMesssage}
                     onClick={() => setIsAlertModalVisible(false)}
                     icon={'/images/icons/tick-square.svg'}
+                />
+            )}
+
+{isAlertModalEmpty && (
+                <AlertModal
+                    title={t('public:required')}
+                    text={t('public:required_text')}
+                    onClick={() => setIsAlertModalEmpty(false)}
+                    icon={'/images/icons/danger.svg'}
                 />
             )}
         </>

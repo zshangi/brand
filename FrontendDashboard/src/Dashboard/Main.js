@@ -55,7 +55,6 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
         if (userInfo?.id) {
             axios.get(`/api/v1/inbox/isnotreaded/${userInfo?.id}/`)
                 .then((response) => {
-                    console.log('API Response:', response.data); // Debug log
                     if (response.data.length > 0) {
                         setNotificationList(response.data); // Save the data correctly
                         setNotification(true);
@@ -67,7 +66,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                 });
         }
         setUsername(userInfo?.username)
-    }, [userInfo]);
+    }, []);
 
 
     // Close the dropdown when clicking outside of it

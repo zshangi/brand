@@ -139,28 +139,39 @@ const DataSeries = (props) => {
           <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4D4D4D] z-10">
 
             {/* Search and Dropdown for Type */}
-            <div className="flex flex-col items-start w-[20%] px-6 py-2 relative">
-              <div className="flex justify-center items-center">
-                <input
-                  type="text"
-                  value={filters.name}
-                  onChange={handleInputChange}
-                  className={`flex justify-center text-[#4d4d4d] text-[12px] rounded px-2 py-1 ${dropdownVisible ? 'w-[170px]' : 'w-[100px]'} focus:outline-none ${dropdownVisible ? 'bg-white' : 'bg-[#f5f4ff]'} focus:ring-0 placeholder:text-[#4d4d4d] `}
-                  placeholder={t('analysis:type')}
-                  onFocus={() => setDropdownVisible(true)} // Show dropdown on focus
-                />
+            <div className="flex flex-col items-start w-[250px] px-6 py-2 ">
+            <div className="flex w-full justify-center items-center relative">
+  <input
+    type="text"
+    value={filters.name}
+    onChange={handleInputChange}
+    className={`relative text-[#4d4d4d]  float-start text-[12px] rounded  text-center h-[30px] w-[250px] focus:outline-none ${dropdownVisible ? 'bg-white' : 'bg-[#f5f4ff]'} focus:ring-0 placeholder:text-[#4d4d4d]`}
+    placeholder={t('analysis:type')}
+    onFocus={() => setDropdownVisible(true)}
+  />
 
-                <img
-                  src={'/images/icons/arrow-down-purple.svg'}
-                  alt="dropdown icon"
-                  className=" cursor-pointer m-2"
-                  onClick={() => setDropdownVisible((prev) => !prev)} // Toggle dropdown on icon click
-                />
-              </div>
+  {filters.name && dropdownVisible && (
+    <button
+      type="button"
+      onClick={() => handleInputChange({ target: { name: 'name', value: '' } })}
+      className="absolute ltr:right-8 rtl:left-8 text-[#8e54e9] text-[13px] "
+    >
+      ×
+    </button>
+  )}
+
+  <img
+    src="/images/icons/arrow-down-purple.svg"
+    alt="dropdown icon"
+    className="cursor-pointer m-2"
+    onClick={() => setDropdownVisible((prev) => !prev)}
+  />
+</div>
+
 
               {/* Dropdown List */}
               {dropdownVisible && (
-                <div className="absolute top-full ltr:left-[10px] rtl:right-[10px] w-[210px] border-0 mt-1 bg-[#F5F4FF] shadow-md rounded-md max-h-[200px] overflow-y-auto z-10">
+                <div className="absolute top-full ltr:left-[2px] rtl:right-[2px] w-[230px] border-0 mt-1 bg-[#F5F4FF] shadow-md rounded-md max-h-[200px] overflow-y-auto z-10">
                   {filteredTypes.map((type) => (
                     <div
                       key={type}
@@ -177,7 +188,7 @@ const DataSeries = (props) => {
 
 
             {/* Filter by Status */}
-            <div className="flex flex-col items-center w-[20%] px-6 py-2">
+            <div className="flex flex-col justify-center items-center w-[300px] text-center ">
               <span>{t('analysis:status')}</span>
 
             </div>
@@ -193,7 +204,7 @@ const DataSeries = (props) => {
 
 
                 <div key={index} className={`flex w-full justify-start items-center h-[40px] my-5 text-left ltr:border-l-[3px] rtl:border-r-[3px] rounded-[2px] ${index === 0 ? 'ltr:border-l-[#75AAFF] rtl:border-r-[#75AAFF]' : index === 1 ? 'ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]' : index === 2 ? 'ltr:border-l-[#04D826] rtl:border-r-[#04D826]' : index === 3 ? 'ltr:border-l-[#8E54E9] rtl:border-r-[#8E54E9]' : null}`}>
-                  <div className="flex flex-col justify-center  items-start text-left w-[20%] h-[40px] px-6 py-4 rounded-[2px]">
+                  <div className="flex flex-col justify-center  items-start text-left w-[250px] h-[40px] px-6 py-4 rounded-[2px]">
                     <Link className='fontBold' to={`/questionList/${item._id}`}>{item.name}</Link>
                     <span className='text-[11px] font-[500]'>
                       {i18n.language === 'en' ?
@@ -205,8 +216,8 @@ const DataSeries = (props) => {
 
 
 
-                  <div className="flex justify-center items-center  w-[20%] px-6 py-4">
-                    <div className="flex flex-col items-center text-center">
+                  <div className="flex justify-center items-center  w-[300px] ">
+                    <div className="flex flex-col items-center w-full text-center">
                       <span className="text-[13px] font-[700] fontBold">{formatNumber(item.percentComplete, i18n.language)}%</span>
                       <span className="text-[11px] font-[400]">
                         {item.percentComplete === 100 &&

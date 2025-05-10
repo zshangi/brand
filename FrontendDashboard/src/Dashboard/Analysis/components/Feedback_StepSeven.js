@@ -6,21 +6,24 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 
 
-const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
+const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep,getData,datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
 
   const { id } = useParams();
 
   const [QE13, setQE13] = useState()
+  const [QE13_1, setQE13_1] = useState()
 
   const [dataLoaded, setDataLoaded] = useState(false);
 
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (datasery) {
-        setQE13(datasery?.questionfeedback?.QE13 || '');
+      if (getData) {
+        setQE13(getData?.questionfeedback?.QE13 || '');
+        setQE13_1(getData?.questionfeedback?.QE13_1 || '');
+
         setDataLoaded(true)
       }
     }, 500);
@@ -38,6 +41,7 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     const data = {
       'dataseries': id,
       'QE13': QE13,
+      'QE13_1' : QE13_1
 
     }
 
@@ -71,17 +75,26 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
           />
 
 
-
+<QuestionOneInput
+            question={t('feedback:QE13_1', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
+            star={1}
+            help={''}
+            sizeInput={117}
+            textInside={t('public:currency')}
+            placeholder={t('public:howmuch')}
+            value={QE13_1}
+            setValue={setQE13_1}
+          />
 
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse  ltr:pr-[50px] rtl:pl-[50px]'>
-          <button
-            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+           <button
+            className='w-[78px] h-[37px] text-[14px] font-[700] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] '
             onClick={handleBack}>
             {t('public:back')}
           </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF]  text-[14px] font-[700] '
             onClick={handleNext}>
               {t('public:next')}
             </button>

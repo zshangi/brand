@@ -102,3 +102,20 @@ export const getUserEmail = () => {
     const user = JSON.parse(localStorage.getItem("userInfo")); // Parse stored data
     return user ? user.email : null;
 };
+
+// Change Password Function
+export const changePassword = async (email,currentPassword, newPassword, confirmPassword) => {
+    try {
+     
+
+        const response = await axios.post(
+            "/api/v1/users/change-password/",
+            { email,currentPassword, newPassword, confirmPassword }
+        );
+
+        return response.data;
+    } catch (error) {
+        console.error("Change password error:", error.response ? error.response.data : error);
+        throw error;
+    }
+};

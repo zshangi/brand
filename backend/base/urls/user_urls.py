@@ -16,6 +16,7 @@ urlpatterns = [
     # path('test/', views.testEmail, name='test-email'),
     path('update-username/', views.updateUsername, name='update-Username'),
     path('google-login/', views.GoogleLoginView.as_view(), name='google-login'),
+    path('change-password/', views.change_password, name='change_password'),
 
 
 ]

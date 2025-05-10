@@ -210,7 +210,7 @@ def save_overview(request):
                     setattr(obj, key, value)
 
             # Calculate completion percentage for QuestionOverview
-            overview_fields = ['QA02', 'QA03', 'QA04', 'QA05', 'QA06']
+            overview_fields = ['QA02','QA02_1','QA03','QA03_1' ,'QA04', 'QA05', 'QA06']
             filled_fields = sum(1 for field in overview_fields if getattr(obj, field))
             total_fields = len(overview_fields)
             obj.percentComplete = int((filled_fields / total_fields) * 100)
@@ -225,7 +225,7 @@ def save_overview(request):
 
             # Update the total percentComplete in DataSeries
             dataseries = DataSeries.objects.get(_id=dataseries_id)
-
+ 
             # Each of the 6 questionnaires contributes equally
             # You need to retrieve all of them to calculate total percentComplete
             questionnaires = [
@@ -2866,6 +2866,7 @@ def fastapi(request, pk):
 
     if salesProcess and feedback :
         customerCancellationRate_data = {
+        "survey1": survey1,
         "survey3": survey3,
         "survey5": survey5
         }
@@ -2984,7 +2985,7 @@ def fastapi(request, pk):
         "I35": I35_value,
         "I35_grow": I35_grow,
         "I39_grow": I39_grow,
-        "I39": I39_value,
+        "I39": '12',
         "I40_grow": I40_grow,
         "I40": I40_value
 

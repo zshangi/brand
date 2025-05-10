@@ -18,14 +18,14 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (datasery) {
-        setQC02(datasery?.questionsaleProcess?.QC02 || '');
+      if (getData) {
+        setQC02(getData?.questionsaleProcess?.QC02 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [datasery,setDatasery]);
+  }, [getData,setDatasery]);
 
   const handleBack = () => {
     if (currentStep > 0) {
@@ -73,12 +73,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
           <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] bg-[#8e54e9] text-[#fff] text-[14px] font-[700]'
             onClick={handleNext}>
               {t('public:next')}
             </button>

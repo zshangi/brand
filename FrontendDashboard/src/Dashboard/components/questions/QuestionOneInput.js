@@ -14,7 +14,7 @@ const QuestionOneInput = (props) => {
     const value = props.value;
     const setValue = props.setValue;
     const style = props.style || 'font-[700]'
-
+    const hasError = props.hasError
     const [HelpMono, setHelpMono] = useState(false);
     const handleToggleHelpMono = () => setHelpMono(!HelpMono);
 
@@ -84,7 +84,7 @@ const QuestionOneInput = (props) => {
             </div>
             <div className='flex w-[30%] justify-start items-start  space-x-[8px] rtl:space-x-reverse text-[14px] font-[500]'>
                 <Form.Control
-                    className={`flex justify-center items-center p-2 w-[${sizeInput}px] h-[37px] bg-[#F5F4FF] rounded-[8px] focus:outline-none focus:ring-0 text-[12px] font-[300]`}
+                    className={`flex justify-center items-center p-2 w-[${sizeInput}px] h-[37px]  ${hasError ? 'border border-red-500' : ''} bg-[#F5F4FF] rounded-[8px] focus:outline-none focus:ring-0 text-[12px] font-[300]`}
                     placeholder={placeholder}
                     value={value}
                     onChange={handleChange}

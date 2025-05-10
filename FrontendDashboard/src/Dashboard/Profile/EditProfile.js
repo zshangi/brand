@@ -21,13 +21,12 @@ const EditProfile = (props) => {
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   useEffect(() => {
-    if (userInfo?.id) {
+    if (userInfo.id) {
       console.log('Fetching profile for user:', userInfo.id);
       axios.get(`/api/v1/userProfile/get-guide-info/${userInfo.id}/`)
         .then(response => {
-          console.log('Fetched user profile:', response.data);
           setUserProfile(response.data);
-          console.log(userProfile)
+          console.log('percentComplete',userProfile.percentComplete)
         })
         .catch(error => {
           console.error('Error fetching user profile:', error);
@@ -35,7 +34,7 @@ const EditProfile = (props) => {
     } else {
       console.log('User info is not available yet.');
     }
-  }, [userInfo.id]);  // Depend on userInfo.id only
+  }, []);  // Depend on userInfo.id only
 
   const getAnimationClass = () => {
     return 'slide-in-from-left-bounce';
@@ -53,13 +52,14 @@ const EditProfile = (props) => {
           }
         </div>
       </div>
-
-      <Breadcrumb title={t('profile:Breadcrumb')} userProfile={userProfile}
+ 
+      <Breadcrumb title={t('profile:Breadcrumb')} percentComplete={userProfile?.percentComplete}
       />
       <div className='h-screen overflow-y-auto'>
 
         <div className='flex flex-col space-y-[32px] px-[16px] md:px-[48px] h-[1300px]  '>
-          <div className='w-full h-[194px]'>
+        
+          <div className='hidden md:block w-full h-[194px]'>
             {/* Render ProfileTop only if userProfile is available */}
             {userProfile ? (
               <div className='w-full h-[194px]'>
@@ -76,21 +76,21 @@ const EditProfile = (props) => {
           <div className='w-full h-[48px]'>
             <ProfileMenu Submitdata={Submitdata} setSubmitdata={setSubmitdata} activeMenu={activeMenu} setActiveMenu={setActiveMenu}/>
           </div>
-          <div className=' relative flex w-full '>
+          <div className='  flex w-full justify-center'>
             {activeMenu == 1 &&
-              <div className={`absolute inset-0 h-full ${getAnimationClass()}`}>
+              <div className={` inset-0 h-full ${getAnimationClass()}`}>
                 <PersonalInfo Submitdata={Submitdata} setSubmitdata={setSubmitdata} userProfile={userProfile} setUserProfile={setUserProfile} brands={brands} userId={userInfo.id} />
               </div>
             }
 
             {activeMenu == 2 &&
-              <div className={`absolute inset-0 h-full`}>
+              <div className={` inset-0 h-full ${getAnimationClass()}`}>
                 <AccountSetting Submitdata={Submitdata} setSubmitdata={setSubmitdata} userProfile={userProfile} setUserProfile={setUserProfile} brands={brands} userId={userInfo.id} />
               </div>
             }
 
             {activeMenu == 3 &&
-              <div className={`absolute inset-0 h-full`}>
+              <div className={` inset-0 h-full`}>
                 <RecentActivities />
               </div>
             }

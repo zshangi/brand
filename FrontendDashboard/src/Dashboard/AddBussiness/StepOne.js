@@ -198,8 +198,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   const handleNext = () => {
-      let newPercent = percentComplete > 30 ? percentComplete : 30;
-      setPercentComplete(newPercent);
+      // let newPercent = percentComplete > 30 ? percentComplete : 30;
+      // setPercentComplete(newPercent);
       const url = '/api/v1/brands/stepone-brand-profile/';
       const data = {
         'brandProfileId': brandProfileId,
@@ -248,7 +248,6 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     <>
       {dataLoaded ? (
         <>
-        <fieldset disabled={isDisabled}>
 
           <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] overflow-auto ${getAnimationClass}`}>
 
@@ -609,7 +608,6 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
           </div>
-          </fieldset>
         </>
       ) : (
         <div>Loading...</div>

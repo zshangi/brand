@@ -1,6 +1,7 @@
 {
 "Breadcrumb" : "Analysis/ Sales & Marketing/ Surveys/ 2: Communications & Touchpoints",
 "QB25": "1. Do you have a store?",
+"QB251": "2. Do you have stores abroad?",
 "Qb25_help": "You could own the store or rent it. If you sell your products in a store that belongs to you, select 'Yes'. Virtual platforms and online stores are not included in this category.",
 "QB26_1": "1.1. How many stores do you have across your country?",
 "QB26_help": "These stores may be owned or rented, but in either case, your products are sold there.",
@@ -13,21 +14,25 @@
 "QB28": "1.3. How many sales staff did you have in your country's stores in the last {{QA01}} days ?",
 "QB28_help": "Enter the total number of sales staff in your stores. Note that finance, accounting, cashier, support, and security staff are not included.",
 "QB28_1": "1.3. How many sales staff did you have in your abroad's stores in the last {{QA01}} days?",
+"QB28_2": "1.3. How many sales staff have you had in your overseas stores in the past {{QA01}}?",
 
 "QB29": "1.4. How much did you spend on human resources for sales in your country's stores in the past {{QA01}} days?",
 "QB29_help": "This includes salaries, bonuses, commissions, holiday pay, insurance, and taxes for sales staff.",
 "QB29_1": "1.4.How much did you spend on human resources for sales in your abroad's stores in the past {{QA01}} days?",
-
+"QB29_2": "1.4. What was the cost of sales human resources in your overseas stores in the past {{QA01}}?",
 
 "QB30": "1.5. How much did you spend on renting in your country's store(s) in the last {{QA01}} days?",
 "QB30_help": "If you own the store, you can enter the approximate rental value here.",
 "QB30_1": "1.5. How much did you spend on renting in your abroad's store(s) in the last {{QA01}} days?",
+"QB30_2": "1.5. What was the rental cost of your store/stores abroad in the past {{QA01}}?",
 
 "QB31": "1.6. How much did you spend on operating expenses for your country's store(s) (excluding human resources and rent) in the past {{QA01}} days?",
 "QB31_help": "",
 "QB31_1": "1.6. How much did you spend on operating expenses for your abroad's store(s) (excluding human resources and rent) in the past {{QA01}} days?",
-
+"QB31_2": "1.6. What was the running cost of your store(s) (excluding human resources and rent) abroad in the past {{QA01}}?",
+"QB31_4": "1.7. What was the total revenue you earned from your overseas stores in the past {{QA01}}?",
 "QB32": "2. Do you have a permanent exhibition for selling your products?",
+"QB321": "3. Do you have a permanent exhibition to sell products abroad?",
 "QB32_help": "An exhibition differs from a store in that customers view sample products and place orders (usually in bulk), while in a store, customers receive their purchases after payment.",
 "QB33_1": "2.1.1. How many permanent exhibitions do you have in yuor country?",
 "QB33_2": "2.1.2. How many permanent exhibitions do you have abroad?",
@@ -54,32 +59,34 @@
 "QB38_4": "2.7.2. What was the total income you earned from permanent exhibitions in abroad in the past {{QAO7}}?",
 
 
-"QB39": "3. Do you have provincial offices or branches across the country?",
+"QB39": "5. Do you have provincial offices or branches across the country?",
 "QB39_help": "These branches or provincial offices must be your own and you should refrain from entering information about agencies or branch privileges that you have given to others in this section. We also mean non-store and non-exhibition branches in this section, where administrative activities related to your business are often carried out.",
-"QB40": "3.1. In the past {{QA01}} period, how many provincial offices or branches have you had across the country?",
+"QB40": "5.1. In the past {{QA01}} period, how many provincial offices or branches have you had across the country?",
 "QB40_help": "Please note that your stores and exhibitions are not included in this section. This section considers offices where most of the administrative activities related to your business are carried out.",
-"QB41": "3.2. What is the total area of ​​your provincial offices or branches across the country?",
+"QB41": "5.2. What is the total area of ​​your provincial offices or branches across the country?",
 "QB41_help": "In this section, the area of ​​all Add up your regional offices or branches and enter it.",
-"QB42": "3.3. What was the total number of marketing and sales personnel in these offices in the past {{QA01}}?",
+"QB42": "5.3. What was the total number of marketing and sales personnel in these offices in the past {{QA01}}?",
 "QB42_help": "Please note that support, finance and accounting, administrative and similar personnel are not included in the answer to this question.",
-"QB43": "3.4. What was the cost of human resources for sales and marketing in your provincial offices or branches in the past {{QA01}}?",
+"QB43": "5.4. What was the cost of human resources for sales and marketing in your provincial offices or branches in the past {{QA01}}?",
 "QB43_help": "This cost includes salaries and wages, bonuses and commissions, holidays and annuities, insurance and taxes for sales personnel and similar items during this period",
-"QB44": "3.5. How much has the rental cost of your provincial offices been in the past {{QA01}}?",
+"QB44": "5.5. How much has the rental cost of your provincial offices been in the past {{QA01}}?",
 "QB44_help": "If you are the owner of the showroom, you can enter the approximate rental cost here",
-"QB45": "3.6. What have been the current costs of these offices (excluding human resources and rental costs) in the past {{QA01}}?",
+"QB45": "5.6. What have been the current costs of these offices (excluding human resources and rental costs) in the past {{QA01}}?",
 
-"QB46" : "4. Do you have a sales representative inside or outside the country?",
-"QB47" : "4.1.1. How many sales representatives do you have within the country?" ,
-"QB48" : "4.1.2. How many sales representatives do you have abroad?" ,
-"QB49" : "4.2.1. What was the total revenue you earned through your domestic sales representatives in the past {{QA01}}?" ,
-"QB50" : "4.2.2. What was the total revenue you earned through your sales agencies abroad in the past {{QA01}}?" ,
+"QB46" : "6. Do you have a sales representative inside or outside the country?",
+"QB461" : "7. Do you have a sales representative inside or outside the country?",
+
+"QB47" : "6.1. How many sales representatives do you have within the country?" ,
+"QB48" : "7.1. How many sales representatives do you have abroad?" ,
+"QB49" : "6.2. What was the total revenue you earned through your domestic sales representatives in the past {{QA01}}?" ,
+"QB50" : "7.2. What was the total revenue you earned through your sales agencies abroad in the past {{QA01}}?" ,
 
 
-"QB51" : "5. Do you have a online store?",
-"QB52" : "5.1. How many staff members work on your virtual store?" ,
-"QB53" : "5.2. What was the cost of human resources for sales, marketing or sales support of your products/services in your virtual store in the past {{QA01}}?" ,
-"QB54" : "5.3. How much has the cost of human resources, whether outsourced or on a project aimed at selling or providing better services for the virtual store, been in the past {{QA01}}?" ,
-"QB55" : "5.4. What was the total revenue you earned through your virtual store in the past {{QA01}}?" ,
+"QB51" : "8. Do you have a online store?",
+"QB52" : "8.1. How many staff members work on your virtual store?" ,
+"QB53" : "8.2. What was the cost of human resources for sales, marketing or sales support of your products/services in your virtual store in the past {{QA01}}?" ,
+"QB54" : "8.3. How much has the cost of human resources, whether outsourced or on a project aimed at selling or providing better services for the virtual store, been in the past {{QA01}}?" ,
+"QB55" : "8.4. What was the total revenue you earned through your virtual store in the past {{QA01}}?" ,
 
 
 

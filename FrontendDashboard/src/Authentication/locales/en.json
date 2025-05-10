@@ -77,7 +77,17 @@
 "namefamily" : "First and Last Name",
 "sendsupport" : "Request Support",
 "modalSuportSubmitTitle" : "Your support request has been successfully submitted",
-"modalSuportSubmitText" : "Our support team will be in touch with you shortly"
+"modalSuportSubmitText" : "Our support team will be in touch with you shortly",
+"Currentpasswordisincorrect" : "Current password is incorrect",
+"passwordChangeSuccessTitle" :    "Password is Changed successfully",
+"passwordChangeSuccessText" : "New Password is eplaced Your Old Password",
+"requestChangeEmailTitle" : "Your email change request has been successfully submitted",
+"requestChangeEmailText" : "Your request will be reviewed and if approved, a change link will be sent to  new email.",
+"invalidEmailFormat": "Email's format is incorrect"
+
+
+
+
 
 
 

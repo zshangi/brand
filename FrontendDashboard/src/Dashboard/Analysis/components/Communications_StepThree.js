@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
+import AlertModal from '../../../Dashboard/components/AlertModal'
 
 const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
 
@@ -18,9 +19,19 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const [showModalSubmit, setShowModalSubmit] = useState(false)
   const [responseData, setResponseData] = useState(null);  // New state to store response data
   const [QB57, setQB57] = useState()
-  const [QB56, setQB56] = useState()
+
+    const [errors, setErrors] = useState({
+      QB57: false,
+    });
+    const validateFields = () => {
+      const newErrors = {
+        QB57: !QB57,
 
 
+      };
+      setErrors(newErrors);
+      return !newErrors.QB57 ;
+    };
   const { id } = useParams();
   console.log(id)
   const [HelpMono, setHelpMono] = useState(false)
@@ -38,7 +49,6 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     const timer = setTimeout(() => {
       console.log('Simulated getData:', getData);
       if (getData) {
-        setQB56(getData?.questioncommiunications?.QB56 || '');
 
         setQB57(getData?.questioncommiunications?.QB57 || '');
     
@@ -50,13 +60,15 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   }, [getData]);
 
 
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
   const handleSubmit = () => {
+    if (validateFields()) {
+
     const url = '/api/v1/analysis/question/save-comunications/'
     const data = {
       'dataseries': id,
       'QB57': removeFormatting(QB57),
-      'QB56': QB56,
 
       'percentComplete': 100
 
@@ -83,10 +95,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       });
 
     setShowModalSubmit(true)
+    }else {
+      setIsAlertModalVisible(true);
+  
+    }
   };
-  const handle_QB56 = () => {
-    setQB56(!QB56)
-  }
+ 
   return (
 
     <>
@@ -95,42 +109,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
         <div className={`flex flex-col w-[100%]  text-[#4d4d4d] pr-[32px] pl-[32px] space-y-[48px] ${getAnimationClass}`}>
 
-        <div className='flex flex-col w-[100%] space-y-[16px]  h-[120px] '>
-                 <div className='flex  flex-wrap space-x-[8px] space-x-reverse w-[100%] '>
-                   <Form.Check className={`flex   justify-start items-start space-x-[6px] rtl:space-x-reverse `}>
-                     <Form.Check.Input
-                       type="checkbox"
-                       id={t('commiunications:QB.56')}
-                       value={QB56}
-                       checked={QB56}
-                       onChange={handle_QB56}
-                       className='custom-checkbox'
-                     />
-                     <Form.Check.Label className='font-[700] text-[14px]'>{t('commiunications:QB56')}</Form.Check.Label>
-                     </Form.Check>
-                     <span className='inline-flex items-center'
-                                onClick={handleToggleHelpMono}
-                                
-                            >
-                     <img
-              onClick={handleToggleHelpMono}
-              src={'/images/icons/arrow-square-down.svg'}
-              className={`transition-transform duration-300  ${HelpMono ? 'rotate-180' : ''} `}
-            />
-    </span>
-   
-                 </div>
-   
-   
-                 {HelpMono && (
-                 <div className='flex w-fit  mt-[16px] text-justify bg-[#F5F4FF] p-[8px] rounded-[8px]'>
-                   <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                     {t('commiunications:QB56_help')}
-                   </span>
-                 </div>
-               )}
-   
-               </div>
+      
 
           <QuestionOneInput
             question={t('commiunications:QB57', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -140,19 +119,21 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             textInside={t('public:currency')}
             placeholder={t('public:howmuch')}
             value={QB57}
-            setValue={setQB57} />
+            setValue={setQB57}
+            hasError={errors.QB57}
+            />
 
 
 
 
 <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
           <button
-            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8e54e9] text-[14px] font-[700]'
             onClick={handleBack}>
             {t('public:back')}
           </button>
           <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px]  bg-[#8E54E9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
             onClick={handleSubmit}>
             {t('public:submit')}
           </button>
@@ -178,6 +159,13 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         </>
       ) : null}
 
+{isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
     </>
 
   );

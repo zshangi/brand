@@ -173,9 +173,8 @@ const AddBusiness = (props) => {
                       {/* HelpMono div with animation */}
                       <div className={`help-content rounded-[10px] ${HelpMono ? 'show' : ''}`}>
                         <div className='p-[16px] space-y-[12px]'>
-                          <span>{t('helpText_1')}</span>
-                          <span>{t('helpText_2')}</span>
-                          <span>{t('helpText_3')}</span>
+                          <span className='leading-[32px] text-[13px]'>{t('helpText_1')}</span>
+                       
                         </div>
 
                       </div>
@@ -236,7 +235,7 @@ const AddBusiness = (props) => {
 
                       {/* HelpMonosecondStep div with animation */}
                       <div className={` rounded-[10px] mt-[8px] help-content ${HelpMonosecondStep ? 'show' : ''}`}>
-                        <div className='p-[16px]'>
+                        <div className='p-[16px] leading-[32px] text-[13px]'>
                           <span >{t('secondStephelp')}</span></div>
                       </div>
 

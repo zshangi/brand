@@ -8,6 +8,7 @@ import StepTwo from '../components/AffiliateRetails_StepTwo'
 import StepThree from '../components/AffiliateRetails_StepThree'
 import StepFour from '../components/AffiliateRetails_StepFour'
 import StepFive from '../components/AffiliateRetails_StepFive'
+import StepSix from '../components/AffiliateRetails_StepSix'
 
 import { useTranslation } from 'react-i18next';
 
@@ -19,7 +20,7 @@ const Communications = (props) => {
 
   const { id } = useParams();
   console.log(id)
-  const stepPages = [StepOne, StepTwo, StepThree, StepFour, StepFive];
+  const stepPages = [StepOne, StepTwo, StepThree, StepFour, StepFive, StepSix];
 
   const brands = props.brands
   const setSelectedBrand = props.setSelectedBrand
@@ -50,7 +51,6 @@ const Communications = (props) => {
   }, [datasery]);
 
 
-
   return (
     <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
 
@@ -71,7 +71,7 @@ const Communications = (props) => {
 
         {datasery && (
           <QuestionBox
-            steps={[1, 2, 3, 4, 5]}
+            steps={[1, 2, 3, 4, 5,6]}
             stepPages={stepPages}
             getData={datasery}
             setGetData={setDatasery}

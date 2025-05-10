@@ -88,13 +88,13 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse  ltr:pr-[50px] rtl:pl-[50px]'>
-          <button
-            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+           <button
+            className='w-[78px] h-[37px] text-[14px] font-[700] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] '
             onClick={handleBack}>
             {t('public:back')}
           </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF]  text-[14px] font-[700] '
             onClick={handleNext}>
               {t('public:next')}
             </button>

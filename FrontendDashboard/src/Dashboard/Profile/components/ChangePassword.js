@@ -3,73 +3,80 @@ import Form from 'react-bootstrap/Form';
 import { useTranslation } from 'react-i18next';
 import { getUserDetailsAction, updateUserProfileAction, userLogoutAction } from '../../../actions/userActions'
 import { useSelector, useDispatch } from 'react-redux'
+import AlertModal from '../../components/AlertModal'
+import { changePassword } from "../../../Services/authService"
 
 const ChangePassword = (props) => {
 
     const { t, i18n } = useTranslation(['public', 'profile', 'auth']);
     const dispatch = useDispatch()
+    const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+    const [setRed, setSetRed] = useState(false);
+    const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false);
 
-    const userLogin = useSelector(state => state.userLogin)
-    const { userInfo } = userLogin
-    console.log(userInfo)
-    const userProfile = props.userProfile
-    const setUserProfile = props.setUserProfile
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
-    const [password, setPassword] = useState('')
+
+    const [currentPassword, setCurrentPassword] = useState('')
     const [newPassword, setNewPassword] = useState('')
     const [confirmPassword, setConfirmPassword] = useState('')
     const [message, setMessage] = useState('')
     const [ModalChangePassword, setModalChangePassword] = useState(false)
 
-    useEffect(() => {
-        if (userProfile?.user?.has_password) {
-            console.log('has password')
-        } else {
-            console.log(userProfile)
+    const validateFields = () => {
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            return false;
         }
-    }, [userProfile]);
+        return true;
+    };
+
+    // useEffect(() => {
+    //     if (userProfile?.user?.has_password) {
+    //         console.log('has password')
+    //     } else {
+    //         console.log(userProfile)
+    //     }
+    // }, []);
 
     const handleSubmit = async () => {
-        if (newPassword !== confirmPassword) {
-            setMessage(t('auth:passwordnotmatch'))
-        }
+        if (validateFields()) {
 
-        try {
-            const response = dispatch(updateUserProfileAction({
-                'id': userInfo.id,
-                'password': password,
-                'newPassword': newPassword,
-                'confirmPassword': confirmPassword
-            }))
-            if (response.data.detail === 'Current password is incorrect.') {
-                setMessage(t('auth:Currentpasswordisincorrect'))
-            } else {
-                setModalChangePassword(true)
+            if (newPassword !== confirmPassword) {
+                setMessage(t('auth:passwordnotmatch'))
             }
 
+            try {
+                let email =userInfo.username
+                const userData = await changePassword(email,currentPassword,newPassword,confirmPassword);
+                console.log("User data after login:", userData);
+                setIsAlertModalSubmit(true)
 
-        } catch (error) {
-            if (error.response && error.response.data.detail === 'Current password is incorrect.') {
-                setMessage(t('auth:Currentpasswordisincorrect')); // Use translation key here
-            } else {
-                setMessage(t('auth:Currentpasswordisincorrect')); // Fallback for other errors
+
+
+            } catch (err) {
+                console.error("Login failed:", err.message);
             }
+
+        } else {
+            setIsAlertModalVisible(true);
+            setSetRed(true)
+
         }
     }
     return (
         <>
             <div className='flex flex-col w-[665px] float-left space-y-[32px] text-[14px] font-[400]'>
                 {message && (
-                    <div className="text-red-500 text-sm mb-4">
+                    <div className="text-red-500 w-full text-center text-sm mb-4">
                         {message}
                     </div>
                 )}
                 <div className='flex items-center w-full space-x-[16px]'>
                     <span className='w-[135px]'>{t('auth:passwordCurrent')}<span className='text-[#8E54E9] pl-[4px]'>*</span> </span>
-                    <Form.Control className='w-[490px] h-[37px] float-left bg-[#F5F4FF] 
-            rounded-[8px] font-[500] p-2 focus:outline-none  focus:ring-0' type="password"
+                    <Form.Control className={`w-[490px] h-[37px] float-left ${(!currentPassword & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} 
+            rounded-[8px] font-[500] p-2 focus:outline-none  focus:ring-0`} type="password"
                         placeholder={t('auth:password')} controlId="validationCustom01"
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
                     />
 
                 </div>
@@ -77,8 +84,8 @@ const ChangePassword = (props) => {
 
                 <div className='flex items-center w-full space-x-[16px]'>
                     <span className='w-[140px]'>{t('auth:newpassword')}<span className='text-[#8E54E9] pl-[4px]'>*</span> </span>
-                    <Form.Control className='w-[490px] h-[37px] float-left bg-[#F5F4FF] 
-            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0'
+                    <Form.Control className={`w-[490px] h-[37px] float-left ${(!newPassword & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'}
+            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0`}
                         type="password" placeholder={t('auth:newpassword')}
                         onChange={(e) => setNewPassword(e.target.value)} />
 
@@ -86,22 +93,22 @@ const ChangePassword = (props) => {
 
                 <div className='flex items-center w-full space-x-[16px]'>
                     <span className='w-[140px]'>{t('auth:passwordConfirm')}<span className='text-[#8E54E9] pl-[4px]'>*</span> </span>
-                    <Form.Control className='w-[490px] h-[37px] float-left bg-[#F5F4FF]
-            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0' type="password"
+                    <Form.Control className={`w-[490px] h-[37px] float-left ${(!confirmPassword & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'}
+            rounded-[8px] font-[300] text-[12px] p-2 focus:outline-none  focus:ring-0`} type="password"
                         placeholder={t('auth:passwordConfirm')}
                         onChange={(e) => setConfirmPassword(e.target.value)} />
 
                 </div>
                 <div className='flex justify-end space-x-[24px] rtl:space-x-reverse items-center w-[639px] '>
-
-                    <button
-                        onClick={handleSubmit} className='w-[78px] h-[37px] bg-[#8E54E9]  rounded-[4px] text-[#FFF] text-[14px] font-[700] '>
-                        {t('public:submit')}
-                    </button>
                     <button
                         className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'>
                         {t('public:cancel')}
                     </button>
+                    <button
+                        onClick={handleSubmit} className='w-[78px] h-[37px] bg-[#8E54E9]  rounded-[4px] text-[#FFF] text-[14px] font-[700] '>
+                        {t('public:submit')}
+                    </button>
+
                 </div>
 
             </div>
@@ -149,6 +156,23 @@ const ChangePassword = (props) => {
                 </>
             ) : null}
 
+
+            {isAlertModalVisible && (
+                <AlertModal
+                    title={t('public:required')}
+                    text={t('public:required_text')}
+                    onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+                />
+            )}
+
+{isAlertModalSubmit && (
+                <AlertModal
+                    title={t('auth:passwordChangeSuccessTitle')}
+                    text={t('auth:passwordChangeSuccessText')}
+                    onClick={() => setIsAlertModalSubmit(false)} // Close modal handler
+                    icon={'/images/icons/tick-square.svg'}
+                />
+            )}
         </>
     )
 }

@@ -6,7 +6,7 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
-import SubmitQuestionModal from '../../components/SubmitQuestionModal';
+import AlertModal from '../../../Dashboard/components/AlertModal'
 
 const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery  }) => {
 
@@ -54,8 +54,29 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
 
 
-  const handleSubmit = () => {
-    const url = '/api/v1/analysis/question/save-affiliateretails/'
+  const [errors, setErrors] = useState({});
+
+  const validateFields = () => {
+    const newErrors = {};
+  
+    if (QB51 === t('public:yes')) {
+      if (!QB52) newErrors.QB52 = true;
+      if (!QB53) newErrors.QB53 = true;
+      if (!QB54) newErrors.QB54 = true;
+      if (!QB55) newErrors.QB55 = true;
+     
+    }
+  
+
+  
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+    const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  
+
+  const handleNext = () => {
+    if (validateFields()) {    const url = '/api/v1/analysis/question/save-affiliateretails/'
     const data = {
       'dataseries': id,
       'QB51': QB51,
@@ -65,7 +86,6 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       'QB55': removeFormatting(QB55),
 
     }
-
     axios.post(url, data)
       .then(response => {
         setDatasery(response.data)
@@ -74,8 +94,13 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         console.error('Error creating brand profile:', error);
       });
 
-      setShowModalSubmit(true)
 
+    setPreviousStep(currentStep);
+    setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    }
+    else{
+      setIsAlertModalVisible(true)
+    }
     // setShowModalSubmit(true)
   };
   return (
@@ -116,7 +141,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={''}
                 placeholder={t('public:howmany')}
                 value={QB52}
-                setValue={setQB52} />
+                setValue={setQB52}
+                hasError={errors.QB52}
+                />
 
 <QuestionOneInput
                 question={t('affiliateretails:QB53', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -126,7 +153,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB53}
-                setValue={setQB53} />
+                setValue={setQB53} 
+                hasError={errors.QB53}
+/>
 
 <QuestionOneInput
                 question={t('affiliateretails:QB54', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -136,7 +165,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB54}
-                setValue={setQB54} />
+                setValue={setQB54}
+                hasError={errors.QB54}
+                />
 
               <QuestionOneInput
                 question={t('affiliateretails:QB55', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -146,7 +177,9 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB55}
-                setValue={setQB55} />
+                setValue={setQB55} 
+                hasError={errors.QB55}
+/>
 
 
             </>
@@ -156,14 +189,14 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              className='w-[78px] h-[37px]  border border-[#8E54E9] rounded-[4px] text-[#8e54e9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
-            onClick={handleSubmit}>
-              {t('public:submit')}
+            className='w-[78px] h-[37px] bg-[#8e54e9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
+            onClick={handleNext}>
+              {t('public:next')}
             </button>
           </div>
 
@@ -173,19 +206,13 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         <div>Loading...</div>
       }
 
-{showModalSubmit ? (
-        <>
-        {responseData &&
-             <SubmitQuestionModal brandprofile={responseData?.brandprofile}
-              questioniare={responseData?.questioncommiunications} question={'commiunications'} 
-              fields={['QB18','QB19','QB20','QB21','QB22','QB23','QB24'
-               ]} 
-              id={id} 
-              onClick={() => setShowModalSubmit(false)} />
-
-        }
-        </>
-      ) : null}
+{isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
     </>
 
   );

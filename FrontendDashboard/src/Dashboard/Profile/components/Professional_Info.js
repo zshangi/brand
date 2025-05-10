@@ -4,7 +4,7 @@ import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../components/AlertModal'
 import InputGroup from 'react-bootstrap/InputGroup';
-
+import DropDownComponent from '../../../components/DropDown';
 const Professional_Info = (props) => {
     const { t, i18n } = useTranslation(['public', 'profile', 'country']);
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -110,7 +110,7 @@ const Professional_Info = (props) => {
             }
         }, 1000);
         return () => clearTimeout(timer);
-    }, [userProfile]);
+    }, []);
 
     // upload resume
     const fileInputRefResume = useRef(null);
@@ -137,7 +137,7 @@ const Professional_Info = (props) => {
 
     };
     const validateFields = () => {
-        if (!firstName || !lastName || !mobile || !education || !selectedCountry || !city || !jobPosition) {
+        if (!firstName || !lastName || !mobile || !education || !selectedCountry || !city || !jobPosition || !address) {
             return false;
         }
         return true;
@@ -193,20 +193,20 @@ const Professional_Info = (props) => {
                 <div className='flex justify-center  xs:w-[100%]'>
                     <div className=' flex w-full h-[100%]   mb-[167px]'>
 
-                        <div className='flex  flex-col  items-center w-[100%] md:w-[1000px] float-left rtl:float-right space-y-[32px]'>
+                        <div className='flex  flex-col  items-center w-[100%] md:w-[1000px]  space-y-[32px]'>
 
 
-                            <div className='flex w-[100%]'>
+                            <div className='flex flex-col md:flex-row md:space-x-[50px] md:rtl:space-x-reverse  w-[100%]'>
 
-                                <div className='flex items-center w-[515px]'>
+                                <div className='flex flex-col md:flex-row items-center w-[50%]'>
                                     <span className='float-left w-[110px]'>
                                         {t('profile:firstName')}
 
                                         <span className='text-[#8E54E9]'>*</span>
                                     </span>
-                                    <div className='w-[409px] items-center h-[37px] float-right'>
+                                    <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right'>
                                         <Form.Control
-                                            className={`p-2 w-[380px] h-[37px] float-left rtl:float-right ${(!firstName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!firstName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={firstName}
                                             placeholder={t('profile:firstName')}
                                             onChange={(e) => setFirstName(e.target.value)}
@@ -215,11 +215,15 @@ const Professional_Info = (props) => {
                                     </div>
                                 </div>
 
-                                <div className='flex items-center w-[515px] '>
-                                    <span className='float-left rtl:float-right w-[110px]'>{t('profile:lastName')} </span>
-                                    <div className=' w-[409px] items-center h-[37px] float-right rtl:float-left'>
+                                <div className='flex items-center w-[50%]  '>
+                                    <span className='float-left w-[110px]'>
+                                        {t('profile:lastName')}
+
+                                        <span className='text-[#8E54E9]'>*</span>
+                                    </span>
+                                    <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right rtl:float-left'>
                                         <Form.Control
-                                            className={`p-2 w-[380px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] ${(!lastName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2  w-[100%]  h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] ${(!lastName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={lastName}
                                             placeholder={t('profile:lastName')}
                                             onChange={(e) => setLastName(e.target.value)}
@@ -227,17 +231,19 @@ const Professional_Info = (props) => {
                                     </div>
                                 </div>
                             </div>
-                            <div className='flex w-[100%]'>
 
-                                <div className='flex items-center w-[515px]'>
+
+                            <div className='flex flex-col md:flex-row md:space-x-[50px] md:rtl:space-x-reverse  w-[100%]'>
+
+                                <div className='flex items-center w-[50%]'>
                                     <span className='float-left w-[110px]'>
                                         {t('profile:mobile')}
 
                                         <span className='text-[#8E54E9]'>*</span>
                                     </span>
-                                    <div className='w-[409px] items-center h-[37px] float-right'>
+                                    <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right'>
                                         <Form.Control
-                                            className={`p-2 w-[380px] h-[37px] float-left rtl:float-right ${(!mobile & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none  text-left  focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2  w-[100%] h-[37px] float-left rtl:float-right ${(!mobile & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none  text-left  focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={mobile}
                                             placeholder={'0XXX - XXX - XXXX'} // Placeholder format when mobile is empty
                                             onChange={(e) => setMobile(e.target.value)}
@@ -246,11 +252,11 @@ const Professional_Info = (props) => {
                                     </div>
                                 </div>
 
-                                <div className='flex items-center w-[515px] '>
+                                <div className='flex items-center w-[50%] '>
                                     <span className='float-left rtl:float-right w-[110px]'>{t('profile:workPhone')} </span>
-                                    <div className=' w-[409px] items-center h-[37px] float-right rtl:float-left'>
+                                    <div className='  w-[calc(100%-110px)] items-center h-[37px] float-right rtl:float-left'>
                                         <Form.Control
-                                            className='p-2 w-[380px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none text-left  focus:ring-0 text-[12px] font-[300]'
+                                            className='p-2  w-[100%] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none text-left  focus:ring-0 text-[12px] font-[300]'
                                             defaultValue={workPhone}
                                             placeholder={'0XX - XXX - XXXX'}
                                             onChange={(e) => setWorkPhone(e.target.value)}
@@ -260,62 +266,36 @@ const Professional_Info = (props) => {
                             </div>
 
 
-                            <div className='flex w-[100%]'>
+                            <div className='flex flex-col md:flex-row md:space-x-[50px] md:rtl:space-x-reverse  w-[100%]'>
 
-                                <div className='flex items-center w-[515px] '>
+                                <div className='flex items-center w-[50%] '>
                                     <span className='float-left rtl:float-right w-[110px]'>
                                         {t('profile:education')}
                                         <span className='text-[#8E54E9]'>*</span>
                                     </span>
-                                    <div className=' w-[409px] items-center h-[37px] float-right rtl:float-left'>
-                                        <Dropdown
-                                            className='w-[380px] bg-[#F5F4FF] rounded-[8px] text-[13px] font-[500]'
-                                            show={dropdownOpen}
-                                            onToggle={() => setDropdownOpen(!dropdownOpen)}
-                                        >
-                                            <Dropdown.Toggle
-                                                as={Button}
-                                                variant="link"
-                                                className="p-2 items-center w-[380px] bg-[#F5F4FF] rounded-[8px] text-[#7F8184] text-[12px] font-[300]"
-                                            >
-                                                <span className='float-left rtl:float-right'>
-                                                    <span className='text-[#9da3ae]'>{education || t('profile:select')}</span>
-                                                </span>
-                                                <img
-                                                    className='float-right rtl:float-left m-2'
-                                                    onClick={() => setDropdownOpen(!dropdownOpen)}
-                                                    src={dropdownOpen ? '/images/icons/arrow-up-purple.svg' : '/images/icons/arrow-down-purple.svg'}
-                                                    alt="Toggle Dropdown"
-                                                />
-                                            </Dropdown.Toggle>
+                                    <div className='  w-[calc(100%-110px)]  items-center h-[37px] float-right rtl:float-left'>
+                                        <DropDownComponent
+                                            field={education}
+                                            setField={setEducation}
+                                            list={options}
+                                            dropdownOpen={dropdownOpen}
+                                            setDropdownOpen={setDropdownOpen}
+                                            setRed={setRed}
+                                            searchable={false}
+                                        />
 
-                                            <Dropdown.Menu className="flex flex-col w-[380px] h-[100px] bg-[#F5F4FF]  shadow-lg" style={{ display: !dropdownOpen && 'none' }}>
-                                                {options.map((option) => (
-                                                    <Dropdown.Item
-                                                        key={option.value}
-                                                        onClick={() => {
-                                                            setEducation(option.label);  // Set selected job position
-                                                            setDropdownOpen(false);        // Close dropdown
-                                                        }}
-                                                        className="p-2 bg-[#F5F4FF] space-x-2 text-[#4d4d4d]"
-                                                    >
-                                                        {option.label}
-                                                    </Dropdown.Item>
-                                                ))}
-                                            </Dropdown.Menu>
-                                        </Dropdown>
                                     </div>
                                 </div>
 
-                                <div className='flex items-center w-[515px] '>
-                                    <span className='float-left w-[110px]'>
+                                <div className='flex items-center w-[50%] '>
+                                    <span className='flex text-start w-[110px]'>
                                         {t('profile:jobPosition')}
                                         <span className='text-[#8E54E9]'>*</span>
 
                                     </span>
-                                    <div className=' w-[409px] items-center h-[37px] float-right rtl:float-left'>
+                                    <div className='  w-[calc(100%-110px)] items-center h-[37px] float-right rtl:float-left'>
                                         <Form.Control
-                                            className='p-2 w-[380px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
+                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!jobPosition & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={jobPosition}
                                             placeholder={t('profile:jobPosition')}
                                             onChange={(e) => setJobPosition(e.target.value)}
@@ -326,13 +306,13 @@ const Professional_Info = (props) => {
                             </div>
 
 
-                            <div className='flex w-[100%]'>
+                            <div className='flex flex-col md:flex-row md:space-x-[50px] md:rtl:space-x-reverse  w-[100%]'>
 
-                                <div className='flex items-center w-[515px] '>
+                                <div className='flex items-center w-[50%] '>
                                     <span className='float-left w-[110px]'>{t('profile:Organization')} </span>
-                                    <div className=' w-[409px] items-center h-[37px] float-right rtl:float-left'>
+                                    <div className='  w-[calc(100%-110px)] items-center h-[37px] float-right rtl:float-left'>
                                         <Form.Control
-                                            className='p-2 w-[380px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
+                                            className='p-2 w-[100%] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
                                             defaultValue={organization}
                                             onChange={(e) => setOrganization(e.target.value)}
                                             placeholder={t('profile:Organization')}
@@ -340,9 +320,9 @@ const Professional_Info = (props) => {
                                     </div>
                                 </div>
 
-                                <div className='flex items-center w-[515px] '>
+                                <div className='flex items-center w-[50%] '>
                                     <span className='float-left w-[110px]'>{t('profile:resume')}</span>
-                                    <div className="custom-file-input space-x-2">
+                                    <div className="w-[calc(100%-110px)] custom-file-input space-x-2">
                                         <input
                                             type="file"
                                             ref={fileInputRefResume}
@@ -350,7 +330,7 @@ const Professional_Info = (props) => {
                                             onChange={handleFileChangeResume}
                                         />
                                         <div className="file-input-wrapper flex space-x-[5px] rtl:space-x-reverse">
-                                            <div className="file-name text-[#ffffff]">
+                                            <div className="file-name text-[#ffffff] ">
                                                 <span className='text-[#9da3ae]'>{fileNameResume || t('addBusiness:q7placeholder')}</span>
                                             </div>
                                             <button
@@ -375,70 +355,27 @@ const Professional_Info = (props) => {
                             </div>
 
 
-                            <div className='flex w-[100%]'>
+                            <div className='flex flex-col md:flex-row md:space-x-[50px] md:rtl:space-x-reverse  w-[100%]'>
 
 
-                                <div className='flex items-center w-[515px] '>
+                                <div className='flex items-center w-[50%] '>
                                     <span className='float-left w-[110px]'>{t('profile:country')}<span className='text-[#8E54E9]'>*</span> </span>
-                                    <div className=' w-[380px] items-center h-[37px] float-right rtl:float-left'>
+                                    <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right rtl:float-left'>
 
                                         <div className='flex  w-[100%]'>
 
 
+                                            <DropDownComponent
+                                                field={selectedCountry}
+                                                setField={setSelectedCountry}
+                                                list={filteredOptions}
+                                                dropdownOpen={dropdownCountryOpen}
+                                                setDropdownOpen={setDropdownCountryOpen}
+                                                setRed={setRed}
+                                                searchable={true}
+                                            />
 
 
-                                            <Dropdown
-                                                className='w-[240px] bg-[#F5F4FF] rounded-[8px] text-[13px] font-[500] z-10 '
-                                                show={dropdownCountryOpen}
-                                                onToggle={() => setDropdownCountryOpen(!dropdownCountryOpen)}
-                                            >
-                                                <Dropdown.Toggle
-                                                    as={Button}
-                                                    variant="link"
-                                                    className="p-2 items-center w-[240px] bg-[#F5F4FF] rounded-[8px] text-[#7F8184] text-[12px] font-[300]"
-                                                >
-                                                    <span className='flex items-center float-left rtl:float-right px-[16px]'>
-                                                        <span className='text-[#9da3ae]'>
-                                                            {selectedCountry ? t(`country:${selectedCountry}`) : t("country", { ns: "profile" })}
-
-                                                        </span>
-                                                    </span>
-                                                    <img
-                                                        className='float-right rtl:float-left m-2'
-                                                        onClick={() => setDropdownCountryOpen(!dropdownCountryOpen)}
-                                                        src={dropdownCountryOpen ? '/images/icons/arrow-up-purple.svg' : '/images/icons/arrow-down-purple.svg'}
-                                                        alt="Toggle Dropdown"
-                                                    />
-                                                </Dropdown.Toggle>
-
-                                                <Dropdown.Menu className="flex flex-col w-[240px] p-[10px] h-[200px] overflow-y-auto overflow-x-hidden  bg-[#F5F4FF]  shadow-lg" style={{ display: !dropdownCountryOpen && 'none' }}>
-                                                    <InputGroup className="mb-1  rounded-[8px]">
-                                                        <FormControl
-                                                            className="p-[8px] bg-[#DCD9FF] w-[350px] border-0 focus:outline-none placeholder-white rounded-[4px]"
-                                                            placeholder={t("search", { ns: 'public' })}
-                                                            value={searchTerm}
-                                                            onChange={(e) => setSearchTerm(e.target.value)}
-                                                        />
-                                                    </InputGroup>
-                                                    {filteredOptions.map((option) => (
-                                                        <div key={option.value} className="flex items-center mb-4 px-[16px] py-[5px]">
-                                                            <Form.Check type="radio" className="flex items-center space-x-[8px] rtl:space-x-reverse">
-                                                                <Form.Check.Input
-                                                                    type="radio"
-                                                                    name="countryRadio"
-                                                                    id={option.value}
-                                                                    value={option.value}
-                                                                    checked={selectedCountry === option.value}
-                                                                    onChange={handleRadioChange}
-                                                                />
-                                                                <Form.Check.Label htmlFor={option.value}>
-                                                                    {option.label}
-                                                                </Form.Check.Label>
-                                                            </Form.Check>
-                                                        </div>
-                                                    ))}
-                                                </Dropdown.Menu>
-                                            </Dropdown>
 
 
                                         </div>
@@ -446,23 +383,23 @@ const Professional_Info = (props) => {
                                     </div>
                                 </div>
 
-                                <div className='flex items-center w-[515px] '>
+                                <div className='flex items-center w-[50%] '>
                                     <div className='w-[100%]'>
                                         <div className='flex float-start items-center  w-[50%]'>
                                             <span className='float-left w-[110px]'>{t('profile:stateCity')}<span className='text-[#8E54E9]'>*</span> </span>
                                             <Form.Control
-                                                className='p-2 w-[100px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
+                                                className={`p-2 w-[calc(100%-110px)] h-[37px] float-left rtl:float-right ${(!city & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
                                                 defaultValue={city}
                                                 placeholder={t('profile:stateCity')}
                                                 onChange={(e) => setCity(e.target.value)}
                                             />
                                         </div>
-                                        <div className='flex float-end items-center space-x-[24px] rtl:space-x-reverse justify-start  w-[50%]'>
+                                        <div className='flex float-end items-center space-x-[50px] rtl:space-x-reverse justify-start  w-[50%] '>
 
 
-                                            <span className='float-left'>{t('profile:postBox')}</span>
+                                            <span className='flex  text-end justify-end w-[110px] '>{t('profile:postBox')}</span>
                                             <Form.Control
-                                                className='p-2 w-[160px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
+                                                className='p-2 w-[calc(100%-110px)] h-[37px] float-end bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
                                                 defaultValue={postBox}
                                                 placeholder={t('profile:postBox')}
                                                 onChange={(e) => setPostBox(e.target.value)}
@@ -476,13 +413,13 @@ const Professional_Info = (props) => {
                                 </div>
                             </div>
 
-                            <div className='flex w-[100%]'>
+                            <div className='flex flex-col md:flex-row md:space-x-[50px] md:rtl:space-x-reverse  w-[100%]'>
 
                                 <div className='flex items-center w-[100%] '>
                                     <span className=' w-[110px]'>{t('profile:address')}</span>
-                                    <div className=' w-[100%] items-center h-[37px] float-right'>
+                                    <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right'>
                                         <Form.Control
-                                            className='p-2 w-[900px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
+                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!address & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={address}
                                             placeholder={t('profile:address')}
                                             onChange={(e) => setAddress(e.target.value)}
@@ -493,9 +430,9 @@ const Professional_Info = (props) => {
                             </div>
 
                             {/* 
-                            <div className='flex items-center w-[515px] '>
+                            <div className='flex items-center w-[50%] '>
                                 <span className='float-left rtl:float-right w-[110px]'>{t('profile:postBox')}</span>
-                                <div className=' w-[409px] items-center h-[37px] float-right'>
+                                <div className='  w-[calc(100%-110px)]items-center h-[37px] float-right'>
                                     <Form.Control
                                         className='p-2 w-[380px] h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
                                         defaultValue={postBox}
@@ -506,8 +443,8 @@ const Professional_Info = (props) => {
                             <div className='flex w-[100%] h-[100px]'>
 
                                 <div className='flex items-start w-[100%] '>
-                                    <span className='float-left w-[120px]'>{t('profile:professionalBio')} </span>
-                                    <div className=' w-[100%] items-center h-[37px] '>
+                                    <span className='float-left w-[110px]'>{t('profile:professionalBio')} </span>
+                                    <div className=' w-[calc(100%-110px)] items-center h-[37px] '>
 
                                         <Form.Control
                                             as="textarea"
@@ -522,8 +459,8 @@ const Professional_Info = (props) => {
                             </div>
 
 
-                            <div className=' w-[50%] float-left'>
-                                <button onClick={handleEditUserProfile} className='float-left w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'>
+                            <div className=' w-[100%]  '>
+                                <button onClick={handleEditUserProfile} className='w-[78px] float-end h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'>
                                     {t('public:submit')}
                                 </button>
                             </div>

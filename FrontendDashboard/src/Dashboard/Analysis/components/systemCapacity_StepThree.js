@@ -8,7 +8,7 @@ import { Form } from 'react-bootstrap';
 import QuestionCheckBox from '../../components/questions/QuestionCheckBox';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
-const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
+const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'systemCapacity']);
 
@@ -33,7 +33,9 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     { value: t('systemCapacity:QD05_11'), label: t('systemCapacity:QD05_11') },
     { value: t('systemCapacity:QD05_12'), label: t('systemCapacity:QD05_12') },
     { value: t('systemCapacity:QD05_13'), label: t('systemCapacity:QD05_13') },
-    { value: t('systemCapacity:QD05_14'), label: t('systemCapacity:QD05_14') }
+    { value: t('systemCapacity:QD05_14'), label: t('systemCapacity:QD05_14') },
+    { value: t('systemCapacity:QD05_15'), label: t('systemCapacity:QD05_15') }
+
   ]);
 
 
@@ -114,12 +116,12 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px]  bg-[#8E54E9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
             onClick={handleSubmit}>
               {t('public:submit')}
             </button>

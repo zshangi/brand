@@ -24,7 +24,8 @@
   "initialSettingHint" : "For each business/brand, you only need to complete these settings once. Afterward, all required questions and information related to that business/brand must be filled out in alignment with the configured settings.If you wish to modify the settings in the future, all past and future data must be updated accordingly in the dashboard. Therefore, it is essential to complete the following settings with precision.",
 
   "salemerketingHint": "Before entering information for your business/brand, please make sure you have completed the relevant settings in the section above. These settings only need to be configured once for each business/brand, and there will be no need to repeat them on subsequent visits to this section.",
-  "salemerketing_text_1": "For the business or brand you wish to analyze and have selected above, please add a new data series in this section. After clicking the `Add` button, a row corresponding to the new data series for that business/brand will be displayed below. By clicking on it, you will be able to answer the questions related to that specific business/brand. Additionally, you can use the 'Edit'() option to modify the name of the information category you have added.",
+  "salemerketing_text_1": "For the business or brand you wish to analyze and have selected above, please add a new data series in this section. After clicking the `Add` button, a row corresponding to the new data series for that business/brand will be displayed below. By clicking on it, you will be able to answer the questions related to that specific business/brand. Additionally, you can use the 'Edit'",
+  "salemerketing_text_11": "option to modify the name of the Data Series you have added.",
   "salemerketing_text_2": "For each business/brand you have defined, it is necessary to periodically enter the relevant information in this section so that the `MetrixZ` dashboard can provide you with accurate and insightful analyses.",
   "salemerketing_help_1": "In this section, you are required to add a name for the data series you wish to enter. This name may include time, date, or a specific time period for data collection, or similar details. For example: `First Quarter of the Year`, `September to December 2019`, or `August 2021`, and so on.",
   "salemerketing_help_2" : "",
@@ -36,7 +37,7 @@
   "initial_q1_main": "On average, how long does your sales and marketing process for products/services take from start to finish?",
   "q1_hint": "Please note that for each business/brand, you can specify only one `Sales Process Duration.` This duration can range from one day to 365 days",
   "q1_days_text" : "Your sales and marketing process duration is {{days}} day/days.",
-  "Immediately": "Immediately",
+  "Immediately": "Less than one day",
   "DurationPalceholder": "Duration",
   "day_days": "Day/Days",
   "day": "Day",
@@ -74,25 +75,24 @@
   "questionlst_title": "In this section of MetrixZ, the marketing and sales system of {{brand}} is analyzed from various perspectives.",
   "questionlst_text_1": "Based on the business/brand you have selected, multiple questionnaires will be provided. By answering all the questions in these questionnaires, you can gain a comprehensive analysis of the state of your marketing and sales system. Upon completing each questionnaire, you can view the related analysis charts in the `Dashboard` section.Additionally, once all questionnaires are completed, you can submit a `Report Request` to receive a detailed, customized analysis tailored to your business and market from MetrixZ.",
   "questionlst_text_2": "We recommend completing the questionnaires in sequence—for instance, start with Questionnaire 1, then move on to 2, and so on.",
-  "questionlst_attention": "Please note that all the following questions must be answered specifically for the business/brand {{brand}} and within the past of {{sp}} days. This means that data related to the past {{ap}} days for {{brand}} must be entered in response to the questions below.",
-  
+  "questionlst_attention": "Please be sure to answer all of the following questions regarding the “BrandAcademy” business/brand and only information related to the past {{sp}} {{brand}} should be entered in the answers to the following questions",
   "questlist_1_title": "Overview",
-  "questlist_1_text":"This questionnaire consists of 5 questions and aims to gather general and detailed information about the marketing and sales system of your business/brand.",
+  "questlist_1_text":"This questionnaire consists of 7 questions and aims to gather general and detailed information about the marketing and sales system of your business/brand.",
   
   "questlist_2_title": "Communications ",
-  "questlist_2_text":"This questionnaire contains 8 questions and aims to evaluate the efficiency and effectiveness of your business/brand's communications with its audience and customers",
+  "questlist_2_text":"This questionnaire contains 9 questions and aims to evaluate the efficiency and effectiveness of your business/brand's communications with its audience and customers",
   
   "questlist_6_title": "Affiliate & Retail ",
-  "questlist_6_text" : "This questionnaire consists of 7 questions and is designed to evaluate the performance of your business/brand's point-of-sale systems.",
+  "questlist_6_text" : "This questionnaire consists of 9 questions and is designed to evaluate the performance of your business/brand's point-of-sale systems.",
 
   "questlist_3_title": "Sales Process",
   "questlist_3_text":"This questionnaire comprises 12 questions and is designed to evaluate the efficiency and effectiveness of your business/brand's sales system and processes.",
   
   "questlist_4_title": "System Capacity",
-  "questlist_4_text": "This questionnaire consists of 5 questions and aims to assess the capacities of your business/brand's sales and marketing system.",
+  "questlist_4_text": "This questionnaire consists of 3 questions and aims to assess the capacities of your business/brand's sales and marketing system.",
   
   "questlist_5_title": "Feedback",
-  "questlist_5_text" : "This questionnaire contains 16 questions and is designed to assess and measure your business/brand based on market and customer feedback.",
+  "questlist_5_text" : "This questionnaire contains 18 questions and is designed to assess and measure your business/brand based on market and customer feedback.",
  
 
   "Questionnaire": "Questionnaire",
@@ -105,7 +105,7 @@
   "AverageTimeForSale": "The approximate average time for a sale has been recorded.",
   "AverageTimeForEnterData": "The data entry time interval has been recorded.",
   "AverageTimeForAnalysis": "The analysis time interval has been recorded.",
-  "completeThreeStep": "All three questions must be completed before final submission.",
+  "completeThreeStep": "All two questions must be completed before final submission.",
   "AverageTimeForSaleValue" : "The approximate average time for a sale is {{QA07}}",
   "AverageTimeForEnterDataValue" : "The “data entry time interval” is {{timeInterval}}",
   "AverageTimeForAnalysisValue" : "The time frame for analyzing the information is {{QA01}}",

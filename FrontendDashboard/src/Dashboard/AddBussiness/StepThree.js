@@ -184,7 +184,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex flex-col  w-[calc(100%-400px)] h-[150px] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[14px] font-[500]'>
+              <div className='flex flex-col  w-[calc(100%-400px)] h-[180px] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[14px] font-[500]'>
 
                 <div className='grid grid-cols-2 w-full gap-3'>
 
@@ -276,7 +276,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                 {HelpMono_a17_1_hint && (
                   <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
-                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+
                       {t('addBusiness:a17_1_hint')}
                     </span>
                   </div>
@@ -284,7 +285,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                 {HelpMono_a17_2_hint && (
                   <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
-                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+
                       {t('addBusiness:a17_2_hint')}
                     </span>
                   </div>
@@ -292,7 +294,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                 {HelpMono_a17_3_hint && (
                   <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+
                       {t('addBusiness:a17_3_hint')}
                     </span>
                   </div>
@@ -300,7 +303,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                 {HelpMono_a17_4_hint && (
                   <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+
                       {t('addBusiness:a17_4_hint')}
                     </span>
                   </div>
@@ -308,7 +312,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                 {HelpMono_a17_5_hint && (
                   <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+
                       {t('addBusiness:a17_5_hint')}
                     </span>
                   </div>

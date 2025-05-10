@@ -18,14 +18,15 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (datasery) {
-        setQC01(datasery ?.questionsaleProcess?.QC01 || '');
+      if (getData) {
+        console.log(getData?.questionsalesprocess?.QC01)
+        setQC01(getData?.questionsalesprocess?.QC01 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [datasery,setDatasery]);
+  }, [getData,setDatasery]);
 
 
   const handleNext = () => {
@@ -56,7 +57,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
-            question={t('salesProcess:QC01', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('salesProcess:QC01', { QA07: `${getData?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}
@@ -69,7 +70,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
 
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px]  bg-[#8E54E9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
             onClick={handleNext}>
               {t('public:next')}
             </button>

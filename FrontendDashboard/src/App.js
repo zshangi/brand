@@ -7,6 +7,7 @@ import RequestForm from './RequestDemo/RequestForm';
 
 import Main from './Dashboard/Main';
 import AddBusiness from './Dashboard/AddBussiness/MainForm';
+import ReportBusiness from './Dashboard/AddBussiness/ReportData';
 import Brands from './Dashboard/AddBussiness/Brands';
 import Dashboard from './Dashboard/charts/Dashborad';
 import Salemarketing from './Dashboard/Analysis/SalesMarketing';
@@ -103,7 +104,8 @@ function App() {
           </Main>} />
         <Route path="/brands" element={<Main image={image} setImage={setImage} banner = {t('public:brandsBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete ={percentComplete}><Brands brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} /></Main>} />
         <Route path="/add-business/:id" element={<Main image={image} setImage={setImage} banner = {t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete ={percentComplete}><AddBusiness setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName}  brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
-        
+        <Route path="/report-data-business/:id" element={<Main image={image} setImage={setImage} banner = {t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete ={percentComplete}><ReportBusiness setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName}  brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
+
         <Route path="/sale-marketing" element={<Main image={image} setImage={setImage} banner = {t('public:analysisBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete ={percentComplete}>
           <Salemarketing /></Main>} />
         

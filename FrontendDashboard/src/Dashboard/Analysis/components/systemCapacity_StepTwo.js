@@ -7,7 +7,7 @@ import axios from 'axios';
 import { Form } from 'react-bootstrap';
 
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass ,setDatasery}) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep,getData, datasery,getAnimationClass ,setDatasery}) => {
 
   const { t } = useTranslation(['public', 'analysis', 'systemCapacity']);
 
@@ -21,9 +21,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   useEffect(() => {
     const timer = setTimeout(() => {
       console.log('Simulated datasery:', datasery);
-      if (datasery) {
-        setQD03(datasery?.questionsystemcapacity?.QD03 || '');
-        setQD04(datasery?.questionsystemcapacity?.QD04 || '');
+      if (getData) {
+        setQD03(getData?.questionsystemcapacity?.QD03 || '');
+        setQD04(getData?.questionsystemcapacity?.QD04 || '');
         setDataLoaded(true)
       }
     }, 500);
@@ -98,12 +98,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           }
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px]  bg-[#8E54E9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
             onClick={handleNext}>
               {t('public:next')}
             </button>
