@@ -50,7 +50,8 @@ const OverViewTop = (props) => {
 
                         <div className='flex flex-col  float-right rtl:float-left w-[73%] ltr:border-l ltr:borderl-l-[#DCD9FF] rtl:border-r rtl:border-r-[#DCD9FF] ltr:pl-[32px] rtl:pr-[32px] justify-center h-[150px] space-y-[16px]' >
                                      <span className='text-[16px] font-[400] text-[#4D4D4D] pb-[20px]'>{t('analysis:Questionnaire')}:
-                                          <span className='font-[700]'>{title}</span> </span>
+                                          <span className='font-[700]'>{title}</span>
+                                           </span>
 
                             <div className=' flex  items-center space-x-[8px] rtl:space-x-reverse'>
                                 <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]' />

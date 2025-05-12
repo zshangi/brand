@@ -36,7 +36,7 @@ const ReportTable = (props) => {
                                 type="text"
                                 placeholder={t('report:searchReport')}
 
-                                className={`flex justify-center items-center pl-[36px] pr-[36px] h-[37px] w-[300px] text-left rtl:text-right bg-[#DCD9FF] rounded-[100px] focus:outline-none focus:ring-0 text-[12px] text-[#8E54E9] font-[400] placeholder-[#8E54E9]`}
+                                className={`flex justify-center items-center pl-[36px] pr-[36px] h-[37px] w-[300px] text-left rtl:text-right bg-[#F5F4FF] rounded-[100px] focus:outline-none focus:ring-0 text-[12px] text-[#8E54E9] font-[400] placeholder-[#8E54E9]`}
                             />
                         </div>
                     </Form.Group>
@@ -87,14 +87,15 @@ const ReportTable = (props) => {
                                 :
                                 <img src={`/images/icons/arrow-left-purple.svg`} className='w-[15px] h-[15px]' />
 
-                            }                        </button>
+                            }
+                        </button>
                     </div>
                 </div>
             </div>
 
             <div className='flex flex-col w-[100%] h-[800px] p-2 space-y-[9px]'>
 
-                <div className="flex w-full justify-start items-center  bg-[#DCD9FF] rounded-[8px] h-[50px] text-[13px] font-[500] text-[#8e54e9]  ">
+                <div className="flex w-full justify-start items-center  bg-[#F5F4FF] rounded-[8px] h-[50px] text-[13px] font-[700] text-[#4d4d4d]  ">
                     <div className="flex  items-center  w-[10%] px-6 py-4">
                         {t('report:row')}
                     </div>
@@ -123,7 +124,7 @@ const ReportTable = (props) => {
                     </div>
                 </div>
 
-                <div className="flex flex-col w-full border border-[#DCD9FF] rounded-lg overflow-hidden">
+                <div className={`flex flex-col w-full  ${currentReports.length > 1 && ' border border-[#DCD9FF]'} rounded-lg overflow-hidden`}>
                     {currentReports.map((item, index) => (
                         <div
                             key={index}
@@ -137,17 +138,7 @@ const ReportTable = (props) => {
                                 <span>{item.report.name}</span>
                             </div>
 
-                            {/* <div className="flex items-center w-[20%] px-6 py-4">
-            <div className="flex flex-col text-left">
-              <span>{item.brandprofile.company.name}</span>
-            </div>
-          </div>
-
-          <div className="flex items-center w-[20%] px-6 py-4">
-            <div className="flex flex-col text-left">
-              <span>{item.brandprofile.name}</span>
-            </div>
-          </div> */}
+               
                             <div className="flex justify-start items-center w-[20%] px-6 py-4">
                                 <span>{item.name}</span>
                             </div>

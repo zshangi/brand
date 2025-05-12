@@ -9,7 +9,7 @@ import { PiImagesSquareThin } from "react-icons/pi";
 
 const Questionlist = (props) => {
 
-    const { t } = useTranslation(['public', 'analysis']);
+    const { t ,i18n} = useTranslation(['public', 'analysis']);
 
     const brands = props.brands
 
@@ -28,8 +28,8 @@ const Questionlist = (props) => {
                 setDatasery(updatedData); // Update state
     
                 setquestionItems([
-                    { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: `/overview/${id}`, percentComplete: `${updatedData?.questionoverview?.percentComplete}` },
-                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#8e54e9', link: `/communication/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
+                    { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: updatedData?.questionoverview?.percentComplete === 100 ? `/overviewSubmitted/${id}` : `/overview/${id}`, percentComplete: `${updatedData?.questionoverview?.percentComplete}` },
+                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#8e54e9', link: updatedData?.questionoverview?.percentComplete === 100 ? `/communicationSubmitted/${id}` : `/communication/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
                     { id: 3, title: `3:  ${t('analysis:questlist_6_title')}`, desc: `${t('analysis:questlist_6_text')}`, color: '#D81B60', link: `/affiliateRetails/${id}`, percentComplete: `${updatedData?.questionaffiliateretails?.percentComplete}` },
                     { id: 4, title: `4:  ${t('analysis:questlist_4_title')}`, desc: `${t('analysis:questlist_4_text')}`, color: '#04D826', link: `/systemCapacity/${id}`, percentComplete: `${updatedData?.questionsystemcapacity?.percentComplete}` },
                     { id: 5, title: `5:  ${t('analysis:questlist_3_title')}`, desc: `${t('analysis:questlist_3_text')}`, color: '#FFC701', link: `/salesProcess/${id}`, percentComplete: `${updatedData?.questionsalesprocess?.percentComplete}` },
@@ -42,7 +42,7 @@ const Questionlist = (props) => {
             .catch(error => {
                 console.error('Error fetching DataSery:', error);
             });
-    }, [id]); // Dependency only on `id` to prevent infinite re-renders.
+    }, [id,i18n.language]); // Dependency only on `id` to prevent infinite re-renders.
     
 
 

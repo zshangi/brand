@@ -1,6 +1,10 @@
 {
 
-  "confrimTitle" : "Your request has been confirmed",
-  "confirmText" : "Our colleagues will contact you via email or phone after reviewing your request"
+  "confrimTitle" : "Thank you!",
+  "confirmText" : "Your demo request has been received. our team will reach out to you shortly to schedule a session tailored to your needs.",
+  "maintitle" : "Discover the power of MetrixZ",
+  "maintext" : "Book a free live demo session with our team and see how our dashboard can help to improve your business",
+ "respect" : "We respect your privacy. Your information will only be used to contact you about your demo session",
+  "SchedulemyDemo" : "Schedule my Demo"
   
   }

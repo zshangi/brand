@@ -192,7 +192,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           {responseData &&
             <SubmitQuestionModal brandprofile={responseData?.brandprofile}
               questioniare={responseData?.questionoverview} question={'overview'}
-              fields={['QA02', 'QA03', 'QA04', 'QA05', 'QA06']}
+              fields={['QA02','QA02_1', 'QA03','QA03_1', 'QA04', 'QA05', 'QA06']}
               id={id}
               onClick={() => setShowModalSubmit(false)} />
 

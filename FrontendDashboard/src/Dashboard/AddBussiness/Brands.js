@@ -5,7 +5,6 @@ import Attention from '../components/Attention'
 import Hint from '../components/Hint'
 import { Form } from 'react-bootstrap';
 import axios from 'axios';
-import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../utils/numberUtils'
 import AlertModal from '../../Dashboard/components/AlertModal'
@@ -14,7 +13,6 @@ import { Link } from 'react-router-dom'
 
 const AddBusiness = (props) => {
   const { t } = useTranslation('addBusiness');
-  // const secondStepQuestion = t('secondStepQuestion');
   const { i18n } = useTranslation();
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -25,10 +23,7 @@ const AddBusiness = (props) => {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
 
-  const brandProfileId = props.brandProfileId
-  const setBrandProfileId = props.setBrandProfileId
-  // const brands = props.brands
-  // const setBrands = props.setBrands
+
   const [brands, setBrands] = useState()
   const [company, setCompany] = useState('')
   const [typeCompany, setTypeCompany] = useState('');
@@ -48,18 +43,20 @@ const AddBusiness = (props) => {
     setHelpMonosecondStep(!HelpMonosecondStep)
   }
   useEffect(() => {
-    axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
+    if (!userInfo?.id) return;
+  
+    axios.get(`/api/v1/brands/user/${userInfo.id}/`)
       .then((response) => {
         setBrands(response.data);
       })
       .catch((error) => {
-        console.error('Error fetching companies:', error);
+        console.error('Error fetching brands:', error);
       });
-  }, []);
-
-
+  }, [userInfo?.id]);
+  
   useEffect(() => {
-    // Fetch companies related to the user
+    if (!userInfo?.id) return;
+  
     axios.get(`/api/v1/companies/user/${userInfo.id}/`)
       .then(response => {
         setCompanies(response.data);
@@ -67,7 +64,8 @@ const AddBusiness = (props) => {
       .catch(error => {
         console.error('Error fetching companies:', error);
       });
-  }, []);
+  }, [userInfo?.id]);
+  
 
 
   const handleCompanyChange = (e) => {
@@ -174,7 +172,7 @@ const AddBusiness = (props) => {
                       <div className={`help-content rounded-[10px] ${HelpMono ? 'show' : ''}`}>
                         <div className='p-[16px] space-y-[12px]'>
                           <span className='leading-[32px] text-[13px]'>{t('helpText_1')}</span>
-                       
+
                         </div>
 
                       </div>

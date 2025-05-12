@@ -67,7 +67,7 @@ const Hero: React.FC = () => {
         >
           {t("dashboard")}
         </Link>
-        <Link   href= {`https://dashboard.metrixz.com/request-demo?lang=${locale}`}
+        <Link   href= {`http://localhost:3000/request-demo?lang=${locale}`}
           
           className="flex h-[40px] w-[150px] items-center justify-center space-x-[10px] rounded-[8px] border border-[#5a3aff] px-4 py-4 text-[14px] md:text-[15px] font-semibold text-[#FFF] duration-300 ease-in-out hover:bg-[#5a3aff] md:h-[50px] md:w-[170px] rtl:space-x-reverse"
         >

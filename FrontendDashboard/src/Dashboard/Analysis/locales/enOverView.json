@@ -15,9 +15,11 @@
   "QA06" : "7. What was the total number of your customers before the past {{QA01}} days?",
   "QA06_help" : "In your response, count customers who have bought from you multiple times as one and avoid counting them multiple times.",
 
-  "QA02_submit" : "In the past {{QA01}} days, you expected to sell {{QA02}} Rials of your product or service.",
-  "QA03_submit" : "In the past {{QA01}} days, you expected to have {{QA03}} customers.",
-  "QA04_submit" : "Your sales amount in the past {{QA01}} days was {{QA04}} Rials.",
+  "QA02_submit" : "In the past {{QA01}} you predicted to sell {{QA02}} Rials of your product or service",
+"QA02_1_submit" : "In the past {{QA01}} you predicted to have {{QA02_1}} visitors (whether or not they bought your products or services)",
+
+"QA03_submit" : "In the past {{QA01}} you predicted to have {{QA03}} customers",
+"QA03_1_submit" : "In the past {{QA01}} you predicted to have {{QA03_1}} visitors (whether or not they bought your products or services)","QA04_submit" : "Your sales amount in the past {{QA01}} days was {{QA04}} Rials.",
   "QA05_submit" : "In the past {{QA01}} days, you had {{QA05}} customers.",
   "QA06_submit" : "The total number of your customers before the past {{QA01}} days was {{QA06}} persons."
 }

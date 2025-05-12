@@ -25,11 +25,11 @@ function SignUp(props) {
     const [email, setEmail] = useState('')
     const [country, setCountry] = useState('')
     const [desc, setDesc] = useState('')
-    const [comanyName, setComanyName] = useState('')
+    const [company, setCompany] = useState('')
 
 
     const submitHandler = async (e) => {
-        if (firstName == '' || lastName == '' || email == '' || phone == '' || country == '' || comanyName == '') {
+        if (firstName == '' || lastName == '' || email == '' || phone == '' || selectedCountry == '' || company == '') {
             setIsAlertModalVisible(true)
         } else {
 
@@ -39,8 +39,8 @@ function SignUp(props) {
                 'lastName': lastName,
                 'email': email,
                 'phone': phone,
-                'country': country,
-                'comanyName': comanyName,
+                'country': selectedCountry,
+                'comanyName': company,
                 'desc': desc,
 
             };
@@ -61,7 +61,7 @@ function SignUp(props) {
 
     const [dropdownCountryOpen, setDropdownCountryOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
-
+    const [showForm,setShowForm] = useState(false)
 
 
     const [selectedCountry, setSelectedCountry] = useState('');
@@ -119,11 +119,15 @@ function SignUp(props) {
 
     return (
         <>
-            <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
-                ...
-                <div className={`flex flex-col  w-[100%] max-w-[590px] space-y-[48px] items-center `}>
+            <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular relative `}>
 
-                    <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[32px] text-[12px]  '>
+                <div className={`flex flex-col  w-[100%] max-w-[590px] space-y-[48px] items-center justify-center `}>
+                    <button onClick={() => setShowForm(!showForm)} className='w-[170px] h-[37px] rounded-[8px] bg-[#8e54e9] text-white'>
+                    {t('getafreedemo')}
+                    </button>
+                    {showForm &&
+                    <>
+                    <Form className={`flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[32px] text-[12px] `}>
 
                         <div className='flex w-full  space-x-[20px] rtl:space-x-reverse'>
                             <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
@@ -283,8 +287,8 @@ function SignUp(props) {
                                     <Form.Control
                                         type="text"
                                         placeholder={t('companyname')}
-                                        value={comanyName}
-                                        onChange={(e) => setComanyName(e.target.value)}
+                                        value={company}
+                                        onChange={(e) => setCompany(e.target.value)}
                                         className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                                     />
                                 </div>
@@ -311,23 +315,29 @@ function SignUp(props) {
 
 
 
+                        <Button onClick={submitHandler}
+                            className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                            {t('SchedulemyDemo')}
+                        </Button>
 
-
-
+                                            <div className='flex text-justify'>
+                                            {t('requestDemo:respect')}
+                                            </div>
 
 
                     </Form>
 
+
                     <div className='flex justify-center  w-[100%] space-y-[16px]'>
 
-                        <Button onClick={submitHandler}
-                            className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
-                            {t('getafreedemo')}
-                        </Button>
-
+                   
+                       
+                   
 
                     </div>
+                    </>
 
+                                        }
 
 
                 </div>

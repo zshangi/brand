@@ -257,9 +257,40 @@ select {
 
 .slide-in-from-top-bounce {
   animation: slideOutToBottomBounce 0.9s ease-out;
+  position: relative;
+  z-index: 0; /* Or even 0 if other content has higher z-index */
 }
 
 
+
+/* In your CSS file or inside <style> if using styled-components */
+/* Tailwind utility or plain CSS */
+.relative { position: relative; }
+.absolute { position: absolute; }
+
+/* Slide-in animation using translateY */
+.slide-in-from-top-bounce {
+  /* ensure absolute positioning within parent */
+  position: absolute;
+  top: 100%;    /* below the trigger */
+  left: 0;
+  /* Example animation */
+  animation: slide-in-from-top-bounce 0.5s ease-out forwards;
+}
+
+@keyframes slide-in-from-top-bounce {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(10%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
 
 
 

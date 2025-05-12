@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import Form from './components/Form';
+import FormFa from './components/FormFa';
+
 import { Trans, useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import { useLocation } from 'react-router-dom';
@@ -42,7 +44,7 @@ function Auth() {
       {!isMobile && (
         <div className={`flex flex-col justify-start h-[1074px] w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
           <div className='flex relative w-full h-[511px]'>
-          
+
             <Button className='absolute text-[13px] fontBold' style={{ right: i18n.language === 'en' ? 10 : 490, top: 280, color: activeTab === 'signup' ? '#fff' : '#4D4D4D' }} >
               {i18n.language === 'en' ?
                 <span>Request demo</span>
@@ -103,19 +105,24 @@ function Auth() {
         </div>
       )}
 
-      <div className={`flex flex-col justify-content-center justify-start bg-white h-[1074px]`} style={{ float: isMobile ? 'none' : 'right', width: isMobile ? '100%' : 'calc(100% - 572px)' }}>
+      <div className={`flex flex-col  justify-start bg-white h-[1074px]`} style={{ float: isMobile ? 'none' : 'right', width: isMobile ? '100%' : 'calc(100% - 572px)' }}>
 
 
 
-        <div className={`flex justify-center items-center w-full h-[223px] ${showForgot && 'blur-sm'}`}>
+        <div className={`flex justify-center items-center w-full  h-[223px]`}>
           <img src="images/logo.svg" alt="Logo" style={{ width: '142px', height: '103.87px' }} />
         </div>
-        <div className={`flex flex-col space-y-[16px] justify-center items-center text-[15px] w-full h-[123px] mb-[50px] text-[#8e54e9] `}>
-       <span>{t('NewtoMetrixzBookademooronboardingcallwithMetrixzexpert')}</span>
-       <span>{t('WewouldbehappytoshowyouaroundourMetrixzBusinessanalysis')}</span>
+        
+        <div className={`flex flex-col space-y-[16px] px-[150px] justify-center items-center text-[15px] w-full h-[123px] text-[#4d4d4d] `}>
+          <span className='font-bold'>{t('requestDemo:maintitle')}</span>
+          <span>{t('requestDemo:maintext')}</span>
         </div>
-        <div className='flex flex-col justify-start items-center w-full pr-[10%] pl-[10%] h-[771px]'>
-          <Form />
+        
+        <div className='flex flex-col   justify-start items-center w-full h-[771px]'>
+          
+            <FormFa/>
+          
+
         </div>
       </div>
     </div>
