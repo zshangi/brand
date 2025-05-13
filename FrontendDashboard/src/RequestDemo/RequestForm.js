@@ -119,8 +119,13 @@ function Auth() {
         </div>
         
         <div className='flex flex-col   justify-start items-center w-full h-[771px]'>
+          {i18n.language === 'fa' ?
           
             <FormFa/>
+
+            :
+            <Form/>
+          }
           
 
         </div>

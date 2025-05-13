@@ -46,7 +46,7 @@ function AppointmentScheduler(props) {
 
 
     {showForm ?
-    <div className="flex flex-col space-y-[48px]">
+    <div className="flex flex-col space-y-[48px] pb-[20px]">
    <div > 
     <p>مدت زمان جلسه : ۶۰ دقیقه</p>
     <p>این جلسه در تاریخ {selectedDate?.format?.("YYYY/MM/DD")}  راس ساعت {selectedTime} برگزار خواهد شد</p>

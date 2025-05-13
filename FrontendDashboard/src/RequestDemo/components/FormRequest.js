@@ -302,7 +302,7 @@ const FormRequest = (props) => {
 
                 <Button onClick={submitHandler}
                     className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
-                    {t('SchedulemyDemo')}
+                    {t('requestDemo:SchedulemyDemo')}
                 </Button>
 
                 <div className='flex text-justify'>
