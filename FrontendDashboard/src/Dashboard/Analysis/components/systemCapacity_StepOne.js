@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { Form } from 'react-bootstrap';
+import AlertModal from '../../../Dashboard/components/AlertModal'
 
 
 const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
@@ -31,11 +32,25 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
     return () => clearTimeout(timer);
   }, [datasery,setDatasery]);
 
-  const handleBack = () => {
-    setPreviousStep(currentStep);
-    setCurrentStep((prev) => Math.max(prev - 1, 1));
-  };
-  const handleNext = () => {
+
+   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+ 
+     const validateFields = () => {
+       const newErrors = {};
+     
+       if (QD01 === t('public:yes')) {
+         if (!QD02) newErrors.QD02 = true;
+       }
+     
+ 
+     
+       setErrors(newErrors);
+       return Object.keys(newErrors).length === 0;
+     };
+       const [errors, setErrors] = useState({});
+     
+   const handleNext = () => {
+     if (validateFields()) {
     const url = '/api/v1/analysis/question/save-systemCapacity/'
     const data = {
       'dataseries': id,
@@ -54,6 +69,9 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
 
     setPreviousStep(currentStep);
     setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+     }else{
+      setIsAlertModalVisible(true)
+    }
   };
 
 
@@ -93,6 +111,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
             placeholder={t('public:hawmanypercent')}
             value={QD02}
             setValue={setQD02}
+            hasError={errors.QD02}
+
           />
           }
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
@@ -109,6 +129,15 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
         :
         <div>Loading</div>
       }
+
+
+{isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
     </>
   );
 };

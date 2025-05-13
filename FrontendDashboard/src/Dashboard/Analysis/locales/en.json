@@ -24,7 +24,7 @@
   "initialSettingHint" : "For each business/brand, you only need to complete these settings once. Afterward, all required questions and information related to that business/brand must be filled out in alignment with the configured settings.If you wish to modify the settings in the future, all past and future data must be updated accordingly in the dashboard. Therefore, it is essential to complete the following settings with precision.",
 
   "salemerketingHint": "Before entering information for your business/brand, please make sure you have completed the relevant settings in the section above. These settings only need to be configured once for each business/brand, and there will be no need to repeat them on subsequent visits to this section.",
-  "salemerketing_text_1": "For the business or brand you wish to analyze and have selected above, please add a new data series in this section. After clicking the `Add` button, a row corresponding to the new data series for that business/brand will be displayed below. By clicking on it, you will be able to answer the questions related to that specific business/brand. Additionally, you can use the 'Edit'",
+  "salemerketing_text_1": "For the business or brand you wish to analyze and have selected above, please add a new data series in this section. After clicking the `Add` button, a row corresponding to the new data series for that business/brand will be displayed below. By clicking on it, you will be able to answer the questions related to that specific business/brand.",
   "salemerketing_text_11": "option to modify the name of the Data Series you have added.",
   "salemerketing_text_2": "For each business/brand you have defined, it is necessary to periodically enter the relevant information in this section so that the `MetrixZ` dashboard can provide you with accurate and insightful analyses.",
   "salemerketing_help_1": "In this section, you are required to add a name for the data series you wish to enter. This name may include time, date, or a specific time period for data collection, or similar details. For example: `First Quarter of the Year`, `September to December 2019`, or `August 2021`, and so on.",
@@ -77,13 +77,13 @@
   "questionlst_text_2": "We recommend completing the questionnaires in sequence—for instance, start with Questionnaire 1, then move on to 2, and so on.",
   "questionlst_attention": "Please be sure to answer all of the following questions regarding the “BrandAcademy” business/brand and only information related to the past {{sp}} {{brand}} should be entered in the answers to the following questions",
   "questlist_1_title": "Overview",
-  "questlist_1_text":"This questionnaire consists of 7 questions and aims to gather general and detailed information about the marketing and sales system of your business/brand.",
+  "questlist_1_text":"This questionnaire consists of 8 questions and aims to gather general and detailed information about the marketing and sales system of your business/brand.",
   
   "questlist_2_title": "Communications ",
-  "questlist_2_text":"This questionnaire contains 9 questions and aims to evaluate the efficiency and effectiveness of your business/brand's communications with its audience and customers",
+  "questlist_2_text":"This questionnaire contains 8 questions and aims to evaluate the efficiency and effectiveness of your business/brand's communications with its audience and customers",
   
   "questlist_6_title": "Affiliate & Retail ",
-  "questlist_6_text" : "This questionnaire consists of 9 questions and is designed to evaluate the performance of your business/brand's point-of-sale systems.",
+  "questlist_6_text" : "This questionnaire consists of 5 questions and is designed to evaluate the performance of your business/brand's point-of-sale systems.",
 
   "questlist_3_title": "Sales Process",
   "questlist_3_text":"This questionnaire comprises 12 questions and is designed to evaluate the efficiency and effectiveness of your business/brand's sales system and processes.",

@@ -16,6 +16,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const { id } = useParams();
   const [QA03_1, setQA03_1] = useState()
   const [QA04, setQA04] = useState()
+  const [QA04_1, setQA04_1] = useState()
   const [QA05, setQA05] = useState()
   const [QA06, setQA06] = useState()
 
@@ -28,6 +29,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       if (datasery) {
         setQA03_1(datasery.questionoverview?.QA03_1 || '');
         setQA04(datasery.questionoverview?.QA04 || '');
+        setQA04_1(datasery.questionoverview?.QA04_1 || '');
         setQA05(datasery.questionoverview?.QA05 || '');
         setQA06(datasery.questionoverview?.QA06 || '');
 
@@ -52,6 +54,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const [errors, setErrors] = useState({
     QA03_1:false,
     QA04: false,
+    QA04_1:false,
     QA05: false,
     QA06: false,
   });
@@ -59,11 +62,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     const newErrors = {
       QA03_1:!QA03_1,
       QA04: !QA04,
+      QA04_1: !QA04_1,
       QA05: !QA05,
       QA06: !QA06,
     };
     setErrors(newErrors);
-    return !newErrors.QA03_1 && !newErrors.QA04 && !newErrors.QA05 && !newErrors.QA06 ;
+    return !newErrors.QA03_1 && !newErrors.QA04 &&  !newErrors.QA04_1 && !newErrors.QA05 && !newErrors.QA06 ;
   };
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -76,6 +80,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         'dataseries': id,
         'QA03_1': removeFormatting(QA03_1),
         'QA04': removeFormatting(QA04),
+        'QA04_1': removeFormatting(QA04_1),
         'QA05': removeFormatting(QA05),
         'QA06': removeFormatting(QA06),
         'percentComplete': 100
@@ -141,7 +146,17 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             setValue={setQA04}
             hasError={errors.QA04}
             />
-
+          <QuestionOneInput
+            question={t('overview:QA04_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            star={1}
+            help={''}
+            sizeInput={117}
+            textInside={''}
+            placeholder={t('overview:howmany')}
+            value={QA04_1}
+            setValue={setQA04_1}
+            hasError={errors.QA04_1}
+            />
           <QuestionOneInput
             question={t('overview:QA05', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}

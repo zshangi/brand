@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { PiImagesSquareThin } from "react-icons/pi";
+import AlertModal from '../../Dashboard/components/AlertModal'
 
 function SubmitQuestion(props) {
     const { t } = useTranslation(['public', 'analysis', 'overview', 'commiunications', 'salesProcess', 'systemCapacity', 'feedback']);
+    const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
 
     const brandprofile = props.brandprofile
     const questioniare = props.questioniare
@@ -15,11 +17,11 @@ function SubmitQuestion(props) {
 
     return (
         <>
-            <div className=" flex flex-col justify-center items-start  p-[48px] text-center space-y-[16px]">
+            <div className=" flex flex-col justify-start items-start w-full p-[64px] pb-[50px] text-center space-y-[16px] ">
 
 
 
-                <div className='flex w-full h-fit'>
+                <div className='flex w-full '>
 
                     <div className='flex  justify-start items-center  w-[200px]'>
                         {brandprofile?.logo_image ?
@@ -46,7 +48,7 @@ function SubmitQuestion(props) {
 
 
 
-                <div className=' flex flex-col space-y-[16px] items-start w-full h-fit overflow-auto'>
+                <div className=' flex flex-col space-y-[16px] items-start w-full '>
                     {fields.map((item) =>
                         <div className='flex w-full items-start justify-start space-x-[8px] rtl:space-x-reverse '>
                             <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]'></div>
@@ -61,13 +63,19 @@ function SubmitQuestion(props) {
 
 
 
-                <div className="flex  w-full  items-center justify-center  rounded-b space-x-[16px] rtl:space-x-reverse">
+                <div className="flex  w-full  items-center justify-center p-[25px]  rounded-b space-x-[16px] rtl:space-x-reverse">
                   
-                    <Link to={`/questionList/${id}`}
-                        className="flex justify-center items-center  w-[70px]  h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
+                    <button onClick={() => setIsAlertModalEdit(true)}
+                        className="flex justify-center border border-[#8e54e9] items-center  w-[70px]  h-[37px] rounded-[4px] text-[#8e54e9]  font-[700] tex-[14px]   "
                         type="button"
                     >
                         {t('public:edit')}
+                    </button>
+                    <Link to={`/questionlist/${id}`}
+                        className="flex justify-center items-center  w-[70px]  h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
+                        type="button"
+                    >
+                        {t('public:submit')}
                     </Link>
 
 
@@ -75,7 +83,17 @@ function SubmitQuestion(props) {
                 </div>
 
             </div>
+            {isAlertModalEdit && (
+                                <AlertModal
+                                    title={t('addBusiness:modalEditBusinessTitle')}
+                                    text={t('public:editmodaltext')}
+                                    onClick={() => setIsAlertModalEdit(false)} // Close modal handler
+                                    icon={'/images/icons/danger.svg'}
+                                    cancleButton={true}
+                                    submitButton={`/${question}/${id}`}
 
+                                />
+                            )}
         </>
     )
 }

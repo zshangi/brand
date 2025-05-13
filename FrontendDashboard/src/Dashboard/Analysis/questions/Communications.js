@@ -47,7 +47,7 @@ const Communications = (props) => {
 
 
   return (
-    <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
+    <div className="flex flex-col space-y-[32px] bg-white h-full w-full ">
 
 
       <div className='w-full bg-[#00017b] h-[50px]  '>
@@ -58,9 +58,12 @@ const Communications = (props) => {
       </div>
       <Breadcrumb title={t('commiunications:Breadcrumb')} />
 
-      <div className='flex flex-col space-y-[6px] overflow-y-auto max-h-[600px]'>
+   
+      <div className='flex flex-col space-y-[6px] overflow-y-auto px-[48px] '>
 
-      <div className='w-full  px-[48px]  ' >
+
+
+        <div className='w-full h-[250px] px-[48px] '>
 
         {datasery &&
           <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} />

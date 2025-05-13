@@ -29,9 +29,9 @@ const Questionlist = (props) => {
     
                 setquestionItems([
                     { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: updatedData?.questionoverview?.percentComplete === 100 ? `/overviewSubmitted/${id}` : `/overview/${id}`, percentComplete: `${updatedData?.questionoverview?.percentComplete}` },
-                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#8e54e9', link: updatedData?.questionoverview?.percentComplete === 100 ? `/communicationSubmitted/${id}` : `/communication/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
-                    { id: 3, title: `3:  ${t('analysis:questlist_6_title')}`, desc: `${t('analysis:questlist_6_text')}`, color: '#D81B60', link: `/affiliateRetails/${id}`, percentComplete: `${updatedData?.questionaffiliateretails?.percentComplete}` },
-                    { id: 4, title: `4:  ${t('analysis:questlist_4_title')}`, desc: `${t('analysis:questlist_4_text')}`, color: '#04D826', link: `/systemCapacity/${id}`, percentComplete: `${updatedData?.questionsystemcapacity?.percentComplete}` },
+                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#8e54e9', link: updatedData?.questioncommiunications?.percentComplete === 100 ? `/communicationSubmitted/${id}` : `/commiunications/${id}`, percentComplete: `${updatedData?.questioncommiunications?.percentComplete}` },
+                    { id: 3, title: `3:  ${t('analysis:questlist_6_title')}`, desc: `${t('analysis:questlist_6_text')}`, color: '#D81B60', link: updatedData?.questionaffiliateretails?.percentComplete ===100 ? `/affiliateRetailsSubmitted/${id}` : `/affiliateRetails/${id}`, percentComplete: `${updatedData?.questionaffiliateretails?.percentComplete}` },
+                    { id: 4, title: `4:  ${t('analysis:questlist_4_title')}`, desc: `${t('analysis:questlist_4_text')}`, color: '#04D826', link: updatedData?.questionsystemcapacity?.percentComplete === 100 ? `/systemCapacitySubmitted/${id}` : `/systemCapacity/${id}`, percentComplete: `${updatedData?.questionsystemcapacity?.percentComplete}` },
                     { id: 5, title: `5:  ${t('analysis:questlist_3_title')}`, desc: `${t('analysis:questlist_3_text')}`, color: '#FFC701', link: `/salesProcess/${id}`, percentComplete: `${updatedData?.questionsalesprocess?.percentComplete}` },
                     { id: 6, title: `6:  ${t('analysis:questlist_5_title')}`, desc: `${t('analysis:questlist_5_text')}`, color: '#b441ca', link: `/feedback/${id}`, percentComplete: `${updatedData?.questionfeedback?.percentComplete}` },
                 ]);
@@ -67,7 +67,7 @@ const Questionlist = (props) => {
 
                     <div className='flex overflow-y-auto'>
 
-                    <div className='flex flex-col w-full px-[48px] space-y-[64px] h-[700px] pt-[32px]'>
+                    <div className='flex flex-col w-full px-[48px] space-y-[64px]  pt-[32px]'>
                         <div className='w-full '>
 
                             <div className='float-left rtl:float-right w-[27%] h-[150px] bg '>
@@ -116,8 +116,8 @@ const Questionlist = (props) => {
                         </div>
 
 
-                        <Attention title={t('analysis:questionlst_attention', { brand: `”${datasery.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA07}`, ap: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })} />
-                        <div className='h-screen  pb-[30px] px-[20px]'>
+                        <Attention link={`/sale-marketing`} linkText={t('analysis:returnhome')} title={t('analysis:questionlst_attention', { brand: `”${datasery.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA07}`, ap: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })} />
+                        <div className='h-screen   px-[20px]'>
 
                         <div className="grid grid-cols-3  xxl:grid-cols-4  gap-[32px] w-full  h-[500px]">
 

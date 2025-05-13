@@ -129,6 +129,7 @@ class QuestionOverview(models.Model):
     QA03 = models.CharField(blank=True, null=True,max_length=100)
     QA03_1 = models.CharField(blank=True, null=True,max_length=100)
     QA04 = models.CharField(blank=True, null=True,max_length=100)
+    QA04_1 = models.CharField(blank=True, null=True,max_length=100)
     QA05 = models.CharField(blank=True, null=True,max_length=100)
     QA06 = models.CharField(blank=True, null=True,max_length=100)
 
@@ -169,7 +170,8 @@ class QuestionCommiunications(models.Model):
     QB23 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB24 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB57 =  models.BigIntegerField(blank=True, null=True,default=0)
- 
+    QB58 =  models.BigIntegerField(blank=True, null=True,default=0)
+
    
 
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
@@ -318,10 +320,11 @@ class QuestionSystemCapacity(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
     QD01 = models.CharField(blank=True, null=True,max_length=100)
-    QD02 = models.CharField(blank=True, null=True,max_length=100)
+    QD02 = models.CharField(blank=True, null=True,max_length=100,default=0)
     QD03 =  models.CharField(blank=True, null=True,max_length=100)
-    QD04 =  models.CharField(blank=True, null=True,max_length=100)
-    QD05 = models.CharField(blank=True, null=True,max_length=100)
+    QD04 =  models.CharField(blank=True, null=True,max_length=100,default=0)
+    QD05 = models.CharField(blank=True, null=True,max_length=400)
+    QD06 = models.BigIntegerField(blank=True, null=True,max_length=100,default=0)
 
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)

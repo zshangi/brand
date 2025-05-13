@@ -139,7 +139,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         {responseData &&
              <SubmitQuestionModal brandprofile={responseData?.brandprofile}
               questioniare={responseData?.questionsystemcapacity} question={'systemCapacity'} 
-              fields={['QD02','QD04','QD05']} 
+              fields={['QD02','QD04','QD05','QD06']} 
               id={id} 
               onClick={() => setShowModalSubmit(false)} />
 

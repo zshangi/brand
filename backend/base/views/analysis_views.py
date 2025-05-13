@@ -529,15 +529,15 @@ def save_systemcapacity(request):
 
             # Get or create the QuestionSystemCapacity instance
             obj, created = QuestionSystemCapacity.objects.get_or_create(dataseries_id=dataseries_id)
-
+            print( data.get('dataseries'))
             # Update fields if provided
-            for field in ['QD01', 'QD02', 'QD03', 'QD04', 'QD05']:
+            for field in ['QD01', 'QD02', 'QD03', 'QD04', 'QD05','QD06']:
                 if field in data:
                     setattr(obj, field, data[field])
 
             # Recalculate percentComplete for QuestionSystemCapacity
-            total_fields = 5
-            filled_fields = sum(1 for field in ['QD01',  'QD03',  'QD05'] if getattr(obj, field))
+            total_fields = 4
+            filled_fields = sum(1 for field in ['QD01','QD03','QD05','QD06'] if getattr(obj, field))
             obj.percentComplete = int((filled_fields / total_fields) * 100)
             obj.save()
 

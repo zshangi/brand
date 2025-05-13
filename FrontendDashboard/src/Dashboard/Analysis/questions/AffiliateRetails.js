@@ -52,7 +52,7 @@ const Communications = (props) => {
 
 
   return (
-    <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
+<div className="flex flex-col space-y-[32px] bg-white h-full w-full  ">
 
 
       <div className='w-full bg-[#00017b] h-[50px]  '>
@@ -62,12 +62,17 @@ const Communications = (props) => {
         </div>
       </div>
       <Breadcrumb title={t('affiliateretails:Breadcrumb')} />
-      <div className='flex flex-col space-y-[72px] overflow-y-auto max-h-[600px]'>
+   
+      <div className='flex flex-col space-y-[6px]  px-[48px]' >
 
-      <div className='w-full  px-[48px]  ' style={{ minHeight: '200px' }}>
-        <OverViewTop brand={brand} title={t('analysis:questlist_6_title')} />
-      </div>
-      <div className='flex w-full pb-[600px] '>
+
+        <div className='w-full h-[250px] px-[48px] '>
+
+          {datasery &&
+            <OverViewTop brand={brand}  title={t('analysis:questlist_6_title')} />
+          }
+        </div>
+      <div className='flex w-full  '>
 
         {datasery && (
           <QuestionBox
@@ -80,7 +85,6 @@ const Communications = (props) => {
           />
         )}
       </div>
-
 </div>
 
     </div>

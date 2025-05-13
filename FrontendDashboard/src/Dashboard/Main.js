@@ -104,11 +104,22 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
     return (
 
         <>
-            <div className='  w-full   text-[#4d4d4d]  fontRegular overflow-hidden  h-screen '>
+            <div className=' flex w-full  text-[#4d4d4d]  fontRegular h-screen overflow-hidden '>
 
+            <div className={`hidden md:flex flex-col ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] min-h-screen`}>
+                    <div className='flex w-full h-[148px] justify-center items-center'>
+                        {wideMenu ?
+                            <img src={'/images/logowhite.svg'} alt="Logo" />
+                            :
+                            <img src={'/images/logoclosemenu.svg'} alt="Logo" />
+                        }
+                    </div>
+                    <div className='flex-1 w-full'>
+                        <MenuLeft activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
+                    </div>
+                </div>
 
-
-                <div className={`flex flex-col bg-[#00017b] rtl:float-left float-right  w-[100%] ${wideMenu ? 'md:w-[calc(100%-224px)] ' : 'md:w-[calc(100%-80px)]'} `} >
+                <div className={`flex flex-col bg-[#00017b]   w-[100%] ${wideMenu ? 'md:w-[calc(100%-224px)] ' : 'md:w-[calc(100%-80px)]'} `} >
                     <div className='flex justify-end items-center pr-[48px] pl-[28px] space-x-3 rtl:space-x-reverse' style={{ width: '100%', height: '64px' }}>
 
                         <div
@@ -116,13 +127,13 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                             className="w-[28px] h-[28px] relative cursor-pointer"
                             onClick={openModal}
                         >
-                         <img
-  src="/images/icons/notification.svg"
-  alt="Notification Icon"
-  className={`w-6 h-6 ${notification ? 'animate-wiggleTwice' : ''}`}
-/>
+                            <img
+                                src="/images/icons/notification.svg"
+                                alt="Notification Icon"
+                                className={`w-6 h-6 ${notification ? 'animate-wiggleTwice' : ''}`}
+                            />
 
-                             {notification && (
+                            {notification && (
                                 <div className="absolute flex items-center justify-center text-[9px] fontBold w-[18px] h-[18px] rounded-full bg-[#ffd008] top-[-2px] right-[-7px] text-[#00017B]">
                                     {formatNumber(notificationNo, i18n.language)}
                                 </div>
@@ -171,35 +182,18 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                             :
                             <RxAvatar color='white' size={30} />
                         }
-
                     </div>
 
 
 
-                    <div className={`flex   float-right bg-white rtl:float-left w-[100%] `}  >
-                        {/* <div className='flex w-[20px] h-[590px]  relative  justify-end items-end'>
-                        <div onClick={handleMenu} className='flex justify-end items-center absolute w-[50px] h-[50px] rounded-full bg-[#00017B] pr-2 rtl:right-[-30px] left-[-30px] '>
-                            {wideMenu ? <HiMiniChevronLeft color={'white'} size={15} /> : <HiMiniChevronRight color={'white'} size={15} />}
-                        </div>
-                    </div> */}
+                    <div className={`flex-1 overflow-y-auto   float-right bg-white rtl:float-left w-[100%] `}  >
                         {children}
                     </div>
                 </div>
 
 
-                <div className={`hidden md:flex  flex-col  float-left rtl:float-right justify-start items-start    ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
-                    <div className='flex w-full h-[148px] justify-center items-center bg-[#00017b]'>
-                        {wideMenu ?
-                            <img src={'/images/logowhite.svg'} alt="Logo" />
-                            :
-                            <img src={'/images/logoclosemenu.svg'} alt="Logo" />
-                        }
-                    </div>
-                    <div className='flexoverflow-y-auto  bg-[#00017b] '>
-                        <MenuLeft activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
+              
 
-                    </div>
-                </div>
 
             </div>
 

@@ -42,7 +42,7 @@ const Questionlist = (props) => {
 
                 setquestionItems([
                     { id: 1, title: `1:  ${t('analysis:questlist_1_title')}`, desc: `${t('analysis:questlist_1_text')}`, color: '#75AAFF', link: `/overview/${id}`, percentComplete: `${datasery?.questionoverview?.percentComplete}` },
-                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#FFC701', link: `/communication/${id}`, percentComplete: `${datasery?.questioncommiunications?.percentComplete}` },
+                    { id: 2, title: `2:  ${t('analysis:questlist_2_title')}`, desc: `${t('analysis:questlist_2_text')}`, color: '#FFC701', link: `/commiunications/${id}`, percentComplete: `${datasery?.questioncommiunications?.percentComplete}` },
                     { id: 3, title: `3:  ${t('analysis:questlist_3_title')}`, desc: `${t('analysis:questlist_3_text')}`, color: '#8E54E9', link: `/salesProcess/${id}`, percentComplete: `${datasery?.questionsalesprocess?.percentComplete}` },
                     { id: 4, title: `4:  ${t('analysis:questlist_4_title')}`, desc: `${t('analysis:questlist_4_text')}`, color: '#04D826', link: `/systemCapacity/${id}`, percentComplete: `${datasery?.questionsystemcapacity?.percentComplete}` },
                     { id: 5, title: `5:  ${t('analysis:questlist_5_title')}`, desc: `${t('analysis:questlist_5_text')}`, color: '#75AAFF', link: `/feedback/${id}`, percentComplete: `${datasery?.questionfeedback?.percentComplete}` },

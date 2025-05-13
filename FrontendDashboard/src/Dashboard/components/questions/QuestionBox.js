@@ -46,11 +46,10 @@ const QuestionBox = (props) => {
 
   return (
     <>
-      <div
-        className="flex flex-col w-full items-center space-y-[30px] px-[120px] justify-start"
-        style={{ width: '100%' }}
-        ref={containerRef} // 🌟 ATTACH REF HERE
-      >
+<div
+  className="flex flex-col w-full items-center space-y-[30px] px-[120px] pb-[100px] justify-start  "
+  ref={containerRef}
+>
         <div className="flex justify-start items-start w-full">
           <ProgressBar
             steps={Array.from({ length: steps.length })}
