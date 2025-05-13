@@ -45,7 +45,7 @@ function Auth() {
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    const lang = params.get("lang") || "en";
+    const lang = params.get("lang") || "fa";
   
     if (lang !== i18n.language) {
       setLanguage(lang); // Update context

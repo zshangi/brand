@@ -86,7 +86,7 @@ const MenuLeft = (props) => {
     }
     const logoutHandler = () => {
         dispatch(userLogoutAction())
-        navigate('/')
+        navigate(`/?lang=${i18n.language}`)
     }
     const handleClose = () => {
         setAnalysisDisable(false)

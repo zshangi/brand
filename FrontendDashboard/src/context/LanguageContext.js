@@ -14,7 +14,7 @@ export const LanguageProvider = ({ children }) => {
     let lang = params.get('lang');
 
     if (lang !== 'fa' && lang !== 'en') {
-      lang = localStorage.getItem('language') || 'en';
+      lang = localStorage.getItem('language') || 'fa';
     }
 
     setLanguage(lang);
