@@ -36,7 +36,7 @@ const ReportTable = (props) => {
                                 type="text"
                                 placeholder={t('report:searchReport')}
 
-                                className={`flex justify-center items-center pl-[36px] pr-[36px] h-[37px] w-[300px] text-left rtl:text-right bg-[#F5F4FF] rounded-[100px] focus:outline-none focus:ring-0 text-[12px] text-[#8E54E9] font-[400] placeholder-[#8E54E9]`}
+                                className={`flex justify-center items-center pl-[36px] pr-[36px] h-[37px] w-[300px] text-left rtl:text-right bg-[#DCD9FF] rounded-[100px] focus:outline-none focus:ring-0 text-[12px] text-[#8E54E9] font-[400] placeholder-[#8E54E9]`}
                             />
                         </div>
                     </Form.Group>
@@ -95,19 +95,12 @@ const ReportTable = (props) => {
 
             <div className='flex flex-col w-[100%] h-[800px] p-2 space-y-[9px]'>
 
-                <div className="flex w-full justify-start items-center  bg-[#F5F4FF] rounded-[8px] h-[50px] text-[13px] font-[700] text-[#4d4d4d]  ">
-                    <div className="flex  items-center  w-[10%] px-6 py-4">
-                        {t('report:row')}
-                    </div>
+                <div className="flex w-full justify-start items-center  bg-[#DCD9FF] rounded-[8px] h-[50px] text-[13px] font-[700] text-[#8e54e9]  ">
+               
                     <div className="flex  items-center  w-[20%] px-6 py-4">
                         {t('report:name')}
                     </div>
-                    {/* <div className="flex  items-center  w-[15%] px-6 py-4">
-                        {t('report:company')}
-                    </div>
-                    <div className="flex  items-center  w-[15%] px-6 py-4">
-                        {t('report:brand')}
-                    </div> */}
+                
                     <div className="flex  items-center  w-[20%] px-6 py-4">
                         {t('report:dataseries')}
                     </div>
@@ -119,24 +112,34 @@ const ReportTable = (props) => {
                     <div className="flex w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
                         {t('report:dateseen')}
                     </div>
-                    <div className="flex justify-center w-[10%] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                    <div className="flex justify-center w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
                         {t('public:download')}
                     </div>
                 </div>
 
-                <div className={`flex flex-col w-full  ${currentReports.length > 1 && ' border border-[#DCD9FF]'} rounded-lg overflow-hidden`}>
+                <div className={`flex flex-col w-full px-[5px] ${currentReports.length > 1 && ' border border-[#DCD9FF]'} rounded-lg overflow-hidden`}>
                     {currentReports.map((item, index) => (
                         <div
                             key={index}
                             className="flex w-full justify-start items-center h-[51px] border-b border-[#DCD9FF] last:border-b-0 hover:bg-[#f4f5ff]"
                         >
-                            <div className="flex items-center w-[10%] px-6 py-4">
-                                {index + 1 + (currentPage - 1) * itemsPerPage}
-                            </div>
+                                               <div
+                                                 className={`flex flex-col justify-center items-start text-left w-[20%] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px] ${index === 0
+                                                   ? 'border-l-[#75AAFF] rtl:border-r-[#75AAFF]'
+                                                   : index === 1
+                                                     ? 'ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]'
+                                                     : index === 2
+                                                       ? 'ltr:border-l-[#04D826] rtl:border-r-[#04D826]'
+                                                       : index === 3
+                                                         ? 'ltr:border-l-[#8E54E9] rtl:border-r-[#8E54E9]'
+                                                         : null
+                                                   }`}
+                                               >
+                                                  <span>{item.report.name}</span>
+                                                 
+                                               </div>
 
-                            <div className="flex items-center w-[20%] px-6 py-4">
-                                <span>{item.report.name}</span>
-                            </div>
+                          
 
                
                             <div className="flex justify-start items-center w-[20%] px-6 py-4">
@@ -149,7 +152,7 @@ const ReportTable = (props) => {
                             <div className="flex justify-center items-center w-[20%] px-6 py-4">
                                 <span></span>
                             </div>
-                            <div className="flex justify-center w-[10%] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                            <div className="flex justify-center w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
                                 {item.reportSubmit ? (
                                     <a
                                         href={item?.report?.file}

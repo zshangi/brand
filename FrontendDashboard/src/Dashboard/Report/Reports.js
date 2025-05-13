@@ -43,7 +43,7 @@ const Reports = (props) => {
     axios.get(`/api/v1/analysis/data-series/submitted-report/${selectedBrand}/`)
     .then(response => {
       setReports(response.data);
-      console.log(reports)
+      console.log('reposr',reports)
     })
     .catch(error => {
       console.error('Error fetching companies:', error);

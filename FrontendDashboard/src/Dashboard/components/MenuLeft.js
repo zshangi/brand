@@ -22,13 +22,28 @@ const MenuLeft = (props) => {
     const setWideMenu = props.setWideMenu
     let navigate = useNavigate();
     const dispatch = useDispatch()
-    useEffect(() => {
-        const foundItem = menuItems.find(item => 
-            item.link === location.pathname || 
-            (item.subMenu && item.subMenu.link === location.pathname)
+    const routeToMenuMap = {
+        '/dashboard': 1,
+        '/brands': 2,
+        '/add-business': 2,       // Grouped under brands
+        'add-business/id': 2,
+        '/sale-marketing': 3,
+        '/report': 4,
+        '/pricing': 5,
+        '/inbox': 6,
+        '/profile': 7,
+        // etc.
+      };
+      useEffect(() => {
+        const path = location.pathname;
+    
+        // Try exact or prefix match
+        const matchedRoute = Object.keys(routeToMenuMap).find(route =>
+            path === route || path.startsWith(route + "/")
         );
-        if (foundItem) {
-            setActiveItem(foundItem.id);
+    
+        if (matchedRoute) {
+            setActiveItem(routeToMenuMap[matchedRoute]);
         }
     }, [location.pathname]);
 

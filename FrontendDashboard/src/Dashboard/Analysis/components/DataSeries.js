@@ -124,7 +124,7 @@ const DataSeries = (props) => {
     const matchesStatus = item?.percentComplete?.toString().includes(filters.status);
 
 
-    return matchesName && matchesBrand && matchesStatus ;
+    return matchesName && matchesBrand && matchesStatus;
   });
 
   const getUniqueOptions = (key) => {
@@ -133,24 +133,24 @@ const DataSeries = (props) => {
 
   return (
     <>
-    <div className="flex flex-col w-full h-[500px] text-[#4d4d4d]">
-      <div className="sm:-mx-6 lg:-mx-8">
-        <div className="inline-block min-w-full">
-          <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4D4D4D] z-10">
+      <div className="flex flex-col w-full h-[500px] text-[#4d4d4d]">
+        <div className="sm:-mx-6 lg:-mx-8">
+          <div className="inline-block min-w-full">
+            <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4D4D4D] z-10">
 
-            {/* Search and Dropdown for Type */}
-            <div className="flex flex-col items-start w-[250px] px-6 py-2 ">
-            <div className="flex w-full justify-center items-center relative">
-  <input
-    type="text"
-    value={filters.name}
-    onChange={handleInputChange}
-    className={`relative text-[#4d4d4d]  float-start text-[12px] rounded  text-center h-[30px] w-[250px] focus:outline-none ${dropdownVisible ? 'bg-white' : 'bg-[#f5f4ff]'} focus:ring-0 placeholder:text-[#4d4d4d]`}
-    placeholder={t('analysis:type')}
-    onFocus={() => setDropdownVisible(true)}
-  />
+              {/* Search and Dropdown for Type */}
+              <div className="flex flex-col items-start w-[250px] px-6 py-2 ">
+                <div className="flex w-full justify-center items-center relative">
+                  <input
+                    type="text"
+                    value={filters.name}
+                    onChange={handleInputChange}
+                    className={`relative text-[#4d4d4d]  float-start text-[12px] rounded  text-center h-[30px] w-[250px] focus:outline-none ${dropdownVisible ? 'bg-white' : 'bg-[#f5f4ff]'} focus:ring-0 placeholder:text-[#4d4d4d]`}
+                    placeholder={t('analysis:type')}
+                    onFocus={() => setDropdownVisible(true)}
+                  />
 
-  {filters.name && dropdownVisible && (
+                  {/* {filters.name && dropdownVisible && (
     <button
       type="button"
       onClick={() => handleInputChange({ target: { name: 'name', value: '' } })}
@@ -158,159 +158,159 @@ const DataSeries = (props) => {
     >
       ×
     </button>
-  )}
+  )} */}
 
-  <img
-    src="/images/icons/arrow-down-purple.svg"
-    alt="dropdown icon"
-    className="cursor-pointer m-2"
-    onClick={() => setDropdownVisible((prev) => !prev)}
-  />
-</div>
-
-
-              {/* Dropdown List */}
-              {dropdownVisible && (
-                <div className="absolute top-full ltr:left-[2px] rtl:right-[2px] w-[230px] border-0 mt-1 bg-[#F5F4FF] shadow-md rounded-md max-h-[200px] overflow-y-auto z-10">
-                  {filteredTypes.map((type) => (
-                    <div
-                      key={type}
-                      className="px-4 py-2 hover:bg-[#dcd9ff] cursor-pointer"
-                      onClick={() => handleSelectType(type)}
-                    >
-                      {type}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-
-
-            {/* Filter by Status */}
-            <div className="flex flex-col justify-center items-center w-[300px] text-center ">
-              <span>{t('analysis:status')}</span>
-
-            </div>
-
-
-
-          </div>
-
-          <div className="flex flex-col scrollbar-thin scrollbar-thumb-[#F5F4FF] px-[20px] scrollbar-track-[#fff] h-[250px] overflow-y-scroll overflow-x-hidden">
-            {filteredRows.map((item, index) => (
-              <React.Fragment key={index}>
-
-
-
-                <div key={index} className={`flex w-full justify-start items-center h-[40px] my-5 text-left ltr:border-l-[3px] rtl:border-r-[3px] rounded-[2px] ${index === 0 ? 'ltr:border-l-[#75AAFF] rtl:border-r-[#75AAFF]' : index === 1 ? 'ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]' : index === 2 ? 'ltr:border-l-[#04D826] rtl:border-r-[#04D826]' : index === 3 ? 'ltr:border-l-[#8E54E9] rtl:border-r-[#8E54E9]' : null}`}>
-                  <div className="flex flex-col justify-center  items-start text-left w-[250px] h-[40px] px-6 py-4 rounded-[2px]">
-                    <Link className='fontBold' to={`/questionList/${item._id}`}>{item.name}</Link>
-                    <span className='text-[11px] font-[500]'>
-                      {i18n.language === 'en' ?
-                        <span className="text-[11px] font-[500]">    {format(new Date(item.createdAt), 'dd MMM. yyyy')}</span>
-                        :
-                        <span className="text-[11px] font-[500]">{formatToShamsi(item.createdAt)}</span>
-                      }                    </span>
-                  </div>
-
-
-
-                  <div className="flex justify-center items-center  w-[300px] ">
-                    <div className="flex flex-col items-center w-full text-center">
-                      <span className="text-[13px] font-[700] fontBold">{formatNumber(item.percentComplete, i18n.language)}%</span>
-                      <span className="text-[11px] font-[400]">
-                        {item.percentComplete === 100 &&
-                          <span>{t('public:completed')}</span>
-                        }
-                        {item.percentComplete === 0 &&
-                          <span>{t('public:notStart')}</span>
-                        }
-                        {item.percentComplete > 0 && item.percentComplete < 100 &&
-                          <span>{t('public:pending')}</span>
-                        }
-
-                      </span>
-                    </div>
-                  </div>
-
-             
-
-
-                  <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">
-                    {item.percentComplete < 100 ?
-
-                      <button
-                        className={`w-[100px] h-[30px] rounded-[4px] text-[#FFF] text-[12px] font-[500] transition-colors duration-500 cursor-not-allowed bg-[#a5a5a5] `}
-                      >
-                        {t('analysis:ReportRequest')}
-                      </button>
-                      :
-
-                      <button
-                        className={`w-[100px] h-[30px] rounded-[4px] text-[#FFF] text-[12px] font-[500] transition-colors duration-500 ${item.reportRequest ? 'bg-[#a5a5a5]' : 'bg-[#8E54E9]'} ${item.reportRequest ? 'cursor-not-allowed' : null} `}
-                        onClick={() => handle_report_request(item._id)}
-                      >
-                        {item.reportRequest ? t('analysis:Requested') : t('analysis:ReportRequest')}
-                      </button>
-
-
-                    }
-
-                  </div>
-
-
-                  <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">
-
-                    <img src={'/images/icons/edit.svg'} onClick={() => handleEdit(item)} alt="edit icon" className='cursor-pointer' />
-                    <img src={'/images/icons/trash.svg'} onClick={() => [setIdDelete(item._id),setIsAlertModalDelete(true)]} alt="trash icon"  className='cursor-pointer' />
-                  </div>
-
+                  <img
+                    src="/images/icons/arrow-down-purple.svg"
+                    alt="dropdown icon"
+                    className="cursor-pointer m-2"
+                    onClick={() => setDropdownVisible((prev) => !prev)}
+                  />
                 </div>
 
-                {/* Conditionally render the edit box below the current row */}
-                {editingRow === item._id && (
 
-                  <div className='flex w-[90%] justify-starts items-center h-[99px] text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]'>
-                    <div className='flex items-center w-[400px] space-x-[14px] rtl:space-x-reverse'>
-                      <span>{t('analysis:type')}<span className='text-[#8E54E9]'>*</span></span>
-                      <Form.Control
-                        className="flex justify-center items-center p-2 w-[270px] h-[37px] bg-[#FFF] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
-                        type="text"
-                        value={editedRow.name || ''}
-                        onChange={(e) =>
-                          setEditedRow((prev) => ({ ...prev, name: e.target.value }))
-                        }
-                      />
-                    </div>
-
-
-
-                    <div className='flex w-[20%] space-x-[14px] rtl:space-x-reverse'>
-                      <button onClick={() => handleSave()} className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
-                        {t('submit')}
-                      </button>
-                      <button onClick={() => [setEditingRow(null),setEditingRowOpen(false)]} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
-                        {t('cancel')}
-                      </button>
-                    </div>
+                {/* Dropdown List */}
+                {dropdownVisible && (
+                  <div className="absolute top-full ltr:left-[2px] rtl:right-[2px] w-[230px] border-0 mt-1 bg-[#F5F4FF] shadow-md rounded-md max-h-[200px] overflow-y-auto z-10">
+                    {dataseries.map((item) => (
+                      <div
+                        key={item.name}
+                        className="px-4 py-2 hover:bg-[#dcd9ff] cursor-pointer font-[500]"
+                        onClick={() => handleSelectType(item.name)}
+                      >
+                        {item.name}
+                      </div>
+                    ))}
                   </div>
                 )}
+              </div>
 
 
-              </React.Fragment>
-            ))}
+
+              {/* Filter by Status */}
+              <div className="flex flex-col justify-center items-center w-[300px] text-center ">
+                <span>{t('analysis:status')}</span>
+
+              </div>
+
+
+
+            </div>
+
+            <div className="flex flex-col scrollbar-thin scrollbar-thumb-[#F5F4FF] px-[20px] scrollbar-track-[#fff] h-[250px] overflow-y-scroll overflow-x-hidden">
+              {filteredRows.map((item, index) => (
+                <React.Fragment key={index}>
+
+
+
+                  <div key={index} className={`flex w-full justify-start items-center h-[40px] my-5 text-left ltr:border-l-[3px] rtl:border-r-[3px] rounded-[2px] ${index === 0 ? 'ltr:border-l-[#75AAFF] rtl:border-r-[#75AAFF]' : index === 1 ? 'ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]' : index === 2 ? 'ltr:border-l-[#04D826] rtl:border-r-[#04D826]' : index === 3 ? 'ltr:border-l-[#8E54E9] rtl:border-r-[#8E54E9]' : null}`}>
+                    <div className="flex flex-col justify-center  items-start text-left w-[250px] h-[40px] px-6 py-4 rounded-[2px]">
+                      <Link className='fontBold' to={`/questionList/${item._id}`}>{item.name}</Link>
+                      <span className='text-[11px] font-[500]'>
+                        {i18n.language === 'en' ?
+                          <span className="text-[11px] font-[500]">    {format(new Date(item.createdAt), 'dd MMM. yyyy')}</span>
+                          :
+                          <span className="text-[11px] font-[500]">{formatToShamsi(item.createdAt)}</span>
+                        }                    </span>
+                    </div>
+
+
+
+                    <div className="flex justify-center items-center  w-[300px] ">
+                      <div className="flex flex-col items-center w-full text-center">
+                        <span className="text-[13px] font-[700] fontBold">{formatNumber(item.percentComplete, i18n.language)}%</span>
+                        <span className="text-[11px] font-[400]">
+                          {item.percentComplete === 100 &&
+                            <span>{t('public:completed')}</span>
+                          }
+                          {item.percentComplete === 0 &&
+                            <span>{t('public:notStart')}</span>
+                          }
+                          {item.percentComplete > 0 && item.percentComplete < 100 &&
+                            <span>{t('public:pending')}</span>
+                          }
+
+                        </span>
+                      </div>
+                    </div>
+
+
+
+
+                    <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">
+                      {item.percentComplete < 100 ?
+
+                        <button
+                          className={`w-[100px] h-[30px] rounded-[4px] text-[#FFF] text-[12px] font-[500] transition-colors duration-500 cursor-not-allowed bg-[#a5a5a5] `}
+                        >
+                          {t('analysis:ReportRequest')}
+                        </button>
+                        :
+
+                        <button
+                          className={`w-[100px] h-[30px] rounded-[4px] text-[#FFF] text-[12px] font-[500] transition-colors duration-500 ${item.reportRequest ? 'bg-[#a5a5a5]' : 'bg-[#8E54E9]'} ${item.reportRequest ? 'cursor-not-allowed' : null} `}
+                          onClick={() => handle_report_request(item._id)}
+                        >
+                          {item.reportRequest ? t('analysis:Requested') : t('analysis:ReportRequest')}
+                        </button>
+
+
+                      }
+
+                    </div>
+
+
+                    <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">
+
+                      <img src={'/images/icons/edit.svg'} onClick={() => handleEdit(item)} alt="edit icon" className='cursor-pointer' />
+                      <img src={'/images/icons/trash.svg'} onClick={() => [setIdDelete(item._id), setIsAlertModalDelete(true)]} alt="trash icon" className='cursor-pointer' />
+                    </div>
+
+                  </div>
+
+                  {/* Conditionally render the edit box below the current row */}
+                  {editingRow === item._id && (
+
+                    <div className='flex w-[90%] justify-starts items-center h-[99px] text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]'>
+                      <div className='flex items-center w-[400px] space-x-[14px] rtl:space-x-reverse'>
+                        <span>{t('analysis:type')}<span className='text-[#8E54E9]'>*</span></span>
+                        <Form.Control
+                          className="flex justify-center items-center p-2 w-[270px] h-[37px] bg-[#FFF] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
+                          type="text"
+                          value={editedRow.name || ''}
+                          onChange={(e) =>
+                            setEditedRow((prev) => ({ ...prev, name: e.target.value }))
+                          }
+                        />
+                      </div>
+
+
+
+                      <div className='flex w-[20%] space-x-[14px] rtl:space-x-reverse'>
+                        <button onClick={() => handleSave()} className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                          {t('submit')}
+                        </button>
+                        <button onClick={() => [setEditingRow(null), setEditingRowOpen(false)]} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                          {t('cancel')}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+
+                </React.Fragment>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    
-    
-    
-    
-    
-    
-    {isAlertModalDelete && (
+
+
+
+
+
+
+      {isAlertModalDelete && (
         <>
           <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
             <div className="relative w-[445px] h-[344px] " >
@@ -356,7 +356,7 @@ const DataSeries = (props) => {
 
         </>
       )}
-    
+
     </>
   );
 };
