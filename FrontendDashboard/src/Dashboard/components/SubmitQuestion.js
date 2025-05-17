@@ -17,11 +17,11 @@ function SubmitQuestion(props) {
 
     return (
         <>
-            <div className=" flex flex-col justify-start items-start w-full p-[64px] pb-[50px] text-center space-y-[16px] ">
+            <div className=" flex flex-col justify-start items-start w-full px-[64px] pb-[50px] text-center space-y-[32px] ">
 
 
 
-                <div className='flex w-full '>
+                <div className='flex w-full border-b-[2px] border-[#4d4d4d] '>
 
                     <div className='flex  justify-start items-center  w-[200px]'>
                         {brandprofile?.logo_image ?
@@ -48,7 +48,7 @@ function SubmitQuestion(props) {
 
 
 
-                <div className=' flex flex-col space-y-[16px] items-start w-full '>
+                <div className=' grid grid-cols-2 gap-[16px] items-start w-full '>
                     {fields.map((item) =>
                         <div className='flex w-full items-start justify-start space-x-[8px] rtl:space-x-reverse '>
                             <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]'></div>
@@ -63,7 +63,7 @@ function SubmitQuestion(props) {
 
 
 
-                <div className="flex  w-full  items-center justify-center p-[25px]  rounded-b space-x-[16px] rtl:space-x-reverse">
+                <div className="flex  w-full  items-center justify-end p-[25px]  rounded-b space-x-[16px] rtl:space-x-reverse">
                   
                     <button onClick={() => setIsAlertModalEdit(true)}
                         className="flex justify-center border border-[#8e54e9] items-center  w-[70px]  h-[37px] rounded-[4px] text-[#8e54e9]  font-[700] tex-[14px]   "

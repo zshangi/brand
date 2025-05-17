@@ -218,10 +218,10 @@ def save_overview(request):
             obj.save()
 
             # Mark the user's chart as shown
-            user_profile = UserProfile.objects.filter(user_id=data.get('userinfo')).first()
-            if user_profile:
-                user_profile.exampleChart_shown = True
-                user_profile.save()
+            brand_profile = BrandProfile.objects.filter(company__user_id=data.get('userinfo')).first()
+            if brand_profile:
+                brand_profile.has_dataseries = True
+                brand_profile.save()
 
             # Update the total percentComplete in DataSeries
             dataseries = DataSeries.objects.get(_id=dataseries_id)
@@ -3005,11 +3005,51 @@ def fastapi(request, pk):
         "I20": I20_value,
         "I24": I24_value
     }
-    if communication and affiliateRetail:
-        survey2 = survey2
-    else:
-        survey2 = ''
+    if communication:
+        survey2 = {
+        "QB01": communication.QB01,
+        "QB02": communication.QB02,
+        "QB03": communication.QB03,
+        "QB04": communication.QB04,
+        "QB05": communication.QB05,
+        "QB06": communication.QB06,
+        "QB07": communication.QB07,
+        "QB08": communication.QB08,
+        "QB09": communication.QB09,
+        "QB10": communication.QB10,
+        "QB11": communication.QB11,
+        "QB12": communication.QB12,
+        "QB13": communication.QB13,
+        "QB14": communication.QB14,
+        "QB15": communication.QB15,
+        "QB16": communication.QB16,
+        "QB17": communication.QB17,
+        "QB18": communication.QB18,
 
+        }
+    else:
+        survey2 = {
+        "QB01": 0 ,
+        "QB02": 0,
+        "QB03": 0,
+        "QB04": 0,
+        "QB05": 0,
+        "QB06": 0,
+        "QB07": 0,
+        "QB08": 0,
+        "QB09": 0,
+        "QB10": 0,
+        "QB11": 0,
+        "QB12": 0,
+        "QB13": 0,
+        "QB14": 0,
+        "QB15": 0,
+        "QB16": 0,
+        "QB17": 0,
+
+
+
+        }
     # Return JSON response
     return JsonResponse({
         'status': 'success',

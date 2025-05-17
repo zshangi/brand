@@ -75,7 +75,7 @@ function LogIn(props, { history }) {
         if (redirect) {
           navigate(`/${redirect}`);
         } else {
-          navigate("/dashboard");
+          navigate('/dashboard', { state: { fromHome: true } });
         }
     
       } catch (err) {

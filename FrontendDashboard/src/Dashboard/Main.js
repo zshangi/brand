@@ -106,7 +106,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
         <>
             <div className=' flex w-full  text-[#4d4d4d]  fontRegular h-screen overflow-hidden '>
 
-            <div className={`hidden md:flex flex-col ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] min-h-screen`}>
+                <div className={`hidden md:flex flex-col ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] min-h-screen`}>
                     <div className='flex w-full h-[148px] justify-center items-center'>
                         {wideMenu ?
                             <img src={'/images/logowhite.svg'} alt="Logo" />
@@ -119,9 +119,13 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                     </div>
                 </div>
 
-                <div className={`flex flex-col bg-[#00017b]   w-[100%] ${wideMenu ? 'md:w-[calc(100%-224px)] ' : 'md:w-[calc(100%-80px)]'} `} >
-                    <div className='flex justify-end items-center pr-[48px] pl-[28px] space-x-3 rtl:space-x-reverse' style={{ width: '100%', height: '64px' }}>
+                <div className={`flex flex-col bg-[#00017b] h-[100%]   w-[100%] ${wideMenu ? 'md:w-[calc(100%-224px)] ' : 'md:w-[calc(100%-80px)]'} `} >
 
+                    <div className='flex justify-end items-center px-[30px] space-x-3 rtl:space-x-reverse' style={{ width: '100%', height: '64px' }}>
+                    
+                        <Link to="https://metrixz.com" className="flex  relative justify-center items-center w-[30px] h-[64px]">
+                            <img src={'/images/icons/home-white.svg'} className='absolute bottom-[23px] cursor-pointer w-auto h-[25px] ' />
+                        </Link>
                         <div
                             ref={notificationIconRef}
                             className="w-[28px] h-[28px] relative cursor-pointer"
@@ -147,6 +151,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                                 position={modalPosition}
                             />
                         </div>
+
 
                         <LanguageSwitcher />
                         <span className='text-white text-xs'>|</span>
@@ -186,13 +191,13 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
 
 
 
-                    <div className={`flex-1 overflow-y-auto   float-right bg-white rtl:float-left w-[100%] `}  >
+                    <div className={`flex-1    float-right bg-white rtl:float-left w-[100%] h-[calc(100%-64px)] `}  >
                         {children}
                     </div>
                 </div>
 
 
-              
+
 
 
             </div>

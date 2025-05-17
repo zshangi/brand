@@ -43,7 +43,7 @@ const OverView = (props) => {
 
 
   return (
-    <div className="flex flex-col space-y-[32px] bg-white h-full w-full ">
+    <div className="flex flex-col space-y-[32px] bg-white  w-full  h-screen   ">
 
 
       <div className='w-full bg-[#00017b] h-[50px]  '>
@@ -57,7 +57,7 @@ const OverView = (props) => {
 
 
 
-        <div className='w-full h-[250px] px-[48px] '>
+        <div className='w-full h-[300px] px-[48px] '>
 
           {datasery &&
             <OverViewTop brand={brand} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} title={t('analysis:questlist_1_title')} />

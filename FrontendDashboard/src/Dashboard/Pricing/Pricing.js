@@ -39,7 +39,7 @@ const EditProfile = (props) => {
 
   };
   return (
-    <div className={`flex flex-col space-y-[32px] pb-[24px]   bg-white w-[100%]   }`} >
+    <div className="flex flex-col space-y-[32px] bg-white  w-full  h-screen  overflow-y-auto ">
 
       <div className='w-full bg-[#00017b] h-[50px] '>
         <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -53,9 +53,9 @@ const EditProfile = (props) => {
 
       <Breadcrumb title={t('pricing:Breadcrumb')}
       />
-      <div className='h-screen overflow-y-auto'>
+      <div className=' overflow-y-auto'>
 
-        <div className='flex flex-col space-y-[32px] px-[48px] h-[1300px]  '>
+        <div className='flex flex-col space-y-[32px] px-[48px] h-[1000px]  '>
           <div className='w-full h-[194px]'>
             {/* Render ProfileTop only if userProfile is available */}
 

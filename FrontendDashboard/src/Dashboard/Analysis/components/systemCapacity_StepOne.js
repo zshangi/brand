@@ -41,9 +41,6 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
        if (QD01 === t('public:yes')) {
          if (!QD02) newErrors.QD02 = true;
        }
-     
- 
-     
        setErrors(newErrors);
        return Object.keys(newErrors).length === 0;
      };
@@ -51,6 +48,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
      
    const handleNext = () => {
      if (validateFields()) {
+      
     const url = '/api/v1/analysis/question/save-systemCapacity/'
     const data = {
       'dataseries': id,
@@ -69,6 +67,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
 
     setPreviousStep(currentStep);
     setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+  
      }else{
       setIsAlertModalVisible(true)
     }
@@ -78,7 +77,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
   return (
     <>
       {dataLoaded ?
-        <div className={`flex flex-col w-[100%] h-[500px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
 
           {/* QD01 */}
@@ -112,6 +111,9 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep,getData, set
             value={QD02}
             setValue={setQD02}
             hasError={errors.QD02}
+            min={0}
+            max={100}
+            onlyNumbers={true}
 
           />
           }

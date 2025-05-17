@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import axios from 'axios';
 import { BrowserRouter, Route, Routes, HashRouter, useSearch } from 'react-router-dom';
 import SignUp from './Authentication/Auth';
-import RequestForm from './RequestDemo/RequestForm';
+import RequestForm from './RequestDemo/RequestDemo';
 
 import Main from './Dashboard/Main';
 import AddBusiness from './Dashboard/AddBussiness/MainForm';
@@ -103,7 +103,7 @@ function App() {
 
 
         <Route path="/dashboard" element={
-          <Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
+          <Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} >
             <Dashboard />
           </Main>} />
         <Route path="/brands" element={<Main image={image} setImage={setImage} banner={t('public:brandsBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><Brands brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} /></Main>} />

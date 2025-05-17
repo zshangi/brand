@@ -19,7 +19,7 @@ class BrandProfileAdmin(admin.ModelAdmin):
             'fields': ('name', 'company', 'offering_type', 'business_type', 'business_operation_type', 'industry')
         }),
         ('Business Details', {
-            'fields': ('years_in_operation', 'years_in_business_unit', 'employee_count', 'serious_competitors_count', 'percentComplete','activeBrand')
+            'fields': ('years_in_operation', 'years_in_business_unit', 'employee_count', 'serious_competitors_count', 'percentComplete','activeBrand','has_dataseries')
         }),
         ('Contact Information', {
             'fields': ('organization_post_box', 'work_phone', 'postal_address', 'website')

@@ -58,7 +58,7 @@ const MainForm = (props) => {
 
 
   return (
-    <div className={`flex flex-col space-y-[16px] pb-[24px]  bg-white w-[100%]  }`} >
+    <div className="flex flex-col space-y-[32px] bg-white  w-full  h-screen  overflow-y-auto ">
 
       <div className='w-full bg-[#00017b] h-[50px] '>
         <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -71,14 +71,13 @@ const MainForm = (props) => {
       </div>
       <div className='flex flex-col  overflow-y-auto space-y-[16px]'>
         <Breadcrumb title={t('addBusiness:Breadcrumb')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} selectedBrandName={selectedBrandName} setSelectedBrandName={setSelectedBrandName} />
-        <div className='flex flex-col h-screen space-y-[32px]'>
-          <div className='flex px-[48px]'>
+       
+        <div className='flex flex-col space-y-[32px]'>
+          <div className='flex px-[48px] '>
             <Attention title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
           </div>
-          <div className='flex w-full  pb-[300px] '>
 
             <QuestionBox steps={[1, 2, 3]} getData={getData} setGetData={setGetData} stepPages={stepPages} brandProfileId={id} />
-          </div>
         </div>
       </div>
     </div>

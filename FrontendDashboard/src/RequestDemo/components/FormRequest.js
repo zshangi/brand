@@ -8,7 +8,7 @@ import InputGroup from 'react-bootstrap/InputGroup';
 const FormRequest = (props) => {
     const selectedDate = props.selectedDate || '';
     const selectedTime = props.selectedTime || '';
-    const { t, i18 } = useTranslation('auth');
+    const { t, i18 } = useTranslation('public','auth');
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
     const [isConfirmModalVisible, setIsConfirmModalVisible] = useState(false);
 
@@ -112,29 +112,47 @@ const FormRequest = (props) => {
     }, []);
     return (
         <>
-            <Form className={`flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[32px] text-[12px] `}>
+            <Form className={`flex flex-col  w-[600px] items-start justify-center space-y-[32px] text-[12px] `}>
 
                 <div className='flex w-full  space-x-[20px] rtl:space-x-reverse'>
-                    <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
+                    <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            {t('firstname')}
+                            {t('auth:firstname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
-                            <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
+                            <img src={'/images/icons/user-square.svg'} className="absolute  w-[20px] ltr:left-[16px] rtl:right-[16px] top-[8px]" />
 
                             <Form.Control
                                 type="text"
-                                placeholder={t('firstname')}
+                                placeholder={t('auth:firstname')}
                                 value={firstName}
                                 onChange={(e) => setFirstName(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                                className="w-[100%] pt-2 pb-2 ltr:pl-[48px]  rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
                         </div>
                     </Form.Group>
-                    <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
+                    <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            {t('lastname')}
+                            {t('auth:lastname')}
+                            <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
+                        </Form.Label>
+                        <div className="relative items-center w-[100%]">
+                            <img src={'/images/icons/user-square.svg'} className="absolute w-[20px] ltr:left-[16px] rtl:right-[16px] top-[8px]" />
+
+                            <Form.Control
+                                type="email"
+                                placeholder={t('auth:lastname')}
+                                value={lastName}
+                                onChange={(e) => setLastName(e.target.value)}
+                                className="w-[100%] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                            />
+                        </div>
+                    </Form.Group>
+
+                    <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
+                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                            {t('auth:email')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
@@ -142,10 +160,10 @@ const FormRequest = (props) => {
 
                             <Form.Control
                                 type="email"
-                                placeholder={t('lastname')}
-                                value={lastName}
-                                onChange={(e) => setLastName(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                                placeholder={t('auth:email')}
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-[100%]  pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
                         </div>
                     </Form.Group>
@@ -153,62 +171,42 @@ const FormRequest = (props) => {
                 </div>
 
                 <div className='flex w-full space-x-[20px] rtl:space-x-reverse'>
-                    <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
+                  
+                    <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            {t('email')}
+                            {t('auth:phonenumber')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
-                            <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
-
-                            <Form.Control
-                                type="email"
-                                placeholder={t('email')}
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
-                            />
-                        </div>
-                    </Form.Group>
-                    <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            {t('phonenumber')}
-                            <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
-                        </Form.Label>
-                        <div className="relative items-center w-[100%]">
-                            <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
+                            <img src={'/images/icons/call.svg'} className="absolute w-[20px] ltr:left-[16px] rtl:right-[16px] top-[8px]" />
 
                             <Form.Control
                                 type="text"
-                                placeholder={t('phonenumber')}
+                                placeholder={t('auth:phonenumber')}
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                                className="w-[100%] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
                         </div>
                     </Form.Group>
-
-                </div>
-
-
-                <div className='flex w-full space-x-[20px] rtl:space-x-reverse'>
-                    <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
+                   
+                   <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            {t('country')}
+                            {t('auth:country')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className='flex  w-[100%]'>
 
 
                             <Dropdown
-                                className='w-[240px] bg-[#F5F4FF] rounded-[8px] text-[13px] font-[500] z-10 '
+                                className='w-[100%] bg-[#F5F4FF] rounded-[8px] text-[13px] font-[500] z-10 '
                                 show={dropdownCountryOpen}
                                 onToggle={() => setDropdownCountryOpen(!dropdownCountryOpen)}
                             >
                                 <Dropdown.Toggle
                                     as={Button}
                                     variant="link"
-                                    className="p-2 items-center w-[240px] bg-[#F5F4FF] rounded-[8px] text-[#7F8184] text-[12px] font-[300]"
+                                    className="p-2 items-center w-[100%] bg-[#F5F4FF] rounded-[8px] text-[#7F8184] text-[12px] font-[300]"
                                 >
                                     <span className='flex items-center float-left rtl:float-right px-[16px]'>
                                         <span className='text-[#9da3ae]'>
@@ -224,7 +222,7 @@ const FormRequest = (props) => {
                                     />
                                 </Dropdown.Toggle>
 
-                                <Dropdown.Menu className="flex flex-col w-[240px] p-[10px] h-[200px] overflow-y-auto overflow-x-hidden  bg-[#F5F4FF]  shadow-lg" style={{ display: !dropdownCountryOpen && 'none' }}>
+                                <Dropdown.Menu className="flex flex-col w-[100%] p-[10px] h-[200px] overflow-y-auto overflow-x-hidden  bg-[#F5F4FF]  shadow-lg" style={{ display: !dropdownCountryOpen && 'none' }}>
                                     <InputGroup className="mb-1  rounded-[8px]">
                                         <FormControl
                                             className="p-[8px] bg-[#DCD9FF] w-[350px] border-0 focus:outline-none placeholder-white rounded-[4px]"
@@ -261,9 +259,10 @@ const FormRequest = (props) => {
 
                     </Form.Group>
 
-                    <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
+
+                    <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                            {t('companyname')}
+                            {t('auth:companyname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
                         <div className="relative items-center w-[100%]">
@@ -271,29 +270,32 @@ const FormRequest = (props) => {
 
                             <Form.Control
                                 type="text"
-                                placeholder={t('companyname')}
+                                placeholder={t('auth:companyname')}
                                 value={company}
                                 onChange={(e) => setCompany(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                                className="w-[100%] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                             />
                         </div>
                     </Form.Group>
 
                 </div>
 
+
+     
+
                 <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
                     <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
-                        {t('howwecanhelpyou')}
+                        {t('public:desc')}
                     </Form.Label>
                     <div className="relative items-center">
                         <img src={'/images/icons/lock.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
 
                         <Form.Control
                             as="textarea" rows={3}
-                            placeholder={t('howwecanhelpyou')}
+                            placeholder={t('desc')}
                             onChange={(e) => setDesc(e.target.value)}
 
-                            className="flex items-start w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[107px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                            className="flex items-start w-[100%] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[70dpx] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
                         />
                     </div>
                 </Form.Group>
@@ -301,8 +303,8 @@ const FormRequest = (props) => {
 
 
                 <Button onClick={submitHandler}
-                    className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
-                    {t('requestDemo:SchedulemyDemo')}
+                    className=' w-[100%] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                    {t('public:submit')}
                 </Button>
 
                 <div className='flex text-justify'>

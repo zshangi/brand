@@ -50,7 +50,7 @@ const SalesProcess = (props) => {
 
 
   return (
-    <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
+    <div className="flex flex-col space-y-[32px] bg-  w-full  h-screen  overflow-y-auto ">
 
               
     <div className='w-full bg-[#00017b] h-[50px]  '>
@@ -60,12 +60,12 @@ const SalesProcess = (props) => {
     </div>
     </div>     
          <Breadcrumb title={t('systemCapacity:Breadcrumb')} />
-         <div className='flex flex-col space-y-[6px] overflow-y-auto max-h-[600px]'>
+         <div className='flex flex-col space-y-[6px] overflow-y-auto '>
 
-      <div className='w-full  px-[48px]  h-[250px]'>
+      <div className='w-full  px-[48px]  h-[300px]'>
       <OverViewTop brand={brand} title={t('analysis:questlist_4_title')} />
       </div>
-        <div className='flex w-full  pb-[400px] '>
+      <div className='flex w-full  '>
 
       {datasery &&
       <QuestionBox steps={[1,2,3]} stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} />

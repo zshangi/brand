@@ -13,7 +13,7 @@ const OverViewTop = (props) => {
     return (
         <>
             {brand ?
-                <div className={`flex flex-col w-full h-fit space-y-[50px]`}>
+                <div className={`flex flex-col w-full  h-[300px] space-y-[50px] pb-[50px]`}>
 
 
                     <div className='w-full '>
@@ -37,11 +37,11 @@ const OverViewTop = (props) => {
                                 <span className='text-[16px] font-[700] text-[#4D4D4D]'>{brand?.name}</span>
                                 <span className='text-[14px] font-[400] text-[#4D4D4D]'>{brand?.company.name}</span>
                                 <div className='flex pt-[16px]'>
-                                    <img src={'/images/icons/global.svg'}  />
+                                    <img src={'/images/icons/global.svg'} />
                                     <span className='text-[11px] font-[400] text-[#4d4d4d] pl-[8px] rtl:pr-[8px]'>+97 432 324 2342</span>
                                 </div>
                                 <div className='flex'>
-                                    <img src={'/images/icons/sms-tracking.svg'}  />
+                                    <img src={'/images/icons/sms-tracking.svg'} />
                                     <span className='text-[11px] font-[400] text-[#4d4d4d]  pl-[8px] rtl:pr-[8px]'>info@iranbrandacademy.com</span>
                                 </div>
                             </div>
@@ -49,9 +49,9 @@ const OverViewTop = (props) => {
 
 
                         <div className='flex flex-col  float-right rtl:float-left w-[73%] ltr:border-l ltr:borderl-l-[#DCD9FF] rtl:border-r rtl:border-r-[#DCD9FF] ltr:pl-[32px] rtl:pr-[32px] justify-center h-[150px] space-y-[16px]' >
-                                     <span className='text-[16px] font-[400] text-[#4D4D4D] pb-[20px]'>{t('analysis:Questionnaire')}:
-                                          <span className='font-[700]'>{title}</span>
-                                           </span>
+                            <span className='text-[16px] font-[400] text-[#4D4D4D] pb-[20px]'>{t('analysis:Questionnaire')}:
+                                <span className='font-[700]'>{title}</span>
+                            </span>
 
                             <div className=' flex  items-center space-x-[8px] rtl:space-x-reverse'>
                                 <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]' />
@@ -70,9 +70,9 @@ const OverViewTop = (props) => {
 
                         </div>
                     </div>
-
-                    <Attention title={t('analysis:questionlst_attention', { brand: `”${brand.name}“`, sp: `${brand?.initialsettingbrand?.QA07}`, ap: `${brand?.initialsettingbrand?.QA01}` })} />
-
+                    <div className='flex pb-[50px]'>
+                        <Attention link={`/sale-marketing`} linkText={t('analysis:returnhome')} title={t('analysis:questionlst_attention', { brand: `”${brand.name}“`, sp: `${brand?.initialsettingbrand?.QA07}`, ap: `${brand?.initialsettingbrand?.QA01}` })} />
+                    </div>
                 </div>
                 :
                 null

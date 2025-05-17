@@ -85,6 +85,7 @@ class BrandProfile(models.Model):
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
     is_submitted = models.BooleanField(default=False)
     activeBrand = models.BooleanField(default=False)
+    has_dataseries = models.BooleanField(default=False)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
 
     def __str__(self):

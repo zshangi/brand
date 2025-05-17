@@ -39,9 +39,9 @@ const AccountSetting = () => {
 
             </div>
 
-            <div className='flex  justify-start items-start w-[calc(100%-250px)]  h-[428px] float-right rtl:float-left pl-[56px]' >
+            <div className='flex  justify-start items-start w-[calc(100%-250px)]   h-[428px] float-right rtl:float-left pl-[56px]' >
                 {activeMenu === 1 &&
-                    <div className={` inset-0 w-full h-[176px]  ${getAnimationClass(1)}`}>
+                    <div className={` inset-0 w-full h-[176px] `}>
                         <CartPlans/>
                     </div>
                 }
@@ -53,7 +53,7 @@ const AccountSetting = () => {
                 } */}
 
                 {activeMenu === 3 &&
-                      <div className={` inset-0 w-[665px] h-[176px]  ${getAnimationClass(3)}`}>
+                      <div className={` inset-0 w-[665px] h-[176px] `}>
                       <Multibusiness/>
                   </div>
                 }

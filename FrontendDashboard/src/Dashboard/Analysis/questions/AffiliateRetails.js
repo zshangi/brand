@@ -52,7 +52,7 @@ const Communications = (props) => {
 
 
   return (
-<div className="flex flex-col space-y-[32px] bg-white h-full w-full  ">
+    <div className="flex flex-col space-y-[32px] bg-white  w-full  h-screen  overflow-y-auto ">
 
 
       <div className='w-full bg-[#00017b] h-[50px]  '>

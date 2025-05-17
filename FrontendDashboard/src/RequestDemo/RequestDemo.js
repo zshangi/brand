@@ -40,9 +40,8 @@ function Auth() {
   }, [tokenResult])
 
   return (
-    <div className='flex justify-content-center h-fit overflow-y-auto fontRegular' style={{ width: '100%', backgroundColor: '#000230' }}>
-      {!isMobile && (
-        <div className={`flex flex-col justify-start h-[1074px] w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
+    <div className='flex   fontRegular bg-[#00017B] h-[100vh]' >
+        <div className={`lg:flex flex-col justify-start h-screen hidden lg:w-[572px] bg-[#00017B] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
           <div className='flex relative w-full h-[511px]'>
 
             <Button className='absolute text-[13px] fontBold' style={{ right: i18n.language === 'en' ? 10 : 490, top: 280, color: activeTab === 'signup' ? '#fff' : '#4D4D4D' }} >
@@ -103,22 +102,22 @@ function Auth() {
             </div>
           </div>
         </div>
-      )}
+     
 
-      <div className={`flex flex-col  justify-start bg-white h-[1074px]`} style={{ float: isMobile ? 'none' : 'right', width: isMobile ? '100%' : 'calc(100% - 572px)' }}>
+      <div className={`flex flex-col  justify-start items-center bg-white h-screen space-y-[50px] py-[20px] w-[100%] lg:w-[calc(100%-572px)] `} >
 
 
 
-        <div className={`flex justify-center items-center w-full  h-[223px]`}>
+        <div className={`flex justify-center items-center w-full `}>
           <img src="images/logo.svg" alt="Logo" style={{ width: '142px', height: '103.87px' }} />
         </div>
         
-        <div className={`flex flex-col space-y-[16px] px-[150px] justify-center items-center text-[15px] w-full h-[123px] text-[#4d4d4d] `}>
+        <div className={`flex flex-col space-y-[16px]  justify-center items-center text-[15px] w-[600px] h-[123px] text-[#4d4d4d] `}>
           <span className='font-bold'>{t('requestDemo:maintitle')}</span>
-          <span>{t('requestDemo:maintext')}</span>
+          <span className='flex text-justify leading-[32px]'>{t('requestDemo:maintext')}</span>
         </div>
         
-        <div className='flex flex-col   justify-start items-center w-full h-[771px]'>
+        <div className='flex flex-col   w-[600px]  justify-start items-center  '>
           {i18n.language === 'fa' ?
           
             <FormFa/>
@@ -130,6 +129,7 @@ function Auth() {
 
         </div>
       </div>
+
     </div>
   );
 }

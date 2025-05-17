@@ -171,7 +171,7 @@ const CompanyTable = (props) => {
         <div className="flex flex-col w-full h-[500px]">
           <div className="inline-block min-w-full">
 
-            <div ref={dropdownContainerRef} className="sticky  ref={dropdownContainerRef}top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4D4D4D]">
+            <div ref={dropdownContainerRef} className="sticky  ref={dropdownContainerRef}top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#8e54e9]">
               {/* Dropdown for company */}
 
               <div
@@ -203,7 +203,7 @@ const CompanyTable = (props) => {
                         className="px-4 py-2 cursor-pointer hover:bg-[#dcd9ff]  "
                         onClick={() => handleCompanySelect(companyName)}
                       >
-                        {companyName}
+                        {companyName} 
                       </div>
                     ))}
                   </div>

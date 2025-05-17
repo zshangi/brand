@@ -133,10 +133,9 @@ const DataSeries = (props) => {
 
   return (
     <>
-      <div className="flex flex-col w-full h-[500px] text-[#4d4d4d]">
-        <div className="sm:-mx-6 lg:-mx-8">
+      <div className="flex flex-col w-full h-full    text-[#4d4d4d]">
           <div className="inline-block min-w-full">
-            <div className="sticky top-0 flex w-full justify-start items-center bg-[#F5F4FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4D4D4D] z-10">
+            <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#8e54e9] z-10">
 
               {/* Search and Dropdown for Type */}
               <div className="flex flex-col items-start w-[250px] px-6 py-2 ">
@@ -145,7 +144,7 @@ const DataSeries = (props) => {
                     type="text"
                     value={filters.name}
                     onChange={handleInputChange}
-                    className={`relative text-[#4d4d4d]  float-start text-[12px] rounded  text-center h-[30px] w-[250px] focus:outline-none ${dropdownVisible ? 'bg-white' : 'bg-[#f5f4ff]'} focus:ring-0 placeholder:text-[#4d4d4d]`}
+                    className={`relative text-[#DCD9FF]  float-start text-[12px] rounded  text-center h-[30px] w-[250px] focus:outline-none ${dropdownVisible ? 'bg-white' : 'bg-[#f5f4ff]'} focus:ring-0 placeholder:text-[#8e54e9]`}
                     placeholder={t('analysis:type')}
                     onFocus={() => setDropdownVisible(true)}
                   />
@@ -197,7 +196,7 @@ const DataSeries = (props) => {
 
             </div>
 
-            <div className="flex flex-col scrollbar-thin scrollbar-thumb-[#F5F4FF] px-[20px] scrollbar-track-[#fff] h-[250px] overflow-y-scroll overflow-x-hidden">
+            <div className="flex flex-col  px-[20px] scrollbar-track-[#fff] overflow-x-hidden">
               {filteredRows.map((item, index) => (
                 <React.Fragment key={index}>
 
@@ -302,7 +301,6 @@ const DataSeries = (props) => {
               ))}
             </div>
           </div>
-        </div>
       </div>
 
 

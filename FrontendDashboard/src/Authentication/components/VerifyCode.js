@@ -31,16 +31,16 @@ function VerifyCode(props) {
 
     const handleSubmit = async () => {
         try {
-            console.log("code",code)
+            console.log("code", code)
             await verifyCode(email, otp);
             localStorage.removeItem("userEmail"); // Remove email from localStorage
             const params = new URLSearchParams(location.search);
             const redirect = params.get('redirect');
-        
+
             if (redirect) {
-              navigate(`/${redirect}`);
+                navigate(`/${redirect}`);
             } else {
-              navigate("/dashboard");
+                navigate('/dashboard', { state: { fromHome: true } });
             } // Redirect after successful verification
         } catch (err) {
             setError(err.message);
@@ -81,7 +81,7 @@ function VerifyCode(props) {
 
     return (
         <>
-        {error}
+            {error}
             <div className={`flex flex-col w-full items-center space-y-[32px]  ${showModalVerify && 'blur-sm'}`}>
                 <div className="flex flex-col justify-start items-center  space-y-5 text-center">
 
@@ -232,7 +232,7 @@ function VerifyCode(props) {
             ) : null}
 
 
-{isAlertModalVisible && (
+            {isAlertModalVisible && (
                 <AlertModal
                     title={t('auth:inCorrectCodeTitle')}
                     text={t('auth:inCorrectCodeText')}

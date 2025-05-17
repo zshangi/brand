@@ -157,7 +157,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <>
         {responseData &&
              <SubmitQuestionModal brandprofile={responseData?.brandprofile}
-              questioniare={responseData?.questionaffiliateretail} question={'affiliate'} 
+              questioniare={responseData?.questionaffiliateretails} question={'affiliateretails'} 
               fields={['QB26_1','QB27_1','QB20','QB28_1','QB29_1','QB30_1','QB31_1'
                ]} 
               id={id} 

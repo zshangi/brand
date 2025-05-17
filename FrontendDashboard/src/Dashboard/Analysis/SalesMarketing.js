@@ -177,7 +177,7 @@ const Salemarketing = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white    }`} style={{ width: '100%' }}>
+      <div className={`flex flex-col space-y-[32px]  h-screen  overflow-y-auto  }`} style={{ width: '100%' }}>
 
 
         <div className='w-full bg-[#00017b] h-[50px] '>
@@ -189,6 +189,8 @@ const Salemarketing = (props) => {
             }
           </div>
         </div>
+
+
         <Breadcrumb title={t('analysis:Breadcrumb_saleMarketing')}
           selectedBrand={selectedBrand}
           setSelectedBrand={setSelectedBrand}
@@ -199,7 +201,9 @@ const Salemarketing = (props) => {
           percentComplete={percentComplete}
           setPercentComplete={setPercentComplete}
         />
-        <div className={`flex flex-col space-y-[32px] px-[48px] }`} style={{ width: '100%' }}>
+
+
+        <div className={`flex flex-col space-y-[32px] px-[48px]  h-screen  overflow-y-auto }`} style={{ width: '100%' }}>
 
           {/* Attention */}
           <div className=' w-[100%] h-[50px]   bg-[#DCD9FF]  p-[16px]  rounded-[8px]'  >
@@ -228,21 +232,23 @@ const Salemarketing = (props) => {
 
 
           <Hint mr={48} ml={48} text={t('analysis:salemerketingHint')} />
-          <div className='flex flex-col text-[13px] space-y-[10px] font-[400] text-[#4d4d4d]'>
-  <span className="leading-[32px]">
-    {t('analysis:salemerketing_text_1')}
-  </span>
-          <div className="flex items-center space-x-[2px] rtl:space-x-reverse">
+          
+          <div className='flex flex-col text-[13px] space-y-[10px] font-[400]  text-[#4d4d4d]'>
+            <span className="leading-[32px]">
+              {t('analysis:salemerketing_text_1')}
+            </span>
+           
+            <div className="flex items-center space-x-[2px] rtl:space-x-reverse">
 
-          <span>{t('addBusiness:secondStepQuestion_2')}</span>
-                          <span className='flex'>(<img src={'/images/icons/edit.svg'} />)</span>
-                          <span>{t('analysis:salemerketing_text_11')}</span>
-</div>
+              <span>{t('addBusiness:secondStepQuestion_2')}</span>
+              <span className='flex'>(<img src={'/images/icons/edit.svg'} />)</span>
+              <span>{t('analysis:salemerketing_text_11')}</span>
+            </div>
 
-</div>
+          </div>
 
 
-          <div className={`w-full flex flex-col space-y-[24px]`}>
+          <div className={`flex flex-col w-full h-full space-y-[24px]  `}>
             <div className='flex h-[40px] justify-start items-center space-x-[10px] mr-[48px] ml-[48px]'>
               <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
                 {t('analysis:Dataseriesname')}<span className='text-[#8E54E9] px-[2px]'>*</span>
@@ -277,7 +283,7 @@ const Salemarketing = (props) => {
                 </span>
               </div>
             )}
-            <div className='flex  justify-center  w-[100%]  px-[48px] '  >
+            <div className='flex  justify-center  w-[100%] h-full px-[48px]  '  >
               {dataseries ?
                 <DataSeries dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
                 :

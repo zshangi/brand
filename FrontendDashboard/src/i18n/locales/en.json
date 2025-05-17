@@ -76,6 +76,7 @@
   "logout": "Logout",
   "profile": "Profile",
 "examplechartmodal_1" : "The data used in the charts on this page are all sample data. Enter your actual data here to analyze the status of your organization.",
-"editmodaltext" :"With changing Data, new data will be replaced with previous ones"
+"editmodaltext" :"With changing Data, new data will be replaced with previous ones",
+"desc" : "Description"
 
 }
