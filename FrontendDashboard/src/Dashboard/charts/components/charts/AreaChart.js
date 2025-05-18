@@ -52,7 +52,6 @@ const Test = (props) => {
             dataKey="datasery"
             type="category"
             allowDuplicatedCategory={false}
-            domain={[xLabel, xLabel]}
             tickFormatter={(tick) => (tick ? tick : '')}
           />
           <YAxis
@@ -64,7 +63,7 @@ const Test = (props) => {
               style: { textAnchor: 'middle', fill: '#000' },
             }}
             width={60}
-            domain={[yLabel, yLabel]}
+            domain={[yLabel, xLabel]}
           />
           <Tooltip content={<CustomTooltip />} />
           {!isEmpty && (

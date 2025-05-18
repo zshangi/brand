@@ -102,6 +102,8 @@
   "NumberCustomer": "Number of customers",
   "costcurrency" : "Cost amount (rials)",
   "promotionism" : "promotionism" ,
-  "extroversion" : "extroversion"
+  "extroversion" : "extroversion",
+  "dashboard_instruction": "The charts below are filled with sample data. To use the MetrixZ dashboard, first go to <link>Add Business</link> to define your brand or organization."
+
   
   }

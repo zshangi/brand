@@ -1,9 +1,10 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Breadcrumb from '../components/Breadcrumb';
 import BarHorizental from './components/charts/BarHorizental';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+
 import axios from 'axios';
 import { formatNumber } from '../../utils/numberUtils';
 import Spinner from 'react-bootstrap/Spinner';
@@ -48,8 +49,8 @@ const Dashborad = (props) => {
     const [welcomeModal, setWelcomeModal] = useState(false);
     const [isdefinitionModal, setIsdefinitionModal] = useState(false)
     const [exampleChartModal, setExampleChartModal] = useState(false)
-    const [exampleChart_shown, setExampleChart_shown] = useState(false)
- 
+    const [exampleChart_shown, setExampleChart_shown] = useState(true)
+    const [addDataseriesModal, setAddDataseriesModal] = useState(false)
     const [commiunication, setCommiunication] = useState();
     const [saleProcess, setSaleProcess] = useState();
     const [QA01, setQAO1] = useState(90);
@@ -58,52 +59,58 @@ const Dashborad = (props) => {
     const location = useLocation();
 
 
+    const welcomeModalShown = useRef(false);
+
     useEffect(() => {
-        if (brands && location.state?.fromHome) {
+        if (brands && location.state?.fromHome && !welcomeModalShown.current) {
             setWelcomeModal(true);
-    
+            welcomeModalShown.current = true; // ensure modal won't show again
+
             // Remove state from history after showing modal
             window.history.replaceState({}, document.title);
         }
+
         setDataLoaded(true);
     }, [brands, location.state]);
 
-
     useEffect(() => {
-        if (!userInfo.id){
-            return
+        if (!userInfo.id) {
+            return;
         }
+
         axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
             .then((response) => {
                 const fetchedBrands = response.data;
                 setBrands(fetchedBrands);
 
-                // Find the active brand
                 const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
                 setSelectedBrand(activeBrand._id);
-                setSelectedBrandName(activeBrand.name)
-                setPercentComplete(activeBrand.percentComplete)
-                setQAO1(activeBrand.initialsettingbrand.QA01)
-                setQAO7(activeBrand.initialsettingbrand.QA07)
-                
+                setSelectedBrandName(activeBrand.name);
+                setPercentComplete(activeBrand?.percentComplete);
+                setQAO1(activeBrand.initialsettingbrand?.QA01 || 180);
+                setQAO7(activeBrand.initialsettingbrand?.QA07 || 30);
+
                 if (activeBrand.has_dataseries) {
-                    setExampleChart_shown(false)
-                    console.log('has_dataseries',activeBrand.has_dataseries)
+                    setExampleChart_shown(false);
+                    axios.post(`api/v1/analysis/fastapi/${activeBrand._id}/`)
+                        .then(response => {
+                            setData(response.data);
+                            setShowMoreChart(false);
+                            console.log(data)
+                        })
+                        .catch(error => {
+                            console.error('Error Get data of Charts:', error);
+                        });
                 } else {
-                    setExampleChart_shown(true)
-                    setHas_dataseries(true)
-
-
+                    setData('');
+                    setExampleChart_shown(true);
+                    setHas_dataseries(true);
                 }
-
-
             })
             .catch((error) => {
                 console.error('Error fetching brands:', error);
             });
-
-
-    }, [selectedBrand]);
+    }, [selectedBrand, exampleChart_shown]);
 
 
     const handleClose = () => {
@@ -114,11 +121,11 @@ const Dashborad = (props) => {
             .then(response => {
                 if (response.data.guide_shown) {
                     setCurrentGuide(20)
-                 
+
                 } else {
                     setCurrentGuide(1)
                 }
-               
+
             })
     }
     useEffect(() => {
@@ -149,20 +156,20 @@ const Dashborad = (props) => {
 
 
 
-    useEffect(() => {
-        axios.post(`api/v1/analysis/fastapi/${selectedBrand}/`)
-            .then(response => {
-                // setfastApi(true)
-                setData(response.data)
-                console.log('data', data)
+    // useEffect(() => {
+    //     axios.post(`api/v1/analysis/fastapi/${selectedBrand}/`)
+    //         .then(response => {
+    //             // setfastApi(true)
+    //             setData(response.data)
+    //             console.log('data', data)
 
-                setShowMoreChart(false)
-            })
-            .catch(error => {
-                console.error('Error Get data of Charts:', error);
-            });
+    //             setShowMoreChart(false)
+    //         })
+    //         .catch(error => {
+    //             console.error('Error Get data of Charts:', error);
+    //         });
 
-    }, [selectedBrand]);
+    // }, [selectedBrand]);
 
     const guides = [
         { step: 1, content: t('public:firstGuide'), top: 205 },
@@ -180,16 +187,16 @@ const Dashborad = (props) => {
     const handleGuideClose = () => {
         setCurrentGuide(currentGuide + 1);
 
-     
+
     };
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
     const [showMoreChart, setShowMoreChart] = useState(false)
 
     const handleMoreCharts = () => {
-        if (has_dataseries){
+        if (has_dataseries) {
             setShowMoreChart(true);
             console.log('has dataseries')
-        }else{
+        } else {
             setIsAlertModalVisible(true);
             console.log('has no dataseries')
 
@@ -205,11 +212,13 @@ const Dashborad = (props) => {
                     <div className='w-full bg-[#00017b] h-[50px] '>
                         <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
                             <span className='hidden md:block'>
-                                {i18n.language === 'fa' ?
-                                    <span>نمودارهای زیر، همگی با داده های نمونه پر شده اند، برای استفاده از داشبورد MetrixZ در ابتدا باید از قسمت <Link className='text-[#8e54e9] font-bold' to={'/brands'}>افزودن کسب و کار </Link>، برند و یا سازمان خود را تعریف کنید</span>
-                                    :
-                                    <span>The charts below are all filled with sample data. To use the MetrixZ dashboard, you must first define your business, brand, or organization in the <Link className='text-[#8e54e9] font-bold' to={'/brands'}>Add Business</Link> section.</span>
-                                }
+                                <Trans
+                                    i18nKey="chart:dashboard_instruction"
+                                    components={{
+                                        link: <Link className='text-[#8e54e9] font-bold' to="/brands" />
+                                    }}
+                                />
+
                             </span>
                         </div>
                     </div>
@@ -223,6 +232,7 @@ const Dashborad = (props) => {
                         percentComplete={percentComplete}
                         setPercentComplete={setPercentComplete}
                     />
+
                     <div className='h-screen overflow-y-auto'>
                         <div className={`flex  flex-col justify-start bg-white items-start space-y-[19px]  ${showMoreChart ? 'h-[4500px]' : 'h-[1800px]'}  w-[100%] px-[48px]   text-[#4d4d4d] `} >
 
@@ -299,7 +309,7 @@ const Dashborad = (props) => {
                                             data={!exampleChart_shown ? data?.I34_params : sampleChartData.I34[lang]}
                                             dataKey="I34"
                                             yLabel={t('public:people')}
-                                            xLabel={t('chart:I34')}
+                                        // xLabel={t('chart:I34')}
                                         />
                                     </div>
 
@@ -406,8 +416,7 @@ const Dashborad = (props) => {
                                     <div className='flex flex-col  space-y-[19px]  w-[367px] h-[100%] ltr:float-left rtl:float-right' >
 
                                         <div className='flex w-[100%] h-[1072px] bg-[#F5F4FF] rounded-[20px] text-[#4d4d4d]'>
-                                            <LineHorizental QA01={QA01} data={!exampleChart_shown ? data?.communication || ''  : sampleChartData.Icommiunication} />
-
+                                            <LineHorizental QA01={QA01} data={!exampleChart_shown ? data?.communication || '' : sampleChartData.Icommiunication} />
                                         </div>
 
                                         {/* I4 ****************************************************/}
@@ -423,9 +432,9 @@ const Dashborad = (props) => {
                                             </div>
                                             <div className='flex w-[100%]  h-[100%]'>
 
-                                            <BarSimpel data={!exampleChart_shown ? data?.I12_params || '' : sampleChartData.I12[lang]}
-                                                dataKey="I12" color={'#8E54E9'} yLabel={t('chart:costcurrency')} xLabel={t('chart:I4_title')} />
-                                        </div>
+                                                <BarSimpel data={!exampleChart_shown ? data?.I12_params || '' : sampleChartData.I12[lang]}
+                                                    dataKey="I12" color={'#8E54E9'} yLabel={t('chart:costcurrency')} xLabel={t('chart:I4_title')} />
+                                            </div>
                                         </div>
 
                                     </div>
@@ -438,7 +447,7 @@ const Dashborad = (props) => {
 
                             {/* Part 2  */}
 
-                    
+
 
                             <div className='flex justify-center items-center   w-[100%]  h-[50px] text-[#000] '>
                                 {!showMoreChart &&
@@ -520,7 +529,7 @@ const Dashborad = (props) => {
                             <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
                                 <div className=" flex flex-col w-full justify-center items-start  pt-[22px] pb-[42px] pr-[23px] pl-[23px] text-center ">
 
-                                    <div className='flex ltr:justify-end rtl:justify-start w-full '>
+                                    <div className='flex justify-end  w-full '>
                                         <img onClick={handleCloseExampleChartModal} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
                                     </div>
 
@@ -537,6 +546,51 @@ const Dashborad = (props) => {
                                                 type="button"
                                             >
                                                 {t('public:addBusiness')}
+                                            </Link>
+                                        </div>
+
+                                    </div>
+
+
+
+
+
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
+
+                </>
+            ) : null}
+
+            {addDataseriesModal ? (
+                <>
+                    <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+                        <div className="relative w-[445px] h-[304px] my-1" >
+                            <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
+                                <div className=" flex flex-col w-full justify-center items-start  pt-[22px] pb-[42px] pr-[23px] pl-[23px] text-center ">
+
+                                    <div className='flex justify-end w-full '>
+                                        <img onClick={() => setAddDataseriesModal(false)} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
+                                    </div>
+
+                                    <div className='flex flex-col justify-center items-center w-full  text-[#4d4d4d] space-y-[28px]'>
+                                        <img src={'/images/icons/danger.svg'} className='w-[25px] h-auto' />
+                                        <span className='text-[18px] font-[700]'>
+                                        </span>
+
+                                        <div className='flex flex-col w-full space-y-[19px] items-center'>
+                                            <span className='text-[14px] font-[500]'>
+                                                {t('public:examplechartmodal_1')}
+                                            </span>
+                                            <Link to={`/sale-marketing`} className="flex w-[364px] h-[37px] justify-center items-center  rounded-[4px] text-[#FFF]  font-[700] text-[14px] bg-[#8E54E9]"
+                                                type="button"
+                                            >
+                                                {t('public:gotoanalysis')}
                                             </Link>
                                         </div>
 

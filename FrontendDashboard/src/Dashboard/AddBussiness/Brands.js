@@ -290,7 +290,10 @@ const AddBusiness = (props) => {
 
             <div className='flex  w-[100%]   text-justify  pr-8 pl-8 pt-[16px] pb-[16px] rounded-[8px]'  >
               {brands &&
+              brands.length >0 ?
                 <CompanyTable brands={brands} setBrands={setBrands} userInfo={userInfo} />
+                :
+                <span className='w-full text-center text-[#4d4d4d] font-[700]'>{t('public:nodata')}</span>
               }
             </div>
 
