@@ -85,7 +85,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   return (
     <>
       {dataLoaded ?
-        <div className={`flex flex-col w-full  justify-start text-[#4d4d4d] space-y-[48px] ${getAnimationClass}  `}>
+        <div className={`flex flex-col w-full  justify-start text-[#4d4d4d]  space-y-[48px] ${getAnimationClass}  `}>
 
 
 
@@ -125,7 +125,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           />
 
 
-          <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+          <div className='flex justify-end w-[100%] space-x-[16px] pb-[50px] rtl:space-x-reverse'>
 
             <button
               className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'

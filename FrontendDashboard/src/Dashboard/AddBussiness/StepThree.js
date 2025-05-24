@@ -102,7 +102,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     return true;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (validateFields()) {
       let newPercent = percentComplete === 100 ? 100 : percentComplete + 20;
       setPercentComplete(newPercent);
@@ -129,7 +129,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   
 
   
-      setShowModalSubmit(true);
+      await navigate(`/report-data-business/${brandProfileId}`)
     } else {
       setIsAlertModalVisible(true);
     }

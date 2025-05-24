@@ -43,7 +43,7 @@ const OverView = (props) => {
 
 
   return (
-    <div className="flex flex-col space-y-[32px] bg-white  w-full  h-screen   ">
+    <div className="flex flex-col space-y-[32px] bg-white  w-full  ">
 
 
       <div className='w-full bg-[#00017b] h-[50px]  '>

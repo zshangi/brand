@@ -51,7 +51,7 @@ const Questionlist = (props) => {
         <>
             {dataLoaded ?
 
-                <div className="flex flex-col space-y-[32px] bg-white  w-full  h-screen  ">
+                <div className="flex flex-col space-y-[32px] bg-white  w-full  ">
 
 
                     <div className='w-full bg-[#00017b] h-[50px]  '>
@@ -66,7 +66,6 @@ const Questionlist = (props) => {
                             selectedBrand={datasery.brandprofile._id} selectedBrandName={datasery.brandprofile.name} />
 
                     </div>
-                    <div className="flex-grow overflow-y-auto">
 
                         <div className="flex flex-col px-[48px] space-y-[64px] pb-[100px]">
                             <div className='w-full '>
@@ -197,7 +196,6 @@ const Questionlist = (props) => {
 
 
                         </div>
-                    </div>
                 </div>
 
                 :

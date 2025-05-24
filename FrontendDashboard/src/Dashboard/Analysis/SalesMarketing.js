@@ -177,7 +177,7 @@ const Salemarketing = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px]  h-screen  overflow-y-auto  }`} style={{ width: '100%' }}>
+      <div className={`flex flex-col space-y-[32px]  h-screen  }`} style={{ width: '100%' }}>
 
 
         <div className='w-full bg-[#00017b] h-[50px] '>
@@ -203,7 +203,7 @@ const Salemarketing = (props) => {
         />
 
 
-        <div className={`flex flex-col space-y-[32px] px-[48px]  h-screen  overflow-y-auto }`} style={{ width: '100%' }}>
+        <div className={`flex flex-col space-y-[32px] px-[48px]    }`} style={{ width: '100%' }}>
 
           {/* Attention */}
           <div className=' w-[100%] h-[50px]   bg-[#DCD9FF]  p-[16px]  rounded-[8px]'  >

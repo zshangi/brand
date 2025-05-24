@@ -156,7 +156,7 @@ def save_stepOne_brand_profile(request):
 def confirm_data(request):
     if request.method == 'POST':
         data = request.data
-        brandProfileId = data.get('brandProfileId')
+        brandProfileId = data.get('id')
         brandprofile = BrandProfile.objects.get(_id=brandProfileId)
         brandprofile.is_submitted = True
         brandprofile.save()

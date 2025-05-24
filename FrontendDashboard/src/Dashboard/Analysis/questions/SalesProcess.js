@@ -52,7 +52,7 @@ const SalesProcess = (props) => {
   }, [datasery]);
   
   return (
-    <div className={`flex flex-col space-y-[32px]   bg-white    }`} style={{ width: '100%' }}>
+    <div className={`flex flex-col space-y-[32px]   bg-white pb-[20px]     }`} style={{ width: '100%' }}>
 
               
     <div className='w-full bg-[#00017b] h-[50px]  '>

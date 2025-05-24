@@ -56,32 +56,33 @@ const DropDownComponent = ({
       </div>
 
       {dropdownOpen && (
-        <div className="absolute z-10 bg-[#dcd4ff] border rounded-[8px] mt-1 w-full shadow-md">
+        <div className="absolute z-10 bg-[#F5F4FF]  rounded-[8px] mt-1 w-full shadow-md">
           {searchable && (
-            <div className="p-2 bg-[#dcd4ff] rounded-[8px]">
+            <div className="p-2 bg-[#F5F4FF] rounded-[8px]">
               <input
                 type="text"
-                className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none  focus:ring-0"
+                className="w-full  rounded px-2 py-1 text-sm focus:outline-none  focus:ring-0"
                 placeholder={t('public:search')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
           )}
-          <ul className="max-h-[200px] overflow-y-auto p-2">
+          <ul className=" flex flex-col space-y-[2px] max-h-[200px] overflow-y-auto p-[4px] ">
             {filteredList.length > 0 ? (
               filteredList.map((option) => (
-                <li
-                  key={option.value}
-                  className="px-3 py-2 bg-[#dcd4ff] hover:bg-[#8e54e9] hover:text-[#fff] cursor-pointer text-[12px]"
-                  onClick={() => {
-                    setField(option.value);
-                    setDropdownOpen(false);
-                    setSearchTerm('');
-                  }}
-                >
-                  {option.label}
-                </li>
+          <li
+  key={option.value}
+  className={`px-[12px] py-2 rounded-[4px] cursor-pointer text-[12px] 
+    ${option.value === field ? 'bg-[#dcd4ff] text-[#8e54e9]' : 'bg-[#F5F4FF] hover:bg-[#dcd4ff] hover:text-[#8e54e9]'}`}
+  onClick={() => {
+    setField(option.value);
+    setDropdownOpen(false);
+    setSearchTerm('');
+  }}
+>
+  {option.label}
+</li>
               ))
             ) : (
               <li className="px-3 py-2 text-gray-400 text-[12px]">No results</li>

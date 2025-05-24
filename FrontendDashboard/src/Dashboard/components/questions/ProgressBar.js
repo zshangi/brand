@@ -3,7 +3,7 @@ import "../../../style/StepBar.css"; // External CSS for styling
 import { useTranslation } from "react-i18next";
 import { formatNumber } from '../../../utils/numberUtils';
 
-const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousStep, setPreviousStep }) => {
+const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousStep, setPreviousStep,validateFields,setvalidateFields,setIsAlertModalVisible,isAlertModalVisible }) => {
   const { t } = useTranslation(['public', 'analysis', 'overview']);
 
   const { i18n } = useTranslation();
@@ -12,12 +12,16 @@ const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousSte
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const handleClick = (step) => {
+    if (validateFields){
     if (!isTransitioning && step !== activeStep) {
       setIsTransitioning(true);
       setActiveStep(step);
       setCurrentStep(step)
       onStepChange(step);
     }
+  }else{
+    setIsAlertModalVisible(true)
+  }
   };
 
   useEffect(() => {

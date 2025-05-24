@@ -1,24 +1,19 @@
-import Tab from 'react-bootstrap/Tab';
-import Tabs from 'react-bootstrap/Tabs';
+
 import React, { useState, useEffect } from 'react';
-import ProgressBar from './ProgressBar';
-import StepOne from './StepOne';
-import StepTwo from './StepTwo';
-import StepThree from './StepThree';
 import Breadcrumb from '../components/Breadcrumb_Simple';
 import Attention from '../components/Attention';
-import QuestionBox from '../components/questions/QuestionBox';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { updateUserProfileAction } from '../../actions/userActions';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom'
-import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import AlertModal from '../../Dashboard/components/AlertModal'
+import { useNavigate } from 'react-router-dom';
 
 const MainForm = (props) => {
     const { t, i18n } = useTranslation('addBusiness');
+     const navigate = useNavigate();
 
     const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
 
@@ -33,7 +28,6 @@ const MainForm = (props) => {
 
     const { id } = useParams();
 
-    const stepPages = [StepOne, StepTwo, StepThree];
 
     const [brand, setBrand] = useState()
     const [getData, setGetData] = useState()
@@ -59,7 +53,25 @@ const MainForm = (props) => {
         );
     }, [id])
 
+  const confirmData = () =>{
+      
+    const url = '/api/v1/brands/confirm-data/';
+    const data = {
+      id,
+    };
 
+    axios.post(url, data)
+      .then(response => {
+        navigate('/brands')
+
+
+      })
+      .catch(error => {
+        console.error('Error creating brand profile:', error);
+      });
+
+
+  } 
     return (
         <div className={`flex flex-col space-y-[16px] pb-[24px]  bg-white w-[100%] h-screen   }`} >
 
@@ -76,7 +88,7 @@ const MainForm = (props) => {
                 <Breadcrumb title={t('addBusiness:Breadcrumb')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} selectedBrandName={selectedBrandName} setSelectedBrandName={setSelectedBrandName} />
                 <div className='h-screen overflow-y-auto'>
 
-                <div className='flex flex-col  space-y-[32px]  h-[1200px]'>
+                <div className='flex flex-col  space-y-[32px] '>
                     <div className='flex px-[48px]'>
                         <Attention title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
                     </div>
@@ -86,17 +98,19 @@ const MainForm = (props) => {
 
 
                         <>
-                            <div className=' flex flex-col items-start w-full  space-y-[16px] px-[56px] '>
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='flex items-center w-[200px] h-[150px]'>
-                                        <img src={brand.logo_image} className='w-[200px] h-auto' />
+                        <div className='w-full px-[64px] bg-white'>
+                            <div className=' flex flex-col items-start w-full  space-y-[16px] px-[56px] bg-[#f4f5ff] '>
+                                <div className='flex w-full space-x-[8px] border-b border-[#4d4d4d] rtl:space-x-reverse items-center justify-start'>
+                                    <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
+                                        <img src={brand.logo_image} className='w-[80px] h-auto rounded-full' />
 
                                     </div>
-                                    <div className='flex flex-col items-start font-bold justify-center space-y-[8px] w-[calc(100%-200px)] h-[150px]'>
+                                    <div className='flex flex-col items-start font-bold justify-center space-y-[8px] w-[calc(100%-100px)] h-[150px]'>
                                         <span>{brand.company.name}</span>
                                         <span>{brand.name}</span>
                                     </div>
                                 </div>
+                                <div className='grid grid-cols-3 gap-[32px]'>
 
                                 <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                                     <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
@@ -117,20 +131,7 @@ const MainForm = (props) => {
 
                                 </div>
 
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessOperation')}</span>
-                                    <span className=' text-[13px] font-[700]'>
-                                        {typeof brand.business_operation_type === 'string' && brand.business_operation_type.startsWith('[')
-                                            ? JSON.parse(brand.business_operation_type).join(', ')
-                                            : brand.business_operation_type
-                                        }
-
-                                    </span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
+                             
                                 <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                                     <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
                                     <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:industry')}</span>
@@ -330,10 +331,24 @@ const MainForm = (props) => {
                                     <span className=' text-[13px] font-[700]'> {(brand.linkedin) ? brand.linkedin : '--'}</span>
 
                                 </div>
+  
 
+                                </div>
+                                 <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessOperation')}</span>
+                                    <span className=' text-[13px] font-[700]'>
+                                        {typeof brand.business_operation_type === 'string' && brand.business_operation_type.startsWith('[')
+                                            ? JSON.parse(brand.business_operation_type).join(', ')
+                                            : brand.business_operation_type
+                                        }
 
+                                    </span>
+                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
-                                <div className="flex  w-full  items-center justify-end  rounded-b space-x-[16px] rtl:space-x-reverse">
+                                </div>
+
+                                <div className="flex  w-full  items-center justify-end  p-[16px]  space-x-[16px] rtl:space-x-reverse">
 
                                     <button onClick={() => setIsAlertModalEdit(true)}
                                         className="flex justify-center  items-center w-[70px] h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
@@ -341,7 +356,14 @@ const MainForm = (props) => {
                                     >
                                         {t('public:edit')}
                                     </button>
-
+                                      {brand.percentComplete < 100 &&
+                                    <button onClick={confirmData}
+                                        className="flex justify-center  items-center w-[70px] h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
+                                        type="button"
+                                    >
+                                        {t('public:confirm')}
+                                    </button>
+                    }
 
                                 </div>
 
@@ -349,7 +371,7 @@ const MainForm = (props) => {
 
                             </div>
 
-
+</div>
 
                             {isAlertModalEdit && (
                                 <AlertModal

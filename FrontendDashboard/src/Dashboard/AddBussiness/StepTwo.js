@@ -4,12 +4,11 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
 
-const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,setGetData,getAnimationClass }) => {
+const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, setGetData, getAnimationClass, validateFields, setvalidateFields, setIsAlertModalVisible, isAlertModalVisible }) => {
 
   const { t } = useTranslation(['public', 'addBusiness']);
   const { i18n } = useTranslation();
 
-  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
 
   const [brandProfileId, setBrandProfileId] = useState('');
@@ -102,10 +101,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   }, [getData]);
 
 
-  const handleBack = () => {
-    setPreviousStep(currentStep);
-    setCurrentStep((prev) => Math.max(prev - 1, 1));
-  };
+
 
 
   const handlePreviousStep = () => {
@@ -114,45 +110,15 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       setCurrentStep(currentStep - 1);
     }
   };
-  const validateFields = () => {
-    if ((haveWebsite == false && website === '') ||
-        (haveFacebook == false && facebook === '') ||
-        (haveInstagram == false && instagram === '') ||
-        (haveLinkedin == false && linkedin === '') ||
-        (haveYoutube == false && youtube === '')) {
-      return false;
-    }
-    return true;
-  };
-  
+
+
 
   const handleNextStep = () => {
-    const fields = [
-      logoImage,
-      resume,
-      organizationPostBox,
-      workPhone,
-      postalAddress,
-      !haveWebsite && website,
-      !haveFacebook && facebook,
-      !haveInstagram && instagram,
-      !haveYoutube && youtube,
-      !haveLinkedin && linkedin,
-    ];
-  
-    // Count non-empty fields
-    const filledFieldsCount = fields.filter(Boolean).length;
-  
-    // 5% for each field
-    let newPercent = Math.min(filledFieldsCount * 5, 100);
-    if (percentComplete == 30){
-      newPercent = newPercent + 30
-      setPercentComplete(newPercent);
-    }
-    if (percentComplete == 100){
-      setPercentComplete(percentComplete);
-    }
-    if (validateFields()) {
+
+    if ((haveWebsite && !website) || (haveFacebook && !facebook) || (haveInstagram && !instagram) || (haveLinkedin && !linkedin) || (haveYoutube && !youtube)) {
+      setIsAlertModalVisible(true)
+      setvalidateFields(false)
+    } else {
       const url = '/api/v1/brands/stepone-brand-profile/';
       const data = {
         brandProfileId,
@@ -166,9 +132,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         instagram,
         youtube,
         linkedin,
-        percentComplete: newPercent
       };
-  
+
       axios.post(url, data)
         .then(response => {
           console.log('Brand profile Added Step One:', response.data);
@@ -177,13 +142,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         .catch(error => {
           console.error('Error creating brand profile:', error);
         });
-  
+
       if (currentStep < steps.length - 1) {
         setPreviousStep(currentStep);
         setCurrentStep(currentStep + 1);
       }
-    } else {
-      setIsAlertModalVisible(true);
+
     }
   };
 
@@ -191,11 +155,11 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   return (
     <>
       {dataLoaded ? (
-          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] overflow-auto ${getAnimationClass}`}>
+        <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px]  ${getAnimationClass}`}>
           <div className="flex w-full h-[50px]">
             <div className="flex ltr:float-left rtl:float-right w-full">
               <div className="flex justify-start items-center space-x-[16px] rtl:space-x-reverse w-[100%] h-[18px] text-[13px] font-[500]">
-               
+
                 <div className="flex justify-start items-center w-fit text-[13px] font-[700]">
                   {t('addBusiness:q7')}
                 </div>
@@ -345,6 +309,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveWebsite(!haveWebsite)}
                     type="checkbox"
+                    checked={!website}
                     className="custom-checkbox"
                   />
                   <Form.Check.Label>
@@ -383,6 +348,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveFacebook(!haveFacebook)}
                     type="checkbox"
+                    checked={!facebook}
+
                     className="custom-checkbox"
                   />
                   <Form.Check.Label>
@@ -421,6 +388,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveInstagram(!haveInstagram)}
                     type="checkbox"
+                    checked={!instagram}
+
                     className="custom-checkbox"
                   />
                   <Form.Check.Label>
@@ -459,6 +428,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveYoutube(!haveYoutube)}
                     type="checkbox"
+                    checked={!youtube}
+
                     className="custom-checkbox"
                   />
                   <Form.Check.Label>
@@ -492,11 +463,14 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 <Form.Check
                   key={'linkedin'}
                   name="offering"
+
                   className="flex items-center space-x-[8px] rtl:space-x-reverse"
                 >
                   <Form.Check.Input
                     onChange={() => setHaveLinkedin(!haveLinkedin)}
                     type="checkbox"
+                    checked={!linkedin}
+
                     className="custom-checkbox"
                   />
                   <Form.Check.Label>
@@ -525,7 +499,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div>Loading...</div>
       )}
 
-{isAlertModalVisible && (
+      {isAlertModalVisible && (
         <AlertModal
           title={t('public:required')}
           text={t('public:required_text')}

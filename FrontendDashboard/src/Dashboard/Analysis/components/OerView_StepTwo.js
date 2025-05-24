@@ -7,10 +7,12 @@ import { useTranslation } from 'react-i18next';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import AlertModal from '../../../Dashboard/components/AlertModal'
+import { useNavigate } from 'react-router-dom';
 
 const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,datasery,setDatasery, showModalSubmit, setShowModalSubmit,getAnimationClass }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'overview']);
+     const navigate = useNavigate();
 
 
   const { id } = useParams();
@@ -72,7 +74,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit =  async() => {
     if (validateFields()) {
 
       const url = '/api/v1/analysis/question/save-overview/'
@@ -106,7 +108,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
         });
 
-      setShowModalSubmit(true)
+    await navigate(`/overviewSubmitted/${id}`)
+
     } else {
       setIsAlertModalVisible(true);
 
@@ -182,7 +185,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             />
 
 
-          <div className='flex  justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
+          <div className='flex  justify-end w-[100%] space-x-[16px] pb-[50px] rtl:space-x-reverse'>
             <button
               className='w-[78px] h-[37px]   border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>

@@ -1,7 +1,4 @@
-import Tab from 'react-bootstrap/Tab';
-import Tabs from 'react-bootstrap/Tabs';
 import React, { useState, useEffect } from 'react';
-import ProgressBar from './ProgressBar';
 import StepOne from './StepOne';
 import StepTwo from './StepTwo';
 import StepThree from './StepThree';
@@ -10,7 +7,7 @@ import Attention from '../components/Attention';
 import QuestionBox from '../components/questions/QuestionBox';
 import axios from 'axios';
 import { useParams } from 'react-router-dom';
-import { useSelector, useDispatch } from 'react-redux';
+import {  useDispatch } from 'react-redux';
 import { updateUserProfileAction } from '../../actions/userActions';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom'
@@ -58,7 +55,7 @@ const MainForm = (props) => {
 
 
   return (
-    <div className="flex flex-col space-y-[32px] bg-white  w-full  h-screen  overflow-y-auto ">
+    <div className="flex flex-col space-y-[32px] bg-white  w-full  h ">
 
       <div className='w-full bg-[#00017b] h-[50px] '>
         <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>

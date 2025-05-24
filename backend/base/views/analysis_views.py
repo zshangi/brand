@@ -669,11 +669,7 @@ def fastapi(request, pk):
     if initial_setting:
         QA01 = initial_setting.QA01
         QA07 = initial_setting.QA07
-        QA08 = initial_setting.QA08
-    else:
-        QA01 = 180
-        QA07 = 30
-        QA08 = 2
+
     
     # Fetch overview details
     if overview:
@@ -682,12 +678,7 @@ def fastapi(request, pk):
         QA04 = overview.QA04
         QA05 = overview.QA05
         QA06 = overview.QA06
-    else:
-        QA02 = 40000000
-        QA03 = 32
-        QA04 = 8
-        QA05 = 43
-        QA06 = 12
+
 
     # Create survey1 data
     survey1 = {
@@ -701,8 +692,61 @@ def fastapi(request, pk):
         "QA08": 0
     }
     
-    if communication and affiliateRetail:
+    if communication:
         survey2 = {
+        "QB01": communication.QB01 ,
+        "QB02": communication.QB02,
+        "QB03": communication.QB03,
+        "QB04": communication.QB04,
+        "QB05": communication.QB05,
+        "QB06": communication.QB06,
+        "QB07": communication.QB07,
+        "QB08": communication.QB08,
+        "QB09": communication.QB09,
+        "QB10": communication.QB10,
+        "QB11": communication.QB11,
+        "QB12": communication.QB12,
+        "QB13": communication.QB13,
+        "QB14": communication.QB14,
+        "QB15": communication.QB15,
+        "QB16": communication.QB16,
+        "QB17": communication.QB17,
+        "QB18": communication.QB18,
+        "QB19": communication.QB19,
+        "QB20": communication.QB20,
+        "QB21": communication.QB21,
+        "QB22": communication.QB22,
+        "QB23": communication.QB23,
+        "QB24": communication.QB24,
+        "QB25": 0,
+        "QB26": 0,
+        "QB27": 0,
+        "QB28": 0,
+        "QB29": 0,
+        "QB30": 0,
+        "QB31": 0,
+        "QB32": 0,
+        "QB33": 0,
+        "QB34": 0,
+        "QB35": 0,
+        "QB36": 0,
+        "QB37": 0,
+        "QB38": 0,
+        "QB39": 0,
+        "QB40": 0,
+        "QB41": 0,
+        "QB42": 0,
+        "QB43": 0,
+        "QB44": 0,
+        "QB45": 0,
+        "QB46": 0,
+        "QB47": 0
+
+
+        }
+        
+    if communication and affiliateRetail:
+        survey2_all = {
         "QB01": communication.QB01 ,
         "QB02": communication.QB02,
         "QB03": communication.QB03,
@@ -751,59 +795,8 @@ def fastapi(request, pk):
         "QB46": affiliateRetail.QB46,
         "QB47": affiliateRetail.QB47
 
-        }
-    else:
-        survey2 ={
-        "QB01": 10000000 ,
-        "QB02": 20000000,
-        "QB03": 50000000,
-        "QB04": 60000000,
-        "QB05": 70000000,
-        "QB06": 80000000,
-        "QB07": 90000000,
-        "QB08": 20000000,
-        "QB09": 30000000,
-        "QB10": 40000000,
-        "QB11": 50000000,
-        "QB12": 60000000,
-        "QB13": 70000000,
-        "QB14": 80000000,
-        "QB15": 90000000,
-        "QB16": 20000000,
-        "QB17": 30000000,
-        "QB18": 40000000,
-        "QB19": 30000000,
-        "QB20": 30000000,
-        "QB21": 90000000,
-        "QB22": 30000000,
-        "QB23": 30000000,
-        "QB24": 30000000,
-        "QB25": 0,
-        "QB26": 30000000,
-        "QB27": 30000000,
-        "QB28": 30000000,
-        "QB29": 30000000,
-        "QB30": 30000000,
-        "QB31": 30000000,
-        "QB32": 0,
-        "QB33": 30000000,
-        "QB34": 30000000,
-        "QB35": 30000000,
-        "QB36": 30000000,
-        "QB37": 30000000,
-        "QB38": 30000000,
-        "QB39": 0,
-        "QB40": 30000000,
-        "QB41": 30000000,
-        "QB42": 30000000,
-        "QB43": 30000000,
-        "QB44": 30000000,
-        "QB45": 30000000,
-        "QB46": 30000000,
-        "QB47": 100000000
+        }    
 
-        }
-    
     if feedback:
         survey5 ={
         "QE01": feedback.QE01,
@@ -821,23 +814,7 @@ def fastapi(request, pk):
         "QE13": feedback.QE13,
         "QE14": feedback.QE14
         }
-    else:
-        survey5 ={
-        "QE01": 5,
-        "QE02": 10,
-        "QE03": 30000000,
-        "QE04": 7,
-        "QE05": 10,
-        "QE06": 1,
-        "QE07": 6,
-        "QE08": 7,
-        "QE09": 8,
-        "QE10": 2,
-        "QE11": 7,
-        "QE12": 12000000,
-        "QE13": 8,
-        "QE14": 45000000       
-        }
+       
     if salesProcess:
         survey3 = {
             "QC01": salesProcess.QC01,
@@ -854,22 +831,6 @@ def fastapi(request, pk):
             "QC12": 0,
             "QC13": 0   
         }
-    else:
-        survey3 ={
-        "QC01": 25,
-        "QC02": 20,
-        "QC03": 12,
-        "QC04": 54,
-        "QC05": 7,
-        "QC06": 220,
-        "QC07": 189,
-        "QC08": 1,
-        "QC09": 430,
-        "QC10": 120,
-        "QC11": 89,
-        "QC12": 54,
-        "QC13": 34
-        }
 
       
     # Prepare headers for the API call
@@ -881,7 +842,7 @@ def fastapi(request, pk):
       #  I37 ********************************************************************************************    
     if overviews.exists() and salesProcesses.exists():
         for overview, sales_process in zip(overviews, salesProcesses):
-            survey1 = {
+            survey1_37 = {
                 "QA01": QA01,
                 "QA02": overview.QA02,
                 "QA03": overview.QA03,
@@ -892,7 +853,7 @@ def fastapi(request, pk):
                 "QA08": 0
             }
             # Prepare survey3 (from sales process) data
-            survey3 = {
+            survey3_37 = {
                 "QC01": sales_process.QC01,
                 "QC02": sales_process.QC02,
                 "QC03": sales_process.QC03,
@@ -910,8 +871,8 @@ def fastapi(request, pk):
 
             # Combine survey2 and survey3 into one payload
             clue_Capital_data = {
-                "survey1": survey1,
-                "survey3": survey3
+                "survey1": survey1_37,
+                "survey3": survey3_37
             }
 
             # Make POST request to FastAPI
@@ -940,14 +901,7 @@ def fastapi(request, pk):
                     "I37": 5000000},
                     ]
     else:
-        I37_params = [
-        {"datasery": "summer- 2024", 
-        "I37": 3000000},
-        {"datasery": "spring- 2024", 
-        "I37": 2000000},
-        {"datasery": "winter- 2024", 
-        "I37": 5000000},
-        ]
+        I37_params = ''
     
     
         # End I37 ********************************************************************************************    
@@ -955,12 +909,13 @@ def fastapi(request, pk):
         
     
     #  I27 ********************************************************************************************    
-    brand_Network_In_Market_data = {
-    "survey1": survey1,
-    "survey3":survey3,
-    "survey5": survey5
-    }
+
     if overview and salesProcess and feedback:
+        brand_Network_In_Market_data = {
+            "survey1": survey1,
+            "survey3":survey3,
+            "survey5": survey5
+            }
         I27_response = requests.post(
             'http://backendapi:8085/survey/brandNetworkInMarket',
             data=json.dumps(brand_Network_In_Market_data),
@@ -986,7 +941,7 @@ def fastapi(request, pk):
 
 
         for overview, feedback, salesprocess in zip(overviews_last_two, feedbacks_last_two,selseprocess_last_two):
-            survey5 = {
+            survey5_27 = {
                 "QE01": feedback.QE01,
                 "QE02": feedback.QE02,
                 "QE03": feedback.QE03,
@@ -1003,7 +958,7 @@ def fastapi(request, pk):
                 "QE14": feedback.QE14,
 
                 }
-            survey1 = {
+            survey1_27 = {
 
                 "QA01": QA01,
                 "QA02": overview.QA02,
@@ -1014,7 +969,7 @@ def fastapi(request, pk):
                 "QA07": QA07,
                 "QA08": 0
             }
-            survey3 = {
+            survey3_27 = {
                 "QC01": salesprocess.QC01,
                 "QC02": salesprocess.QC02,
                 "QC03": salesprocess.QC03,
@@ -1030,9 +985,9 @@ def fastapi(request, pk):
                 "QC13": 0,
             }
             brandNetworkInMarket_data = {
-                "survey1" : survey1,
-                "survey3" : survey3,
-                "survey5" : survey5
+                "survey1" : survey1_27,
+                "survey3" : survey3_27,
+                "survey5" : survey5_27
             }
             I27_response = requests.post(
                 'http://backendapi:8085/survey/brandNetworkInMarket',
@@ -1091,7 +1046,7 @@ def fastapi(request, pk):
 
 
     # I2 ************************************************************************************************
-    if communications.exists() and survey1 and affiliateRetail:
+    if communications.exists() and survey1:
         for communication in communications:
 
             lead_sales_cycle_data = {
@@ -1106,7 +1061,7 @@ def fastapi(request, pk):
                 "QA08": 0
             },
             "survey2": {
-                "QB01": communication.QB01,
+                "QB01": communication.QB01 ,
                 "QB02": communication.QB02,
                 "QB03": communication.QB03,
                 "QB04": communication.QB04,
@@ -1131,28 +1086,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
-                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
-                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
-                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
-                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
-                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
+                "QB26": 0,
+                "QB27": 0,
+                "QB28": 0,
+                "QB29": 0,
+                "QB30": 0,
+                "QB31": 0,
                 "QB32": 0,
-                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
-                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
-                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
-                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
-                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
-                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
+                "QB33": 0,
+                "QB34": 0,
+                "QB35": 0,
+                "QB36": 0,
+                "QB37": 0,
+                "QB38": 0,
                 "QB39": 0,
-                "QB40": affiliateRetail.QB40,
-                "QB41": affiliateRetail.QB41,
-                "QB42": affiliateRetail.QB42,
-                "QB43": affiliateRetail.QB43,
-                "QB44": affiliateRetail.QB44,
-                "QB45": affiliateRetail.QB45,
-                "QB46": affiliateRetail.QB46,
-                "QB47": affiliateRetail.QB47
+                "QB40": 0,
+                "QB41": 0,
+                "QB42": 0,
+                "QB43": 0,
+                "QB44": 0,
+                "QB45": 0,
+                "QB46": 0,
+                "QB47": 0
                 }
             }
             I2_response = requests.post(
@@ -1170,35 +1125,21 @@ def fastapi(request, pk):
                     "I2": I2_value,
                 })
             else:
-                I2_params = [
-                {"datasery": "2023", 
-                "I2": 3000000},
-                {"datasery": "s2024", 
-                "I2": 2000000},
-                {"datasery": "2025", 
-                "I2": 5000000},
-                ]
-                
+                I2_params = ''
     else:
-        I2_params = [
-            {"datasery": "2023", 
-                "I2": 3000000},
-                {"datasery": "s2024", 
-                "I2": 2000000},
-                {"datasery": "2025", 
-                "I2": 5000000},
-        ]
+        I2_params = ''
         
     # End I2 ************************************************************************************************
       
 
     # I3 *****************************************************************************************************
-    salesEffectCoefficient_data = {
-    "survey1": survey1,
-    "survey2": survey2,
-    "survey5": survey5
-    }
+
     if overview and communication and feedback :
+        salesEffectCoefficient_data = {
+            "survey1": survey1,
+            "survey2": survey2,
+            "survey5": survey5
+            }
         I3_response = requests.post(
             'http://backendapi:8085/survey/salesEffectCoefficient', 
             data=json.dumps(salesEffectCoefficient_data), 
@@ -1308,14 +1249,7 @@ def fastapi(request, pk):
                 # Handle errors or failed requests
                 print(f"Error in FastAPI request: {I4_response.status_code}")
     else:
-        I4_params = [
-        {"datasery": "summer- 2024", 
-        "I4": 3000000},
-        {"datasery": "spring- 2024", 
-        "I4": 2000000},
-        {"datasery": "winter- 2024", 
-        "I4": 5000000},
-        ]
+        I4_params = ''
     # End I4 ********************************************************************************************   
 
    # I40 *********************************************************************************************************
@@ -1333,7 +1267,7 @@ def fastapi(request, pk):
         I40_response_data = I40_response.json()  
         I40_value = I40_response_data.get('I40', None)  
     else:
-        I40_value = 30
+        I40_value = ''
 
     
     
@@ -1434,13 +1368,13 @@ def fastapi(request, pk):
                 elif growth_or_decline_percentage < 0:
                     I40_grow = f"-{abs(growth_or_decline_percentage):.2f}"
                 else:
-                    I40_grow = 0
+                    I40_grow = ''
             else:
-                I40_grow = 0
+                I40_grow = ''
         else:
-            I40_grow = 0
+            I40_grow = ''
     else:
-        I40_grow = 0
+        I40_grow = ''
     
     # End I40 ********************************************************************************************        
     
@@ -1449,7 +1383,7 @@ def fastapi(request, pk):
     
     if feedbacks.exists() :
         for feedback in  feedbacks:
-            survey5 = {
+            survey5_5 = {
                 "QE01": feedback.QE01,
                 "QE02": feedback.QE02,
                 "QE03": feedback.QE03,
@@ -1470,7 +1404,7 @@ def fastapi(request, pk):
 
             I5_response = requests.post(
                 'http://backendapi:8085/survey/customerChurnRate',
-                data=json.dumps(survey5),
+                data=json.dumps(survey5_5),
                 headers=headers
             )
 
@@ -1483,37 +1417,22 @@ def fastapi(request, pk):
                     "I5": I5_value,
                 })
             else:
-                I5_params = [
-                {"datasery": "summer- 2024", 
-                "I5": 3000000},
-                {"datasery": "spring- 2024", 
-                "I5": 2000000},
-                {"datasery": "winter- 2024", 
-                "I5": 5000000},
-                ]
+                I5_params = ''
     else:
-        I5_params = [
-        {"datasery": "summer- 2024", 
-        "I5": 3000000},
-        {"datasery": "spring- 2024", 
-        "I5": 2000000},
-        {"datasery": "winter- 2024", 
-        "I5": 5000000},
-        ]
+        I5_params = ''
     # End I5 ********************************************************************************************    
 
 
 
     # I6 *********************************************************************************************************
-    growth_Decline_InSP_data = {
-    "survey1": survey1,
-    "survey5": survey5
-    }
+
     if overview and feedback:
-        print("overview exists")
-        print("feedback exists")
+        growth_Decline_InSP_data = {
+            "survey1": survey1,
+            "survey5": survey5
+            }
+    
         try:
-            print("Sending data to I6 API:", growth_Decline_InSP_data)
             I6_response = requests.post(
                 'http://backendapi:8085/survey/growthDeclineInSP',
                 data=json.dumps(growth_Decline_InSP_data),
@@ -1527,10 +1446,8 @@ def fastapi(request, pk):
             else:
                 I6_value = ''
         except Exception as e:
-            print("Exception in I6 fetch:", e)
             I6_value = ''
     else:
-        print("Either overview or feedback is missing")
         I6_value = ''
     
     
@@ -1616,7 +1533,6 @@ def fastapi(request, pk):
     #  I7 ********************************************************************************************    
 
     if salesProcess:
-        print("i7")
         I7_response = requests.post(
             'http://backendapi:8085/survey/effectiveSalesSystem',
             data=json.dumps(survey3),
@@ -1626,7 +1542,6 @@ def fastapi(request, pk):
             I7_response_data = I7_response.json()  
             I7_value = I7_response_data.get('I7', None)  
     else:
-        print("not I 7")
         I7_value = ''            
         
         # Percent I7
@@ -1668,8 +1583,7 @@ def fastapi(request, pk):
                 if last_I7_grow is not None:
                     previous_I7_grow = last_I7_grow
                 last_I7_grow = current_I7_grow
-        print('last_I7_grow',last_I7_grow)
-        print('previous_I7_grow',previous_I7_grow)
+    
         # Calculate the growth or decline percentage
         if previous_I7_grow is not None and last_I7_grow is not None:
             if previous_I7_grow != 0:  # Prevent division by zero
@@ -1690,28 +1604,31 @@ def fastapi(request, pk):
     # End I7 ********************************************************************************************    
 
     #  I8 ********************************************************************************************    
-    sales_Inefficiency_data = {
-        "survey3":survey3,
-        "survey5": survey5     
-        }
-    I8_response = requests.post(
-        'http://backendapi:8085/survey/salesInefficiency',
-        data=json.dumps(sales_Inefficiency_data),
-        headers=headers
-    )
-    if I8_response.status_code == 200:
-        I8_response_data = I8_response.json()  
-        I8_value = I8_response_data.get('I8', None)  
+    if sales_process and feedback:
+        sales_Inefficiency_data = {
+                "survey3":survey3,
+                "survey5": survey5     
+                }
+        I8_response = requests.post(
+            'http://backendapi:8085/survey/salesInefficiency',
+            data=json.dumps(sales_Inefficiency_data),
+            headers=headers
+        )
+        if I8_response.status_code == 200:
+            I8_response_data = I8_response.json()  
+            I8_value = I8_response_data.get('I8', None)  
+        else:
+            I8_value = ''
     else:
-        I8_value = 45
+        I8_value = ''
 
     # End I8 ********************************************************************************************    
 
 
     #  I9 ********************************************************************************************    
-    if communications.exists() and affiliateRetail :
+    if communications.exists()  :
         for communication in  communications:
-            survey2 = {
+            survey2_9 = {
                 "QB01": communication.QB01,
                 "QB02": communication.QB02,
                 "QB03": communication.QB03,
@@ -1737,35 +1654,35 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
-                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
-                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
-                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
-                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
-                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
+                "QB26": 0,
+                "QB27": 0,
+                "QB28": 0,
+                "QB29": 0,
+                "QB30": 0,
+                "QB31": 0,
                 "QB32": 0,
-                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
-                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
-                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
-                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
-                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
-                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
+                "QB33": 0,
+                "QB34": 0,
+                "QB35": 0,
+                "QB36": 0,
+                "QB37": 0,
+                "QB38": 0,
                 "QB39": 0,
-                "QB40": affiliateRetail.QB40,
-                "QB41": affiliateRetail.QB41,
-                "QB42": affiliateRetail.QB42,
-                "QB43": affiliateRetail.QB43,
-                "QB44": affiliateRetail.QB44,
-                "QB45": affiliateRetail.QB45,
-                "QB46": affiliateRetail.QB46,
-                "QB47": affiliateRetail.QB47
+                "QB40": 0,
+                "QB41": 0,
+                "QB42": 0,
+                "QB43": 0,
+                "QB44": 0,
+                "QB45": 0,
+                "QB46": 0,
+                "QB47": 0
                 }
 
 
             # Make POST request to FastAPI
             I9_response = requests.post(
                 'http://backendapi:8085/survey/leadGenerationCost',
-                data=json.dumps(survey2),
+                data=json.dumps(survey2_9),
                 headers=headers
             )
 
@@ -1780,30 +1697,18 @@ def fastapi(request, pk):
                 })
             else:
                 # Handle errors or failed requests
-                I9_params = [
-                {"datasery": "summer- 2024", 
-                "I9": 3000000},
-                {"datasery": "spring- 2024", 
-                "I9": 2000000},
-                {"datasery": "winter- 2024", 
-                "I9": 5000000},
-                ]   
+                I9_params = ''
     else:
-        I9_params = [
-        {"datasery": "summer- 2024", 
-        "I9": 3000000},
-        {"datasery": "spring- 2024", 
-        "I9": 2000000},
-        {"datasery": "winter- 2024", 
-        "I9": 5000000},
-        ]
+        I9_params = ''
 
-
-
+# ***************************************************************************************
     # I10 calculation
+    communications = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100)
+    salesProcesses = QuestionSalesProcess.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100)
+
     if communications.exists() and salesProcesses.exists():
         for communication, sales_process in zip(communications, salesProcesses):
-            survey2 = {
+            survey2_I10 = {
                 "QB01": communication.QB01,
                 "QB02": communication.QB02,
                 "QB03": communication.QB03,
@@ -1829,32 +1734,32 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
-                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
-                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
-                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
-                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
-                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
+                "QB26": 0,
+                "QB27": 0,
+                "QB28": 0,
+                "QB29": 0,
+                "QB30": 0,
+                "QB31": 0,
                 "QB32": 0,
-                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
-                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
-                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
-                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
-                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
-                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
+                "QB33": 0,
+                "QB34": 0,
+                "QB35": 0,
+                "QB36": 0,
+                "QB37": 0,
+                "QB38": 0,
                 "QB39": 0,
-                "QB40": affiliateRetail.QB40,
-                "QB41": affiliateRetail.QB41,
-                "QB42": affiliateRetail.QB42,
-                "QB43": affiliateRetail.QB43,
-                "QB44": affiliateRetail.QB44,
-                "QB45": affiliateRetail.QB45,
-                "QB46": affiliateRetail.QB46,
-                "QB47": affiliateRetail.QB47
+                "QB40": 0,
+                "QB41": 0,
+                "QB42": 0,
+                "QB43": 0,
+                "QB44": 0,
+                "QB45": 0,
+                "QB46": 0,
+                "QB47": 0
                 }
 
             # Prepare survey3 (from sales process) data
-            survey3 = {
+            survey3_I10 = {
                 "QC01": sales_process.QC01,
                 "QC02": sales_process.QC02,
                 "QC03": sales_process.QC03,
@@ -1872,8 +1777,9 @@ def fastapi(request, pk):
 
             # Combine survey2 and survey3 into one payload
             clue_Capital_data = {
-                "survey2": survey2,
-                "survey3": survey3
+                "survey2": survey2_I10,
+                "survey3": survey3_I10,
+                "survey1": survey1
             }
 
             # Make POST request to FastAPI
@@ -1894,29 +1800,16 @@ def fastapi(request, pk):
                 })
             else:
                 # Handle errors or failed requests
-                I10_params = [
-                {"datasery": "summer- 2024", 
-                "I10": 3000000},
-                {"datasery": "spring- 2024", 
-                "I10": 2000000},
-                {"datasery": "winter- 2024", 
-                "I10": 5000000},
-                ]
-    else:
-        I10_params = [
-        {"datasery": "summer- 2024", 
-        "I10": 3000000},
-        {"datasery": "spring- 2024", 
-        "I10": 2000000},
-        {"datasery": "winter- 2024", 
-        "I10": 5000000},
-        ]
+                I10_params = ''
+    else:    
+        I10_params = ''
+# ***************************************************************************************
 
     # I11 calculation
     if  salesProcesses.exists():
         for  sales_process in  salesProcesses:
          # Prepare survey3 (from sales process) data
-            survey3 = {
+            survey3_I11 = {
                 "QC01": sales_process.QC01,
                 "QC02": sales_process.QC02,
                 "QC03": sales_process.QC03,
@@ -1938,7 +1831,7 @@ def fastapi(request, pk):
             # Make POST request to FastAPI
             I11_response = requests.post(
                 'http://backendapi:8085/survey/potentialCustomersLost',
-                data=json.dumps(survey3),
+                data=json.dumps(survey3_I11),
                 headers=headers
             )
 
@@ -1953,29 +1846,15 @@ def fastapi(request, pk):
                 })
             else:
                 # Handle errors or failed requests
-                I11_params = [
-                    {"datasery": "summer- 2024", 
-                    "I11": 3000000},
-                    {"datasery": "spring- 2024", 
-                    "I11": 2000000},
-                    {"datasery": "winter- 2024", 
-                    "I11": 5000000},
-                    ]
+                I11_params = ''
     else:
-        I11_params = [
-        {"datasery": "summer- 2024", 
-        "I11": 3000000},
-        {"datasery": "spring- 2024", 
-        "I11": 2000000},
-        {"datasery": "winter- 2024", 
-        "I11": 5000000},
-        ]
+        I11_params = ''
 
 
     # I12 ********************************************************************************
-    if communications.exists() and salesProcesses.exists() and affiliateRetail:
+    if communications.exists() and salesProcesses.exists() :
         for communication, sales_process in zip(communications, salesProcesses):
-            survey2 = {
+            survey2_I12 = {
                 "QB01": communication.QB01,
                 "QB02": communication.QB02,
                 "QB03": communication.QB03,
@@ -2001,32 +1880,32 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
-                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
-                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
-                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
-                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
-                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
+                "QB26": 0,
+                "QB27": 0,
+                "QB28": 0,
+                "QB29": 0,
+                "QB30": 0,
+                "QB31": 0,
                 "QB32": 0,
-                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
-                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
-                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
-                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
-                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
-                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
+                "QB33": 0,
+                "QB34": 0,
+                "QB35": 0,
+                "QB36": 0,
+                "QB37": 0,
+                "QB38": 0,
                 "QB39": 0,
-                "QB40": affiliateRetail.QB40,
-                "QB41": affiliateRetail.QB41,
-                "QB42": affiliateRetail.QB42,
-                "QB43": affiliateRetail.QB43,
-                "QB44": affiliateRetail.QB44,
-                "QB45": affiliateRetail.QB45,
-                "QB46": affiliateRetail.QB46,
-                "QB47": affiliateRetail.QB47
+                "QB40": 0,
+                "QB41": 0,
+                "QB42": 0,
+                "QB43": 0,
+                "QB44": 0,
+                "QB45": 0,
+                "QB46": 0,
+                "QB47": 0
                 }
 
             # Prepare survey3 (from sales process) data
-            survey3 = {
+            survey3_I12 = {
                 "QC01": sales_process.QC01,
                 "QC02": sales_process.QC02,
                 "QC03": sales_process.QC03,
@@ -2045,8 +1924,8 @@ def fastapi(request, pk):
             
             
             clue_Capital_data = {
-                "survey2": survey2,
-                "survey3": survey3
+                "survey2": survey2_I12,
+                "survey3": survey3_I12
             }
 
             I12_response = requests.post(
@@ -2070,11 +1949,66 @@ def fastapi(request, pk):
 
 
   # I13-I20 calculation
+    communication = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
+    affiliateRetail = QuestionAffiliateRetails.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
+
+    if communication and affiliateRetail:
+        print('communication and affiliateRetail')
+        survey2_all = {
+        "QB01": communication.QB01 ,
+        "QB02": communication.QB02,
+        "QB03": communication.QB03,
+        "QB04": communication.QB04,
+        "QB05": communication.QB05,
+        "QB06": communication.QB06,
+        "QB07": communication.QB07,
+        "QB08": communication.QB08,
+        "QB09": communication.QB09,
+        "QB10": communication.QB10,
+        "QB11": communication.QB11,
+        "QB12": communication.QB12,
+        "QB13": communication.QB13,
+        "QB14": communication.QB14,
+        "QB15": communication.QB15,
+        "QB16": communication.QB16,
+        "QB17": communication.QB17,
+        "QB18": communication.QB18,
+        "QB19": communication.QB19,
+        "QB20": communication.QB20,
+        "QB21": communication.QB21,
+        "QB22": communication.QB22,
+        "QB23": communication.QB23,
+        "QB24": communication.QB24,
+        "QB25": 0,
+        "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
+        "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
+        "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
+        "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
+        "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
+        "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
+        "QB32": 0,
+        "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
+        "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
+        "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
+        "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
+        "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
+        "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
+        "QB39": 0,
+        "QB40": affiliateRetail.QB40,
+        "QB41": affiliateRetail.QB41,
+        "QB42": affiliateRetail.QB42,
+        "QB43": affiliateRetail.QB43,
+        "QB44": affiliateRetail.QB44,
+        "QB45": affiliateRetail.QB45,
+        "QB46": 0,
+        "QB47": affiliateRetail.QB47
+
+        }    
 
         # I13
     I13_response = requests.post(
         'http://backendapi:8085/survey/advertisingPromotionIndex',
-        data=json.dumps(survey2),
+        data=json.dumps(survey2_all),
         headers=headers
     )
 
@@ -2083,13 +2017,14 @@ def fastapi(request, pk):
         I13_value = I13_response_data.get('I13', None)  # Get 'I4' from the response
     else:
         # Handle errors or failed requests
-        I13_value = 10
+        I13_value = ''
 
 
     # I14
+    print('survey2_all',survey2_all)
     I14_response = requests.post(
         'http://backendapi:8085/survey/storePromotionIndex',
-        data=json.dumps(survey2),
+        data=json.dumps(survey2_all),
         headers=headers
     )
 
@@ -2098,12 +2033,12 @@ def fastapi(request, pk):
         I14_value = I14_response_data.get('I14', None)  # Get 'I4' from the response
     else:
         # Handle errors or failed requests
-        I14_value = 20
+        I14_value = ''
         
     # I15
     I15_response = requests.post(
         'http://backendapi:8085/survey/eventPromotionIndex',
-        data=json.dumps(survey2),
+        data=json.dumps(survey2_all),
         headers=headers
     )
 
@@ -2111,36 +2046,36 @@ def fastapi(request, pk):
         I15_response_data = I15_response.json()  # Convert the response to JSON
         I15_value = I15_response_data.get('I15', None)  # Get 'I4' from the response
     else:
-        I15_value = 30
+        I15_value = ''
 
     # I16
     I16_response = requests.post(
         'http://backendapi:8085/survey/virtualPromotionIndex',
-        data=json.dumps(survey2),
+        data=json.dumps(survey2_all),
         headers=headers
     )
     if I16_response.status_code == 200:
         I16_response_data = I16_response.json()  # Convert the response to JSON
         I16_value = I16_response_data.get('I16', None)  # Get 'I4' from the response   
     else:
-        I16_value = 40
+        I16_value = ''
 
     # I17
     I17_response = requests.post(
         'http://backendapi:8085/survey/personnelPromotionIndex',
-        data=json.dumps(survey2),
+        data=json.dumps(survey2_all),
         headers=headers
     )
     if I17_response.status_code == 200:
         I17_response_data = I17_response.json()  # Convert the response to JSON
         I17_value = I17_response_data.get('I17', None)  # Get 'I4' from the response
     else:
-        I17_value = 20
+        I17_value = ''
     # I18
     
     I18_response = requests.post(
         'http://backendapi:8085/survey/storeExtroversionList',
-        data=json.dumps(survey2),
+        data=json.dumps(survey2_all),
         headers=headers
     )
     if I18_response.status_code == 200:
@@ -2148,49 +2083,175 @@ def fastapi(request, pk):
         I18_value = I18_response_data.get('I18', None)  # Get 'I4' from the response         
     else:
         # Handle errors or failed requests
-        I18_value = 25
+        I18_value = ''
         
     # I19
     I19_response = requests.post(
         'http://backendapi:8085/survey/extraversionIndexResearcher',
-        data=json.dumps(survey2),
+        data=json.dumps(survey2_all),
         headers=headers
     )
     if I19_response.status_code == 200:
         I19_response_data = I19_response.json() 
         I19_value = I19_response_data.get('I19', None)  
     else:
-        I19_value = 60
-    
+        I19_value = ''
+# *******************************************************************************
     # I20
+    communication = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
+    surveyI20 = {
+        "QB01": communication.QB01 ,
+        "QB02": communication.QB02,
+        "QB03": communication.QB03,
+        "QB04": communication.QB04,
+        "QB05": communication.QB05,
+        "QB06": communication.QB06,
+        "QB07": communication.QB07,
+        "QB08": communication.QB08,
+        "QB09": communication.QB09,
+        "QB10": communication.QB10,
+        "QB11": communication.QB11,
+        "QB12": communication.QB12,
+        "QB13": communication.QB13,
+        "QB14": communication.QB14,
+        "QB15": communication.QB15,
+        "QB16": communication.QB16,
+        "QB17": communication.QB17,
+        "QB18": communication.QB18,
+        "QB19": communication.QB19,
+        "QB20": communication.QB20,
+        "QB21": communication.QB21,
+        "QB22": communication.QB22,
+        "QB23": communication.QB23,
+        "QB24": communication.QB24,
+        "QB25": 0,
+        "QB26": 0,
+        "QB27": 0,
+        "QB28": 0,
+        "QB29": 0,
+        "QB30": 0,
+        "QB31": 0,
+        "QB32": 0,
+        "QB33": 0,
+        "QB34": 0,
+        "QB35": 0,
+        "QB36": 0,
+        "QB37": 0,
+        "QB38": 0,
+        "QB39": 0,
+        "QB40": 0,
+        "QB41": 0,
+        "QB42": 0,
+        "QB43": 0,
+        "QB44": 0,
+        "QB45": 0,
+        "QB46": 0,
+        "QB47": 0
+    }
     if communication :
         I20_response = requests.post(
             'http://backendapi:8085/survey/consumptionIndexPromote',
-            data=json.dumps(survey2),
+            data=json.dumps(surveyI20),
             headers=headers
         )
         if I20_response.status_code == 200:
             I20_response_data = I20_response.json()  
             I20_value = I20_response_data.get('I20', None) 
         else:
-            I20_value = '30'
+            I20_value = ''
     else : 
-        I20_value = '20'        
+        I20_value = ''    
+    # Ensure both have at least two items
+    
+    communication_last_two_grow = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk).order_by('_id')[:2]
+    if communication_last_two_grow.count() == 2:
+        previous_I20_grow = None
+        last_I20_grow = None
 
-    # I24
-    I24_response = requests.post(
-        'http://backendapi:8085/survey/ratioResearchAnalysis',
-        data=json.dumps(survey2),
-        headers=headers
-    )
-    if I24_response.status_code == 200:
-        I24_response_data = I24_response.json()  
-        I24_value = I24_response_data.get('I24', None) 
+
+        for  communication in communication_last_two_grow:
+            surveyI20 = {
+                "QB01": communication.QB01 ,
+                "QB02": communication.QB02,
+                "QB03": communication.QB03,
+                "QB04": communication.QB04,
+                "QB05": communication.QB05,
+                "QB06": communication.QB06,
+                "QB07": communication.QB07,
+                "QB08": communication.QB08,
+                "QB09": communication.QB09,
+                "QB10": communication.QB10,
+                "QB11": communication.QB11,
+                "QB12": communication.QB12,
+                "QB13": communication.QB13,
+                "QB14": communication.QB14,
+                "QB15": communication.QB15,
+                "QB16": communication.QB16,
+                "QB17": communication.QB17,
+                "QB18": communication.QB18,
+                "QB19": communication.QB19,
+                "QB20": communication.QB20,
+                "QB21": communication.QB21,
+                "QB22": communication.QB22,
+                "QB23": communication.QB23,
+                "QB24": communication.QB24,
+                "QB25": 0,
+                "QB26": 0,
+                "QB27": 0,
+                "QB28": 0,
+                "QB29": 0,
+                "QB30": 0,
+                "QB31": 0,
+                "QB32": 0,
+                "QB33": 0,
+                "QB34": 0,
+                "QB35": 0,
+                "QB36": 0,
+                "QB37": 0,
+                "QB38": 0,
+                "QB39": 0,
+                "QB40": 0,
+                "QB41": 0,
+                "QB42": 0,
+                "QB43": 0,
+                "QB44": 0,
+                "QB45": 0,
+                "QB46": 0,
+                "QB47": 0
+            }
+            print('surveyI20_grow',surveyI20)
+
+            I20_response = requests.post(
+                'http://backendapi:8085/survey/consumptionIndexPromote',
+                data=json.dumps(surveyI20),
+                headers=headers
+            )
+            if I20_response.status_code == 200:
+                I20_response_data = I20_response.json()
+                current_I20_grow = I20_response_data.get('I20', 0)
+                
+
+                # Shift the previous value to keep track of the last two
+                if last_I20_grow is not None:
+                    previous_I20_grow = last_I20_grow
+                last_I20_grow = current_I20_grow
+
+            # Calculate the growth or decline percentage
+            if previous_I20_grow is not None and last_I20_grow is not None:
+                if previous_I20_grow != 0:  # Prevent division by zero
+                    growth_or_decline_percentage = ((last_I20_grow - previous_I20_grow) / previous_I20_grow) * 100
+                    if growth_or_decline_percentage > 0:
+                        I20_grow = f"+{growth_or_decline_percentage:.2f}"
+                    elif growth_or_decline_percentage < 0:
+                        I20_grow = f"-{abs(growth_or_decline_percentage):.2f}"
+                    else:
+                        I20_grow = 1
+                else:
+                    I20_grow = 2
+            else:
+                I20_grow = 3
     else:
-        I24_value = 30        
-
-    # End I13-I20 ***************************************************************************************
-
+        I20_grow = 4           
 
     #  I21 ********************************************************************************************    
     productivity_Index_Sales_Resources = {
@@ -2213,20 +2274,25 @@ def fastapi(request, pk):
 
     #  I22,I23 ********************************************************************************************    
     I22_value = 0
-    advertising_Cost_Percentage = {
-        "survey1":survey1,
-        "survey2": survey2     
-        }
-    I22_response = requests.post(
-        'http://backendapi:8085/survey/advertisingCostPercentage',
-        data=json.dumps(advertising_Cost_Percentage),
-        headers=headers
-    )
-    if I22_response.status_code == 200:
-        I22_response_data = I22_response.json()  
-        I22_value = I22_response_data.get('I22', None)  
+    if communication and survey1:
+        advertising_Cost_Percentage = {
+            "survey1":survey1,
+            "survey2": survey2     
+            }
+        I22_response = requests.post(
+            'http://backendapi:8085/survey/advertisingCostPercentage',
+            data=json.dumps(advertising_Cost_Percentage),
+            headers=headers
+        )
+        if I22_response.status_code == 200:
+            I22_response_data = I22_response.json()  
+            I22_value = I22_response_data.get('I22', None)  
+        else:
+            I22_value = ''
     else:
-        I22_value = 60
+        I22_value =''
+
+
 
     I23_value = 0
     I23_response = requests.post(
@@ -2238,9 +2304,25 @@ def fastapi(request, pk):
         I23_response_data = I23_response.json()  
         I23_value = I23_response_data.get('I23', None)  
     else:
-        I23_value = 70
+        I23_value = ''
 
     # End I22,I23 ********************************************************************************************    
+  
+  
+    # I24
+    I24_response = requests.post(
+        'http://backendapi:8085/survey/ratioResearchAnalysis',
+        data=json.dumps(survey2),
+        headers=headers
+    )
+    if I24_response.status_code == 200:
+        I24_response_data = I24_response.json()  
+        I24_value = I24_response_data.get('I24', None) 
+    else:
+        I24_value = 30        
+
+    # End I13-I20 ***************************************************************************************
+
 
 
 
@@ -2301,16 +2383,9 @@ def fastapi(request, pk):
                 })
             else:
                 # Handle errors or failed requests
-                print(f"Error in FastAPI request: {I28_response.status_code}")
+                I28_params = ''
     else:
-        I28_params = [
-        {"datasery": "summer- 2024", 
-        "I28": 3000000},
-        {"datasery": "spring- 2024", 
-        "I28": 2000000},
-        {"datasery": "winter- 2024", 
-        "I28": 5000000},
-        ]
+        I28_params = ''
     
     
       # End I28 ********************************************************************************************    
@@ -2340,7 +2415,7 @@ def fastapi(request, pk):
     # I32 ********************************************************************************************    
     if overviews.exists() :
         for overview in overviews:
-            survey1 = {
+            survey1_32 = {
                 "QA01": QA01,
                 "QA02": overview.QA02,
                 "QA03": overview.QA03,
@@ -2354,13 +2429,13 @@ def fastapi(request, pk):
             # Make POST request to FastAPI
             I32_response = requests.post(
                 'http://backendapi:8085/survey/salesAmountPeriod',
-                data=json.dumps(survey1),
+                data=json.dumps(survey1_32),
                 headers=headers
             )
 
             if I32_response.status_code == 200:
-                I28_response_data = I32_response.json()  # Convert the response to JSON
-                I32_value = I28_response_data.get('I32', None)  # Get 'I4' from the response
+                I32_response_data = I32_response.json()  # Convert the response to JSON
+                I32_value = I32_response_data.get('I32', None)  # Get 'I4' from the response
 
                 # Append the result to I4_params
                 I32_params.append({
@@ -2368,23 +2443,9 @@ def fastapi(request, pk):
                     "I32": I32_value,
                 })
             else:
-                I32_params = [
-                {"datasery": "summer- 2024", 
-                "I32": 3000000},
-                {"datasery": "spring- 2024", 
-                "I32": 2000000},
-                {"datasery": "winter- 2024", 
-                "I32": 5000000},
-                ]
+                I32_params = ''
     else:
-        I32_params = [
-        {"datasery": "summer- 2024", 
-        "I32": 3000000},
-        {"datasery": "spring- 2024", 
-        "I32": 2000000},
-        {"datasery": "winter- 2024", 
-        "I32": 5000000},
-        ]
+        I32_params = ''
     
 
     # End I32 ********************************************************************************************    
@@ -2678,23 +2739,9 @@ def fastapi(request, pk):
                     "sales Growth": I31_value,
                 })
             else:
-                I31_params = [
-                    {"datasery": "summer- 2024", 
-                    "sales Growth": 3000000},
-                    {"datasery": "spring- 2024", 
-                    "sales Growth": 2000000},
-                    {"datasery": "winter- 2024", 
-                    "sales Growth": 5000000},
-                ] 
+                I31_params = ''
     else:
-                I31_params = [
-                    {"datasery": "summer- 2024", 
-                    "sales Growth": 3000000},
-                    {"datasery": "spring- 2024", 
-                    "sales Growth": 2000000},
-                    {"datasery": "winter- 2024", 
-                    "sales Growth": 5000000},
-                ]         
+                I31_params = ''
         
 
    # I36 calculation
@@ -2770,7 +2817,7 @@ def fastapi(request, pk):
             lead_sales_cycle_data = {
             "survey1": survey1,
             "survey2": {
-                "QB01": communication.QB01,
+                "QB01": communication.QB01 ,
                 "QB02": communication.QB02,
                 "QB03": communication.QB03,
                 "QB04": communication.QB04,
@@ -2795,28 +2842,28 @@ def fastapi(request, pk):
                 "QB23": communication.QB23,
                 "QB24": communication.QB24,
                 "QB25": 0,
-                "QB26": affiliateRetail.QB26_1 + affiliateRetail.QB26_2,
-                "QB27": affiliateRetail.QB27_1 + affiliateRetail.QB27_2,
-                "QB28": affiliateRetail.QB28_1 + affiliateRetail.QB28_2,
-                "QB29": affiliateRetail.QB29_1 + affiliateRetail.QB29_2,
-                "QB30": affiliateRetail.QB30_1 + affiliateRetail.QB30_2,
-                "QB31": affiliateRetail.QB31_1 + affiliateRetail.QB31_2,
+                "QB26": 0,
+                "QB27": 0,
+                "QB28": 0,
+                "QB29": 0,
+                "QB30": 0,
+                "QB31": 0,
                 "QB32": 0,
-                "QB33": affiliateRetail.QB33_1 + affiliateRetail.QB33_2,
-                "QB34": affiliateRetail.QB34_1 + affiliateRetail.QB34_2,
-                "QB35": affiliateRetail.QB35_1 + affiliateRetail.QB35_2,
-                "QB36": affiliateRetail.QB36_1 + affiliateRetail.QB36_2,
-                "QB37": affiliateRetail.QB37_1 + affiliateRetail.QB37_2,
-                "QB38": affiliateRetail.QB38_1 + affiliateRetail.QB38_2,
+                "QB33": 0,
+                "QB34": 0,
+                "QB35": 0,
+                "QB36": 0,
+                "QB37": 0,
+                "QB38": 0,
                 "QB39": 0,
-                "QB40": affiliateRetail.QB40,
-                "QB41": affiliateRetail.QB41,
-                "QB42": affiliateRetail.QB42,
-                "QB43": affiliateRetail.QB43,
-                "QB44": affiliateRetail.QB44,
-                "QB45": affiliateRetail.QB45,
-                "QB46": affiliateRetail.QB46,
-                "QB47": affiliateRetail.QB47
+                "QB40": 0,
+                "QB41": 0,
+                "QB42": 0,
+                "QB43": 0,
+                "QB44": 0,
+                "QB45": 0,
+                "QB46": 0,
+                "QB47": 0
                 },
             "survey5" : {
                 "QE01": feedback.QE01,
@@ -2851,14 +2898,7 @@ def fastapi(request, pk):
                     "I26": I26_value,
                 })
     else:
-        I26_params = [
-            {"datasery": "summer- 2024", 
-            "I26": 3000000},
-            {"datasery": "spring- 2024", 
-            "I26": 2000000},
-            {"datasery": "winter- 2024", 
-            "I26": 5000000},
-        ]
+        I26_params = ''
 
   
 
@@ -2985,9 +3025,12 @@ def fastapi(request, pk):
         "I35": I35_value,
         "I35_grow": I35_grow,
         "I39_grow": I39_grow,
-        "I39": '12',
+        "I20_grow": I20_grow,
+        "I39": I39_value,
         "I40_grow": I40_grow,
         "I40": I40_value
+ 
+
 
 
         

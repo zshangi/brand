@@ -22,7 +22,10 @@
   font-family: 'Iransans';
   src: url('./fonts/Iransans/IRANSans.ttf') format('truetype');
   }
-
+.middle-scroll {
+    overflow-y: auto;
+    height: 100%; /* or appropriate height */
+  }
 .fontRegular {
   font-family: 'Iransans';
 }  

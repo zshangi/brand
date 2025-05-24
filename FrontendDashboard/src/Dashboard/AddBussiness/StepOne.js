@@ -6,14 +6,15 @@ import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
 import CustomDropdown from '../components/CustomDropdown'
+import DropDownComponent from '../../components/DropDown'
 
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,setGetData, getAnimationClass }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, setGetData, getAnimationClass,validateFields,setvalidateFields,setIsAlertModalVisible,isAlertModalVisible }) => {
   const { t } = useTranslation(['public', 'addBusiness']);
   const { i18n } = useTranslation();
-  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
-  const [alertMessage, setAlertMessage] = useState(''); // Message for the alert modal
+  const [setRed, setSetRed] = useState(false);
+
   const [brandProfileId, setBrandProfileId] = useState('');
   const [offering_type, setOffering_type] = useState('');
   const [dataLoaded, setDataLoaded] = useState(false);
@@ -25,7 +26,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const [years_in_operation, setYears_in_operation] = useState('');
   const [years_in_business_unit, setYears_in_business_unit] = useState('');
   const [employee_count, setEmployee_count] = useState('');
-  const [percentComplete,setPercentComplete] = useState()
+  const [percentComplete, setPercentComplete] = useState()
 
   const [HelpMono1, setHelpMono1] = useState(false);
   const [HelpMono2, setHelpMono2] = useState(false);
@@ -105,7 +106,6 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
   ]);
 
-  // currency 
   const famousCurrencies = [
     { value: 'USD', label: '$-USD' },
     { value: 'IRR', label: 'IRR ریال' },
@@ -153,15 +153,15 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         setEmployee_count(getData.employee_count || '');
         setCurrency(getData.currency || '');
         setPercentComplete(getData.percentComplete || 0);
-  
+
         setDataLoaded(true);
-        if (getData.is_submitted){
-        setIsDisabled(true);
+        if (getData.is_submitted) {
+          setIsDisabled(true);
         } // Disable changes here
         console.log(getData);
       }
     }, 500);
-  
+
     return () => clearTimeout(timer);
   }, [getData]);
 
@@ -189,42 +189,39 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
 
-  const validateFields = () => {
-    if (!offering_type || !years_in_operation || !business_type.length || !business_operation_type.length || !industry.length || !employee_count || !currency) {
-      return false;
-    }
-    return true;
-  };
-
-
   const handleNext = () => {
-      // let newPercent = percentComplete > 30 ? percentComplete : 30;
-      // setPercentComplete(newPercent);
-      const url = '/api/v1/brands/stepone-brand-profile/';
-      const data = {
-        'brandProfileId': brandProfileId,
-        'offering_type': offering_type,
-        'business_type': JSON.stringify(business_type),
-        'business_operation_type': JSON.stringify(business_operation_type),
-        'industry': JSON.stringify(industry),
-        'years_in_operation': years_in_operation,
-        'employee_count': employee_count,
-        'currency': currency,
-        'percentComplete': percentComplete,
-      };
+    if (!offering_type || !years_in_operation || !business_type.length || !business_operation_type.length || !industry.length || !employee_count || !currency) {
+      setvalidateFields(false)      
+      setIsAlertModalVisible(true)}
+            else{
 
-      axios.post(url, data)
-        .then(response => {
-          console.log('Brand profile Added Step One:', response.data);
-          setGetData(response.data)
-        })
-        .catch(error => {
-          console.error('Error creating brand profile:', error);
-        });
+ 
+    const url = '/api/v1/brands/stepone-brand-profile/';
+    const data = {
+      'brandProfileId': brandProfileId,
+      'offering_type': offering_type,
+      'business_type': JSON.stringify(business_type),
+      'business_operation_type': JSON.stringify(business_operation_type),
+      'industry': JSON.stringify(industry),
+      'years_in_operation': years_in_operation,
+      'employee_count': employee_count,
+      'currency': currency,
+      'percentComplete': percentComplete,
+    };
 
-      // Move to the next step if everything is valid
-      setPreviousStep(currentStep);
-      setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    axios.post(url, data)
+      .then(response => {
+        console.log('Brand profile Added Step One:', response.data);
+        setGetData(response.data)
+      })
+      .catch(error => {
+        console.error('Error creating brand profile:', error);
+      });
+
+    // Move to the next step if everything is valid
+    setPreviousStep(currentStep);
+    setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+            }
 
   };
 
@@ -249,7 +246,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ? (
         <>
 
-          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] overflow-auto ${getAnimationClass}`}>
+          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] pb-[250px] ${getAnimationClass}`}>
 
             {/* offering type */}
             <div className='flex  w-[100%] '>
@@ -346,9 +343,9 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                       show={dropdownOpen}
                       hidden={!dropdownOpen}
                     >
-                      <InputGroup className="mb-1 bg-[#DCD9FF] rounded-[8px] flex flex-col justify-center items-center">
+                      <InputGroup className="mb-1 bg-[#DCD9FF] rounded-[8px] flex flex-col justify-center items-center ">
                         <FormControl
-                          className="p-[8px]  bg-[#DCD9FF] w-[390px] border-0 focus:border-0 focus:outline-none focus:ring-0 placeholder-white rounded-[4px]"
+                          className="p-[8px]  bg-[#DCD9FF] w-[390px] border-0 focus:border-0 focus:outline-none focus:ring-0 placeطolder-white rounded-[4px] hover:bg-[#DCD9FF]"
                           placeholder={t("search")}
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
@@ -362,7 +359,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                       {filteredOptions.map((option, index) => (
                         <div
                           key={option.value}
-                          className="flex items-center justify-start space-x-[6px] rtl:space-x-reverse mb-4"
+                          className="flex items-center justify-start  rtl:space-x-reverse h-[25px] "
                         >
                           <Form.Check className={`flex items-center space-x-[6px] rtl:space-x-reverse`}>
                             <Form.Check.Input
@@ -443,7 +440,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   </div>
 
                 </div>
-              
+
                 <div className='flex w-[calc(100%-400px)]'>
                   <QuestionCheckBox listOptions={industryOptions} listChecked={industry} setListhecked={setIndustry} />
                 </div>
@@ -532,67 +529,26 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex  justify-start items-center text-[14px] w-[calc(100%-430px)] font-[500] ' >
-                <Dropdown
-                  show={dropdownOpenCu}
-                  onToggle={(isOpen) => setDropdownOpenCu(isOpen)} // Properly set toggle state
-                  className="flex w-[300px] "
-                >
-                  <Dropdown.Toggle
-                    as={Button}
-                    variant="link"
-                    className="w-[300px] h-10 bg-[#F5F4FF] rounded-md flex justify-between items-center px-3"
-                  >
-                    {currency ? (
-                      <span>{currency}</span>
-                    ) : (
-                      <span className="text-gray-500">{t('addBusiness:selectCurrency')}</span>
-                    )}
-                    <img
-                      className="w-2"
-                      src={
-                        dropdownOpenCu
-                          ? '/images/icons/arrow-up-purple.svg'
-                          : '/images/icons/arrow-down-purple.svg'
-                      }
-                      alt="Toggle"
-                    />
-                  </Dropdown.Toggle>
-                  <Dropdown.Menu
-                    className="w-[300px] h-[170px] bg-[#F5F4FF] overflow-y-auto overflow-x-hidden scrollbar-none p-[16px] shadow-lg"
-                    show={dropdownOpenCu}
-                    hidden={!dropdownOpenCu}
-                  >
-                    <InputGroup className="w-[300px]">
-                      <FormControl
-                        placeholder={t('addBusiness:SearchCurrency')}
-                        value={searchCurrency}
-                        onChange={(e) => setSearchCurrency(e.target.value)}
-                        className="bg-[#dcd9ff] rounded-md w-[270px] p-2 my-1 border-0 focus:border-0 focus:outline-none focus:ring-0 placeholder-white"
-                      />
-                    </InputGroup>
-                    {filteredCurrencies.map((cur) => (
-                      <Dropdown.Item
-                        key={cur.value}
-                        onClick={() => {
-                          setCurrency(cur.label);
-                          setDropdownOpenCu(false); // Close dropdown after selection
-                        }}
-                        className="flex flex-col text-sm py-2 px-3 hover:bg-[#dcd9ff] hover:text-white rounded-md"
-                      >
-                        {cur.label}
-                      </Dropdown.Item>
-                    ))}
-                  </Dropdown.Menu>
+              <div className='flex  justify-start  items-center text-[14px] w-[calc(100%-430px)] font-[500] ' >
+                <div className='w-[300px]'>
+                  <DropDownComponent
+                    field={currency}
+                    setField={setCurrency}
+                    list={filteredCurrencies}
+                    dropdownOpen={dropdownOpenCu}
+                    setDropdownOpen={setDropdownOpenCu}
+                    setRed={setRed}
+                    searchable={true}
+                  />
+                </div>
 
-                </Dropdown>
 
               </div>
             </div>
 
 
 
-            <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse pr-[80px] rtl:pl-[80px]'>
+            <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse '>
               <button
                 className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
                 onClick={handleNext}>

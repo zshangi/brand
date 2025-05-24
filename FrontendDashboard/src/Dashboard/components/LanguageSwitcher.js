@@ -57,11 +57,11 @@ const LanguageSwitcher = () => {
 
             {/* Dropdown menu */}
             {isOpen && (
-                <div className="absolute mt-2 w-[60px] rounded-md shadow-lg bg-[#f5f4ff] z-10">
-                    <div className="py-1">
+                <div className="absolute mt-2 w-[60px] rounded-md shadow-lg bg-[#f5f4ff] p-[4px] z-10">
+                    <div >
                         <button
                             onClick={() => handleLanguageChange('en')}
-                            className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-[#DcD9FF]"
+                            className="flex items-center justify-center w-full h-[30px] rounded-[4px] text-sm text-gray-700 hover:bg-[#DcD9FF]"
                         >
                             <img
                                 src="/images/icons/uk-flag-round-circle-icon.svg"
@@ -71,7 +71,7 @@ const LanguageSwitcher = () => {
                         </button>
                         <button
                             onClick={() => handleLanguageChange('fa')}
-                            className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-[#DcD9FF]"
+                            className="flex items-center w-full justify-center rounded-[4px] h-[30px] text-sm text-gray-700 hover:bg-[#DcD9FF]"
                         >
                             <img
                                 src="/images/icons/iran-flag-round-circle-icon.svg"

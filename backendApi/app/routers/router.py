@@ -443,7 +443,7 @@ def I21_productivityIndexSalesResources(survey1: Survey1, survey2: Survey2):
 def I22_advertisingCostPercentage(survey1: Survey1, survey2: Survey2):
     # data1 = s1mongo.read(id1)
     # data2 = s1mongo.read(id2)
-    data1 = survey1.model_dump()
+    data1 = survey1.model_dump() 
     data2 = survey2.model_dump()
     s  = 0
     for n in range(18):
@@ -454,7 +454,7 @@ def I22_advertisingCostPercentage(survey1: Survey1, survey2: Survey2):
                 s = s+data2.get("QB"+str(n))
     QA04 = data1.get("QA04")
     I22  = (s/QA04)*100
-    I22  = round(I22)
+    # I22  = round(I22)
     typeplot = ""
     return {"I22": I22, "typeplot":typeplot}
 
@@ -470,7 +470,7 @@ def I23_researchPercentage(survey1: Survey1, survey2: Survey2):
     QB21  = data2.get("QB21")
     QB47  = data2.get("QB47")
     I23   = ((QB21+QB47)/QA04)*100
-    I23   = round(I23)
+    # I23   = round(I23)
     typeplot =""
     return {"I23": I23, "typeplot":typeplot}
 

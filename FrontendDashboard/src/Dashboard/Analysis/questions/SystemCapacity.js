@@ -50,7 +50,7 @@ const SalesProcess = (props) => {
 
 
   return (
-    <div className="flex flex-col space-y-[32px] bg-  w-full  h-screen  overflow-y-auto ">
+    <div className="flex flex-col space-y-[32px] bg-  w-full  pb-[20px]  ">
 
               
     <div className='w-full bg-[#00017b] h-[50px]  '>

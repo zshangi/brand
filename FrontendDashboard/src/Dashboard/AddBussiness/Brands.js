@@ -105,7 +105,7 @@ const AddBusiness = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]  h-screen overflow-y-auto }`} >
+      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]   }`} >
 
         <div className='w-full bg-[#00017b] h-[50px] '>
           <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -120,7 +120,6 @@ const AddBusiness = (props) => {
           brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand}
           setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} />
 
-        <div className='h-screen overflow-y-auto'>
 
           <div className='flex flex-col px-[48px] space-y-[32px] w-full h-[1200px]'>
             <div className='flex flex-col mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
@@ -300,7 +299,6 @@ const AddBusiness = (props) => {
 
 
           </div>
-        </div>
 
       </div>
       {isAlertModalVisible && (

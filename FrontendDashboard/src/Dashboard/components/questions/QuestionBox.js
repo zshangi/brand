@@ -25,6 +25,8 @@ const QuestionBox = (props) => {
   const [url, setUrl] = useState();
 
   const containerRef = useRef(null); // 🌟 ADD THIS
+  const [validateFields, setvalidateFields] = useState(true)
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
   const getAnimationClass = () => {
     return i18n.language === 'fa' ? 'slide-in-from-left-bounce' : 'slide-out-to-left-bounce';
@@ -44,12 +46,13 @@ const QuestionBox = (props) => {
     }
   }, [currentStep]);
 
+
   return (
     <>
-<div
-  className="flex flex-col w-full items-center space-y-[30px] px-[120px]  justify-start  "
-  ref={containerRef}
->
+      <div
+        className="flex flex-col w-full items-center space-y-[30px] px-[120px]  justify-start  "
+        ref={containerRef}
+      >
         <div className="flex justify-start items-start w-full">
           <ProgressBar
             steps={Array.from({ length: steps.length })}
@@ -58,6 +61,10 @@ const QuestionBox = (props) => {
             onStepChange={handleStepChange}
             previousStep={previousStep}
             setPreviousStep={setPreviousStep}
+            validateFields={validateFields}
+            setvalidateFields={setvalidateFields}
+            isAlertModalVisible={isAlertModalVisible}
+            setIsAlertModalVisible={setIsAlertModalVisible}
           />
         </div>
 
@@ -83,6 +90,11 @@ const QuestionBox = (props) => {
                 setCurrentStep={setCurrentStep}
                 previousStep={previousStep}
                 setPreviousStep={setPreviousStep}
+                validateFields={validateFields}
+                setvalidateFields={setvalidateFields}
+                isAlertModalVisible={isAlertModalVisible}
+                setIsAlertModalVisible={setIsAlertModalVisible}
+
               />
             )}
           </div>

@@ -6,17 +6,12 @@ import axios from 'axios';
 import { Trans, useTranslation } from 'react-i18next';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import { RxAvatar } from "react-icons/rx";
-import { useDispatch } from 'react-redux'
-import { userLogoutAction } from '../actions/userActions'
 import { CgProfile } from "react-icons/cg";
 import { IoLogOutOutline } from "react-icons/io5";
 import { formatNumber } from '../utils/numberUtils';
 import i18n from '../i18n';
 import NotificationModal from './components/NotificationModal';
 import { logout } from "../Services/authService";
-import { useUser } from "../utils/UserContext";
-import NotificationBell from './components/NotificationBell'; // adjust path if needed
-
 const Main = ({ children, brands, banner, percentComplete, image, setImage }) => {
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
@@ -39,7 +34,21 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
     const [modalPosition, setModalPosition] = useState({ top: 0, right: 200 });
     const modalRef = useRef(null); // Ref for NotificationModal
 
-
+    useEffect(() => {
+        const handleWheel = (event) => {
+          const middle = document.querySelector('.middle-scroll');
+          if (!middle) return;
+    
+          middle.scrollTop += event.deltaY;
+          event.preventDefault();
+        };
+    
+        document.addEventListener('wheel', handleWheel, { passive: false });
+    
+        return () => {
+          document.removeEventListener('wheel', handleWheel);
+        };
+      }, []);
 
 
     const openModal = () => {
@@ -101,6 +110,15 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
     const hanldeProfile = () => {
         navigate('/profile')
     }
+    const location = useLocation();
+
+useEffect(() => {
+  // Only scroll the element with class `middle-scroll`
+  const scrollContainer = document.querySelector('.middle-scroll');
+  if (scrollContainer) {
+    scrollContainer.scrollTop = 0;
+  }
+}, [location.pathname]);
     return (
 
         <>
@@ -167,14 +185,14 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                                 )}
                             </div>
                             {isDropdownOpen && (
-                                <div className="absolute ltr:right-[10px] rtl:left-[10px] mt-4 w-[200px] p-[16px] rounded-md shadow-lg bg-[#F5F4FF] z-10">
+                                <div className="absolute ltr:right-[10px] rtl:left-[10px] mt-4 w-[150px] p-[4px] rounded-md shadow-lg bg-[#F5F4FF] z-10">
                                     <button onClick={hanldeProfile} className="flex p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
-                                        <CgProfile color="#8e54e9" size={20} />
+                                        <img src={'/images/icons/user-square.svg'} className='w-[18px] h-[18px]'/>
                                         <span className="pr-[5px] pl-[5px]">{t('public:profile')}</span>
                                     </button>
 
                                     <button onClick={logoutHandler} className="flex  p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
-                                        <IoLogOutOutline color="#8e54e9" size={20} />
+                                        <img src={'/images/icons/close-square.svg'} className='w-[18px] h-[18px]'/>
                                         <span className="pr-[5px] pl-[5px]">{t('public:logout')}</span>
                                     </button>
                                 </div>
@@ -191,12 +209,12 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
 
 
 
-                    <div className={`flex-1    float-right bg-white rtl:float-left w-[100%] h-[calc(100%-64px)] `}  >
+                    <div className={`flex-1    float-right bg-white rtl:float-left w-[100%] h-[calc(100%-64px)] middle-scroll ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] `}  >
                         {children}
                     </div>
                 </div>
 
-
+ 
 
 
 
