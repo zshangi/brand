@@ -141,9 +141,20 @@ useEffect(() => {
 
                     <div className='flex justify-end items-center px-[30px] space-x-3 rtl:space-x-reverse' style={{ width: '100%', height: '64px' }}>
                     
-                        <Link to="https://metrixz.com" className="flex  relative justify-center items-center w-[30px] h-[64px]">
-                            <img src={'/images/icons/home-white.svg'} className='absolute bottom-[23px] cursor-pointer w-auto h-[25px] ' />
-                        </Link>
+                        <Link
+  to="https://metrixz.com"
+  className="flex relative justify-center items-center w-[30px] h-[64px] ltr:mr-[10px] rtl:ml-[10px] group"
+>
+  <img
+    src="/images/icons/global-white.svg"
+    className="absolute bottom-[22px] cursor-pointer w-auto h-[23px]"
+    alt="go back"
+  />
+  <span className="absolute bottom-[-10px] bg-[#fcf5ff] text-[#4d4d4d] text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap z-10">
+    
+    {t('public:home')}
+  </span>
+</Link>
                         <div
                             ref={notificationIconRef}
                             className="w-[28px] h-[28px] relative cursor-pointer"
@@ -187,11 +198,11 @@ useEffect(() => {
                             {isDropdownOpen && (
                                 <div className="absolute ltr:right-[10px] rtl:left-[10px] mt-4 w-[150px] py-[24px] px-[15px] rounded-md shadow-lg bg-[#F5F4FF] z-10">
                                     <div className='flex flex-col space-y-[20px]'>
-                                    <button onClick={hanldeProfile} className="flex  p-[10px]  w-[120px] h-[30px] ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#75AAFF] rtl:border-r-[#75AAFF] items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
+                                    <button onClick={hanldeProfile} className="flex  p-[10px]  w-[120px] h-[40px] ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#75AAFF] rtl:border-r-[#75AAFF] items-center text-gray-700 hover:bg-[#DcD9FF] rounded-[2px]">
                                         <span className="pr-[5px] pl-[5px]">{t('public:profile')}</span>
                                     </button>
 
-                                    <button onClick={logoutHandler} className="flex p-[10px]  h-[30px] w-full ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
+                                    <button onClick={logoutHandler} className="flex p-[10px]  h-[30px] h-[40px] w-full ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]  items-center text-gray-700 hover:bg-[#DcD9FF]  rounded-[2px]">
                                         <span className="pr-[5px] pl-[5px]">{t('public:logout')}</span>
                                     </button>
                                     </div>

@@ -57,11 +57,8 @@ const Communications = (props) => {
         </div>
       </div>
       <Breadcrumb title={t('commiunications:Breadcrumb')} />
-
    
       <div className='flex flex-col space-y-[6px] h-[100%] pb-[100px]  px-[48px] '>
-
-
 
         <div className='w-full h-[300px] px-[48px] '>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { format } from 'date-fns';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +27,7 @@ const DataSeries = (props) => {
   const [editedRow, setEditedRow] = useState({});
   const [editingRowOpen, setEditingRowOpen] = useState(false);
 
+const dropdownRef = useRef(null);
 
 
 
@@ -61,6 +62,18 @@ const DataSeries = (props) => {
     setDropdownVisible(false);
   };
 
+useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      setDropdownVisible(false);
+    }
+  };
+
+  document.addEventListener('mousedown', handleClickOutside);
+  return () => {
+    document.removeEventListener('mousedown', handleClickOutside);
+  };
+}, []);
 
 
 
@@ -135,10 +148,10 @@ const DataSeries = (props) => {
     <>
       <div className="flex flex-col w-full h-full    text-[#4d4d4d]">
           <div className="inline-block min-w-full">
-            <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#8e54e9] z-10">
+            <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4d4d4d] z-10">
 
               {/* Search and Dropdown for Type */}
-              <div className="flex flex-col items-start w-[250px] px-6 py-2 ">
+<div ref={dropdownRef} className="flex flex-col items-start w-[250px] px-6 py-2 ">
                 <div className="flex w-full justify-center items-center relative">
                   <input
                     type="text"
@@ -149,15 +162,7 @@ const DataSeries = (props) => {
                     onFocus={() => setDropdownVisible(true)}
                   />
 
-                  {/* {filters.name && dropdownVisible && (
-    <button
-      type="button"
-      onClick={() => handleInputChange({ target: { name: 'name', value: '' } })}
-      className="absolute ltr:right-8 rtl:left-8 text-[#8e54e9] text-[13px] "
-    >
-      ×
-    </button>
-  )} */}
+   
 
                   <img
                     src="/images/icons/arrow-down-purple.svg"
