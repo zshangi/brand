@@ -185,16 +185,16 @@ useEffect(() => {
                                 )}
                             </div>
                             {isDropdownOpen && (
-                                <div className="absolute ltr:right-[10px] rtl:left-[10px] mt-4 w-[150px] p-[4px] rounded-md shadow-lg bg-[#F5F4FF] z-10">
-                                    <button onClick={hanldeProfile} className="flex p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
-                                        <img src={'/images/icons/user-square.svg'} className='w-[18px] h-[18px]'/>
+                                <div className="absolute ltr:right-[10px] rtl:left-[10px] mt-4 w-[150px] py-[24px] px-[15px] rounded-md shadow-lg bg-[#F5F4FF] z-10">
+                                    <div className='flex flex-col space-y-[20px]'>
+                                    <button onClick={hanldeProfile} className="flex  p-[10px]  w-[120px] h-[30px] ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#75AAFF] rtl:border-r-[#75AAFF] items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
                                         <span className="pr-[5px] pl-[5px]">{t('public:profile')}</span>
                                     </button>
 
-                                    <button onClick={logoutHandler} className="flex  p-[10px]  w-full  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
-                                        <img src={'/images/icons/close-square.svg'} className='w-[18px] h-[18px]'/>
+                                    <button onClick={logoutHandler} className="flex p-[10px]  h-[30px] w-full ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]  items-center text-gray-700 hover:bg-[#DcD9FF] rounded-md">
                                         <span className="pr-[5px] pl-[5px]">{t('public:logout')}</span>
                                     </button>
+                                    </div>
                                 </div>
 
                             )}
