@@ -11,9 +11,11 @@ import { useSelector } from 'react-redux';
 import { use } from 'i18next';
 import AlertModal from '../components/AlertModal';
 import { formatNumber } from '../../utils/numberUtils'
+import { useLocation, useNavigate } from "react-router-dom";
 
 const Salemarketing = (props) => {
   const { t, i18n } = useTranslation(['public', 'analysis']);
+  let navigate = useNavigate();
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [dataseries_name, setDataseries_name] = useState('')
@@ -141,7 +143,6 @@ const Salemarketing = (props) => {
         }
       })
       .catch(error => {
-        console.error('Error fetching initial setting:', error);
         setModalNoSetting(true);
       });
 
@@ -149,6 +150,8 @@ const Salemarketing = (props) => {
   }
 
   useEffect(() => {
+
+
     axios.get(`/api/v1/analysis/data-series/${selectedBrand}/`)
       .then(response => {
         setDataseries(response.data);
@@ -158,7 +161,7 @@ const Salemarketing = (props) => {
         console.error('Error fetching companies:', error);
       });
 
-    axios.get(`/api/v1/analysis/by-user-initial-setting/${userInfo.id}/`)
+    axios.get(`/api/v1/analysis/initial-setting/${selectedBrand}/`)
       .then(response => {
         if (Object.keys(response.data.data).length === 0) {  // Corrected condition
           setDisablePage(true);
@@ -172,6 +175,30 @@ const Salemarketing = (props) => {
         setDisableDataSeries(true);
       });
   }, [selectedBrand]);
+  
+const handleInitialSetting = () => {
+  if (selectedBrand) {
+    axios.get(`/api/v1/analysis/initial-setting/${selectedBrand}/`)
+      .then(response => {
+        // If API call is successful (200 OK), redirect to initial-setting
+        navigate(`/initial-setting`);
+        console.log('test2');
+      })
+      .catch(error => {
+        if (error.response && error.response.status === 404) {
+          // If API returns 404, it means no InitialSetting exists
+          navigate(`/initial-setting`);
+          console.log('test1');
+        } else {
+          // Any other error (network error, server error, etc.)
+          setDisableDataSeries(true);
+        }
+      });
+  } else {
+    setSelectedBrandModal(true);
+  }
+};
+
 
   return (
     <>
@@ -215,29 +242,24 @@ const Salemarketing = (props) => {
               </span>
             </div>
             <div className='flex w-[100px] h-full justify-end float-right rtl:float-left items-center'>
-              {selectedBrand ?
 
-                <Link to={`/initial-setting`} className=' flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                  {t('public:setting')}
-                </Link>
-                :
-                <button onClick={() => setSelectedBrandModal(true)} className=' flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                  {t('public:setting')}
-                </button>
+              <button onClick={handleInitialSetting} className=' flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+                {t('public:setting')}
+              </button>
 
-              }
+
 
             </div>
           </div>
 
 
           <Hint mr={48} ml={48} text={t('analysis:salemerketingHint')} />
-          
+
           <div className='flex flex-col text-[13px] space-y-[10px] font-[400]  text-[#4d4d4d]'>
             <span className="leading-[32px]">
               {t('analysis:salemerketing_text_1')}
             </span>
-           
+
             <div className="flex items-center space-x-[2px] rtl:space-x-reverse">
 
               <span>{t('addBusiness:secondStepQuestion_2')}</span>

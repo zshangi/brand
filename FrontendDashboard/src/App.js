@@ -11,7 +11,9 @@ import ReportBusiness from './Dashboard/AddBussiness/ReportData';
 import Brands from './Dashboard/AddBussiness/Brands';
 import Dashboard from './Dashboard/charts/Dashborad';
 import Salemarketing from './Dashboard/Analysis/SalesMarketing';
-import InitialSetting from './Dashboard/Analysis/InitialSetting';
+import InitialSetting from './Dashboard/Analysis/setting/InitialSetting';
+import InitialSettingSubmitted from './Dashboard/Analysis/setting/InitialSettingSubmitted';
+
 import QuestionList from './Dashboard/Analysis/QuestionList';
 import OverView from './Dashboard/Analysis/questions/OverView';
 import Communications from './Dashboard/Analysis/questions/Communications';
@@ -113,8 +115,19 @@ function App() {
         <Route path="/sale-marketing" element={<Main image={image} setImage={setImage} banner={t('public:analysisBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
           <Salemarketing /></Main>} />
 
-        <Route path="/initial-setting" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
-          <InitialSetting /></Main>} />
+        <Route path="/initial-setting" element=
+          {<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} >
+            <InitialSetting />
+          </Main>
+          }
+        />
+        <Route path="/initialSettingSubmitted/:id" element=
+          {
+            <Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} >
+              <InitialSettingSubmitted />
+            </Main>
+          }
+        />
 
         <Route path="/questionList/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><QuestionList setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
         <Route path="/overview/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><OverView brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
@@ -124,9 +137,14 @@ function App() {
         <Route path="/feedback/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><Feedback setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
         <Route path="/affiliateRetails/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><AffiliateRetails setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
 
-        <Route path="/overviewSubmitted/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
-          <OverviewSubmitted brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
-        </Main>} />
+        <Route path="/overviewSubmitted/:id" element=
+          {
+            <Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
+              <OverviewSubmitted brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
+            </Main>
+          }
+        />
+
         <Route path="/communicationSubmitted/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
           <ComiunocationsSubmitted brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
         </Main>} />

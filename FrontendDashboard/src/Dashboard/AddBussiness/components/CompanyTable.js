@@ -168,7 +168,7 @@ const CompanyTable = (props) => {
   return (
     <>
       {filteredBrands.length > 0 ? (
-        <div className="flex flex-col w-full h-[500px]">
+        <div className="flex flex-col w-full ">
           <div className="inline-block min-w-full">
 
             <div ref={dropdownContainerRef} className="sticky  ref={dropdownContainerRef}top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#8e54e9]">

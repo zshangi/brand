@@ -55,6 +55,7 @@ function SubmitQuestion(props) {
                                 <div className='flex w-full space-x-[8px] rtl:space-x-reverse text-left rtl:text-right'>
                                     <span className='text-[12px] font-[400]'>
                                         {t(`${question}:${item}_submit`, { QA01: `${brandprofile?.initialsettingbrand?.QA01}`, QA07: `${brandprofile?.initialsettingbrand?.QA07}`, [item]: `${questioniare[item]}` })}
+                                  
                                     </span>
                                 </div>
                             </div>

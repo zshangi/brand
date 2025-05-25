@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import Breadcrumb from '../components/Breadcrumb';
-import Attention from '../components/Attention';
-import Hint from '../components/Hint';
+import Breadcrumb from '../../components/Breadcrumb';
+import Attention from '../../components/Attention';
+import Hint from '../../components/Hint';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
-import Range from './components/Range';
+import Range from '../components/Range';
 import axios from 'axios';
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
-import { useSelector } from 'react-redux';
-import AlertModal from '../../Dashboard/components/AlertModal'
+import AlertModal from '../../components/AlertModal'
 import { Link, useParams } from 'react-router-dom';
-import CustomDropdown from '../components/CustomDropdown'
+import CustomDropdown from '../../components/CustomDropdown'
 
 const InitialSetting = (props) => {
     const { t, i18n } = useTranslation(['public', 'analysis']);
@@ -85,12 +84,7 @@ const InitialSetting = (props) => {
             });
     }, [selectedBrand]);
 
-    // const handleSelectChange = (selectedValue) => {
-    //     const selectedTime = timeIntervalList.find((item) => item.value === selectedValue);
-    //     if (selectedTime) {
-    //         setTimeIntervl(selectedTime.value);
-    //     }
-    // };
+
 
     const handleSelectChangeFarmeAnalysis = (selectedValue) => {
         const selectedTime = timeIntervalList.find((item) => item.value === selectedValue);
@@ -147,8 +141,7 @@ const InitialSetting = (props) => {
                         }
                     }
                 );
-                console.log('Brand profile Added Step One:', response.data);
-                setShowModalSubmit(true);
+                navigate(`/initialSettingSubmitted/${selectedBrand}`)
             } catch (error) {
                 console.error('Error creating brand profile:', error);
             }
@@ -187,7 +180,7 @@ const InitialSetting = (props) => {
                 </div>
                 <div className='flex pr-[48px] pl-[48px] '>
 
-                    <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px] overflow-y-auto ' style={{ width: '100%', height: '600px' }}>
+                    <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px]  ' style={{ width: '100%' }}>
                     <Hint text={t('analysis:initialSettingHint')} />
 
                         {/* question 1 */}

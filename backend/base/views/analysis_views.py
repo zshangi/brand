@@ -24,6 +24,7 @@ def initial_setting(request):
         timeInterval = data.get('timeInterval')
         QA01 = data.get('QA01')
         QA08 = data.get('QA08')
+        typeQA07 = data.get('typeQA07')
         user_id = data.get('user_id')
 
         # Find or create the initial setting
@@ -34,6 +35,7 @@ def initial_setting(request):
                 'timeInterval': timeInterval,
                 'QA01': QA01,
                 'QA08' : QA08,
+                'typeQA07' : typeQA07,
                 'user_id' : user_id
             }
         )
@@ -43,6 +45,7 @@ def initial_setting(request):
             setting.timeInterval = timeInterval
             setting.QA01 = QA01
             setting.QA08 = QA08
+            setting.typeQA07 = typeQA07
             setting.user_id = user_id
             setting.save()
 
