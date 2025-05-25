@@ -38,11 +38,11 @@ const OverViewTop = (props) => {
                                 <span className='text-[14px] font-[400] text-[#4D4D4D]'>{brand?.company.name}</span>
                                 <div className='flex pt-[16px]'>
                                     <img src={'/images/icons/global.svg'} />
-                                    <span className='text-[11px] font-[400] text-[#4d4d4d] pl-[8px] rtl:pr-[8px]'>+97 432 324 2342</span>
+                                    <span className='text-[11px] font-[400] text-[#4d4d4d] pl-[8px] rtl:pr-[8px]'>{brand?.website}</span>
                                 </div>
                                 <div className='flex'>
                                     <img src={'/images/icons/sms-tracking.svg'} />
-                                    <span className='text-[11px] font-[400] text-[#4d4d4d]  pl-[8px] rtl:pr-[8px]'>info@iranbrandacademy.com</span>
+                                    <span className='text-[11px] font-[400] text-[#4d4d4d]  pl-[8px] rtl:pr-[8px]'>{brand?.work_phone}</span>
                                 </div>
                             </div>
                         </div>
