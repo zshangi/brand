@@ -252,7 +252,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           <div className='flex flex-col w-[100%]  space-y-[16px] '>
 
             <div className='flex  justify-start items-center w-[100%] h-[18px] text-[14px] font-[700] '>
-              {t('commiunications:QB', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
+              {t('commiunications:QB', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
 
 
 
