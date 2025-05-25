@@ -10,11 +10,11 @@ import AlertModal from '../../../Dashboard/components/AlertModal'
 import { useNavigate } from 'react-router-dom';
 
 const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,datasery,setDatasery, showModalSubmit, setShowModalSubmit,getAnimationClass }) => {
-
+ 
   const { t } = useTranslation(['public', 'analysis', 'overview']);
      const navigate = useNavigate();
 
-
+ 
   const { id } = useParams();
   const [QA03_1, setQA03_1] = useState()
   const [QA04, setQA04] = useState()

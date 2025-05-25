@@ -8,7 +8,7 @@ import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import AlertModal from '../../../Dashboard/components/AlertModal'
 
-const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass,datasery,setDatasery  }) => {
+const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass, datasery, setDatasery }) => {
   const { t } = useTranslation(['public', 'analysis', 'affiliateretails']);
   const [dataLoaded, setDataLoaded] = useState(false);
 
@@ -37,6 +37,8 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     const timer = setTimeout(() => {
       if (datasery) {
         setQB46(datasery?.QB46 || '');
+        setQB461(datasery?.QB461 || '');
+
         setQB47(datasery?.QB47 || '');
         setQB48(datasery?.QB48 || '');
         setQB49(datasery?.QB49 || '');
@@ -48,55 +50,56 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     return () => clearTimeout(timer);
   }, [getData]);
 
-    const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
-    const validateFields = () => {
-      const newErrors = {};
-    
-      if (QB46 === t('public:yes')) {
-        if (!QB47) newErrors.QB47 = true;
-        if (!QB49) newErrors.QB49 = true;
-    
+  const validateFields = () => {
+    const newErrors = {};
 
-      }
-    
-      if (QB461 === t('public:yes')) {
-        if (!QB48) newErrors.QB48 = true;
-        if (!QB50) newErrors.QB50 = true;
-   
-      }
-    
-      setErrors(newErrors);
-      return Object.keys(newErrors).length === 0;
-    };
-      const [errors, setErrors] = useState({});
-    
+    if (QB46 === t('public:yes')) {
+      if (!QB47) newErrors.QB47 = true;
+      if (!QB49) newErrors.QB49 = true;
+
+
+    }
+
+    if (QB461 === t('public:yes')) {
+      if (!QB48) newErrors.QB48 = true;
+      if (!QB50) newErrors.QB50 = true;
+
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+  const [errors, setErrors] = useState({});
+
   const handleNext = () => {
     if (validateFields()) {
-    const url = '/api/v1/analysis/question/save-affiliateretails/';
-    const data = {
-      dataseries: id,
-      QB46,
-      QB47,
-      QB48,
-      QB49: removeFormatting(QB49),
-      QB50: removeFormatting(QB50),
-    };
+      const url = '/api/v1/analysis/question/save-affiliateretails/';
+      const data = {
+        dataseries: id,
+        QB46,
+        QB461,
+        QB47,
+        QB48,
+        QB49: removeFormatting(QB49),
+        QB50: removeFormatting(QB50),
+      };
 
-    axios
-      .post(url, data)
-      .then((response) => {
-        setDatasery(response.data)
-      })
-      .catch((error) => {
-        console.error('Error creating brand profile:', error);
-      });
+      axios
+        .post(url, data)
+        .then((response) => {
+          setDatasery(response.data)
+        })
+        .catch((error) => {
+          console.error('Error creating brand profile:', error);
+        });
 
 
 
-    setPreviousStep(currentStep);
-    setCurrentStep((prev) => Math.min(prev + 1, steps.length));
-    }else{
+      setPreviousStep(currentStep);
+      setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    } else {
       setIsAlertModalVisible(true)
     }
   };
@@ -139,9 +142,9 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 hasError={errors.QB47}
 
               />
-        
-          
-          <QuestionOneInput
+
+
+              <QuestionOneInput
                 question={t('affiliateretails:QB49', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
@@ -149,14 +152,14 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
                 value={QB49}
-                setValue={setQB49}         
-                       hasError={errors.QB49}
+                setValue={setQB49}
+                hasError={errors.QB49}
 
               />
- 
+
             </>
           )}
-     <div className='flex flex-col w-[100%] space-y-[16px]'>
+          <div className='flex flex-col w-[100%] space-y-[16px]'>
             <div className='flex justify-start items-center w-[100%] h-[18px] text-[14px] font-[700]'>
               {t('affiliateretails:QB461')}
               <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
@@ -175,10 +178,10 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
               ))}
             </div>
           </div>
-{QB461 === t('public:yes') && (
+          {QB461 === t('public:yes') && (
             <>
 
-                       <QuestionOneInput
+              <QuestionOneInput
                 question={t('affiliateretails:QB48', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
@@ -190,7 +193,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 hasError={errors.QB48}
 
               />
-          
+
 
               <QuestionOneInput
                 question={t('affiliateretails:QB50', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}

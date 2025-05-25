@@ -60,7 +60,7 @@ const SalesProcess = (props) => {
     </div>
     </div>     
          <Breadcrumb title={t('systemCapacity:Breadcrumb')} />
-         <div className='flex flex-col space-y-[6px] overflow-y-auto '>
+         <div className='flex flex-col space-y-[6px] '>
 
       <div className='w-full  px-[48px]  h-[300px]'>
       <OverViewTop brand={brand} title={t('analysis:questlist_4_title')} />

@@ -186,6 +186,8 @@ class QuestionAffiliateRetails(models.Model):
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
     
     QB25 =  models.CharField(blank=True, null=True,max_length=100)
+    QB251 =  models.CharField(blank=True, null=True,max_length=100)
+
     QB26_1 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB26_2 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB27_1 =  models.BigIntegerField(blank=True, null=True,default=0)
@@ -203,6 +205,8 @@ class QuestionAffiliateRetails(models.Model):
 
     
     QB32 =  models.CharField(blank=True, null=True,max_length=100)
+    QB321 =  models.CharField(blank=True, null=True,max_length=100)
+
     QB33_1 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB33_2 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB34_1 =  models.BigIntegerField(blank=True, null=True,default=0)
@@ -227,6 +231,8 @@ class QuestionAffiliateRetails(models.Model):
     QB45 =  models.BigIntegerField(blank=True, null=True,default=0)
     
     QB46 =  models.CharField(blank=True, null=True,max_length=100)
+    QB461 =  models.CharField(blank=True, null=True,max_length=100)
+
     QB47 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB48 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB49 =  models.BigIntegerField(blank=True, null=True,default=0)

@@ -6,11 +6,13 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
+import { useNavigate } from 'react-router-dom';
 
 
 const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'salesProcess']);
+     const navigate = useNavigate();
 
   const { id } = useParams();
   const [responseData, setresponseData] = useState(null);  // New state to store reQA07onse data
@@ -139,7 +141,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       setCurrentStep(currentStep - 1);
     }
   };
-  const handleSubmit = () => {
+  const handleSubmit = async() => {
     const url = '/api/v1/analysis/question/save-salesprocess/'
     const data = {
       'dataseries': id,
@@ -205,7 +207,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       });
 
 
-   setShowModalSubmit(true)
+    await navigate(`/salesProcessSubmitted/${id}`)
 
   };
 
@@ -213,7 +215,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   return (
     <>
       {dataLoaded ?
-        <div className={`flex flex-col w-[100%] h-[1800px] text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
 <div className='flex  justify-start items-center w-[100%] h-[18px] text-[14px] font-[700] '>
               {t('salesProcess:QC08', { QA07: `(${datasery?.brandprofile?.initialsettingbrand?.QA07})` })}
@@ -708,12 +710,13 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+                          className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+
             onClick={handleSubmit}>
               {t('public:submit')}
             </button>

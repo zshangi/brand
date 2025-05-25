@@ -7,8 +7,10 @@ import axios from 'axios';
 import { Form } from 'react-bootstrap';
 import QuestionCheckBox from '../../components/questions/QuestionCheckBox';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
+import { useNavigate } from 'react-router-dom';
 
 const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,datasery,getAnimationClass,setDatasery }) => {
+     const navigate = useNavigate();
 
   const { t } = useTranslation(['public', 'analysis', 'systemCapacity']);
 
@@ -58,7 +60,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
       setCurrentStep(currentStep - 1);
     }
   };
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const url = '/api/v1/analysis/question/save-systemCapacity/'
     const data = {
       'dataseries': id,
@@ -83,7 +85,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         console.log('test')
 
       });
-    setShowModalSubmit(true)
+    await navigate(`/systemCapacitySubmitted/${id}`)
 
   };
 

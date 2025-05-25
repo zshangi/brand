@@ -48,7 +48,7 @@ const OverView = (props) => {
 
         </div>
       </div>
-      <Breadcrumb title={t('overview:Breadcrumb')} />
+      <Breadcrumb title={t('systemCapacity:Breadcrumb')} />
 
 
         <div className='flex w-full  overflow-y-auto  '>
