@@ -20,6 +20,7 @@ import Communications from './Dashboard/Analysis/questions/Communications';
 import OverviewSubmitted from './Dashboard/Analysis/questions/SubmittedData/OverviewSubmitted';
 import ComiunocationsSubmitted from './Dashboard/Analysis/questions/SubmittedData/CommiunicationsSubmitted';
 import SystemCapacitySubmitted from './Dashboard/Analysis/questions/SubmittedData/SystemCapacitySubmitted';
+import AffiliateSubmitted from './Dashboard/Analysis/questions/SubmittedData/AffiliateSubmitted';
 
 import { useTranslation } from 'react-i18next';
 import './i18n'; // Importing the i18n configuration
@@ -147,6 +148,10 @@ function App() {
 
         <Route path="/communicationSubmitted/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
           <ComiunocationsSubmitted brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
+        </Main>} />
+
+         <Route path="/affiliateRetailsSubmitted/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
+          <AffiliateSubmitted brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
         </Main>} />
 
         <Route path="/systemCapacitySubmitted/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>

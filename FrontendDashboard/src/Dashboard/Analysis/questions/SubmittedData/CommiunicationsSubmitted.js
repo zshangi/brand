@@ -39,7 +39,7 @@ const OverView = (props) => {
 
 
   return (
-    <div className="flex flex-col space-y-[32px] bg-white h-full w-full ">
+    <div className="flex flex-col space-y-[32px] bg-white  w-full pb-[50px] ">
 
 
       <div className='w-full bg-[#00017b] h-[50px]  '>
@@ -51,7 +51,7 @@ const OverView = (props) => {
       <Breadcrumb title={t('overview:Breadcrumb')} />
 
 
-        <div className='flex w-full  overflow-y-auto  '>
+   <div className='flex flex-col space-y-[6px]  '>
 
 
           {datasery &&

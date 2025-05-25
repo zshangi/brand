@@ -8,8 +8,10 @@ import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import AlertModal from '../../../Dashboard/components/AlertModal'
+import { useNavigate } from 'react-router-dom';
 
 const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+     const navigate = useNavigate();
 
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
@@ -62,7 +64,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit =  async() => {
     if (validateFields()) {
 
     const url = '/api/v1/analysis/question/save-comunications/'
@@ -94,9 +96,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
       });
 
-    setShowModalSubmit(true)
+    await navigate(`/communicationSubmitted/${id}`)
     }else {
-      setIsAlertModalVisible(true);
+      setIsAlertModalVisible(true); 
   
     }
   };

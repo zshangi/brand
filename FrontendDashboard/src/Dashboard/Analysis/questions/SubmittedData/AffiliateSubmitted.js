@@ -53,8 +53,8 @@ const OverView = (props) => {
 
  {datasery &&
       <SubmitQuestion brandprofile={datasery?.brandprofile}
-      questioniare={datasery?.questioncommiunications} question={'affiliateRetails'} 
-      fields={['QB18','QB19','QB20','QB21','QB22','QB23','QB24']}
+              questioniare={datasery?.questionaffiliateretails} question={'affiliateretails'} 
+      fields={['QB26_1','QB26_2','QB27_1','QB27_2','QB28_1','QB28_2']}
      id={id}
               onClick={() => setShowModalSubmit(false)} />
  }

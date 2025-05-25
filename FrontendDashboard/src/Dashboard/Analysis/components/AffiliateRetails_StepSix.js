@@ -7,8 +7,10 @@ import { useTranslation } from 'react-i18next';
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
 const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass }) => {
+     const navigate = useNavigate();
 
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
@@ -49,7 +51,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const url = '/api/v1/analysis/question/save-affiliateretails/'
     const data = {
       'dataseries': id,
@@ -70,8 +72,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     axios.get(`/api/v1/analysis/data-series/byid/${id}/`)
       .then(response => {
         setResponseData(response.data);
-        console.log(responseData)
-        console.log('test')
+    
       })
       .catch(error => {
         console.error('Error fetching DataSery:', error);
@@ -79,8 +80,10 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
       });
 
-    setShowModalSubmit(true)
+    await navigate(`/affiliateRetailsSubmitted/${id}`)
   };
+  
+  
   const handle_QB56 = () => {
     setQB56(!QB56)
   }
@@ -136,12 +139,13 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
           <button
-            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                        className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+
             onClick={handleBack}>
             {t('public:back')}
           </button>
           <button
-            className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+            className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
             onClick={handleSubmit}>
             {t('public:submit')}
           </button>
@@ -158,7 +162,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         {responseData &&
              <SubmitQuestionModal brandprofile={responseData?.brandprofile}
               questioniare={responseData?.questionaffiliateretails} question={'affiliateretails'} 
-              fields={['QB26_1','QB27_1','QB20','QB28_1','QB29_1','QB30_1','QB31_1'
+              fields={['QB26_1','QB26_2','QB20','QB28_1','QB29_1','QB30_1','QB31_1'
                ]} 
               id={id} 
               onClick={() => setShowModalSubmit(false)} />

@@ -50,15 +50,20 @@ function SubmitQuestion(props) {
 
                     <div className=' grid grid-cols-2 gap-[24px] items-center w-full '>
                         {fields.map((item) =>
+                        <>
+                        {questioniare[item] > 0 &&
                             <div className='flex w-full items-start justify-start space-x-[8px] rtl:space-x-reverse '>
                                 <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]'></div>
                                 <div className='flex w-full space-x-[8px] rtl:space-x-reverse text-left rtl:text-right'>
+                                  
                                     <span className='text-[12px] font-[400]'>
                                         {t(`${question}:${item}_submit`, { QA01: `${brandprofile?.initialsettingbrand?.QA01}`, QA07: `${brandprofile?.initialsettingbrand?.QA07}`, [item]: `${questioniare[item]}` })}
                                   
                                     </span>
                                 </div>
                             </div>
+                        }
+                        </>
                         )}
                     </div>
 
