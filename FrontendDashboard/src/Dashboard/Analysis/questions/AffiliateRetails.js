@@ -66,7 +66,7 @@ const Communications = (props) => {
       <div className='flex flex-col space-y-[6px]  px-[48px]' >
 
 
-        <div className='w-full h-[250px] px-[48px] '>
+        <div className='w-full h-[300px] px-[48px] '>
 
           {datasery &&
             <OverViewTop brand={brand}  title={t('analysis:questlist_6_title')} />

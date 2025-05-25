@@ -48,7 +48,7 @@ const OverView = (props) => {
 
     </div>
     </div>
-      <Breadcrumb title={t('overview:Breadcrumb')} />
+      <Breadcrumb title={t('affiliateretails:Breadcrumb')} />
       <div className='flex flex-col space-y-[6px]  '>
 
  {datasery &&

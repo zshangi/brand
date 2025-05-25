@@ -22,7 +22,7 @@ function SubmitQuestion(props) {
 
                 <div className=' flex flex-col items-start w-full  space-y-[32px] px-[56px] bg-[#f4f5ff] rounded-[4px] '>
 
-                    <div className='flex w-full space-x-[12px] rtl:space-x-reverse border-b-[2px] border-[#4d4d4d] p-[24px]'>
+                    <div className='flex w-full space-x-[12px] rtl:space-x-reverse border-b-[1px] border-[#DCD9FF] p-[24px]'>
 
                         <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
                             {brandprofile?.logo_image ?

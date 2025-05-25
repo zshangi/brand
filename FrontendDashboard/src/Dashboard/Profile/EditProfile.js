@@ -55,9 +55,8 @@ const EditProfile = (props) => {
  
       <Breadcrumb title={t('profile:Breadcrumb')} percentComplete={userProfile?.percentComplete}
       />
-      <div className='h-screen overflow-y-auto'>
 
-        <div className='flex flex-col space-y-[32px] px-[16px] md:px-[48px] h-[1300px]  '>
+        <div className='flex flex-col space-y-[32px] px-[16px] md:px-[48px]   '>
         
           <div className='hidden md:block w-full h-[194px]'>
             {/* Render ProfileTop only if userProfile is available */}
@@ -97,7 +96,6 @@ const EditProfile = (props) => {
 
           </div>
         </div>
-      </div>
     </div>
   )
 }
