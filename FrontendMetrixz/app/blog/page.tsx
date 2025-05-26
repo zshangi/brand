@@ -43,7 +43,7 @@ const Blog: React.FC = () => {
                   <SingleBlog
                     key={blog.id}
                     blog={blog}
-                    withDivider={true}
+                    withDivider={false}
                     width="w-full"
 
                   />

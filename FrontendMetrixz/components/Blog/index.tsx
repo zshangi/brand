@@ -22,7 +22,7 @@ const Blog: React.FC = () => {
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        const response = await fetch(`http://localhost:8000/api/v1/blog/blogs/?lang=${locale}`);
+        const response = await fetch(`https://metrixz.com/api/v1/blog/blogs/?lang=${locale}`);
         const data = await response.json();
         setBlogs(data);
         console.log(blogs)

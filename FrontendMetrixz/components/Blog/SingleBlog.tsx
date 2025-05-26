@@ -31,7 +31,7 @@ const SingleBlog: React.FC<SingleBlogProps> = ({ blog, withDivider = true, width
       {/* Blog Image */}
       <Link href="" className="relative block aspect-[37/22] w-full">
         <Image
-          src={`http://localhost:8000/images/${blog.image}`}
+          src={blog.image}
           unoptimized
           alt="image"
           fill
