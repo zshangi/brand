@@ -54,9 +54,9 @@ const Footer: React.FC = () => {
 
                 <button onClick={() => setIsModalOpen(true)}>{t('TermsandPrivacy')}</button>
 
-                <div className="flex  items-center  h-[70px]  justify-center  w-[2px]">|</div>
+                <div className="hidden lg:flex  items-center  h-[70px]  justify-center  w-[2px]">|</div>
 
-                <p className="text-center text-[14px] text-body-color">
+                <p className="hidden md:block text-center text-[14px] text-body-color">
                   {t('footerDesc')}
                 </p>
               </div>

@@ -37,7 +37,7 @@ const Services = ({ mainBox }: { mainBox: MainBox }) => {
             <span >{title1}</span>
             <span>{title2}</span>
          
-            <span className="flex justify-center md:justify-start  items-center space-x-[8px] rtl:space-x-reverse text-[#7777fc]  text-[30px] ltr:md:text-[50px]  rtl:md:text-[40px]">
+            <span className="flex justify-center md:justify-start  items-center space-x-[8px] rtl:space-x-reverse text-[#7777fc]  text-[20px] ltr:md:text-[50px]  rtl:md:text-[40px]">
               <span>{title4}{" "}</span>
               <span
                 lang={isRTL ? "fa" : "en"}
