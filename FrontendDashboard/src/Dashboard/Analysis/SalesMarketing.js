@@ -134,8 +134,8 @@ const Salemarketing = (props) => {
           };
           axios.post('api/v1/analysis/data-series/add-data-series/', data)
             .then(response => {
-              console.log('DataSeries created:', response.data);
-              setDataseries(response.data.dataseries); // Set the updated list of brands
+              setDataseries(response.data.dataseries); 
+              setDataseries_name('')
             })
             .catch(error => {
               console.error('Error creating DataSeries:', error);
