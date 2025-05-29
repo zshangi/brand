@@ -19,15 +19,10 @@ import { useTranslation } from 'react-i18next';
 
 const SalesProcess = (props) => {
   const { id } = useParams();
-  console.log(id)
   const stepPages = [StepOne, StepTwo,StepThree,StepFour,StepFive,StepSix,StepSeven,StepEight];
   const { t } = useTranslation(['public', 'analysis', 'salesProcess']);
 
-  const brands = props.brands
-  const setSelectedBrand = props.setSelectedBrand
-  const selectedBrand = props.selectedBrand
-  const selectedBrandName = props.selectedBrandName
-
+ 
   const [showModalSubmit, setShowModalSubmit] = useState(false)
 
   const [brand, setBrand] = useState()

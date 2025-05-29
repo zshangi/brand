@@ -40,13 +40,13 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     const timer = setTimeout(() => {
       if (datasery) {
 
-        setQB39(datasery?.QB39 || '');
-        setQB40(datasery?.QB40 || '')
-        setQB41(datasery?.QB41 || '')
-        setQB42(datasery?.QB42 || '');
-        setQB43(datasery?.QB43 || '');
-        setQB44(datasery?.QB44 || '');
-        setQB45(datasery?.QB45 || '');
+        setQB39(datasery?.questionaffiliateretails?.QB39 || '');
+        setQB40(datasery?.questionaffiliateretails?.QB40 || '')
+        setQB41(datasery?.questionaffiliateretails?.QB41 || '')
+        setQB42(datasery?.questionaffiliateretails?.QB42 || '');
+        setQB43(datasery?.questionaffiliateretails?.QB43 || '');
+        setQB44(datasery?.questionaffiliateretails?.QB44 || '');
+        setQB45(datasery?.questionaffiliateretails?.QB45 || '');
         setDataLoaded(true);
       }
     }, 500);
@@ -90,7 +90,6 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       'QB43': removeFormatting(QB43),
       'QB44': removeFormatting(QB44),
       'QB45': removeFormatting(QB45),
-      'percentComplete': 60
 
     }
 
@@ -140,7 +139,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             </div>
           </div>
           {QB39 === t('public:yes') ?
-            <>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] px-[32px]  space-y-[48px] `}>
               <QuestionOneInput
                 question={t('affiliateretails:QB40', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
@@ -214,7 +213,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 hasError={errors.QB45}
 />
 
-            </>
+            </div>
             :
             null
           }

@@ -20,7 +20,7 @@ const Communications = (props) => {
 
   const { id } = useParams();
   console.log(id)
-  const stepPages = [StepOne, StepTwo, StepThree, StepFour, StepFive, StepSix];
+  const stepPages = [StepOne, StepTwo, StepThree, StepFour, StepFive];
 
   const brands = props.brands
   const setSelectedBrand = props.setSelectedBrand
@@ -76,7 +76,7 @@ const Communications = (props) => {
 
         {datasery && (
           <QuestionBox
-            steps={[1, 2, 3, 4, 5,6]}
+            steps={[1, 2, 3, 4, 5]}
             stepPages={stepPages}
             getData={datasery}
             setGetData={setDatasery}

@@ -8,14 +8,14 @@ import { removeFormatting } from '../../../utils/numberUtils'; // Import the fun
 import AlertModal from '../../../Dashboard/components/AlertModal'
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData, getAnimationClass, datasery, setDatasery }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getAnimationClass, datasery, setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'overview']);
 
   const { id } = useParams();
 
   const [QA02, setQA02] = useState('')
-  const [QA02_1, setQA02_1] = useState('')
+  const [QA08, setQA08] = useState('')
 
   const [QA03, setQA03] = useState('')
   const [dataLoaded, setDataLoaded] = useState(false);
@@ -23,11 +23,11 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (getData) {
-        setQA02(getData?.questionoverview?.QA02 || '');
-        setQA02_1(getData?.questionoverview?.QA02_1 || '');
+      if (datasery) {
+        setQA02(datasery?.questionoverview?.QA02 || '');
+        setQA08(datasery?.questionoverview?.QA08 || '');
 
-        setQA03(getData?.questionoverview?.QA03 || '');
+        setQA03(datasery?.questionoverview?.QA03 || '');
         setDataLoaded(true)
       }
     }, 500);
@@ -36,31 +36,29 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   }, [datasery, setDatasery]);
   const [errors, setErrors] = useState({
     QA02: false,
-    QA02_1: false,
+    QA08: false,
     QA03: false,
   });
   const validateFields = () => {
     const newErrors = {
       QA02: !QA02,
-      QA02_1 : !QA02_1,
+      QA08 : !QA08,
       QA03: !QA03,
     };
     setErrors(newErrors);
-    return !newErrors.QA02 &&  !newErrors.QA02_1 && !newErrors.QA03;
+    return !newErrors.QA02 &&  !newErrors.QA08 && !newErrors.QA03;
   };
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-  const [red, setRed] = useState(false)
   const handleNext = () => {
     if (validateFields()) {
       const url = '/api/v1/analysis/question/save-overview/'
       const data = {
         'dataseries': id,
         'QA02': removeFormatting(QA02),
-        'QA02_1': removeFormatting(QA02_1),
+        'QA08': removeFormatting(QA08),
         'QA03': QA03,
-        'percentComplete': 50,
         'userinfo': userInfo?.id
 
       }
@@ -90,7 +88,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
           <QuestionOneInput
-            question={t('overview:QA02', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('overview:QA02', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={t('overview:QA02_help')}
             sizeInput={117}
@@ -102,18 +100,18 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           />
 
 <QuestionOneInput
-            question={t('overview:QA02_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('overview:QA08', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={''}
             sizeInput={117}
             textInside={t('overview:persons')}
             placeholder={t('overview:howmany')}
-            value={QA02_1}
-            setValue={setQA02_1}
-            hasError={errors.QA02_1}
+            value={QA08}
+            setValue={setQA08}
+            hasError={errors.QA08}
           />
           <QuestionOneInput
-            question={t('overview:QA03', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('overview:QA03', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={''}
             sizeInput={117}

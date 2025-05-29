@@ -91,8 +91,7 @@ const DataSeries = (props) => {
 
   const handle_report_request = (id) => {
     const data = { id: id, selectedBrand };
-    axios
-      .post('api/v1/analysis/data-series/active-report-request/', data)
+    axios.post('api/v1/analysis/data-series/active-report-request/', data)
       .then((response) => {
         setDataseries(response.data);
       })
@@ -141,31 +140,21 @@ const DataSeries = (props) => {
 
   };
 
-  const filteredData = dataseries.filter((item) => {
-    const matchesName = item?.name?.toLowerCase().includes(filters.name?.toLowerCase());
-    const matchesBrand = item?.brandprofile?.name
-      ?.toLowerCase()
-      .includes(filters.brand?.toLowerCase());
-    const matchesStatus = item?.percentComplete?.toString().includes(filters.status);
 
-
-    return matchesName && matchesBrand && matchesStatus;
-  });
 
   const getUniqueOptions = (key) => {
     return [...new Set(dataseries.map((item) => item?.[key]).filter(Boolean))];
   };
+
   const handleBulkReportRequest = () => {
     const requests = selectedRows.map((id) =>
       axios.post('api/v1/analysis/data-series/active-report-request/', { id, selectedBrand })
     );
 
     Promise.all(requests)
-      .then(() => {
-        // Optionally, reload the data
-        axios.get(`/api/v1/analysis/data-series/by-brand/${selectedBrand}/`)
-          .then((res) => setDataseries(res.data));
-        setSelectedRows([]);
+      .then((res) => {
+          setDataseries(res.data);
+       
       })
       .catch((error) => {
         console.error('Bulk report request error:', error);

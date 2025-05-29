@@ -5,22 +5,26 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
+import AlertModal from '../../../Dashboard/components/AlertModal'
+import { useNavigate } from 'react-router-dom';
 
 import SubmitQuestionModal from '../../components/SubmitQuestionModal';
 
 const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,datasery,getAnimationClass,setDatasery }) => {
 
   const { t } = useTranslation(['public', 'feedback']);
+     const navigate = useNavigate();
 
   const { id } = useParams();
 
   const [QE15, setQE15] = useState()
   const [QE15_type, setQE15_type] = useState()
-  const [QE16, setQE16] = useState()
+  const [QE18, setQE18] = useState()
   const [QE17, setQE17] = useState()
 
   const [showModalSubmit, setShowModalSubmit] = useState(false)
   const [responseData, setResponseData] = useState(null);  // New state to store response data
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
   const [dataLoaded, setDataLoaded] = useState(false);
 
@@ -30,7 +34,7 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       if (getData) {
         setQE15(getData?.questionfeedback?.QE15 || '');
         setQE15_type(getData?.questionfeedback?.QE15_type || '');
-        setQE16(getData?.questionfeedback?.QE16 || '');
+        setQE18(getData?.questionfeedback?.QE18 || '');
         setQE17(getData?.questionfeedback?.QE17 || '');
 
         setDataLoaded(true)
@@ -44,14 +48,30 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     setCurrentStep((prev) => Math.max(prev - 1, 1));
   };
 
-  const handleSubmit = () => {
-    const url = '/api/v1/analysis/question/save-feedback/'
+  const [errors, setErrors] = useState({
+    QE15: false,
+    QE17: false,
+    QE18: false,
+
+  });
+  const validateFields = () => {
+    const newErrors = {
+      QE15: !QE15,
+      QE17: !QE17,
+      QE18: !QE18
+
+    };
+    setErrors(newErrors);
+    return !newErrors.QE15 && !newErrors.QE17 && !newErrors.QE18;
+  };
+  const handleSubmit =  async() => {
+    if (validateFields()) {    const url = '/api/v1/analysis/question/save-feedback/'
     const data = {
       'dataseries': id,
       'QE15': QE15,
       'QE15_type' : QE15_type,
-      'QE16': QE16,
-      'QE17': QE17,   
+      'QE17': QE17,
+      'QE18': QE18,   
 
     }
 
@@ -72,9 +92,14 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         console.error('Error fetching DataSery:', error);
         console.log('test')
 
+
       });
 
-      setShowModalSubmit(true)
+    await navigate(`/feedbacksSubmitted/${id}`)
+    }else{
+                  setIsAlertModalVisible(true);
+
+    }
   };
 
 
@@ -115,18 +140,7 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
           </div>
           <QuestionOneInput
-            question={t('feedback:QE16', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
-            star={1}
-            help={''}
-            sizeInput={117}
-            textInside={t('public:times')}
-            placeholder={''}
-            value={QE16}
-            setValue={setQE16}
-          />
-
-<QuestionOneInput
-            question={t('feedback:QE17', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('feedback:QE17', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}
@@ -134,6 +148,17 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             placeholder={''}
             value={QE17}
             setValue={setQE17}
+          />
+
+<QuestionOneInput
+            question={t('feedback:QE18', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+            star={1}
+            help={''}
+            sizeInput={117}
+            textInside={t('public:times')}
+            placeholder={''}
+            value={QE18}
+            setValue={setQE18}
           />
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse  ltr:pr-[50px] rtl:pl-[50px]'>
             <button
@@ -155,18 +180,13 @@ const StepNine = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       }
 
 
-{showModalSubmit ? (
-        <>
-        {responseData &&
-             <SubmitQuestionModal brandprofile={responseData?.brandprofile}
-              questioniare={responseData?.questionfeedback} question={'feedback'} 
-              fields={['QE01','QE02','QE03','QE04','QE05','QE06','QE07','QE08','QE09','QE10','QE11','QE12','QE13','QE14','QE15','QE16']} 
-              id={id} 
-              onClick={() => setShowModalSubmit(false)} />
-
-        }
-        </>
-      ) : null}
+        {isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
 
 
     </>

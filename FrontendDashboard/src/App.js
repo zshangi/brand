@@ -22,6 +22,7 @@ import ComiunocationsSubmitted from './Dashboard/Analysis/questions/SubmittedDat
 import SystemCapacitySubmitted from './Dashboard/Analysis/questions/SubmittedData/SystemCapacitySubmitted';
 import AffiliateSubmitted from './Dashboard/Analysis/questions/SubmittedData/AffiliateSubmitted';
 import SalesProcessSubmitted from './Dashboard/Analysis/questions/SubmittedData/SalesProcessSubmitted';
+import FeedbacksSubmitted from './Dashboard/Analysis/questions/SubmittedData/FeedbacksSubmitted';
 
 import { useTranslation } from 'react-i18next';
 import './i18n'; // Importing the i18n configuration
@@ -162,6 +163,11 @@ function App() {
                 <Route path="/salesProcessSubmitted/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
           <SalesProcessSubmitted brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
         </Main>} />
+
+                <Route path="/feedbacksSubmitted/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
+          <FeedbacksSubmitted brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
+        </Main>} />
+
 
         <Route path="/report" element={<Main image={image} setImage={setImage} banner={t('public:reportBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><Reports brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} /></Main>} />
         <Route path="/report-section/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><ReportSection brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />

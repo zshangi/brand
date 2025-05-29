@@ -36,13 +36,13 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   useEffect(() => {
     const timer = setTimeout(() => {
       if (datasery) {
-        setQB46(datasery?.QB46 || '');
-        setQB461(datasery?.QB461 || '');
+        setQB46(datasery?.questionaffiliateretails?.QB46 || '');
+        setQB461(datasery?.questionaffiliateretails?.QB461 || '');
 
-        setQB47(datasery?.QB47 || '');
-        setQB48(datasery?.QB48 || '');
-        setQB49(datasery?.QB49 || '');
-        setQB50(datasery?.QB50 || '');
+        setQB47(datasery?.questionaffiliateretails?.QB47 || '');
+        setQB48(datasery?.questionaffiliateretails?.QB48 || '');
+        setQB49(datasery?.questionaffiliateretails?.QB49 || '');
+        setQB50(datasery?.questionaffiliateretails?.QB50 || '');
         setDataLoaded(true);
       }
     }, 500);
@@ -129,7 +129,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
           </div>
 
           {QB46 === t('public:yes') && (
-            <>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] px-[32px]  space-y-[48px] `}>
               <QuestionOneInput
                 question={t('affiliateretails:QB47', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
@@ -157,7 +157,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
               />
 
-            </>
+            </div>
           )}
           <div className='flex flex-col w-[100%] space-y-[16px]'>
             <div className='flex justify-start items-center w-[100%] h-[18px] text-[14px] font-[700]'>
@@ -179,7 +179,8 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             </div>
           </div>
           {QB461 === t('public:yes') && (
-            <>
+                    <div className={`flex flex-col w-[100%]  text-[#4d4d4d] px-[32px]  space-y-[48px] `}>
+
 
               <QuestionOneInput
                 question={t('affiliateretails:QB48', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -207,7 +208,7 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
                 hasError={errors.QB50}
 
               />
-            </>
+            </div>
           )}
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>

@@ -13,7 +13,7 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
   const { id } = useParams();
 
-  const [QE14, setQE14] = useState()
+  const [QE16, setQE16] = useState()
 
   const [dataLoaded, setDataLoaded] = useState(false);
 
@@ -22,7 +22,7 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     const timer = setTimeout(() => {
       if (datasery) {
         console.log(datasery)
-        setQE14(datasery?.questionfeedback?.QE14 || '');
+        setQE16(datasery?.questionfeedback?.QE16 || '');
         setDataLoaded(true)
       }
     }, 500);
@@ -41,7 +41,7 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     const url = '/api/v1/analysis/question/save-feedback/'
     const data = {
       'dataseries': id,
-      'QE14': removeFormatting(QE14),
+      'QE16': removeFormatting(QE16),
 
     }
 
@@ -64,14 +64,14 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         <div className={`flex flex-col w-[100%]  text-[#4d4d4d] pr-[32px] pl-[32px]  space-y-[48px] ${getAnimationClass}`}>
 
           <QuestionOneInput
-            question={t('feedback:QE14', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
+            question={t('feedback:QE16', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })}
             star={1}
             help={''}
             sizeInput={117}
             textInside={t('public:currency')}
             placeholder={t('public:howmuch')}
-            value={QE14}
-            setValue={setQE14}
+            value={QE16}
+            setValue={setQE16}
           />
 
 

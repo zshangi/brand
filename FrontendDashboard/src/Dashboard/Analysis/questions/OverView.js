@@ -60,7 +60,7 @@ const OverView = (props) => {
         <div className='w-full h-[300px] px-[48px] '>
 
           {datasery &&
-            <OverViewTop brand={brand} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} title={t('analysis:questlist_1_title')} />
+            <OverViewTop brand={brand} showModalSubmit={showModalSubmit} setShowModalSubmit={setShowModalSubmit} title={t('analysis:questlist_1_title')} dataseryID={id} />
           }
         </div>
 

@@ -71,7 +71,6 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated datasery:', datasery);
       if (datasery) {
         setQB01(datasery?.questioncommiunications?.QB01 || '');
         setQB01_check(!!datasery?.questioncommiunications?.QB01); // If QB01 has a value, set the checkbox to true
@@ -153,14 +152,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       'QB15': removeFormatting(QB15),
       'QB16': removeFormatting(QB16),
       'QB17': removeFormatting(QB17),
-      'percentComplete': 50
 
 
     }
 
     axios.post(url, data)
       .then(response => {
-        console.log('Brand profile Added Step One:', response.data);
         setDatasery(response.data)
       })
       .catch(error => {

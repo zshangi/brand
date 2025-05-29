@@ -7,12 +7,14 @@ import { useTranslation } from 'react-i18next';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
 import AlertModal from '../../../Dashboard/components/AlertModal'
+import { useNavigate } from 'react-router-dom';
 
 const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery  }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'affiliateretails']);
 
   const [dataLoaded, setDataLoaded] = useState(false);
+     const navigate = useNavigate();
 
 
   const [showModalSubmit, setShowModalSubmit] = useState(false)
@@ -40,11 +42,11 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     const timer = setTimeout(() => {
       if (datasery) {
 
-        setQB51(datasery?.QB51 || '');
-        setQB52(datasery?.QB52 || '')
-        setQB53(datasery?.QB53 || '')
-        setQB54(datasery?.QB54 || '');
-        setQB55(datasery?.QB55 || '');
+        setQB51(datasery?.questionaffiliateretails?.QB51 || '');
+        setQB52(datasery?.questionaffiliateretails?.QB52 || '')
+        setQB53(datasery?.questionaffiliateretails?.QB53 || '')
+        setQB54(datasery?.questionaffiliateretails?.QB54 || '');
+        setQB55(datasery?.questionaffiliateretails?.QB55 || '');
         setDataLoaded(true);
       }
     }, 500);
@@ -75,7 +77,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
   
 
-  const handleNext = () => {
+  const handleNext =  async() => {
     if (validateFields()) {    const url = '/api/v1/analysis/question/save-affiliateretails/'
     const data = {
       'dataseries': id,
@@ -95,8 +97,8 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
       });
 
 
-    setPreviousStep(currentStep);
-    setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    await navigate(`/affiliateRetailsSubmitted/${id}`)
+
     }
     else{
       setIsAlertModalVisible(true)
@@ -132,7 +134,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             </div>
           </div>
           {QB51 === t('public:yes') ?
-            <>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] px-[32px]  space-y-[48px] `}>
               <QuestionOneInput
                 question={t('affiliateretails:QB52', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
@@ -182,7 +184,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 />
 
 
-            </>
+            </div>
             :
             null
           }
@@ -196,7 +198,7 @@ const StepFive = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             <button
             className='w-[78px] h-[37px] bg-[#8e54e9] rounded-[4px] text-[#fff] text-[14px] font-[700]'
             onClick={handleNext}>
-              {t('public:next')}
+              {t('public:submit')}
             </button>
           </div>
 

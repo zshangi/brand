@@ -21,20 +21,20 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
   const [QB32, setQB32] = useState()
   const [QB321, setQB321] = useState()
 
-  const [QB33_1, setQB33_1] = useState()
-  const [QB33_2, setQB33_2] = useState()
-  const [QB34_1, setQB34_1] = useState()
-  const [QB34_2, setQB34_2] = useState()
-  const [QB35_1, setQB35_1] = useState()
-  const [QB35_2, setQB35_2] = useState()
-  const [QB36_1, setQB36_1] = useState()
-  const [QB36_2, setQB36_2] = useState()
-  const [QB37_1, setQB37_1] = useState()
-  const [QB37_2, setQB37_2] = useState()
-  const [QB38_1, setQB38_1] = useState()
-  const [QB38_2, setQB38_2] = useState()
-  const [QB38_3, setQB38_3] = useState()
-  const [QB38_4, setQB38_4] = useState()
+  const [QB33, setQB33] = useState()
+  const [QB33a, setQB33a] = useState()
+  const [QB34, setQB34] = useState()
+  const [QB34a, setQB34a] = useState()
+  const [QB35, setQB35] = useState()
+  const [QB35a, setQB35a] = useState()
+  const [QB36, setQB36] = useState()
+  const [QB36a, setQB36a] = useState()
+  const [QB37, setQB37] = useState()
+  const [QB37a, setQB37a] = useState()
+  const [QB38, setQB38] = useState()
+  const [QB38a, setQB38a] = useState()
+  const [QB38b, setQB38b] = useState()
+  const [QB38c, setQB38c] = useState()
 
 
   const { id } = useParams();
@@ -55,20 +55,20 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         setQB32(datasery?.questionaffiliateretails?.QB32 || '');
         setQB321(datasery?.questionaffiliateretails?.QB321 || '');
 
-        setQB33_1(datasery?.questionaffiliateretails?.QB33_1 || '')
-        setQB33_2(datasery?.questionaffiliateretails?.QB33_2 || '');
-        setQB34_1(datasery?.questionaffiliateretails?.QB34_1 || '')
-        setQB34_2(datasery?.questionaffiliateretails?.QB34_2 || '')
-        setQB35_1(datasery?.questionaffiliateretails?.QB35_1 || '')
-        setQB35_2(datasery?.questionaffiliateretails?.QB35_2 || '');
-        setQB36_1(datasery?.questionaffiliateretails?.QB36_1 || '');
-        setQB36_2(datasery?.questionaffiliateretails?.QB36_2 || '');
-        setQB37_1(datasery?.questionaffiliateretails?.QB37_1 || '');
-        setQB37_2(datasery?.questionaffiliateretails?.QB37_2 || '');
-        setQB38_1(datasery?.questionaffiliateretails?.QB38_1 || '');
-        setQB38_2(datasery?.questionaffiliateretails?.QB38_2 || '');
-        setQB38_3(datasery?.questionaffiliateretails?.QB38_3 || '');
-        setQB38_4(datasery?.questionaffiliateretails?.QB38_4 || '');
+        setQB33(datasery?.questionaffiliateretails?.QB33 || '')
+        setQB33a(datasery?.questionaffiliateretails?.QB33a || '');
+        setQB34(datasery?.questionaffiliateretails?.QB34 || '')
+        setQB34a(datasery?.questionaffiliateretails?.QB34a || '')
+        setQB35(datasery?.questionaffiliateretails?.QB35 || '')
+        setQB35a(datasery?.questionaffiliateretails?.QB35a || '');
+        setQB36(datasery?.questionaffiliateretails?.QB36 || '');
+        setQB36a(datasery?.questionaffiliateretails?.QB36a || '');
+        setQB37(datasery?.questionaffiliateretails?.QB37 || '');
+        setQB37a(datasery?.questionaffiliateretails?.QB37a || '');
+        setQB38(datasery?.questionaffiliateretails?.QB38 || '');
+        setQB38a(datasery?.questionaffiliateretails?.QB38a || '');
+        setQB38b(datasery?.questionaffiliateretails?.QB38b || '');
+        setQB38c(datasery?.questionaffiliateretails?.QB38c || '');
         setDataLoaded(true);
       }
     }, 500);
@@ -82,24 +82,24 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
     const newErrors = {};
 
     if (QB32 === t('public:yes')) {
-      if (!QB33_1) newErrors.QB33_1 = true;
-      if (!QB34_1) newErrors.QB34_1 = true;
-      if (!QB35_1) newErrors.QB35_1 = true;
-      if (!QB36_1) newErrors.QB36_1 = true;
-      if (!QB37_1) newErrors.QB37_1 = true;
-      if (!QB38_1) newErrors.QB38_1 = true;
-      if (!QB38_3) newErrors.QB38_3 = true;
+      if (!QB33) newErrors.QB33 = true;
+      if (!QB34) newErrors.QB34 = true;
+      if (!QB35) newErrors.QB35 = true;
+      if (!QB36) newErrors.QB36 = true;
+      if (!QB37) newErrors.QB37 = true;
+      if (!QB38) newErrors.QB38 = true;
+      if (!QB38b) newErrors.QB38b = true;
 
     }
 
     if (QB321 === t('public:yes')) {
-      if (!QB33_2) newErrors.QB33_2 = true;
-      if (!QB34_2) newErrors.QB34_2 = true;
-      if (!QB35_2) newErrors.QB35_2 = true;
-      if (!QB36_2) newErrors.QB36_2 = true;
-      if (!QB37_2) newErrors.QB37_2 = true;
-      if (!QB38_2) newErrors.QB38_2 = true;
-      if (!QB38_4) newErrors.QB38_4 = true;
+      if (!QB33a) newErrors.QB33a = true;
+      if (!QB34a) newErrors.QB34a = true;
+      if (!QB35a) newErrors.QB35a = true;
+      if (!QB36a) newErrors.QB36a = true;
+      if (!QB37a) newErrors.QB37a = true;
+      if (!QB38a) newErrors.QB38a = true;
+      if (!QB38c) newErrors.QB38c = true;
 
     }
 
@@ -116,20 +116,20 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
         'dataseries': id,
         'QB32': QB32,
         'QB321': QB321,
-        'QB33_1': QB33_1,
-        'QB33_2': QB33_2,
-        'QB34_1': QB34_1,
-        'QB34_2': QB34_2,
-        'QB35_1': QB35_1,
-        'QB35_2': QB35_2,
-        'QB36_1': removeFormatting(QB36_1),
-        'QB36_2': removeFormatting(QB36_2),
-        'QB37_1': removeFormatting(QB37_1),
-        'QB37_2': removeFormatting(QB37_2),
-        'QB38_1': removeFormatting(QB38_1),
-        'QB38_2': removeFormatting(QB38_2),
-        'QB38_3': removeFormatting(QB38_3),
-        'QB38_4': removeFormatting(QB38_4),
+        'QB33': QB33,
+        'QB33a': QB33a,
+        'QB34': QB34,
+        'QB34a': QB34a,
+        'QB35': QB35,
+        'QB35a': QB35a,
+        'QB36': removeFormatting(QB36),
+        'QB36a': removeFormatting(QB36a),
+        'QB37': removeFormatting(QB37),
+        'QB37a': removeFormatting(QB37a),
+        'QB38': removeFormatting(QB38),
+        'QB38a': removeFormatting(QB38a),
+        'QB38b': removeFormatting(QB38b),
+        'QB38c': removeFormatting(QB38c),
 
         'percentComplete': 50
 
@@ -185,17 +185,17 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
 
           {QB32 === t('public:yes') ?
-            <>
+        <div className={`flex flex-col w-[100%]  text-[#4d4d4d] px-[32px]  space-y-[48px] `}>
               <QuestionOneInput
-                question={t('affiliateretails:QB33_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB33', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB33_help')}
                 sizeInput={117}
                 textInside={''}
                 placeholder={t('public:howmany')}
-                value={QB33_1}
-                setValue={setQB33_1}
-                hasError={errors.QB33_1}
+                value={QB33}
+                setValue={setQB33}
+                hasError={errors.QB33}
               />
 
 
@@ -204,87 +204,87 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB34_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB34', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB34_help')}
                 sizeInput={117}
                 textInside={t('public:meter')}
                 placeholder={t('public:howmuch')}
-                value={QB34_1}
-                setValue={setQB34_1}
-                hasError={errors.QB34_1}
+                value={QB34}
+                setValue={setQB34}
+                hasError={errors.QB34}
               />
 
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB35_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB35', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB35_help')}
                 sizeInput={117}
                 textInside={t('public:people')}
                 placeholder={''}
-                value={QB35_1}
-                setValue={setQB35_1}
-                hasError={errors.QB35_1}
+                value={QB35}
+                setValue={setQB35}
+                hasError={errors.QB35}
               />
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB36_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB36', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB36_help')}
                 sizeInput={117}
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
-                value={QB36_1}
-                setValue={setQB36_1}
-                hasError={errors.QB36_1}
+                value={QB36}
+                setValue={setQB36}
+                hasError={errors.QB36}
               />
 
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB37_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB37', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
-                help={t('affiliateretails:QB37_help')}
+                help={t('affiliateretails:QB37_1_help')}
                 sizeInput={117}
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
-                value={QB37_1}
-                setValue={setQB37_1}
-                hasError={errors.QB37_1}
+                value={QB37}
+                setValue={setQB37}
+                hasError={errors.QB37}
               />
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB38_1', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={''}
-                sizeInput={117}
-                textInside={t('public:currency')}
-                placeholder={t('public:howmuch')}
-                value={QB38_1}
-                setValue={setQB38_1}
-                hasError={errors.QB38_1}
-              />
-
-              <QuestionOneInput
-                question={t('affiliateretails:QB38_3', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB38', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
-                value={QB38_3}
-                setValue={setQB38_3}
-                hasError={errors.QB38_3}
+                value={QB38}
+                setValue={setQB38}
+                hasError={errors.QB38}
               />
 
-            </>
+              <QuestionOneInput
+                question={t('affiliateretails:QB38b', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={''}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB38b}
+                setValue={setQB38b}
+                hasError={errors.QB38b}
+              />
+
+            </div>
             :
             null
           }
@@ -309,107 +309,108 @@ const StepFour = ({ steps, currentStep, setCurrentStep, previousStep, setPreviou
             </div>
           </div>
           {QB321 === t('public:yes') ?
-            <>
+                   <div className={`flex flex-col w-[100%]  text-[#4d4d4d] px-[32px]  space-y-[48px] `}>
+
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB33_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB33a', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB33_help')}
                 sizeInput={117}
                 textInside={''}
                 placeholder={t('public:howmany')}
-                value={QB33_2}
-                setValue={setQB33_2}
-                hasError={errors.QB33_2}
+                value={QB33a}
+                setValue={setQB33a}
+                hasError={errors.QB33a}
               />
 
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB34_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB34a', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB34_help')}
                 sizeInput={117}
                 textInside={t('public:meter')}
                 placeholder={t('public:howmuch')}
-                value={QB34_2}
-                setValue={setQB34_2}
-                hasError={errors.QB34_2}
+                value={QB34a}
+                setValue={setQB34a}
+                hasError={errors.QB34a}
               />
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB35_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB35a', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB35_help')}
                 sizeInput={117}
                 textInside={t('public:people')}
                 placeholder={''}
-                value={QB35_2}
-                setValue={setQB35_2}
-                hasError={errors.QB35_2}
+                value={QB35a}
+                setValue={setQB35a}
+                hasError={errors.QB35a}
               />
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB36_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB36a', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={t('affiliateretails:QB36_help')}
                 sizeInput={117}
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
-                value={QB36_2}
-                setValue={setQB36_2}
-                hasError={errors.QB36_2}
+                value={QB36a}
+                setValue={setQB36a}
+                hasError={errors.QB36a}
               />
 
 
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB37_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB37a', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
-                help={t('affiliateretails:QB37_help')}
+                help={t('affiliateretails:QB37_1_help')}
                 sizeInput={117}
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
-                value={QB37_2}
-                setValue={setQB37_2}
-                hasError={errors.QB37_2}
+                value={QB37a}
+                setValue={setQB37a}
+                hasError={errors.QB37a}
               />
 
 
               <QuestionOneInput
-                question={t('affiliateretails:QB38_2', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-                star={1}
-                help={''}
-                sizeInput={117}
-                textInside={t('public:currency')}
-                placeholder={t('public:howmuch')}
-                value={QB38_2}
-                setValue={setQB38_2}
-                hasError={errors.QB38_2}
-              />
-
-
-              <QuestionOneInput
-                question={t('affiliateretails:QB38_4', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                question={t('affiliateretails:QB38a', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
                 star={1}
                 help={''}
                 sizeInput={117}
                 textInside={t('public:currency')}
                 placeholder={t('public:howmuch')}
-                value={QB38_4}
-                setValue={setQB38_4}
-                hasError={errors.QB38_4}
+                value={QB38a}
+                setValue={setQB38a}
+                hasError={errors.QB38a}
               />
 
-            </>
+
+              <QuestionOneInput
+                question={t('affiliateretails:QB38c', { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+                star={1}
+                help={''}
+                sizeInput={117}
+                textInside={t('public:currency')}
+                placeholder={t('public:howmuch')}
+                value={QB38c}
+                setValue={setQB38c}
+                hasError={errors.QB38c}
+              />
+
+            </div>
             :
             null
           }

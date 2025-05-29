@@ -16,9 +16,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
  
   const { id } = useParams();
-  const [QA03_1, setQA03_1] = useState()
+  const [QA09, setQA09] = useState()
   const [QA04, setQA04] = useState()
-  const [QA04_1, setQA04_1] = useState()
+  const [QA10, setQA10] = useState()
   const [QA05, setQA05] = useState()
   const [QA06, setQA06] = useState()
 
@@ -29,9 +29,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   useEffect(() => {
     const timer = setTimeout(() => {
       if (datasery) {
-        setQA03_1(datasery.questionoverview?.QA03_1 || '');
+        setQA09(datasery.questionoverview?.QA09 || '');
         setQA04(datasery.questionoverview?.QA04 || '');
-        setQA04_1(datasery.questionoverview?.QA04_1 || '');
+        setQA10(datasery.questionoverview?.QA10 || '');
         setQA05(datasery.questionoverview?.QA05 || '');
         setQA06(datasery.questionoverview?.QA06 || '');
 
@@ -54,22 +54,22 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   // Submit Part **************************************
   
   const [errors, setErrors] = useState({
-    QA03_1:false,
+    QA09:false,
     QA04: false,
-    QA04_1:false,
+    QA10:false,
     QA05: false,
     QA06: false,
   });
   const validateFields = () => {
     const newErrors = {
-      QA03_1:!QA03_1,
+      QA09:!QA09,
       QA04: !QA04,
-      QA04_1: !QA04_1,
+      QA10: !QA10,
       QA05: !QA05,
       QA06: !QA06,
     };
     setErrors(newErrors);
-    return !newErrors.QA03_1 && !newErrors.QA04 &&  !newErrors.QA04_1 && !newErrors.QA05 && !newErrors.QA06 ;
+    return !newErrors.QA09 && !newErrors.QA04 &&  !newErrors.QA10 && !newErrors.QA05 && !newErrors.QA06 ;
   };
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
@@ -80,9 +80,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       const url = '/api/v1/analysis/question/save-overview/'
       const data = {
         'dataseries': id,
-        'QA03_1': removeFormatting(QA03_1),
+        'QA09': removeFormatting(QA09),
         'QA04': removeFormatting(QA04),
-        'QA04_1': removeFormatting(QA04_1),
+        'QA10': removeFormatting(QA10),
         'QA05': removeFormatting(QA05),
         'QA06': removeFormatting(QA06),
         'percentComplete': 100
@@ -126,15 +126,15 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         <div className={`flex flex-col w-[100%]    text-[#4d4d4d]  space-y-[48px] ${getAnimationClass}`}>
 
 <QuestionOneInput
-            question={t('overview:QA03_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('overview:QA09', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={''}
             sizeInput={117}
             textInside={t('public:people')}
             placeholder={t('overview:howmany')}
-            value={QA03_1}
-            setValue={setQA03_1}
-            hasError={errors.QA03_1}
+            value={QA09}
+            setValue={setQA09}
+            hasError={errors.QA09}
             />
 
 
@@ -150,15 +150,15 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             hasError={errors.QA04}
             />
           <QuestionOneInput
-            question={t('overview:QA04_1', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
+            question={t('overview:QA10', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
             star={1}
             help={''}
             sizeInput={117}
             textInside={''}
             placeholder={t('overview:howmany')}
-            value={QA04_1}
-            setValue={setQA04_1}
-            hasError={errors.QA04_1}
+            value={QA10}
+            setValue={setQA10}
+            hasError={errors.QA10}
             />
           <QuestionOneInput
             question={t('overview:QA05', { QA01: `${getData?.brandprofile?.initialsettingbrand?.QA01}` })}
@@ -210,7 +210,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           {responseData &&
             <SubmitQuestionModal brandprofile={responseData?.brandprofile}
               questioniare={responseData?.questionoverview} question={'overview'}
-              fields={['QA02','QA02_1', 'QA03','QA03_1', 'QA04', 'QA05', 'QA06']}
+              fields={['QA02','QA08', 'QA03','QA09', 'QA04', 'QA05', 'QA06','QA10']}
               id={id}
               onClick={() => setShowModalSubmit(false)} />
 

@@ -13,17 +13,10 @@ const Communications = (props) => {
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
   const { id } = useParams();
-  console.log(id)
-  const stepPages = [StepOne, StepTwo, StepThree];
-
-  const brands = props.brands
-  const setSelectedBrand = props.setSelectedBrand
-  const selectedBrand = props.selectedBrand
-
+  const stepPages = [StepOne, StepTwo];
 
   const [brand, setBrand] = useState()
   const [datasery, setDatasery] = useState()
-
 
 
   useEffect(() => {
@@ -53,7 +46,6 @@ const Communications = (props) => {
       <div className='w-full bg-[#00017b] h-[50px]  '>
         <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
           {t('analysis:banner', { brand: `”${datasery?.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
-
         </div>
       </div>
       <Breadcrumb title={t('commiunications:Breadcrumb')} />
@@ -63,20 +55,15 @@ const Communications = (props) => {
         <div className='w-full h-[300px] px-[48px] '>
 
         {datasery &&
-          <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} />
+          <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} dataseryID={id} />
         }
       </div>
       
         <div className='flex w-full   '>
 
           {datasery && (
-            <QuestionBox
-              steps={[1, 2, 3]}
-              stepPages={stepPages}
-              getData={datasery}
-              setGetData={setDatasery}
-              datasery={datasery} setDatasery={setDatasery}
-            />
+               <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} />
+   
           )}
         </div>
       </div>

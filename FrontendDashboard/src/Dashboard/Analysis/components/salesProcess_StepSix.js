@@ -4,9 +4,10 @@ import QuestionOneInput from '../../components/questions/QuestionOneInput';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import AlertModal from '../../../Dashboard/components/AlertModal'
 
 
-const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getData,getAnimationClass,datasery,setDatasery }) => {
+const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, getAnimationClass, datasery, setDatasery }) => {
 
   const { t } = useTranslation(['public', 'analysis', 'salesProcess']);
 
@@ -14,20 +15,20 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
   const [QC06, setQC06] = useState()
   const [dataLoaded, setDataLoaded] = useState(false);
+  const [isAlertModalQC01Alert, setIsAlertModalQC01Alert] = useState(false);
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log('Simulated datasery:', datasery);
       if (datasery) {
-        console.log(datasery)
-        setQC06(datasery?.questionsaleProcess?.QC06 || '');
+        setQC06(datasery?.questionsalesprocess?.QC06 || '');
         setDataLoaded(true)
       }
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [datasery]);
+  }, [datasery, setDatasery]);
 
   const handleBack = () => {
     if (currentStep > 0) {
@@ -35,25 +36,46 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       setCurrentStep(currentStep - 1);
     }
   };
+
+
+  const [errors, setErrors] = useState({
+    QC06: false,
+  });
+  const validateFields = () => {
+    const newErrors = {
+      QC06: !QC06,
+
+    };
+    setErrors(newErrors);
+    return !newErrors.QC06;
+  };
   const handleNext = () => {
-    const url = '/api/v1/analysis/question/save-salesprocess/'
-    const data = {
-      'dataseries': id,
-      'QC06': QC06,
-      'percentComplete' :60
+    if (validateFields()) {
+      if (QC06 > datasery?.questionsalesprocess?.QC01) {
+        setIsAlertModalQC01Alert(true)
+      } else {
+        const url = '/api/v1/analysis/question/save-salesprocess/'
+        const data = {
+          'dataseries': id,
+          'QC06': QC06,
+          'percentComplete': 20
 
+        }
+
+        axios.post(url, data)
+          .then(response => {
+            setDatasery(response.data);
+          })
+          .catch(error => {
+            console.error('Error creating brand salesProcess StepOne:', error);
+          });
+
+        setPreviousStep(currentStep);
+        setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+      }
+    } else {
+      setIsAlertModalVisible(true)
     }
-
-    axios.post(url, data)
-      .then(response => {
-        setDatasery(response.data);
-      })
-      .catch(error => {
-        console.error('Error creating brand salesProcess StepOne:', error);
-      });
-
-    setPreviousStep(currentStep);
-    setCurrentStep((prev) => Math.min(prev + 1, steps.length));
   };
 
 
@@ -71,18 +93,19 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             placeholder={t('public:howmany')}
             value={QC06}
             setValue={setQC06}
+                                    hasError={errors.QC06}
+
           />
 
           <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
-          <button
-                          className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
-
+            <button
+              className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
               onClick={handleBack}>
               {t('public:back')}
             </button>
             <button
-              className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
-            onClick={handleNext}>
+              className='w-[78px] h-[37px] bg-[#8e54e9] text-[#fff] text-[14px] font-[700]'
+              onClick={handleNext}>
               {t('public:next')}
             </button>
           </div>
@@ -92,6 +115,22 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
         :
         <div>Loading</div>
       }
+
+      {isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
+
+      {isAlertModalQC01Alert && (
+        <AlertModal
+          title={t('salesProcess:QC01Alert_title')}
+          text={t('salesProcess:QC01Alert_text', { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}`, QC01: `${datasery?.questionsalesprocess?.QC01}`})}
+          onClick={() => setIsAlertModalQC01Alert(false)} // Close modal handler
+        />
+      )}
     </>
   );
 };
