@@ -204,7 +204,7 @@ const handleInitialSetting = () => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px]  h-screen  }`} style={{ width: '100%' }}>
+      <div className={`flex flex-col space-y-[32px]   }`} style={{ width: '100%' }}>
 
 
         <div className='w-full bg-[#00017b] h-[50px] '>
@@ -230,7 +230,7 @@ const handleInitialSetting = () => {
         />
 
 
-        <div className={`flex flex-col space-y-[32px] px-[48px]    }`} style={{ width: '100%' }}>
+        <div className={`flex flex-col space-y-[32px] px-[64px]    }`} style={{ width: '100%' }}>
 
           {/* Attention */}
           <div className=' w-[100%] h-[50px]   bg-[#DCD9FF]  p-[16px]  rounded-[8px]'  >
@@ -253,7 +253,7 @@ const handleInitialSetting = () => {
           </div>
 
 
-          <Hint mr={48} ml={48} text={t('analysis:salemerketingHint')} />
+          <Hint  text={t('analysis:salemerketingHint')} />
 
           <div className='flex flex-col text-[13px] space-y-[10px] font-[400]  text-[#4d4d4d]'>
             <span className="leading-[32px]">
@@ -271,7 +271,7 @@ const handleInitialSetting = () => {
 
 
           <div className={`flex flex-col w-full h-full space-y-[24px]  `}>
-            <div className='flex h-[40px] justify-start items-center space-x-[10px] mr-[48px] ml-[48px]'>
+            <div className='flex h-[40px] justify-start items-center space-x-[10px] '>
               <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
                 {t('analysis:Dataseriesname')}<span className='text-[#8E54E9] px-[2px]'>*</span>
                 <img
@@ -305,7 +305,7 @@ const handleInitialSetting = () => {
                 </span>
               </div>
             )}
-            <div className='flex  justify-center  w-[100%] h-full px-[48px]  '  >
+            <div className='flex  justify-center  w-[100%] h-full   '  >
               {dataseries ?
                 <DataSeries dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
                 :
@@ -591,7 +591,7 @@ const handleInitialSetting = () => {
         ) : null}
 
       {isDataseryEmpty &&
-        <AlertModal title={''} text={t('public:required')} onClick={() => setIsDataseryEmpty(false)} />
+        <AlertModal title={t('public:required')} text={t('public:required_text')} onClick={() => setIsDataseryEmpty(false)} />
 
       }
 

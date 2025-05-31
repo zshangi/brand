@@ -67,7 +67,7 @@ const Questionlist = (props) => {
 
                     </div>
 
-                        <div className="flex flex-col px-[48px] space-y-[64px] pb-[100px]">
+                        <div className="flex flex-col px-[64px] space-y-[64px] pb-[100px]">
                             <div className='w-full '>
 
                                 <div className='float-left rtl:float-right w-[27%]  '>

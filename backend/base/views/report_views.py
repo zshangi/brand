@@ -15,29 +15,42 @@ from django.contrib.auth.decorators import login_required
 @csrf_exempt
 def save_report(request):
     if request.method == 'POST':
-       
-        data = json.loads(request.body)
-        datasery = data.get('datasery')
-        name = data.get('name')
-        file = data.get('file')
+        try:
+            data = json.loads(request.body)
+            dataseries_ids = data.get('dataseries', [])  # expects a list
+            name = data.get('name')
+            file = data.get('file')
 
-        
-        report_add = Report.objects.create(name=name,file=file, dataseries_id = datasery)
-        datasery_update = DataSeries.objects.get(_id=datasery)
-        datasery_update.reportSubmit = True
-        datasery_update.save()
-        data_series = DataSeries.objects.filter(_id = datasery)
-        serialized_data_series = [DataSeriesSerializer(brand).data for brand in data_series]
+            report = Report.objects.create(name=name, file=file)
 
-        return JsonResponse({'status': 'success', 'dataseries_id': datasery, 'dataseries': serialized_data_series}, status=201)
+            for ds_id in dataseries_ids:
+                try:
+                    ds = DataSeries.objects.get(_id=ds_id)
+                    ds.reportSubmit = True
+                    ds.save()
+                    report.dataseries.add(ds)
+                except DataSeries.DoesNotExist:
+                    continue  # Skip any invalid ids
 
-        
+            report.save()
+
+
+            return JsonResponse({
+                'status': 'success',
+                'dataseries_ids': dataseries_ids,
+            }, status=201)
+
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=400)
+
     return JsonResponse({'error': 'Invalid request'}, status=400)
+
 
 @api_view(http_method_names=['GET'])
 def getReportByBrand(request,pk):
-    report = Report.objects.filter(dataseries__brandprofile_id=pk)
-    serializer = ReportSerializer(report, many=True)
+
+    reports = Report.objects.filter(dataseries__brandprofile_id=pk).distinct()
+    serializer = ReportSerializer(reports, many=True)
     return Response(serializer.data)
 
 @api_view(http_method_names=['GET'])

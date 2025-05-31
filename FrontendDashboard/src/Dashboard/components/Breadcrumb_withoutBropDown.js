@@ -45,7 +45,7 @@ const Breadcrumb = (props) => {
   return (
     <>
       {brands ? (
-        <div className='flex w-full h-[35px] items-center text-[11px] px-[48px]  text-[#4d4d4d]'>
+        <div className='flex w-full h-[35px] items-center text-[11px] px-[64px]  text-[#4d4d4d]'>
 
           <div className='w-[30%] items-center text-[12px] '>{title}</div>
 

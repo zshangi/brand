@@ -19,12 +19,12 @@ export default function Theme({ textContent, imageContent,  textFloat,
   return (
     <div className="containerHero space-y-[50px]  md:space-y-0 w-full fa-font pb-[50px] md:pb-[100px] px-[20px]">
 
-      <div className={`flex h-fit items-start justify-center w-full md:w-[700px] ${isRTL? imagesFloat : textFloat}`}  >
+      <div className={`flex h-fit items-start justify-center w-full lg:w-[50%] ${isRTL? imagesFloat : textFloat}`}  >
         {textContent}
       </div>
 
 
-      <div className={` ${imagesShow} h-fit w-full  items-start justify-center md:flex md:w-[700px] ${isRTL? textFloat : imagesFloat}` }>
+      <div className={` ${imagesShow} h-fit w-full  items-center justify-center md:flex lg:w-[50%] ${isRTL? textFloat : imagesFloat}` }>
         {imageContent}
       </div>
 

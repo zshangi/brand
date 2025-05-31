@@ -119,18 +119,21 @@ class SimpleReportSerializer(serializers.ModelSerializer):
     class Meta:
         model = Report
         fields = ('_id', 'name','file', 'createdAt')  # Only include essential fields here
-
+class SimpleDataSeriesSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = DataSeries
+        fields = ['_id', 'name']  # یا هر فیلدی که لازم داری
 class ReportSerializer(serializers.ModelSerializer):
-    reportsection = serializers.SerializerMethodField(read_only=True)
-    datasery = serializers.SerializerMethodField(read_only=True)
+    # reportsection = serializers.SerializerMethodField(read_only=True)
+    dataseries = SimpleDataSeriesSerializer(many=True, read_only=True)
 
     class Meta:
         model = Report
         fields = '__all__'
 
-    def get_reportsection(self, obj):
-        report_data = ReportSection.objects.filter(report=obj)
-        return ReportSectionSerializer(report_data, many=True).data if report_data else None
+    # def get_reportsection(self, obj):
+    #     report_data = ReportSection.objects.filter(report=obj)
+    #     return ReportSectionSerializer(report_data, many=True).data if report_data else None
 
 # DataSeries
 class DataSeriesSerializer(serializers.ModelSerializer):

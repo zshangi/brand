@@ -20,7 +20,6 @@ const DataSeries = (props) => {
   const selectedBrand = props.selectedBrand;
   const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
   const [idDelete, setIdDelete] = useState()
-  const [selectedRows, setSelectedRows] = useState([]);
   const [isAlertModalChooseDataseries, setIsAlertModalChooseDataseries] = useState(false)
 
   const [filters, setFilters] = useState({
@@ -41,13 +40,7 @@ const DataSeries = (props) => {
   const [selectedType, setSelectedType] = useState('');
   const [filteredRows, setFilteredRows] = useState(dataseries);
 
-  const handleRowSelection = (id) => {
-    setSelectedRows((prevSelected) =>
-      prevSelected.includes(id)
-        ? prevSelected.filter((itemId) => itemId !== id)
-        : [...prevSelected, id]
-    );
-  };
+
   // Update the filtered types for the dropdown
   useEffect(() => {
     const types = [...new Set(dataseries.map((item) => item.name))]; // Get unique types
@@ -89,20 +82,7 @@ const DataSeries = (props) => {
 
 
 
-  const handle_report_request = (id) => {
-    const data = { id: id, selectedBrand };
-    axios.post('api/v1/analysis/data-series/active-report-request/', data)
-      .then((response) => {
-        setDataseries(response.data);
-      })
-      .catch((error) => {
-        console.error('Error creating DataSeries:', error);
-      });
-  };
-
-  const handleFilterChange = (key, value) => {
-    setFilters((prevFilters) => ({ ...prevFilters, [key]: value }));
-  };
+ 
 
   const handleEdit = (row) => {
     setEditingRow(row._id);
@@ -142,33 +122,14 @@ const DataSeries = (props) => {
 
 
 
-  const getUniqueOptions = (key) => {
-    return [...new Set(dataseries.map((item) => item?.[key]).filter(Boolean))];
-  };
-
-  const handleBulkReportRequest = () => {
-    const requests = selectedRows.map((id) =>
-      axios.post('api/v1/analysis/data-series/active-report-request/', { id, selectedBrand })
-    );
-
-    Promise.all(requests)
-      .then((res) => {
-          setDataseries(res.data);
-       
-      })
-      .catch((error) => {
-        console.error('Bulk report request error:', error);
-      });
-  };
-
   return (
     <>
       <div className="flex flex-col w-full h-full    text-[#4d4d4d]">
         <div className="inline-block min-w-full">
-          <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[40px] rounded-[8px] text-center text-[12px] font-[700] text-[#4d4d4d] z-10">
+          <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[50px] rounded-[8px] text-center text-[12px] font-[700] text-[#4d4d4d] z-10">
 
             {/* Search and Dropdown for Type */}
-            <div ref={dropdownRef} className="flex flex-col items-start w-[250px] px-6 py-2 ">
+            <div ref={dropdownRef} className="flex flex-col items-start w-[300px] px-6 py-2 ">
               <div className="flex w-full justify-center items-center relative">
                 <input
                   type="text"
@@ -214,16 +175,13 @@ const DataSeries = (props) => {
 
             </div>
 
-            <div className='flex w-[calc(100%-550px)] justify-end  '>
-                <div className="flex items-center px-6 py-2">
-                  <button
-                    onClick={selectedRows.length > 0 ? handleBulkReportRequest : () => setIsAlertModalChooseDataseries(true)}
-                    className=" text-[#8e54e9] px-4 py-2 rounded text-sm font-medium"
-                  >
-                    {t('analysis:ReportRequest')} ({formatNumber(selectedRows.length,i18n.language)})
-                  </button>
-                </div>
-             
+            <div className='flex w-[calc(100%-600px)] justify-end  '>
+              <div className="flex items-center px-6 py-2">
+                <Link className="w-[100px] h-[35px] flex justify-center rounded-[4px] items-center bg-[#8e54e9] text-[#fff]" to="/report">
+                  {t('analysis:ReportRequest')} 
+                </Link>
+              </div>
+
             </div>
 
           </div>
@@ -234,16 +192,17 @@ const DataSeries = (props) => {
 
 
 
-                <div key={index} className={`flex w-full justify-start items-center h-[40px] my-5 text-left ltr:border-l-[3px] rtl:border-r-[3px] rounded-[2px] ${index === 0 ? 'ltr:border-l-[#75AAFF] rtl:border-r-[#75AAFF]' : index === 1 ? 'ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]' : index === 2 ? 'ltr:border-l-[#04D826] rtl:border-r-[#04D826]' : index === 3 ? 'ltr:border-l-[#8E54E9] rtl:border-r-[#8E54E9]' : null}`}>
+                <div key={index} className={`flex w-full justify-start items-center h-[40px] my-5 text-left ltr:border-l-[3px] rtl:border-r-[3px] rounded-[2px] 
+                ${(() => {
+                    const colors = ['#75AAFF', '#FFC701', '#04D826', '#8E54E9'];
+                    const color = colors[index % colors.length];
+                    return `ltr:border-l-[${color}] rtl:border-r-[${color}]`;
+                  })()}
+                `}>
 
-                  <div className="flex items-center justify-center w-[50px]">
-                    <input
-                      type="checkbox"
-                      checked={selectedRows.includes(item._id)}
-                      onChange={() => handleRowSelection(item._id)}
-                      disabled={item.percentComplete < 100 || item.reportRequest}
-                    />
-                  </div>
+
+              
+
                   <div className="flex flex-col justify-center  items-start text-left w-[250px] h-[40px] px-6 py-4 rounded-[2px]">
                     <Link className='fontBold' to={`/questionList/${item._id}`}>{item.name}</Link>
                     <span className='text-[11px] font-[500]'>
@@ -300,7 +259,7 @@ const DataSeries = (props) => {
                   </div> */}
 
 
-                  <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">
+                  <div className="flex w-[calc(100%-550px)] justify-end px-6 py-4 space-x-[32px] rtl:space-x-reverse">
 
                     <img src={'/images/icons/edit.svg'} onClick={() => handleEdit(item)} alt="edit icon" className='cursor-pointer' />
                     <img src={'/images/icons/trash.svg'} onClick={() => [setIdDelete(item._id), setIsAlertModalDelete(true)]} alt="trash icon" className='cursor-pointer' />
@@ -311,9 +270,9 @@ const DataSeries = (props) => {
                 {/* Conditionally render the edit box below the current row */}
                 {editingRow === item._id && (
 
-                  <div className='flex w-[90%] justify-starts items-center h-[99px] text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]'>
+                  <div className='flex w-[100%] justify-starts items-center h-[80px] text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]'>
                     <div className='flex items-center w-[400px] space-x-[14px] rtl:space-x-reverse'>
-                      <span>{t('analysis:type')}<span className='text-[#8E54E9]'>*</span></span>
+                      <span>{t('analysis:type')}<span className='text-[#8E54E9] mx-[6px]'>*</span></span>
                       <Form.Control
                         className="flex justify-center items-center p-2 w-[270px] h-[37px] bg-[#FFF] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
                         type="text"
@@ -326,13 +285,14 @@ const DataSeries = (props) => {
 
 
 
-                    <div className='flex w-[20%] space-x-[14px] rtl:space-x-reverse'>
+                    <div className='flex w-[calc(100%-400px)] justify-end space-x-[14px] rtl:space-x-reverse'>
+                        <button onClick={() => [setEditingRow(null), setEditingRowOpen(false)]} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                        {t('cancel')}
+                      </button>
                       <button onClick={() => handleSave()} className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
                         {t('submit')}
                       </button>
-                      <button onClick={() => [setEditingRow(null), setEditingRowOpen(false)]} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
-                        {t('cancel')}
-                      </button>
+                  
                     </div>
                   </div>
                 )}
@@ -398,11 +358,11 @@ const DataSeries = (props) => {
 
       {isAlertModalChooseDataseries && (
         <>
-  <AlertModal
-          title={t('public:notselect_title')}
-          text={t('public:notselect_text')}
-          onClick={() => setIsAlertModalChooseDataseries(false)} // Close modal handler
-        />
+          <AlertModal
+            title={t('public:notselect_title')}
+            text={t('public:notselect_text')}
+            onClick={() => setIsAlertModalChooseDataseries(false)} // Close modal handler
+          />
         </>
       )}
 

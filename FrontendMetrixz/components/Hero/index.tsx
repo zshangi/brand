@@ -87,7 +87,7 @@ const Hero: React.FC = () => {
       <Image
         src="/images/hero/pic_en_hero.png"
         alt="Hero Image"
-        className="absolute z-20 rounded-[8px] shadow-lg shadow-[#f4f5ff]"
+        className="absolute z-20 rounded-[8px] shadow-lg shadow-[#f4f5ff] w-[800px]"
         width={800}
         height={500}
         unoptimized

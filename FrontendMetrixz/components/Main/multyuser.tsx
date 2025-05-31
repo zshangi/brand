@@ -62,10 +62,10 @@ const Mutyuser = ({ mainBox }: { mainBox: MainBox }) => {
 
   const imageContent = (
     <div
-      className="flex fadeInUp justify-center items-center relative mx-auto text-center lg:m-0"
+      className="flex fadeInUp justify-center  items-center relative mx-auto px-[40px] text-center lg:m-0"
       data-wow-delay=".15s"
     >
-      <video autoPlay loop muted className="w-full rounded-lg bg-[#f4f5ff]">
+      <video autoPlay loop muted className="w-[600px] lg:w-full rounded-lg bg-[#f4f5ff]">
         <source src="/video/monitor.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>

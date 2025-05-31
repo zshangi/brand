@@ -220,7 +220,7 @@ useEffect(() => {
 
 
 
-                    <div className={`flex-1    float-right bg-white rtl:float-left w-[100%] h-[calc(100%-64px)] middle-scroll ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] `}  >
+                    <div className={`flex-1    float-right bg-white rtl:float-left  w-[100%] h-[calc(100%-64px)] middle-scroll ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] `}  >
                         {children}
                     </div>
                 </div>

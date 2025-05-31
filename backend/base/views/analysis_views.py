@@ -120,7 +120,7 @@ def getDataSeriesCompleted(request, pk):
     
     if dataseries_with_100:
         # Fetch all DataSeries for the brand if at least one has percentComplete == 100
-        dataseries = DataSeries.objects.filter(brandprofile_id=pk)
+        dataseries = DataSeries.objects.filter(brandprofile_id=pk,percentComplete=100)
         serializer = DataSeriesSerializer(dataseries, many=True)
         return Response(serializer.data)
     else:

@@ -105,7 +105,7 @@ const AddBusiness = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]   }`} >
+      <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]   }`} >
 
         <div className='w-full bg-[#00017b] h-[50px] '>
           <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -121,7 +121,8 @@ const AddBusiness = (props) => {
           setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} />
 
 
-          <div className='flex flex-col px-[48px] space-y-[32px] w-full '>
+          <div className='flex flex-col px-[64px] space-y-[32px] w-full '>
+          
             <div className='flex flex-col mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
               <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('title')}</span>
               <span className='text-[13px] font-[400] text-[#4d4d4d] ' style={{ lineHeight: '22px' }}>
@@ -132,13 +133,13 @@ const AddBusiness = (props) => {
               </span>
             </div>
 
-            <Hint text={t('hint')} mr={48} ml={48} />
+            <Hint text={t('hint')}  />
 
             <Attention title={t('addBusiness:attention')} />
 
             <div className='flex flex-col mt-[37px]'  >
 
-              <div className='flex flex-col w-full min-h-[160px]'>
+              <div className='flex flex-col w-full min-h-[140px]'>
 
                 <div className='flex w-full h-[25px] space-x-[22px] rtl:space-x-reverse'>
                   <div className='flex rounded-full w-[25px] bg-[#8E54E9] justify-center items-center text-[#FFF]'>  {formatNumber(1, i18n.language)}</div>
@@ -147,14 +148,14 @@ const AddBusiness = (props) => {
                   </div>
                 </div>
 
-                <div className='flex w-full h-[100%]'>
+                <div className='flex w-full h-[100%] '>
 
-                  <div className='flex w-[25px] justify-center h-[100%] '>
+                  <div className='flex w-[25px] justify-center '>
                     <div className='w-[3px] h-[100%] border-dashed border-l-[1px] border-l-[#8E54E9]'></div>
                   </div>
 
-                  <div className="flex flex-col w-full  ">
-                    <div className='flex flex-col ltr:pl-[22px] rtl:pr-[22px]'>
+                  <div className="flex flex-col w-[calc(100%-25px)]  ">
+                    <div className='flex flex-col'>
 
                       <div className='text-[13px] font-[400] text-[#4d4d4d] mb-[8px] leading-[30px] relative'>
                         <span>{t('addBusiness:firstStepQuestion')}</span>
@@ -211,7 +212,7 @@ const AddBusiness = (props) => {
                   </div>
 
                   <div className="flex flex-col w-full space-y-[32px]">
-                    <div className='flex flex-col ltr:pl-[22px] rtl:pr-[22px]'>
+                    <div className='flex flex-col '>
 
                       <div className='flex flex-col text-[13px] space-y-[10px] font-[400] text-[#4d4d4d]'>
                         {/* Use split to insert the image at the placeholder location */}
@@ -246,7 +247,7 @@ const AddBusiness = (props) => {
 
             {/* Add New Company/Brand */}
 
-            <div className='flex w-full items-center mt-[30px] mb-[30px] text-[13px] pl-[96px] pr-[96px] space-x-[40px] rtl:space-x-reverse font-[500] text-[#4d4d4d]'>
+            <div className='flex w-full items-center mt-[30px] mb-[30px] text-[13px] space-x-[40px] rtl:space-x-reverse font-[500] text-[#4d4d4d]'>
               <div className='flex items-center space-x-[4px] rtl:space-x-reverse'>
                 <span className='ltr:pr-[8px] rtl:pl-[8px]'>{t('OrganizationCompanyForm')}<span className='text-[#8E54E9]'>*</span></span>
 
@@ -287,7 +288,7 @@ const AddBusiness = (props) => {
                 className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px] '>{t('add')}</button>
             </div>
 
-            <div className='flex  w-[100%]   text-justify  pr-8 pl-8 pt-[16px] pb-[16px] rounded-[8px]'  >
+            <div className='flex  w-[100%]   text-justify  pt-[16px] pb-[16px] rounded-[8px]'  >
               {brands &&
               brands.length >0 ?
                 <CompanyTable brands={brands} setBrands={setBrands} userInfo={userInfo} />

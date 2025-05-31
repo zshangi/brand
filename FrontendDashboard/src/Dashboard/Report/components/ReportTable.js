@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { Link } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 import React, { useState, useEffect } from 'react'
+import { formatToShamsi } from '../../../utils/numberUtils';
 
 const ReportTable = (props) => {
     const { t, i18n } = useTranslation(['public', 'report']);
@@ -96,23 +97,23 @@ const ReportTable = (props) => {
             <div className='flex flex-col w-[100%] h-[800px] p-2 space-y-[9px]'>
 
                 <div className="flex w-full justify-start items-center  bg-[#DCD9FF] rounded-[8px] h-[50px] text-[13px] font-[700] text-[#8e54e9]  ">
-               
-                    <div className="flex  items-center  w-[20%] px-6 py-4">
+
+                    <div className="flex justify-center  items-center  w-[300px] px-6 py-4">
                         {t('report:name')}
                     </div>
-                
-                    <div className="flex  items-center  w-[20%] px-6 py-4">
+
+                    <div className="flex  items-center justify-center  w-[500px] px-6 py-4">
                         {t('report:dataseries')}
                     </div>
 
-                    <div className="flex w-[20%] px-6 py-4 justify-center items-center">
+                    <div className="flex w-[200px] px-6 py-4 justify-center items-center">
                         {t('report:daterequest')}
                     </div>
 
-                    <div className="flex w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                    <div className="flex w-[200px] px-6 py-4 space-x-4 rtl:space-x-reverse">
                         {t('report:dateseen')}
                     </div>
-                    <div className="flex justify-center w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                    <div className="flex justify-center w-[50px] px-6 py-4 space-x-4 rtl:space-x-reverse">
                         {t('public:download')}
                     </div>
                 </div>
@@ -123,36 +124,38 @@ const ReportTable = (props) => {
                             key={index}
                             className="flex w-full justify-start items-center h-[51px] border-b border-[#DCD9FF] last:border-b-0 hover:bg-[#f4f5ff]"
                         >
-                                               <div
-                                                 className={`flex flex-col justify-center items-start text-left w-[20%] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px] ${index === 0
-                                                   ? 'border-l-[#75AAFF] rtl:border-r-[#75AAFF]'
-                                                   : index === 1
-                                                     ? 'ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]'
-                                                     : index === 2
-                                                       ? 'ltr:border-l-[#04D826] rtl:border-r-[#04D826]'
-                                                       : index === 3
-                                                         ? 'ltr:border-l-[#8E54E9] rtl:border-r-[#8E54E9]'
-                                                         : null
-                                                   }`}
-                                               >
-                                                  <span>{item.report.name}</span>
-                                                 
-                                               </div>
-
-                          
-
-               
-                            <div className="flex justify-start items-center w-[20%] px-6 py-4">
+                            <div
+                                className={`flex flex-col justify-center items-start text-left w-[300px] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px]
+                                        ${(() => {
+                    const colors = ['#75AAFF', '#FFC701', '#04D826', '#8E54E9'];
+                    const color = colors[index % colors.length];
+                    return `ltr:border-l-[${color}] rtl:border-r-[${color}]`;
+                  })()}`}
+                            >
                                 <span>{item.name}</span>
+
                             </div>
 
-                            <div className="flex justify-center items-center w-[20%] px-6 py-4">
-                                <span>{format(item.createdAt, "dd MMM. yyyy")}</span>
+
+
+
+                            <div className="flex justify-center items-center w-[500px] px-6 py-4">
+                                <span>
+                                    <div className='w-full grid grid-cols-2 gap-[10px]  '>
+                                    {item.dataseries.map(ds => (
+                                        <span key={ds._id} className="text-[12px]"> {ds.name}</span>
+                                    ))}
+                                    </div>
+                                </span>
                             </div>
-                            <div className="flex justify-center items-center w-[20%] px-6 py-4">
+
+                            <div className="flex justify-center items-center w-[200px] px-6 py-4">
+                                <span>{formatToShamsi(item.createdAt)}</span>
+                            </div>
+                            <div className="flex justify-center items-center w-[200px] px-6 py-4">
                                 <span></span>
                             </div>
-                            <div className="flex justify-center w-[20%] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                            <div className="flex justify-center w-[50px] px-6 py-4 space-x-4 rtl:space-x-reverse">
                                 {item.reportSubmit ? (
                                     <a
                                         href={item?.report?.file}
