@@ -5,19 +5,82 @@ import PricingMenu from './components/PricingMenu'
 import Plans from './components/Plans'
 import { useTranslation } from 'react-i18next';
 import axios from 'axios'
-import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import PaymentHistory from './components/PaymentHistory'
 
-const EditProfile = (props) => {
-  const { brands, setBrands, selectedBrand, setSelectedBrand, selectedBrandName, setSelectedBrandName, image, setImage } = props;
+import { differenceInDays, addDays } from 'date-fns';
+
+const Subscription = (props) => {
+  const { brands } = props;
   const { t, i18n } = useTranslation(['public', 'pricing']);
 
-  const [activeMenu, setActiveMenu] = useState(1);
   const [userProfile, setUserProfile] = useState()
- 
-  const [Submitdata, setSubmitdata] = useState(false)
-
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+
+  const [Submitdata, setSubmitdata] = useState(false)
+  const location = useLocation();
+
+
+
+  const [activeMenu, setActiveMenu] = useState(1);
+  const [showPurchaseMessage, setShowPurchaseMessage] = useState(false);
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+
+    if (params.get('tab') === '2') {
+      setActiveMenu(2)
+    }
+  }, [location]);
+
+const [payments, setPayments] = useState([]);
+const [activePlan, setActivePlan] = useState(null); // اطلاعات طرح فعال
+const [remainingDays, setRemainingDays] = useState(null); // روز باقی‌مانده
+
+useEffect(() => {
+  if (userInfo?.id) {
+    axios.post('/api/v1/zarinpal/get-user-payments/', {
+      user_id: userInfo.id
+    })
+      .then(response => {
+        const allPayments = response.data;
+        setPayments(allPayments);
+
+        // پیدا کردن آخرین طرح پرداخت شده که هنوز فعال است
+        const now = new Date();
+
+        const active = allPayments.find(payment => {
+          if (!payment.paidAt || !payment.duration) return false;
+
+          const paidDate = new Date(payment.paidAt);
+          const expiryDate = new Date(paidDate);
+          expiryDate.setDate(expiryDate.getDate() + payment.duration);
+
+          return expiryDate > now;
+        });
+
+       if (active) {
+  const paidDate = new Date(active.paidAt);
+  const expiryDate = addDays(paidDate, active.duration);
+
+  const diffDays = differenceInDays(expiryDate, new Date());
+
+  setActivePlan(active.planName);
+  setRemainingDays(diffDays);
+}
+         else {
+          setActivePlan(null);
+          setRemainingDays(null);
+        }
+
+      })
+      .catch(error => {
+        console.error("Error fetching payments", error);
+      });
+  }
+}, [userInfo?.id]);
+
+
   useEffect(() => {
     if (userInfo?.id) {
       console.log('Fetching profile for user:', userInfo.id);
@@ -38,6 +101,15 @@ const EditProfile = (props) => {
     return 'slide-in-from-left-bounce';
 
   };
+
+  useEffect(() => {
+    if (showPurchaseMessage) {
+      setTimeout(() => {
+        window.history.replaceState(null, '', '/subscription');
+        setShowPurchaseMessage(false);  // optionally hide after redirect
+      }, 5000);
+    }
+  }, [showPurchaseMessage]);
   return (
     <div className="flex flex-col space-y-[32px] bg-white  w-full   ">
 
@@ -59,7 +131,7 @@ const EditProfile = (props) => {
           <div className='w-full h-[194px]'>
             {/* Render ProfileTop only if userProfile is available */}
 
-            <PricingTop />
+            <PricingTop  remainingDays ={remainingDays} activePlan={activePlan}/>
 
           </div>
 
@@ -76,14 +148,11 @@ const EditProfile = (props) => {
 
             {activeMenu == 2 &&
               <div className={`absolute inset-0 h-full`}>
+                <PaymentHistory payments={payments} />
               </div>
             }
 
-            {/* {activeMenu == 3 &&
-              <div className={`absolute inset-0 h-full`}>
-                <RecentActivities />
-              </div>
-            } */}
+
 
           </div>
         </div>
@@ -92,4 +161,4 @@ const EditProfile = (props) => {
   )
 }
 
-export default EditProfile
+export default Subscription

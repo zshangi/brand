@@ -56,7 +56,7 @@ const AlertModal = (props) => {
               </div>
               {submitButton != '' &&
 
-                <div className='flex justify-center items-center w-full bg-black    space-x-[28px] rtl:space-x-reverse'>
+                <div className='flex justify-center items-center w-full    space-x-[28px] rtl:space-x-reverse'>
 
                   <Link to={submitButton} className='flex justify-center items-center w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
                     {t('confirm')}

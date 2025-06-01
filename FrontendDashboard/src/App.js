@@ -42,6 +42,8 @@ import Inbox from './Dashboard/Inbox/Main';
 import InboxDetails from './Dashboard/Inbox/InboxDetails';
 import Googlelogin from './Authentication/googlelogin'
 import Pricing from './Dashboard/Pricing/Pricing'
+import PricingResult from './Dashboard/Pricing/PricingResult'
+import { SubscriptionProvider } from './context/SubscriptionContext';
 
 // admin
 import HeaderAdmin from './Admin/components/Header'
@@ -181,6 +183,8 @@ function App() {
           <InboxDetails brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
 
         <Route path="/pricing" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete} ><Pricing brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
+        <Route path="/pricing-result" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete} >
+          <PricingResult brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
 
         <Route path="/admin-dashboard" element={<><HeaderAdmin /><AdminDashboard /></>} />
         <Route path="/admin-questionlist/:id" element={<><HeaderAdmin /><QuestionListAdmin /></>} />
@@ -192,8 +196,11 @@ function App() {
 
 export default function AppWrapper() {
   return (
-    <LanguageProvider>
-      <App />
-    </LanguageProvider>
+ <SubscriptionProvider>
+  <LanguageProvider>
+    <App />
+  </LanguageProvider>
+</SubscriptionProvider>
+
   );
 }

@@ -10,12 +10,15 @@ import { formatNumber } from '../../utils/numberUtils'
 import AlertModal from '../../Dashboard/components/AlertModal'
 import { Link } from 'react-router-dom'
 
+import { useSubscription } from '../../context/SubscriptionContext';
 
 const AddBusiness = (props) => {
   const { t } = useTranslation('addBusiness');
   const { i18n } = useTranslation();
+  const { hasActiveSubscription } = useSubscription();
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
 
 
   const { selectedBrand, setSelectedBrand, selectedBrandName, setSelectedBrandName } = props;
@@ -77,6 +80,9 @@ const AddBusiness = (props) => {
     if (company === '' || brand === '' || typeCompany === '') {
       setIsAlertModalVisible(true)
     } else {
+      if (!hasActiveSubscription){
+        setIsAlertEndSubscriptionVisible(true)
+      }else{
       e.preventDefault();
       const data = {
         company_name: company,
@@ -96,6 +102,7 @@ const AddBusiness = (props) => {
           console.error('Error creating brand profile:', error);
         });
     };
+  }
 
   }
 
@@ -105,7 +112,7 @@ const AddBusiness = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]   }`} >
+      <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]  h-[1600px]  }`} >
 
         <div className='w-full bg-[#00017b] h-[50px] '>
           <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -284,7 +291,7 @@ const AddBusiness = (props) => {
                   onChange={(e) => setBrand(e.target.value)}
                 />
               </div>
-              <button onClick={handleSubmit}
+              <button onClick={!hasActiveSubscription ? ()=> setIsAlertEndSubscriptionVisible(true) : handleSubmit}
                 className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px] '>{t('add')}</button>
             </div>
 
@@ -309,6 +316,18 @@ const AddBusiness = (props) => {
           onClick={() => setIsAlertModalVisible(false)} // Close modal handler
         />
       )}
+
+          {isAlertEndSubscriptionVisible && (
+        <AlertModal
+          title={t('public:alertendsubscription_title')}
+          text={t('public:alertendsubscription_text')}
+          onClick={() => setIsAlertEndSubscriptionVisible(false)} // Close modal handler
+                  icon={'/images/icons/danger.svg'}
+                    cancleButton={true}
+                    submitButton={`/pricing`}
+        />
+      )}
+
     </>
 
   )

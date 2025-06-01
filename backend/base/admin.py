@@ -86,3 +86,8 @@ class IndexAdmin(admin.ModelAdmin):
 admin.site.register(Index, IndexAdmin)
 
 
+admin.site.register(Plan)
+admin.site.register(PayZarin)
+
+
+

@@ -21,31 +21,10 @@ const ReportTable = (props) => {
         currentPage * itemsPerPage
     );
     return (
-        <div className='flex flex-col w-[100%] h-[700px] rounded-[12px] pl-[56px] pr-[56px] ' >
-            <div className=' w-[100%] h-[93px] '>
-                <div className='flex justify-start items-center w-[50%]  h-[93px] float-left rtl:float-right'>
+        <div className='flex flex-col w-[100%] items-start rounded-[12px] pl-[56px] pr-[56px] ' >
+          
 
-
-
-                    <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
-                        <div className="relative items-center w-[100%]">
-                            <img
-                                src={'/images/icons/search-normal.svg'}
-                                className="absolute ltr:left-[16px] rtl:right-[16px] top-[12px]"
-                            />
-                            <Form.Control
-                                type="text"
-                                placeholder={t('report:searchReport')}
-
-                                className={`flex justify-center items-center pl-[36px] pr-[36px] h-[37px] w-[300px] text-left rtl:text-right bg-[#DCD9FF] rounded-[100px] focus:outline-none focus:ring-0 text-[12px] text-[#8E54E9] font-[400] placeholder-[#8E54E9]`}
-                            />
-                        </div>
-                    </Form.Group>
-
-
-                </div>
-
-                <div className='flex justify-end items-center w-[50%] float-right h-[93px] rtl:float-left'>
+                <div className='flex justify-end items-center w-[100%] float-right h-[30px] rtl:float-left'>
                     <div className="flex justify-center items-center p-4">
                         <button
                             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
@@ -92,7 +71,6 @@ const ReportTable = (props) => {
                         </button>
                     </div>
                 </div>
-            </div>
 
             <div className='flex flex-col w-[100%] h-[800px] p-2 space-y-[9px]'>
 

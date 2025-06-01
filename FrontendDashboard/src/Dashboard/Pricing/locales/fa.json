@@ -30,7 +30,13 @@
     "Iwouldliketohaveextrainpersonconsultancy" : "تمایل دارم از مشاوره اختصاصی برای تحلیل و دریافت راه حل بهبود کسب و کارم استفاده کنم",
     "onebusiness" : "یک کسب و کار",
     "multibusiness" : "چندین کسب و کار",
-    "dayleft" : "روز باقیمانده"
+    "dayleft" : "روز باقیمانده",
+    "transactionID" : "شناسه تراکنش",
+    "datepayment" : "تاریخ پرداخت",
+    "pricepayment" : "مبلغ پرداخت شده",
+    "planpayment" : "طرح خریداری شده",
+    "nofactors" : "فاکتوری هنوز ثبت نشده است",
+    "palnstatus" : "وضعیت اشتراک"
 
 
 

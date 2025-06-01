@@ -123,7 +123,7 @@ const handleRequestReport = async () => {
         />
 
 
-        <div className={`flex flex-col w-full h-full space-y-[32px] px-[64px]  `}>
+        <div className={`flex flex-col w-full  space-y-[32px]  px-[64px] pt-[40px] `}>
           <div className='flex h-[40px] justify-start items-center space-x-[10px] '>
             <div className='flex space-x-[8px] rtl:space-x-reverse w-[800px] text-[13px] font-[400] text-[#4d4d4d]'>
               {t('report:choosedatasery')}<span className='text-[#8E54E9] px-[2px]'>*</span>
@@ -175,13 +175,11 @@ const handleRequestReport = async () => {
 
 
 
-        <div className='flex  w-[100%] '  >
           {reports ?
             <ReportTable reports={reports} />
             :
             <div>Loading</div>
           }
-        </div>
       </div>
 
 

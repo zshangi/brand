@@ -6,6 +6,15 @@ from django.http import HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from zeep import Client 
 from django.shortcuts import redirect
+from base.models import PayZarin,Plan
+from django.contrib.auth.models import User
+from django.utils import timezone
+from urllib.parse import urlencode
+from django.contrib.auth import authenticate
+from rest_framework.decorators import api_view, permission_classes
+from base.serializers import PayZarinSerializer
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 
 
 client = Client('https://www.zarinpal.com/pg/services/WebGate/wsdl')  # ✅ Correct usage
@@ -22,24 +31,71 @@ def send_request(request):
     if request.method == 'POST':
         data = json.loads(request.body)
         amount = data.get('amount')
-        request.session['amount'] = amount
-        result = client.service.PaymentRequest(MERCHANT, amount, description, email, mobile, CallbackURL)
-        if result.Status == 100:
-            redirect_url = 'https://www.zarinpal.com/pg/StartPay/' + str(result.Authority)
-            return JsonResponse({'redirect_url': redirect_url})
-        else:
-            return JsonResponse({'error': 'Error Code: ' + str(result.Status)})
-    
-    
-def verify(request):
-    if request.GET.get('Status') == 'OK': 
-        result = client.service.PaymentVerification(MERCHANT, request.GET['Authority'], amount)  
-        if result.Status ==100:
-            return HttpResponse('Transaction success.\nRefID: ' + str(result.RefID))
-        elif result.Status ==101:
-            return HttpResponse('Transaction submitted. ' + str(result.Status))
-        else:
-            return HttpResponse('Transaction Falied.\nStatus ' + str(result.Status))
+        user_id = data.get('userID')
+        plan_id = data.get('planID')
 
+        user = User.objects.get(id=user_id)
+        plan = Plan.objects.get(_id=plan_id)
+
+        # ساخت رکورد PayZarin قبل از پرداخت
+        pay = PayZarin.objects.create(
+            user=user,
+            plan=plan,
+            price=amount,
+            isPaid=False
+        )
+
+        # ذخیره Authority موقت در رکورد
+        result = client.service.PaymentRequest(MERCHANT, amount, description, email, mobile, CallbackURL)
+
+        if result.Status == 100:
+            # ذخیره Authority در رکورد
+            pay.ref_id = result.Authority
+            pay.save()
+
+            return JsonResponse({'redirect_url': f'https://www.zarinpal.com/pg/StartPay/{result.Authority}'})
+        else:
+            return JsonResponse({'error': f'Error Code: {result.Status}'})
+ 
+
+
+def verify(request):
+    authority = request.GET.get('Authority')
+    status = request.GET.get('Status')
+
+    try:
+        pay = PayZarin.objects.get(ref_id=authority)
+    except PayZarin.DoesNotExist:
+        return HttpResponse('پرداخت یافت نشد')
+
+    if status == 'OK':
+        result = client.service.PaymentVerification(MERCHANT, authority, int(pay.price))
+        if result.Status == 100:
+            pay.isPaid = True
+            pay.paidAt = timezone.now()
+            pay.ref_id = str(result.RefID)
+            pay.save()
+            params = urlencode({
+            'status': 'success',
+            'ref_id': result.RefID,
+            'tab': 2,
+            'paid': 'true'
+            })
+
+            # ریدایرکت به فرانت با refID
+            return redirect(f'https://dashboard.metrixz.com/pricing?{params}')
+        else:
+            return redirect(f'https://dashboard.metrixz.com/pricing?status=fail')
     else:
-        return HttpResponse('Transaction Falied or cancelled by user' )
+        return redirect(f'https://dashboard.metrixz.com/pricing?status=cancel')
+
+
+@api_view(['POST'])
+def get_user_payments(request):
+    user_id = request.data.get('user_id')
+    if not user_id:
+        return Response({'error': 'User ID is required'}, status=400)
+    
+    payments = PayZarin.objects.filter(user__id=user_id).order_by('-createdAt')
+    serializer = PayZarinSerializer(payments, many=True)
+    return Response(serializer.data)

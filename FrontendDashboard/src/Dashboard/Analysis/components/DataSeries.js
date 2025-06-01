@@ -126,7 +126,7 @@ const DataSeries = (props) => {
     <>
       <div className="flex flex-col w-full h-full    text-[#4d4d4d]">
         <div className="inline-block min-w-full">
-          <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[50px] rounded-[8px] text-center text-[12px] font-[700] text-[#4d4d4d] z-10">
+          <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[50px] rounded-[8px] text-center text-[12px] font-[700] text-[#8e54e9] z-10">
 
             {/* Search and Dropdown for Type */}
             <div ref={dropdownRef} className="flex flex-col items-start w-[300px] px-6 py-2 ">
@@ -236,27 +236,7 @@ const DataSeries = (props) => {
 
 
 
-                  {/* <div className="flex w-[20%] px-6 py-4 space-x-[32px] rtl:space-x-reverse">
-                    {item.percentComplete < 100 ?
 
-                      <button
-                        className={`w-[100px] h-[30px] rounded-[4px] text-[#FFF] text-[12px] font-[500] transition-colors duration-500 cursor-not-allowed bg-[#a5a5a5] `}
-                      >
-                        {t('analysis:ReportRequest')}
-                      </button>
-                      :
-
-                      <button
-                        className={`w-[100px] h-[30px] rounded-[4px] text-[#FFF] text-[12px] font-[500] transition-colors duration-500 ${item.reportRequest ? 'bg-[#a5a5a5]' : 'bg-[#8E54E9]'} ${item.reportRequest ? 'cursor-not-allowed' : null} `}
-                        onClick={() => handle_report_request(item._id)}
-                      >
-                        {item.reportRequest ? t('analysis:Requested') : t('analysis:ReportRequest')}
-                      </button>
-
-
-                    }
-
-                  </div> */}
 
 
                   <div className="flex w-[calc(100%-550px)] justify-end px-6 py-4 space-x-[32px] rtl:space-x-reverse">

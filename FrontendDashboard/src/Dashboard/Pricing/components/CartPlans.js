@@ -7,14 +7,19 @@ import axios from 'axios';
 const ChangeUsetName = () => {
 
   const { t, i18n } = useTranslation(['public', 'profile', 'auth']);
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
   const [withConsultant, setWithConsultant] = useState('');
-  // const [amount, setAmount] = useState(0);
+  const [planID, setPlanID] = useState('');
+
+
 
   const handlePayment = (amount) => {
     const url = '/api/v1/zarinpal/request/';
     const data = {
       'amount': amount,
+      'planID' : 1,
+      'userID' : userInfo.id
     };
 
     axios.post(url, data)
@@ -22,6 +27,7 @@ const ChangeUsetName = () => {
         if (response.status === 200) {
           // If the response is a redirect URL
           window.location.href = response.data.redirect_url;
+          console.log(response.data)
         }
       })
       .catch(error => {
@@ -49,6 +55,8 @@ const ChangeUsetName = () => {
 
         <div className='grid grid-cols-3   gap-[24px]  items-center max-w-[1200px] '>
           {/* 3months */}
+      
+      
           <div className='flex flex-col items-center w-[240px] h-[356px] bg-[#F5F4FF] rounded-[8px]'>
 
             <div className='flex items-center justify-center w-full h-[42px] mt-[18px] bg-[#A9A1FF] rounded-[4px] '>
@@ -97,7 +105,7 @@ const ChangeUsetName = () => {
                   </button>
 
                   :
-                  <button onClick={() => handlePayment(49000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px] fontBold font-bold'>
+                  <button onClick={() => handlePayment(1000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px] fontBold font-bold'>
                     {t('pricing:buyplan')}
                   </button>
 

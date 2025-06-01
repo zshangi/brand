@@ -9,7 +9,8 @@ const ProfileTop = (props) => {
     const { t,i18n } = useTranslation(['public', 'pricing']);
    
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-
+    const remainingDays = props.remainingDays
+    const activePlan = props.activePlan
     const [brands, setBrands] = useState()
     const userProfile = props.userProfile;
     const setUserProfile = props.setUserProfile;
@@ -86,7 +87,7 @@ const ProfileTop = (props) => {
             <div className='flex justify-start items-center h-[194px] float-right rtl:float-left'>
                 <div className='flex flex-col w-[360px] h-[148px] bg-[#F5F4FF] rounded-[20px] ltr:border-l-8 ltr:border-l-[#DCD9FF] rtl:border-r-8 rtl:border-r-[#DCD9FF] p-[16px] text-[#4d4d4d]'>
                     <div className='flex flex-col w-full h-[60px] items-center justify-center'>
-                    <span className='text-[13px] font-[700] text-[30px]'>60</span>
+                    <span className=' font-[700] text-[30px]'>{remainingDays}</span>
                     <span className='text-[12px] font-[700] text-[#7F8184]'>{t('pricing:dayleft')}</span>
                      
                     </div>
@@ -95,7 +96,7 @@ const ProfileTop = (props) => {
                         <div className='flex justify-start items-center space-x-[8px] rtl:space-x-reverse h-[20px]'>
                             <div className='w-[7px] h-[7px] bg-[#A9A1FF] rounded-full'></div>
                             {i18n.language === "fa" ?
-                            <span>یک کسب و کار</span>
+                            <span>{activePlan}</span>
                             :
                             <span> One Business</span>
 }

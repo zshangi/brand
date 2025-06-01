@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework import serializers
-from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,Report,ReportSection,UserProfile,Inbox,RequestDemo,Index,QuestionAffiliateRetails
+from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,Report,ReportSection,UserProfile,Inbox,RequestDemo,Index,QuestionAffiliateRetails,PayZarin
 
 
 
@@ -268,3 +268,13 @@ class IndexSerializer(serializers.ModelSerializer):
         model = Index
         fields = '__all__'   
     
+    
+    
+
+class PayZarinSerializer(serializers.ModelSerializer):
+    planName = serializers.CharField(source='plan.name', read_only=True)
+    duration = serializers.IntegerField(source='plan.duration', read_only=True)
+
+    class Meta:
+        model = PayZarin
+        fields = ['_id', 'ref_id', 'price', 'paidAt', 'createdAt', 'planName', 'duration']
