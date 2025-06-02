@@ -202,7 +202,7 @@ useEffect(() => {
                                         <span className="pr-[5px] pl-[5px]">{t('public:profile')}</span>
                                     </button>
 
-                                    <button onClick={logoutHandler} className="flex p-[10px]  h-[30px] h-[40px] w-full ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]  items-center text-gray-700 hover:bg-[#DcD9FF]  rounded-[2px]">
+                                    <button onClick={logoutHandler} className="flex p-[10px]  h-[30px]  w-full ltr:border-l-[3px] rtl:border-r-[3px] ltr:border-l-[#FFC701] rtl:border-r-[#FFC701]  items-center text-gray-700 hover:bg-[#DcD9FF]  rounded-[2px]">
                                         <span className="pr-[5px] pl-[5px]">{t('public:logout')}</span>
                                     </button>
                                     </div>

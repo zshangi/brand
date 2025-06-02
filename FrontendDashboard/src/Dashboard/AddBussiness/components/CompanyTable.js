@@ -505,16 +505,17 @@ const CompanyTable = (props) => {
                       {t('addBusiness:deleteBrand')}
                     </span>
                     <div className='flex justify-center w-[100%] space-x-[16px] rtl:space-x-reverse'>
+                        <button
+                        className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
+                        onClick={() => setIsAlertModalDelete(false)}>
+                        {t('public:cancel')}
+                      </button>
                       <button
                         className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
                         onClick={handleDeleteBrand}>
                         {t('public:confirm')}
                       </button>
-                      <button
-                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
-                        onClick={() => setIsAlertModalDelete(false)}>
-                        {t('public:cancel')}
-                      </button>
+                   
                     </div>
 
                   </div>

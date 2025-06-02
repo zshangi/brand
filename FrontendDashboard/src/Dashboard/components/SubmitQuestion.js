@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { PiImagesSquareThin } from "react-icons/pi";
 import AlertModal from '../../Dashboard/components/AlertModal'
+import { useLocation, useNavigate } from "react-router-dom";
 
 function SubmitQuestion(props) {
     const { t } = useTranslation(['public', 'analysis', 'overview', 'commiunications', 'salesProcess', 'systemCapacity', 'feedback']);
     const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
+    let navigate = useNavigate();
 
     const brandprofile = props.brandprofile
     const questioniare = props.questioniare
@@ -14,6 +16,9 @@ function SubmitQuestion(props) {
     const id = props.id
     const fields = props.fields
     const onClick = props.onClick
+    const gotoinitialsetting = () => {
+        navigate(`/${question}/${id}`)
+    }
 
     return (
         <>
@@ -50,20 +55,20 @@ function SubmitQuestion(props) {
 
                     <div className=' grid grid-cols-2 gap-[24px] items-center w-full '>
                         {fields.map((item) =>
-                        <>
-                        {questioniare[item] > 0 &&
-                            <div className='flex w-full items-start justify-start space-x-[8px] rtl:space-x-reverse '>
-                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]'></div>
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse text-left rtl:text-right'>
-                                  
-                                    <span className='text-[12px] font-[400]'>
-                                        {t(`${question}:${item}_submit`, { QA01: `${brandprofile?.initialsettingbrand?.QA01}`, QA07: `${brandprofile?.initialsettingbrand?.QA07}`, [item]: `${questioniare[item]}` })}
-                                  
-                                    </span>
-                                </div>
-                            </div>
-                        }
-                        </>
+                            <>
+                                {questioniare[item] > 0 &&
+                                    <div className='flex w-full items-start justify-start space-x-[8px] rtl:space-x-reverse '>
+                                        <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9]'></div>
+                                        <div className='flex w-full space-x-[8px] rtl:space-x-reverse text-left rtl:text-right'>
+
+                                            <span className='text-[12px] font-[400]'>
+                                                {t(`${question}:${item}_submit`, { QA01: `${brandprofile?.initialsettingbrand?.QA01}`, QA07: `${brandprofile?.initialsettingbrand?.QA07}`, [item]: `${questioniare[item]}` })}
+
+                                            </span>
+                                        </div>
+                                    </div>
+                                }
+                            </>
                         )}
                     </div>
 
@@ -96,8 +101,10 @@ function SubmitQuestion(props) {
                     onClick={() => setIsAlertModalEdit(false)} // Close modal handler
                     icon={'/images/icons/danger.svg'}
                     cancleButton={true}
-                    submitButton={`/${question}/${id}`}
-
+                    submitButton={{
+                        text: t('public:confirm'),
+                        onClick: gotoinitialsetting,
+                    }}
                 />
             )}
         </>

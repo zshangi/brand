@@ -80,9 +80,19 @@ const DataSeries = (props) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (dropdownVisible) {
+      document.body.style.overflow = 'hidden'; // فریز کردن اسکرول صفحه
+    } else {
+      document.body.style.overflow = 'auto'; // بازگرداندن اسکرول
+    }
+
+    return () => {
+      document.body.style.overflow = 'auto'; // در صورت خروج از کامپوننت
+    };
+  }, [dropdownVisible]);
 
 
- 
 
   const handleEdit = (row) => {
     setEditingRow(row._id);
@@ -153,7 +163,8 @@ const DataSeries = (props) => {
 
               {/* Dropdown List */}
               {dropdownVisible && (
-                <div className="absolute top-full ltr:left-[2px] rtl:right-[2px] w-[230px] border-0 mt-1 bg-[#F5F4FF] shadow-md rounded-md max-h-[200px] overflow-y-auto z-10">
+                <div className="absolute top-full ltr:left-[2px] rtl:right-[2px] w-[230px] border-0 mt-1 bg-[#F5F4FF] shadow-md rounded-md max-h-[200px] overflow-y-auto z-10"
+                >
                   {dataseries.map((item) => (
                     <div
                       key={item.name}
@@ -178,7 +189,7 @@ const DataSeries = (props) => {
             <div className='flex w-[calc(100%-600px)] justify-end  '>
               <div className="flex items-center px-6 py-2">
                 <Link className="w-[100px] h-[35px] flex justify-center rounded-[4px] items-center bg-[#8e54e9] text-[#fff]" to="/report">
-                  {t('analysis:ReportRequest')} 
+                  {t('analysis:ReportRequest')}
                 </Link>
               </div>
 
@@ -201,7 +212,7 @@ const DataSeries = (props) => {
                 `}>
 
 
-              
+
 
                   <div className="flex flex-col justify-center  items-start text-left w-[250px] h-[40px] px-6 py-4 rounded-[2px]">
                     <Link className='fontBold' to={`/questionList/${item._id}`}>{item.name}</Link>
@@ -266,13 +277,13 @@ const DataSeries = (props) => {
 
 
                     <div className='flex w-[calc(100%-400px)] justify-end space-x-[14px] rtl:space-x-reverse'>
-                        <button onClick={() => [setEditingRow(null), setEditingRowOpen(false)]} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
+                      <button onClick={() => [setEditingRow(null), setEditingRowOpen(false)]} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
                         {t('cancel')}
                       </button>
                       <button onClick={() => handleSave()} className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
                         {t('submit')}
                       </button>
-                  
+
                     </div>
                   </div>
                 )}
