@@ -105,7 +105,7 @@ class InitialSettingBrand(models.Model):
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
 
     def __str__(self):
-        return f"{self.QA07} " 
+        return f"{self.createdAt} " 
     
 
 class DataSeries(models.Model):

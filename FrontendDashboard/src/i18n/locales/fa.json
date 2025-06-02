@@ -86,7 +86,9 @@
   "notselect_text" : "قبل از درخواست بایستی ابتدا حداقل یک مورد انتخاب شود",
   "confirmDelete" : "آیا از حذف اطلاعات مطمین هستید؟",
   "alertendsubscription_title" : "شما اشتراک فعالی ندارید",
-  "alertendsubscription_text" :"آیا میخواهد طرح اشتراک خریداری نمایید"
+  "alertendsubscription_text" :"آیا میخواهد طرح اشتراک خریداری نمایید",
+  "submitmodal_title" : "اطلاعات با موفقیت ثبت شد"
+
   
 
 

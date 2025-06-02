@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Breadcrumb from '../../components/Breadcrumb_Simple';
 import { PiImagesSquareThin } from "react-icons/pi";
 import AlertModal from '../../components/AlertModal'
+import { useLocation, useNavigate } from "react-router-dom";
 
 import axios from 'axios';
 import { Link, useParams } from 'react-router-dom';
@@ -12,6 +13,7 @@ const OverView = (props) => {
   const { t, i18n } = useTranslation(['public', 'analysis','overview']);
 
   const { id } = useParams();
+  let navigate = useNavigate();
 
 
   const [showModalSubmit, setShowModalSubmit] = useState(false)
@@ -31,7 +33,9 @@ const OverView = (props) => {
       });
   }, []);
   
-
+ const gotoinitialsetting = () =>{
+    navigate('/initial-setting')
+ }
 
   return (
 <div className="flex flex-col space-y-[32px] bg-white overflow-y-auto h-screen w-full">
@@ -43,7 +47,7 @@ const OverView = (props) => {
 
     </div>
     </div>
-      <Breadcrumb title={t('overview:Breadcrumb')} />
+      <Breadcrumb title={t('analysis:BreadcrumbInitialSetting')} />
       <div className='flex flex-col space-y-[6px]  '>
 
  {brand &&
@@ -111,7 +115,7 @@ const OverView = (props) => {
                         >
                             {t('public:edit')}
                         </button>
-                        <Link to={`/questionlist/${id}`}
+                        <Link to={`/sale-marketing`}
                             className="flex justify-center items-center  w-[70px]  h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                             type="button"
                         >
@@ -124,15 +128,20 @@ const OverView = (props) => {
 
             </div>
             {isAlertModalEdit && (
-                <AlertModal
-                    title={t('addBusiness:modalEditBusinessTitle')}
+           
+
+                 <AlertModal
+          title={t('addBusiness:modalEditBusinessTitle')}
                     text={t('public:editmodaltext')}
                     onClick={() => setIsAlertModalEdit(false)} // Close modal handler
                     icon={'/images/icons/danger.svg'}
                     cancleButton={true}
-                    submitButton={`/initial-setting`}
+    submitButton={{
+      text: t('public:continue'),
+      onClick: gotoinitialsetting,
+    }}
+  />
 
-                />
             )}
         </>
  }

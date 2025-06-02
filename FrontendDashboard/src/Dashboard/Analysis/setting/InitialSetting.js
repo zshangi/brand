@@ -16,6 +16,7 @@ const InitialSetting = (props) => {
    
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     let navigate = useNavigate();
+  const [selectedOption, setSelectedOption] = useState();
 
     const [brands, setBrands] = useState([]);
     const [selectedBrand, setSelectedBrand] = useState(0);
@@ -74,6 +75,7 @@ const InitialSetting = (props) => {
                     setQA07(QA07);
                     setQA08(QA08);
                     setValue(QA07);
+                    setSelectedOption(QA01)
                     setTypeQA07(typeQA07)
                 }
             })
@@ -180,7 +182,7 @@ const InitialSetting = (props) => {
                 </div>
                 <div className='flex pr-[48px] pl-[48px] '>
 
-                    <div className='flex flex-col  text-justify pr-[48px] pl-[48px] space-y-[32px]  ' style={{ width: '100%' }}>
+                    <div className='flex flex-col  text-justify  space-y-[32px]  ' style={{ width: '100%' }}>
                     <Hint text={t('analysis:initialSettingHint')} />
 
                         {/* question 1 */}
@@ -287,37 +289,7 @@ const InitialSetting = (props) => {
 
                         </div>
 
-                        {/* question 2
-                        <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
-                            <span className='flex text-[13px] font-[700] text-[#4d4d4d]'>
-                                {t('analysis:initial_q2')}  <span className='text-[#8E54E9] pl-[4px]'>*</span>
-                            </span>
-                            <span className='text-[13px] font-[400] text-[#4d4d4d] leading-[32px]'>
-                                {t('analysis:initial_q2_desc_1')}
-                            </span>
-                            <span className='text-[13px] font-[400] text-[#4d4d4d]'>
-                                {t('analysis:initial_q2_desc_2')}
-                            </span>
-
-                            <div className='flex w-[100%] justify-end items-start space-x-[40px] rtl:space-x-reverse text-[13px] font-[500]'>
-                                <CustomDropdown
-                                    options={timeIntervalList}
-                                    placeholder={t('analysis:initial_q3')}
-                                    onChange={handleSelectChange}
-                                />
-
-                                <button onClick={() =>
-                                    [setTextMesssage(t('analysis:AverageTimeForEnterData')),
-                                    setIsAlertModalVisible(true),
-                                    setStepTwo(true)]}
-                                    className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                                    {t('public:submit')}
-                                </button>
-
-                            </div>
-                            <Hint text={t('analysis:q2_hint_1')} />
-                        </div> */}
-
+    
                         {/* question 3 */}
                         <div className='flex flex-col w-full space-y-[32px] p-[60px] border-[0.5px] rounded-[4px] border-dashed border-[#8E54E9] text-[#4d4d4d]'>
                             <span className='flex text-[13px] font-[700] text-[#4d4d4d]'>
@@ -335,6 +307,9 @@ const InitialSetting = (props) => {
                                             options={timeDataList}
                                             placeholder={t('analysis:q3_Palceholder')}
                                             onChange={handleSelectChangeFarmeAnalysis}
+                                            selectedOption={selectedOption}
+                                            setSelectedOption={setSelectedOption}
+                                            
                                         />
 
                                         <button 
@@ -372,74 +347,12 @@ const InitialSetting = (props) => {
 
 
 
-            {showModalSubmit ? (
-                <>
-                    <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                        <div className="relative w-[600px] h-fit my-1" >
-                            <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[600px] bg-[#F5F4FF] outline-none focus:outline-none">
-                                <div className=" flex flex-col justify-center items-start  pt-[22px] pb-[35px] pl-[25px] pr-[25px] text-center space-y-[16px]">
-
-                                    <div className='flex justify-end rtl:justify-start w-full h-[20px]'>
-                                        <img onClick={() => setShowModalSubmit(false)} src={'/images/icons/close-square.svg'} />
-                                    </div>
-
-
-
-                                    <div className=' flex flex-col items-start w-full h-fit space-y-[16px] '>
-
-                                        <div className='flex flex-col w-full items-center space-y-[16px] pb-[20px]'>
-                                            <img src={'/images/icons/danger.svg'} />
-                                            <span className='text-[18px] font-[700]'>{t('public:submitMessage_1')}</span>
-                                            <span className='text-[12px] font-[500]'>{t('public:submitMessage_2')}</span>
-
-                                        </div>
-
-                                        <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                            <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                            <span className=' text-[12px] font-[700]'>{t('analysis:AverageTimeForSaleValue', { QA07: `${QA07}` })}</span>
-
-                                        </div>
-                                        <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                            <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                            <span className=' text-[12px] font-[700]'>{t('analysis:AverageTimeForAnalysisValue', { QA01: `${QA01}` })}</span>
-
-                                        </div>
-                             
-
-
-
-                                    </div>
-
-                                    <div className="flex  w-full flex-col items-center justify-center  rounded-b space-y-3">
-                                        <Link to={`/sale-marketing`}
-                                            className="flex justify-center items-center w-full h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
-                                            type="button"
-                                        >
-                                            {t('public:confirm')}
-                                        </Link>
-                                        <Link onClick={() => setShowModalSubmit(false)} to="" className="flex w-full h-[37px] justify-center items-center  rounded-[4px] text-[#8E54E9]  font-[700] tex-[14px] border border-[#8E54E9]"
-                                            type="button"
-                                        >
-                                            {t('public:cancel')}
-                                        </Link>
-
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
-
-
-                </>
-            ) : null}
+    
 
 
             {isAlertModalVisible && (
                 <AlertModal
-                    title={''}
+                    title={t('public:submitmodal_title')}
                     text={textMesssage}
                     onClick={() => setIsAlertModalVisible(false)}
                     icon={'/images/icons/tick-square.svg'}

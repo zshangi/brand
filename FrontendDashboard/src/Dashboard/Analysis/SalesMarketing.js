@@ -181,14 +181,12 @@ const handleInitialSetting = () => {
     axios.get(`/api/v1/analysis/initial-setting/${selectedBrand}/`)
       .then(response => {
         // If API call is successful (200 OK), redirect to initial-setting
-        navigate(`/initial-setting`);
-        console.log('test2');
+        navigate(`/initialSettingSubmitted/${selectedBrand}`);
       })
       .catch(error => {
         if (error.response && error.response.status === 404) {
           // If API returns 404, it means no InitialSetting exists
           navigate(`/initial-setting`);
-          console.log('test1');
         } else {
           // Any other error (network error, server error, etc.)
           setDisableDataSeries(true);

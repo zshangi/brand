@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 
-const CustomDropdown = ({ options, placeholder, onChange }) => {
+const CustomDropdown = ({ options, placeholder, onChange,selectedOption,setSelectedOption }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedOption, setSelectedOption] = useState(placeholder);
   const dropdownRef = useRef(null);
 
   const handleOptionClick = (option) => {
@@ -32,7 +31,7 @@ const CustomDropdown = ({ options, placeholder, onChange }) => {
         className="h-[37px] px-[16px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[300] rounded-[8px] flex items-center justify-between cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span>{selectedOption}</span>
+        <span>{selectedOption || placeholder}</span>
         <span className="px-2">
           {isOpen ?
             <img src="/images/icons/arrow-up-purple.svg" />

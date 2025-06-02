@@ -19,11 +19,11 @@ from rest_framework.response import Response
 
 client = Client('https://www.zarinpal.com/pg/services/WebGate/wsdl')  # ✅ Correct usage
 MERCHANT = "55b15189-24ba-4961-952c-35f04ad9a62b"
-amount = 1000  # Rial / Required
+amount = 2000  # Rial / Required
 description = "توضیحات مربوط به تراکنش را در این قسمت وارد کنید"  # Required
 mobile = '09121539183'
 email = 'n.ghobaei@gmail.com' # Optional
-CallbackURL = 'http://localhost:8000/api/v1/zarinpal/verify/'
+CallbackURL = 'https://dashboard.metrixz.com/api/v1/zarinpal/verify/'
 
 
 @csrf_exempt
