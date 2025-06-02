@@ -218,7 +218,7 @@ const AddBusiness = (props) => {
                     <div className='w-[3px] h-[100%]'></div>
                   </div>
 
-                  <div className="flex flex-col w-full space-y-[32px]">
+                   <div className="flex flex-col w-full space-y-[32px]">
                     <div className='flex flex-col '>
 
                       <div className='flex flex-col text-[13px] space-y-[10px] font-[400] text-[#4d4d4d]'>

@@ -9,7 +9,7 @@ const ReportTable = (props) => {
     const { t, i18n } = useTranslation(['public', 'report']);
 
     const reports = props.reports
-    const itemsPerPage = 3; // Number of reports per page
+    const itemsPerPage = 10; // Number of reports per page
     const [currentPage, setCurrentPage] = useState(1);
 
     // Calculate total pages
@@ -96,11 +96,11 @@ const ReportTable = (props) => {
                     </div>
                 </div>
 
-                <div className={`flex flex-col w-full px-[5px] ${currentReports.length > 1 && ' border border-[#DCD9FF]'} rounded-lg overflow-hidden`}>
+                <div className={`flex flex-col w-full space-y-[20px] px-[5px] ${currentReports.length > 1 && ' '} rounded-lg overflow-hidden`}>
                     {currentReports.map((item, index) => (
                         <div
                             key={index}
-                            className="flex w-full justify-start items-center h-[51px] border-b border-[#DCD9FF] last:border-b-0 hover:bg-[#f4f5ff]"
+                            className="flex w-full justify-start items-center h-[51px] last:border-b-0 hover:bg-[#f4f5ff]"
                         >
                             <div
                                 className={`flex flex-col justify-center items-start text-left w-[300px] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px]
@@ -119,7 +119,7 @@ const ReportTable = (props) => {
 
                             <div className="flex justify-center items-center w-[500px] px-6 py-4">
                                 <span>
-                                    <div className='w-full grid grid-cols-2 gap-[10px]  '>
+                                    <div className='w-full grid grid-cols-3 gap-[10px]  '>
                                     {item.dataseries.map(ds => (
                                         <span key={ds._id} className="text-[12px]"> {ds.name}</span>
                                     ))}

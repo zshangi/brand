@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import ReportTable from './components/ReportTable';
 import { useSelector } from 'react-redux'
 import MultiSelectDropdown from '../../components/MultiSelectDropdown';
-import { format } from 'date-fns'; 
+import { format } from 'date-fns';
 
 const Reports = (props) => {
   const { t, i18n } = useTranslation(['public', 'report']);
@@ -49,51 +49,26 @@ const Reports = (props) => {
         console.error('Error fetching brands:', error);
       });
   }, []);
-  useEffect(() => {
+  const fetchReports = () => {
     axios.get(`/api/v1/report/report-brand/${selectedBrand}/`)
       .then(response => {
         setReports(response.data);
-        console.log('report',reports)
       })
       .catch(error => {
         console.error('Error fetching reports:', error);
       });
+  };
 
+  useEffect(() => {
+    fetchReports();
     axios.get(`/api/v1/analysis/data-series/completed/${selectedBrand}/`)
       .then(response => {
         setDataseriesCompleted(response.data);
-        console.log('complete', dataseriesCompleted)
       })
       .catch(error => {
-        console.error('Error fetching companies:', error);
+        setDataseriesCompleted([]);
       });
-
-
   }, [selectedBrand]);
-const handleRequestReport = async () => {
-  const date = new Date();
-  const reportName = `report-${format(date, 'yyyy-MM-dd-HH-mm')}`;
-  const selectedIds = selectedItems.map(item => item._id); // should be an array of integers
-
-  const payload = {
-    name: reportName,
-    dataseries: selectedIds, // send as list
-    file: null, // or provide a file if needed
-  };
-
-  try {
-    const res = await axios.post('/api/v1/report/add-report/', payload, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-    console.log('Report requested:', res.data);
-    // show success message
-  } catch (error) {
-    console.error('Error creating report:', error.response?.data || error.message);
-    // show error message
-  }
-};
 
 
   return (
@@ -123,50 +98,21 @@ const handleRequestReport = async () => {
         />
 
 
-        <div className={`flex flex-col w-full  space-y-[32px]  px-[64px] pt-[40px] `}>
-          <div className='flex h-[40px] justify-start items-center space-x-[10px] '>
-            <div className='flex space-x-[8px] rtl:space-x-reverse w-[800px] text-[13px] font-[400] text-[#4d4d4d]'>
-              {t('report:choosedatasery')}<span className='text-[#8E54E9] px-[2px]'>*</span>
-              <img
-                onClick={handleToggleHelpMono}
-                src={'/images/icons/arrow-square-down.svg'}
-                className={`transition-transform duration-300  px-[4px] ${HelpMono ? 'rotate-180' : ''}`}
-              />
+        <div className={`flex  w-full  space-y-[32px]  px-[64px] pt-[40px] `}>
 
-            </div>
-
-
-            <div className='flex w-full h-[40px] items-start'>
-              {dataseriesCompleted &&
-              <MultiSelectDropdown
-                list={dataseriesCompleted}
-                displayKey="name"
-                selectedItems={selectedItems}
-                setSelectedItems={setSelectedItems}
-                searchable={true}
-              />
-}
-            </div>
+          <MultiSelectDropdown
+            list={dataseriesCompleted}
+            displayKey="name"
+            selectedItems={selectedItems}
+            setSelectedItems={setSelectedItems}
+            searchable={true}
+            onReportCreated={fetchReports} // 👈 اینو اضافه کن
+          />
 
 
 
-            <button onClick={handleRequestReport}
-              className='w-[200px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-              {t('report:requestreport')}
-            </button>
 
-          </div>
-          {HelpMono && (
-            <div className='flex flex-col w-full space-y-[10px]  mt-[55px] text-justify bg-[#F5F4FF] px-[20px] py-[15px]  rounded-[8px]'>
-              <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                {t('report:help_1')}
-              </span>
 
-              <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                {t('report:help_2')}
-              </span>
-            </div>
-          )}
 
         </div>
 
@@ -175,12 +121,12 @@ const handleRequestReport = async () => {
 
 
 
-          {reports ?
-            <ReportTable reports={reports} />
-            :
-            <div>Loading</div>
-          }
-      </div>
+        {reports ?
+          <ReportTable reports={reports} />
+          :
+          <div>Loading</div>
+        }
+      </div >
 
 
     </>
