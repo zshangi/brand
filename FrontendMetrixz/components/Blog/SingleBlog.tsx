@@ -18,7 +18,7 @@ interface BlogPost {
 interface SingleBlogProps {
   blog: BlogPost;
   withDivider?: boolean;
-  width?: '300px';
+  width?: string;
 }
 
 const SingleBlog: React.FC<SingleBlogProps> = ({ blog, withDivider = true, width = "w-full" }) => {
