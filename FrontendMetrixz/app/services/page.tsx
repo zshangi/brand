@@ -49,7 +49,7 @@ const Services: React.FC = () => {
   const isRTL = locale === "fa";
 
   return (
-    <div className="containerHero fa-font relative h-fit w-full pt-[180px] md:pt-[200px]  pb-[50px] ">
+    <div className="containerHero fa-font relative h-fit w-full pt-[350px] xl-pt-[200px] md:pt-[200px]  pb-[50px] ">
       {/* Background Image */}
       <div className="absolute inset-0 z-0 h-[335px]  w-full ">
         <Image
@@ -67,12 +67,12 @@ const Services: React.FC = () => {
 
           <div className="flex flex-col w-full md:py-[200px] md:flex-row md:space-x-[56px] md:rtl:space-x-reverse h-fit rounded-[8px]   ">
         
-            <div className="flex w-full md:w-[420px]  flex-nowrap overflow-x-auto md:overflow-hidden   md:px-[24px] space-x-[12px]  rtl:space-x-reverse md:space-x-0 md:flex-col md:space-y-[20px] items-start ">
+            <div className="flex w-full md:w-[420px]  flex-nowrap overflow-x-auto md:overflow-hidden pb-[10px] mb-[30px] md:pb-0 md:mb-0 scroll-m-0  md:px-[24px] space-x-[12px]  rtl:space-x-reverse md:space-x-0 md:flex-col md:space-y-[20px] items-start ">
               {servicesData.map((service, index) => (
                 <div
                   key={index}
                   onClick={() => [setSelectedServiceIndex(index), setShowDetails(true), setShowDetailsPage(false)]}
-                  className={`flex min-w-[300px] md:w-full h-[50px] border ${selectedServiceIndex === index ? "bg-[#7777fc]" : "bg-[#bebefd]"} rounded-[16px] text-[12px] md:text-[17px] font-bold ${selectedServiceIndex === index ? "text-[#fff]" : "text-[#ffff]"} justify-center items-center cursor-pointer p-[8px] md:p-[12px]`}
+                  className={`flex min-w-[300px] md:w-full h-[50px] border ${selectedServiceIndex === index ? "bg-[#7777fc]" : "bg-[#bebefd]"} rounded-[16px] text-[13px] md:text-[17px] font-bold ${selectedServiceIndex === index ? "text-[#fff]" : "text-[#ffff]"} justify-center items-center cursor-pointer p-[8px] md:p-[12px]`}
                 >
                   {service.title}
                 </div>
@@ -86,7 +86,7 @@ const Services: React.FC = () => {
                     key={index}
                     className={`flex w-full transition-opacity duration-500 ease-in-out ${selectedServiceIndex === index ? "block" : "hidden"}`}
                   >
-                    <div className="hidden md:flex w-full md:w-[500px] h-[600px] justify-center items-start  ">
+                    <div className="hidden xl:flex w-full xl:w-[500px] h-[600px] justify-center items-start  ">
                       <Image
                         src={`/images/services/${service.href}.png`}
                         unoptimized
@@ -96,7 +96,7 @@ const Services: React.FC = () => {
                         height={400}
                       />
                     </div>
-                    <div className="flex flex-col w-full md:w-[calc(100%-500px)] rounded-[16px] space-y-[20px] md:space-y-[30px] px-[16px]  md:px-[50px] d:py-0 text-[15px] md:text-[17px] text-[#343b4e] justify-start items-center md:items-start">
+                    <div className="flex flex-col w-full xl:w-[calc(100%-500px)] rounded-[16px] space-y-[20px] md:space-y-[30px] px-[16px]  md:px-[50px] d:py-0 text-[15px] md:text-[17px] text-[#343b4e] justify-start items-center md:items-start">
                       <span className="text-[#7777fc] text-[20px] md:text-[30px] font-bold leading-[30px]">
                         {service.title}
                       </span>

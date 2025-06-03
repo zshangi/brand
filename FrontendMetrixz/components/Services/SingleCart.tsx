@@ -7,7 +7,7 @@ const SingleCart = ({ services }: { services: Services }) => {
   return (
     <>
       <div
-        className=" w-full   h-[600PX] group relative  rounded-[16px] bg-[#f4f5ff] shadow-lg duration-300 p-[32px] fa-font hover:shadow-2xl"
+        className=" w-full  h-[600PX] group relative  rounded-[16px] bg-[#f4f5ff] shadow-lg duration-300 p-[32px] fa-font hover:shadow-2xl"
 
       >
         <Link

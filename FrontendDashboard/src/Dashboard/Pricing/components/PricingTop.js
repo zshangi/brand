@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation,Trans } from 'react-i18next';
-import { formatNumber } from '../../../utils/numberUtils';
 import axios from 'axios';
 import { RxAvatar } from "react-icons/rx";
 import { useSelector } from 'react-redux'
+import { formatNumber } from '../../../utils/numberUtils';
 
 const ProfileTop = (props) => {
     const { t,i18n } = useTranslation(['public', 'pricing']);
@@ -87,7 +87,7 @@ const ProfileTop = (props) => {
             <div className='flex justify-start items-center h-[194px] float-right rtl:float-left'>
                 <div className='flex flex-col w-[360px] h-[148px] bg-[#F5F4FF] rounded-[20px] ltr:border-l-8 ltr:border-l-[#DCD9FF] rtl:border-r-8 rtl:border-r-[#DCD9FF] p-[16px] text-[#4d4d4d]'>
                     <div className='flex flex-col w-full h-[60px] items-center justify-center'>
-                    <span className=' font-[700] text-[30px]'>{remainingDays}</span>
+                    <span className=' font-[700] text-[30px]'>{formatNumber(remainingDays,i18n.language)}</span>
                     <span className='text-[12px] font-[700] text-[#7F8184]'>{t('pricing:dayleft')}</span>
                      
                     </div>

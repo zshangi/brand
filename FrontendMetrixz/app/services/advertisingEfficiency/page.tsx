@@ -24,7 +24,7 @@ const AdvertisingEfficiency: React.FC = () => {
 
             <div className="w-full flex auto-rows-fr items-stretch">
 
-              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 float-left rtl:float-right p-[12px]">
+              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 md:float-left md:rtl:float-right p-[12px]">
 
                 <h1 className=" h1-services">
                   {isRTL ?
@@ -69,7 +69,7 @@ const AdvertisingEfficiency: React.FC = () => {
 
 
               </div>
-              <div className="flex items-center w-full md:w-1/2 float-right rtl:float-left p-[12px]">
+              <div className="hidden md:flex items-center w-full md:w-1/2 md:float-right md:rtl:float-left p-[12px]">
                 <Image src="/images/services/AdvertisingEfficiency_1.png"
                 
                 unoptimized className="rounded-[8px]" width={600} height={400} alt="business audit" />
@@ -165,7 +165,7 @@ const AdvertisingEfficiency: React.FC = () => {
                     />
                     {isRTL ? (
                       <span className="span-services">
-                        <span className="font-bold"> •	برای توجیه سرمایه‌گذاری در تبلیغات و برنامه های برندساز </span>
+                        <span className="font-bold"> برای توجیه سرمایه‌گذاری در تبلیغات و برنامه های برندساز </span>
                       </span>
                     ) : (
                       <span className="span-services">

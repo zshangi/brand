@@ -26,7 +26,7 @@ const SalesFunnelEffectiveness: React.FC = () => {
 
             <div className="w-full">
 
-              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 float-left rtl:float-right p-[12px]">
+              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 md:float-left md:rtl:float-right p-[12px]">
 
                 <h1 className="h1-services">
                   {isRTL ?
@@ -58,7 +58,7 @@ const SalesFunnelEffectiveness: React.FC = () => {
 
               </div>
 
-              <div className="flex items-center  justify-center w-full md:w-1/2 float-right rtl:float-left p-[12px]">
+              <div className="hidden md:flex items-center  justify-center w-full md:w-1/2 md:float-right md:rtl:float-left p-[12px]">
                 <Image src="/images/services/SalesFunnelEffectiveness_1.png" unoptimized className="rounded-[8px]" width={300} height={400} alt="business audit" />
               </div>
 

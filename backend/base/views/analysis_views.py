@@ -1167,7 +1167,7 @@ def fastapi(request, pk):
     
     
     # I4 *********************************************************************************************************
-    if communications.exists() and salesProcesses.exists():
+    if communications.exists() and salesProcesses.exists() and affiliateRetails.exists():
         for communication, sales_process in zip(communications, salesProcesses):
             survey2 = {
                 "QB01": communication.QB01,
@@ -2016,96 +2016,96 @@ def fastapi(request, pk):
         }    
 
         # I13
-    I13_response = requests.post(
-        'http://backendapi:8085/survey/advertisingPromotionIndex',
-        data=json.dumps(survey2_all),
-        headers=headers
-    )
+        I13_response = requests.post(
+            'http://backendapi:8085/survey/advertisingPromotionIndex',
+            data=json.dumps(survey2_all),
+            headers=headers
+        )
 
-    if I13_response.status_code == 200:
-        I13_response_data = I13_response.json()  # Convert the response to JSON
-        I13_value = I13_response_data.get('I13', None)  # Get 'I4' from the response
-    else:
-        # Handle errors or failed requests
-        I13_value = ''
+        if I13_response.status_code == 200:
+            I13_response_data = I13_response.json()  # Convert the response to JSON
+            I13_value = I13_response_data.get('I13', None)  # Get 'I4' from the response
+        else:
+            # Handle errors or failed requests
+            I13_value = ''
 
 
-    # I14
-    print('survey2_all',survey2_all)
-    I14_response = requests.post(
-        'http://backendapi:8085/survey/storePromotionIndex',
-        data=json.dumps(survey2_all),
-        headers=headers
-    )
+        # I14
+        print('survey2_all',survey2_all)
+        I14_response = requests.post(
+            'http://backendapi:8085/survey/storePromotionIndex',
+            data=json.dumps(survey2_all),
+            headers=headers
+        )
 
-    if I14_response.status_code == 200:
-        I14_response_data = I14_response.json()  # Convert the response to JSON
-        I14_value = I14_response_data.get('I14', None)  # Get 'I4' from the response
-    else:
-        # Handle errors or failed requests
-        I14_value = ''
+        if I14_response.status_code == 200:
+            I14_response_data = I14_response.json()  # Convert the response to JSON
+            I14_value = I14_response_data.get('I14', None)  # Get 'I4' from the response
+        else:
+            # Handle errors or failed requests
+            I14_value = ''
+            
+        # I15
+        I15_response = requests.post(
+            'http://backendapi:8085/survey/eventPromotionIndex',
+            data=json.dumps(survey2_all),
+            headers=headers
+        )
+
+        if I15_response.status_code == 200:
+            I15_response_data = I15_response.json()  # Convert the response to JSON
+            I15_value = I15_response_data.get('I15', None)  # Get 'I4' from the response
+        else:
+            I15_value = ''
+
+        # I16
+        I16_response = requests.post(
+            'http://backendapi:8085/survey/virtualPromotionIndex',
+            data=json.dumps(survey2_all),
+            headers=headers
+        )
+        if I16_response.status_code == 200:
+            I16_response_data = I16_response.json()  # Convert the response to JSON
+            I16_value = I16_response_data.get('I16', None)  # Get 'I4' from the response   
+        else:
+            I16_value = ''
+
+        # I17
+        I17_response = requests.post(
+            'http://backendapi:8085/survey/personnelPromotionIndex',
+            data=json.dumps(survey2_all),
+            headers=headers
+        )
+        if I17_response.status_code == 200:
+            I17_response_data = I17_response.json()  # Convert the response to JSON
+            I17_value = I17_response_data.get('I17', None)  # Get 'I4' from the response
+        else:
+            I17_value = ''
+        # I18
         
-    # I15
-    I15_response = requests.post(
-        'http://backendapi:8085/survey/eventPromotionIndex',
-        data=json.dumps(survey2_all),
-        headers=headers
-    )
-
-    if I15_response.status_code == 200:
-        I15_response_data = I15_response.json()  # Convert the response to JSON
-        I15_value = I15_response_data.get('I15', None)  # Get 'I4' from the response
-    else:
-        I15_value = ''
-
-    # I16
-    I16_response = requests.post(
-        'http://backendapi:8085/survey/virtualPromotionIndex',
-        data=json.dumps(survey2_all),
-        headers=headers
-    )
-    if I16_response.status_code == 200:
-        I16_response_data = I16_response.json()  # Convert the response to JSON
-        I16_value = I16_response_data.get('I16', None)  # Get 'I4' from the response   
-    else:
-        I16_value = ''
-
-    # I17
-    I17_response = requests.post(
-        'http://backendapi:8085/survey/personnelPromotionIndex',
-        data=json.dumps(survey2_all),
-        headers=headers
-    )
-    if I17_response.status_code == 200:
-        I17_response_data = I17_response.json()  # Convert the response to JSON
-        I17_value = I17_response_data.get('I17', None)  # Get 'I4' from the response
-    else:
-        I17_value = ''
-    # I18
-    
-    I18_response = requests.post(
-        'http://backendapi:8085/survey/storeExtroversionList',
-        data=json.dumps(survey2_all),
-        headers=headers
-    )
-    if I18_response.status_code == 200:
-        I18_response_data = I18_response.json()  # Convert the response to JSON
-        I18_value = I18_response_data.get('I18', None)  # Get 'I4' from the response         
-    else:
-        # Handle errors or failed requests
-        I18_value = ''
-        
-    # I19
-    I19_response = requests.post(
-        'http://backendapi:8085/survey/extraversionIndexResearcher',
-        data=json.dumps(survey2_all),
-        headers=headers
-    )
-    if I19_response.status_code == 200:
-        I19_response_data = I19_response.json() 
-        I19_value = I19_response_data.get('I19', None)  
-    else:
-        I19_value = ''
+        I18_response = requests.post(
+            'http://backendapi:8085/survey/storeExtroversionList',
+            data=json.dumps(survey2_all),
+            headers=headers
+        )
+        if I18_response.status_code == 200:
+            I18_response_data = I18_response.json()  # Convert the response to JSON
+            I18_value = I18_response_data.get('I18', None)  # Get 'I4' from the response         
+        else:
+            # Handle errors or failed requests
+            I18_value = ''
+            
+        # I19
+        I19_response = requests.post(
+            'http://backendapi:8085/survey/extraversionIndexResearcher',
+            data=json.dumps(survey2_all),
+            headers=headers
+        )
+        if I19_response.status_code == 200:
+            I19_response_data = I19_response.json() 
+            I19_value = I19_response_data.get('I19', None)  
+        else:
+            I19_value = ''
 # *******************************************************************************
     # I20
     communication = QuestionCommiunications.objects.filter(dataseries__brandprofile_id=pk,percentComplete=100).first()
@@ -2403,21 +2403,24 @@ def fastapi(request, pk):
     
     
     #  I29 ********************************************************************************************    
+    if sales_process and feedback:
 
-    probability_Selling_Potential = {
-        "survey3":survey3,
-        "survey5": survey5     
-        }
-    I29_response = requests.post(
-        'http://backendapi:8085/survey/probabilitySelling2Potential',
-        data=json.dumps(probability_Selling_Potential),
-        headers=headers
-    )
-    if I29_response.status_code == 200:
-        I29_response_data = I29_response.json()  
-        I29_value = I29_response_data.get('I29', None)  
+        probability_Selling_Potential = {
+            "survey3":survey3,
+            "survey5": survey5     
+            }
+        I29_response = requests.post(
+            'http://backendapi:8085/survey/probabilitySelling2Potential',
+            data=json.dumps(probability_Selling_Potential),
+            headers=headers
+        )
+        if I29_response.status_code == 200:
+            I29_response_data = I29_response.json()  
+            I29_value = I29_response_data.get('I29', None)  
+        else:
+            I29_value = ''
     else:
-        I29_value = 80    
+        I29_value = ''
     
     # End I29 ********************************************************************************************    
 

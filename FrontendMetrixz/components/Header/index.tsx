@@ -48,6 +48,7 @@ const Header: React.FC = () => {
   return (
     <>
       <header className={`containerHero left-0 top-0 z-40 w-full items-center p-[20px] ${"absolute"}`}>
+        
         <div className="flex w-full items-center justify-between px-4">
           {/* Logo */}
           <div className="flex w-auto justify-start">
@@ -110,6 +111,50 @@ const Header: React.FC = () => {
             </Link>
           </div>
         </div>
+
+
+        {/* Mobile Menu */}
+{navbarOpen && (
+  <div className="md:hidden w-full mt-0 bg-[#000c2e] opacity-85 p-4 rounded-lg space-y-4">
+    <ul className="flex flex-col space-y-4">
+      {menuData.map((menuItem, index) => (
+        menuItem.path && (
+          <li key={index}>
+            <Link
+              href={menuItem.path}
+              className={`text-[15px] font-bold block ${
+                pathname === menuItem.path
+                  ? "text-[#fff]"
+                  : "text-[#fff] hover:text-[#7777fc]"
+              }`}
+              onClick={() => setNavbarOpen(false)} // Close menu on link click
+            >
+              {menuItem.title}
+            </Link>
+          </li>
+        )
+      ))}
+    </ul>
+
+    <div className="flex justify-start">
+      <Link
+        href={`http://dashboard.metrixz.com?lang=${locale}`}
+        className="h-[40px] w-fit items-center justify-center space-x-[10px] rounded-[8px] border border-[#5a3aff] bg-[#5a3aff] px-[16px] py-[8px] text-[15px] font-semibold text-[#FFF] hover:border-[#5a3aff] hover:bg-[#00017b] rtl:space-x-reverse flex"
+        onClick={() => setNavbarOpen(false)}
+      >
+        <span>{t("signin")}</span>
+        {locale === "en" ? (
+          <FaArrowRightLong size={20} color="white" />
+        ) : (
+          <FaArrowLeftLong size={20} color="white" />
+        )}
+      </Link>
+    </div>
+  </div>
+)}
+
+
+
       </header>
     </>
   );

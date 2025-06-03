@@ -6,7 +6,7 @@ import { RxAvatar } from "react-icons/rx";
 import { useSelector } from 'react-redux'
 
 const ProfileTop = (props) => {
-    const { t } = useTranslation(['public', 'profile']);
+    const { t,i18n } = useTranslation(['public', 'profile']);
    
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
@@ -118,7 +118,7 @@ const ProfileTop = (props) => {
                             ))}
                         </div>
                         <div className='flex flex-col w-[50px] items-center float-right rtl:float-left text-[32px] font-[700]'>
-                            <span className='text-[24px] font-[700]'>{brands?.length}</span>
+                            <span className='text-[24px] font-[700]'>{formatNumber(brands?.length || 0,i18n.language)}</span>
                             <span className='text-[14px] font-[700]'>{t('profile:brands')}</span>
                         </div>
                     </div>

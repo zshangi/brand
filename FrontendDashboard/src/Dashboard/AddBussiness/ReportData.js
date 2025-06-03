@@ -72,8 +72,12 @@ const MainForm = (props) => {
 
 
   } 
+    const gotoinitialsetting = () => {
+        navigate(`/add-business/${id}`)
+    }
+
     return (
-        <div className={`flex flex-col space-y-[16px] pb-[24px]  bg-white w-[100%] h-screen   }`} >
+        <div className={`flex flex-col space-y-[16px] pb-[24px]  bg-white w-[100%]    }`} >
 
             <div className='w-full bg-[#00017b] h-[50px] '>
                 <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -88,8 +92,8 @@ const MainForm = (props) => {
                 <Breadcrumb title={t('addBusiness:Breadcrumb')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} selectedBrandName={selectedBrandName} setSelectedBrandName={setSelectedBrandName} />
                 <div className='h-screen overflow-y-auto'>
 
-                <div className='flex flex-col  space-y-[32px] '>
-                    <div className='flex px-[48px]'>
+                <div className='flex flex-col  space-y-[32px] px-[64px]'>
+                    <div className='flex'>
                         <Attention title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
                     </div>
                     {brand &&
@@ -98,9 +102,9 @@ const MainForm = (props) => {
 
 
                         <>
-                        <div className='w-full px-[64px] bg-white'>
-                            <div className=' flex flex-col items-start w-full  space-y-[16px] px-[56px] bg-[#f4f5ff] '>
-                                <div className='flex w-full space-x-[8px] border-b border-[#4d4d4d] rtl:space-x-reverse items-center justify-start'>
+                        <div className='w-full  bg-white'>
+                            <div className=' flex flex-col items-start w-full  space-y-[16px] p-[56px] rounded-[4px] bg-[#f4f5ff] '>
+                                <div className='flex w-full space-x-[20px] border-b border-[#DCD9FF] rtl:space-x-reverse items-center justify-start'>
                                     <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
                                         <img src={brand.logo_image} className='w-[80px] h-auto rounded-full' />
 
@@ -110,7 +114,7 @@ const MainForm = (props) => {
                                         <span>{brand.name}</span>
                                     </div>
                                 </div>
-                                <div className='grid grid-cols-3 gap-[32px]'>
+                                <div className='grid grid-cols-3 gap-[32px] py-[20px]'>
 
                                 <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                                     <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
@@ -342,7 +346,6 @@ const MainForm = (props) => {
                                             ? JSON.parse(brand.business_operation_type).join(', ')
                                             : brand.business_operation_type
                                         }
-
                                     </span>
                                     <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
@@ -380,8 +383,10 @@ const MainForm = (props) => {
                                     onClick={() => setIsAlertModalEdit(false)} // Close modal handler
                                     icon={'/images/icons/danger.svg'}
                                     cancleButton={true}
-                                    submitButton={`/add-business/${brand._id}`}
-
+   submitButton={{
+                        text: t('public:confirm'),
+                        onClick: gotoinitialsetting,
+                    }}
                                 />
                             )}
                         </>

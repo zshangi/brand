@@ -80,17 +80,6 @@ const DataSeries = (props) => {
     };
   }, []);
 
-  useEffect(() => {
-    if (dropdownVisible) {
-      document.body.style.overflow = 'hidden'; // فریز کردن اسکرول صفحه
-    } else {
-      document.body.style.overflow = 'auto'; // بازگرداندن اسکرول
-    }
-
-    return () => {
-      document.body.style.overflow = 'auto'; // در صورت خروج از کامپوننت
-    };
-  }, [dropdownVisible]);
 
 
 
@@ -100,6 +89,18 @@ const DataSeries = (props) => {
     setEditingRowOpen(!setEditingRowOpen)
   };
 
+  useEffect(() => {
+    const scrollContainer = document.querySelector('.middle-scroll');
+    if (dropdownVisible) {
+      if (scrollContainer) scrollContainer.style.overflow = 'hidden';
+    } else {
+      if (scrollContainer) scrollContainer.style.overflow = 'auto';
+    }
+
+    return () => {
+      if (scrollContainer) scrollContainer.style.overflow = 'auto';
+    };
+  }, [dropdownVisible]);
 
   const handleSave = () => {
     // Call API to save edited row
@@ -130,11 +131,22 @@ const DataSeries = (props) => {
 
   };
 
+  useEffect(() => {
+    if (dropdownVisible) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [dropdownVisible]);
 
 
   return (
     <>
-      <div className="flex flex-col w-full h-full    text-[#4d4d4d]">
+      <div className="flex flex-col w-full    text-[#4d4d4d]">
         <div className="inline-block min-w-full">
           <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[50px] rounded-[8px] text-center text-[12px] font-[700] text-[#8e54e9] z-10">
 

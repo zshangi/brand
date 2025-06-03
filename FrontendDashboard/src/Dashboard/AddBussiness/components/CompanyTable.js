@@ -340,94 +340,94 @@ const CompanyTable = (props) => {
 
             </div>
 
-            <div className="flex flex-col justify-start items-center  overflow-y-scroll overflow-x-hidden">
-              {filteredBrands.map((item, index) => (
-                <>
-                  <React.Fragment key={index}>
-                    <div className="flex w-full justify-start items-center h-[40px] m-5 text-left  cursor-pointer">
+            <div className="flex flex-col justify-start items-center  overflow-x-hidden p-[20px]">
+              {filteredBrands.map((item, index) => {
+                const colors = ['#75AAFF', '#FFC701', '#8E54E9', '#26A69A'];
+                const color = colors[index % colors.length];
+
+                return (
+                  <>
+
+                    <React.Fragment key={index}>
+                      <div className="flex w-full justify-start items-center h-[60px]  text-left  cursor-pointer">
+                        <div
+                          onClick={() => item.percentComplete == 100 ? handleNavigateReprotData(item._id) : handleNavigateBusinessForm(item._id)}
+                          className={`flex flex-col justify-center items-start text-left w-[300px] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px]`}
+                          style={i18n.language === 'en' ? { borderLeftColor: color } : { borderRightColor: color }}
+                        >
+                          <span className='fontBold'>{item.company.name}</span>
+
+                          {i18n.language === 'en' ?
+                            <span className="text-[11px] font-[500]">{format(new Date(item.company.createdAt), 'dd MMM. yyyy')}</span>
+
+                            :
+                            <span className="text-[11px] font-[500]">{formatToShamsi(item.company.createdAt)}</span>
+
+                          }
+                        </div>
+
+                        <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[300px] px-6 py-4 cursor-pointer">
+                          <div className="flex flex-col items-center fontBold">
+                            <span>{item.name}</span>
+                          </div>
+                        </div>
+
+                        <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[300px] px-6 py-4">
+                          <div className="flex flex-col text-center">
+                            <span className='fontBold'>{item.percentComplete}%</span>
+                            <span className="text-[11px] font-[500]">
+                              {item.percentComplete === 100 &&
+                                <span>{t('public:completed')}</span>
+                              }
+                              {item.percentComplete === 0 &&
+                                <span>{t('public:notStart')}</span>
+                              }
+                              {item.percentComplete > 0 && item.percentComplete < 100 &&
+                                <span>{t('public:pending')}</span>
+                              }
+
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-center w-[300px] px-6 py-4">
+                          {typeof item.industry === 'string' && item.industry.startsWith('[')
+                            ? JSON.parse(item.industry).join(', ')
+                            : item.industry
+                          }
+                        </div>
+
+                        <div className="flex justify-end w-[200px] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                          <img
+                            src={'/images/icons/edit.svg'}
+                            alt="edit icon"
+                            className="cursor-pointer"
+                            onClick={() => {
+                              setBrandName(item.name);
+                              setCompanyName(item.company.name);
+                              setIdEdit(item._id);
+                              setCompanyId(item.company._id)
+                              setShowEditBox((prev) => (prev === item._id ? null : item._id)); // Toggle visibility per row
+                            }}
+                          />
+                          <img onClick={() => [setIdDelete(item._id), setIsAlertModalDelete(true)]} src={'/images/icons/trash.svg'} alt="trash icon" />
+                        </div>
+                      </div>
+
+
+
+
+
+                      {/* Conditionally render the edit box below the current row */}
                       <div
-                        onClick={() => item.percentComplete == 100 ? handleNavigateReprotData(item._id) : handleNavigateBusinessForm(item._id)}
-                        className={`flex flex-col justify-center items-start text-left w-[300px] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px] 
-                          ${(() => {
-                            const colors = ['#75AAFF', '#FFC701', '#8E54E9', '#26A69A'];
-                            const color = colors[index % colors.length];
-                            return `ltr:border-l-[${color}] rtl:border-r-[${color}]`;
-                          })()}`}
+                        className={`transition-all duration-500 ease-in-out overflow-hidden ${showEditBox === item._id ? 'opacity-100 max-h-[500px] scale-100' : 'opacity-0 max-h-0 scale-95 pointer-events-none'
+                          } flex w-full items-center text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]`}
                       >
-                        <span className='fontBold'>{item.company.name}</span>
-
-                        {i18n.language === 'en' ?
-                          <span className="text-[11px] font-[500]">{format(new Date(item.company.createdAt), 'dd MMM. yyyy')}</span>
-
-                          :
-                          <span className="text-[11px] font-[500]">{formatToShamsi(item.company.createdAt)}</span>
-
-                        }
-                      </div>
-
-                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[300px] px-6 py-4 cursor-pointer">
-                        <div className="flex flex-col items-center fontBold">
-                          <span>{item.name}</span>
-                        </div>
-                      </div>
-
-                      <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[300px] px-6 py-4">
-                        <div className="flex flex-col text-center">
-                          <span className='fontBold'>{item.percentComplete}%</span>
-                          <span className="text-[11px] font-[500]">
-                            {item.percentComplete === 100 &&
-                              <span>{t('public:completed')}</span>
-                            }
-                            {item.percentComplete === 0 &&
-                              <span>{t('public:notStart')}</span>
-                            }
-                            {item.percentComplete > 0 && item.percentComplete < 100 &&
-                              <span>{t('public:pending')}</span>
-                            }
-
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex justify-center w-[300px] px-6 py-4">
-                        {typeof item.industry === 'string' && item.industry.startsWith('[')
-                          ? JSON.parse(item.industry).join(', ')
-                          : item.industry
-                        }
-                      </div>
-
-                      <div className="flex justify-end w-[200px] px-6 py-4 space-x-4 rtl:space-x-reverse">
-                        <img
-                          src={'/images/icons/edit.svg'}
-                          alt="edit icon"
-                          className="cursor-pointer"
-                          onClick={() => {
-                            setBrandName(item.name);
-                            setCompanyName(item.company.name);
-                            setIdEdit(item._id);
-                            setCompanyId(item.company._id)
-                            setShowEditBox((prev) => (prev === item._id ? null : item._id)); // Toggle visibility per row
-                          }}
-                        />
-                        <img onClick={() => [setIdDelete(item._id), setIsAlertModalDelete(true)]} src={'/images/icons/trash.svg'} alt="trash icon" />
-                      </div>
-                    </div>
-
-
-
-
-
-                    {/* Conditionally render the edit box below the current row */}
-<div
-  className={`transition-all duration-500 ease-in-out overflow-hidden ${
-    showEditBox === item._id ? 'opacity-100 max-h-[500px] scale-100' : 'opacity-0 max-h-0 scale-95 pointer-events-none'
-  } flex w-full items-center text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]`}
->                       
                         <div className='flex items-center w-[400px] space-x-[14px] rtl:space-x-reverse'>
-                            <div className='flex space-x-[4px] rtl:space-x-reverse'>
+                          <div className='flex space-x-[4px] rtl:space-x-reverse'>
                             <span>{t('addBusiness:OrganizationCompanyForm')}</span>
                             <span className='text-[#8E54E9]'>*</span>
-                            </div>
+                          </div>
                           <Form.Control
                             className="flex justify-center items-center p-2 w-[269px] h-[37px] bg-[#FFF] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
                             placeholder={t('addBusiness:OrganizationCompanyFormplaceholder')}
@@ -440,7 +440,7 @@ const CompanyTable = (props) => {
                           <div className='flex space-x-[4px] rtl:space-x-reverse'>
                             <span>{t('addBusiness:BusinessUnitBrandForm')}</span>
                             <span className='text-[#8E54E9]'>*</span>
-                            </div>
+                          </div>
                           <Form.Control
                             className="flex justify-center items-center p-2 w-[269px] h-[37px] bg-[#fff] rounded-[8px] focus:outline-none focus:ring-0 text-[13px] font-[300] custom-placeholder"
                             placeholder={t('addBusiness:BusinessUnitBrandFormplaceholder')}
@@ -459,23 +459,25 @@ const CompanyTable = (props) => {
 
                         </div>
                       </div>
-                    
-                  </React.Fragment>
-                  {isAlertModalEdit && (
-                    <AlertModal
-                      title={t('addBusiness:modalEditBusinessTitle')}
-                      text={t('addBusiness:modalEditBusinessText')}
-                      onClick={() => setIsAlertModalEdit(false)} // Close modal handler
-                      icon={'/images/icons/danger.svg'}
-                      cancleButton={true}
-                      submitButton={`/add-business/${item._id}`}
 
-                    />
-                  )}
-                </>
+                    </React.Fragment>
+                    {isAlertModalEdit && (
+                      <AlertModal
+                        title={t('addBusiness:modalEditBusinessTitle')}
+                        text={t('addBusiness:modalEditBusinessText')}
+                        onClick={() => setIsAlertModalEdit(false)} // Close modal handler
+                        icon={'/images/icons/danger.svg'}
+                        cancleButton={true}
+                        submitButton={`/add-business/${item._id}`}
+
+                      />
+                    )
+                    }
 
 
-              ))}
+                  </>
+                );
+              })}
             </div>
 
 
@@ -505,7 +507,7 @@ const CompanyTable = (props) => {
                       {t('addBusiness:deleteBrand')}
                     </span>
                     <div className='flex justify-center w-[100%] space-x-[16px] rtl:space-x-reverse'>
-                        <button
+                      <button
                         className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
                         onClick={() => setIsAlertModalDelete(false)}>
                         {t('public:cancel')}
@@ -515,7 +517,7 @@ const CompanyTable = (props) => {
                         onClick={handleDeleteBrand}>
                         {t('public:confirm')}
                       </button>
-                   
+
                     </div>
 
                   </div>

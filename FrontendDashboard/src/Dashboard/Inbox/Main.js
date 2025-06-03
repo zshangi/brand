@@ -35,7 +35,7 @@ const MainInbox = (props) => {
           console.error('Error fetching inbox:', error);
         });
     }
-  }, [userInfo]);
+  }, []);
   
   useEffect(() => {
     if (allInbox) {

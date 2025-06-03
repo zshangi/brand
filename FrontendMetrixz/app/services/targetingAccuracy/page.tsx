@@ -24,7 +24,7 @@ const TargetingAccuracy: React.FC = () => {
 
           <div className="w-full flex auto-rows-fr items-stretch ">
 
-              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 float-left rtl:float-right">
+              <div className="flex flex-col space-y-[16px] w-full md:w-1/2 md:float-left md:rtl:float-right">
 
                 <h1 className=" h1-services">
                   {isRTL ?
@@ -49,7 +49,7 @@ const TargetingAccuracy: React.FC = () => {
 
 
               </div>
-              <div className="flex items-start w-full md:w-1/2 float-right rtl:float-left">
+              <div className="hidden md:flex items-start w-full md:w-1/2 md:float-right md:rtl:float-left">
                 <Image src="/images/services/TargetingAccuracy_1.png" unoptimized className="rounded-[8px]" width={500} height={400} alt="business audit" />
               </div>
             </div>

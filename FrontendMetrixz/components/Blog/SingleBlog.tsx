@@ -18,7 +18,7 @@ interface BlogPost {
 interface SingleBlogProps {
   blog: BlogPost;
   withDivider?: boolean;
-  width?: string;
+  width?: '300px';
 }
 
 const SingleBlog: React.FC<SingleBlogProps> = ({ blog, withDivider = true, width = "w-full" }) => {
@@ -27,7 +27,7 @@ const SingleBlog: React.FC<SingleBlogProps> = ({ blog, withDivider = true, width
     : blog.content || "";
 
   return (
-    <div className={`flex flex-col space-y-[8px] w-[300px] h-full group relative rounded-[8px] bg-[#f4f5ff]`}>
+<div className="flex flex-col space-y-[8px] w-[300px] min-w-[300px] h-full group relative rounded-[8px] bg-[#f4f5ff]">
       {/* Blog Image */}
       <Link href="" className="relative block aspect-[37/22] w-full">
         <Image

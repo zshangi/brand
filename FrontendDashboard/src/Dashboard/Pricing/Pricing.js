@@ -8,10 +8,13 @@ import axios from 'axios'
 import { Link } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 import PaymentHistory from './components/PaymentHistory'
-
 import { differenceInDays, addDays } from 'date-fns';
 
 const Subscription = (props) => {
+
+
+  // Definition ******************************************************************************************************
+
   const { brands } = props;
   const { t, i18n } = useTranslation(['public', 'pricing']);
 
@@ -21,10 +24,15 @@ const Subscription = (props) => {
   const [Submitdata, setSubmitdata] = useState(false)
   const location = useLocation();
 
-
+  const [payments, setPayments] = useState([]);
+  const [activePlan, setActivePlan] = useState(null);
+  const [remainingDays, setRemainingDays] = useState(null);
 
   const [activeMenu, setActiveMenu] = useState(1);
   const [showPurchaseMessage, setShowPurchaseMessage] = useState(false);
+
+  // ******************************************************************************************************
+
   useEffect(() => {
     const params = new URLSearchParams(location.search);
 
@@ -33,52 +41,48 @@ const Subscription = (props) => {
     }
   }, [location]);
 
-const [payments, setPayments] = useState([]);
-const [activePlan, setActivePlan] = useState(null); // اطلاعات طرح فعال
-const [remainingDays, setRemainingDays] = useState(null); // روز باقی‌مانده
 
-useEffect(() => {
-  if (userInfo?.id) {
-    axios.post('/api/v1/zarinpal/get-user-payments/', {
-      user_id: userInfo.id
-    })
-      .then(response => {
-        const allPayments = response.data;
-        setPayments(allPayments);
-
-        // پیدا کردن آخرین طرح پرداخت شده که هنوز فعال است
-        const now = new Date();
-
-        const active = allPayments.find(payment => {
-          if (!payment.paidAt || !payment.duration) return false;
-
-          const paidDate = new Date(payment.paidAt);
-          const expiryDate = new Date(paidDate);
-          expiryDate.setDate(expiryDate.getDate() + payment.duration);
-
-          return expiryDate > now;
-        });
-
-       if (active) {
-  const paidDate = new Date(active.paidAt);
-  const expiryDate = addDays(paidDate, active.duration);
-
-  const diffDays = differenceInDays(expiryDate, new Date());
-
-  setActivePlan(active.planName);
-  setRemainingDays(diffDays);
-}
-         else {
-          setActivePlan(null);
-          setRemainingDays(null);
-        }
-
+  useEffect(() => {
+    if (userInfo?.id) {
+      axios.post('/api/v1/zarinpal/get-user-payments/', {
+        user_id: userInfo.id
       })
-      .catch(error => {
-        console.error("Error fetching payments", error);
-      });
-  }
-}, [userInfo?.id]);
+        .then(response => {
+          const allPayments = response.data;
+          setPayments(allPayments);
+
+          const now = new Date();
+
+          const active = allPayments.find(payment => {
+            if (!payment.paidAt || !payment.duration) return false;
+
+            const paidDate = new Date(payment.paidAt);
+            const expiryDate = new Date(paidDate);
+            expiryDate.setDate(expiryDate.getDate() + payment.duration);
+
+            return expiryDate > now;
+          });
+
+          if (active) {
+            const paidDate = new Date(active.paidAt);
+            const expiryDate = addDays(paidDate, active.duration);
+
+            const diffDays = differenceInDays(expiryDate, new Date());
+
+            setActivePlan(active.planName);
+            setRemainingDays(diffDays);
+          }
+          else {
+            setActivePlan(null);
+            setRemainingDays(null);
+          }
+
+        })
+        .catch(error => {
+          console.error("Error fetching payments", error);
+        });
+    }
+  }, []);
 
 
   useEffect(() => {
@@ -106,10 +110,12 @@ useEffect(() => {
     if (showPurchaseMessage) {
       setTimeout(() => {
         window.history.replaceState(null, '', '/subscription');
-        setShowPurchaseMessage(false);  // optionally hide after redirect
+        setShowPurchaseMessage(false);  
       }, 5000);
     }
   }, [showPurchaseMessage]);
+
+
   return (
     <div className="flex flex-col space-y-[32px] bg-white  w-full   ">
 
@@ -129,15 +135,14 @@ useEffect(() => {
 
         <div className='flex flex-col space-y-[32px] px-[48px] h-[1000px]  '>
           <div className='w-full h-[194px]'>
-            {/* Render ProfileTop only if userProfile is available */}
 
-            <PricingTop  remainingDays ={remainingDays} activePlan={activePlan}/>
+            <PricingTop remainingDays={remainingDays} activePlan={activePlan} />
 
           </div>
 
 
           <div className='w-full h-[48px]'>
-            <PricingMenu Submitdata={Submitdata} setSubmitdata={setSubmitdata} activeMenu={activeMenu} setActiveMenu={setActiveMenu} Submitdata={Submitdata} setSubmitdata={setSubmitdata} />
+            <PricingMenu Submitdata={Submitdata} setSubmitdata={setSubmitdata} activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
           </div>
           <div className=' relative flex w-full '>
             {activeMenu == 1 &&

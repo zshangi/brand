@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import SectionTitle from "../Common/SectionTitle";
 import SingleBlog from "./SingleBlog";
 import { useLanguage } from "../LanguageContext";
 import blogDataEn from "../../components/Blog/blogDataEn";
@@ -15,13 +13,12 @@ const Blog: React.FC = () => {
   const isRTL = locale === "fa";
 
   return (
-      <div className="flex w-full space-x-[40px] p-[20px] justify-center rtl:space-x-reverse overflow-x-auto overflow-y-hidden">
+<div className="flex  space-x-[16px] p-[20px] overflow-x-auto overflow-y-hidden rtl:space-x-reverse">
           {blogData.map((blog) => (
                   <SingleBlog
                     key={blog.id}
                     blog={blog}
                     withDivider={false}
-                    width="w-full"
 
                   />
                 ))}

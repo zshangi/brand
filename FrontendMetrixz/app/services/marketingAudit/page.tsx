@@ -25,7 +25,7 @@ const MarketingAudit: React.FC = () => {
 
 
           <div className="w-full flex auto-rows-fr items-stretch">
-  <div className="flex flex-col space-y-[16px] w-full md:w-1/2 float-left rtl:float-right px-[12px]">
+  <div className="flex flex-col space-y-[16px] w-full md:w-1/2 md:float-left md:rtl:float-right px-[12px]">
     <h1 className="h1-services">
       {isRTL ? "ممیزی بازاریابی چیست؟" : "What is a Marketing Audit?"}
     </h1>
@@ -48,7 +48,7 @@ const MarketingAudit: React.FC = () => {
       }
     </span>
   </div>
-  <div className="flex items-center w-full md:w-1/2 float-right rtl:float-left p-[12px]">
+  <div className="hidden md:flex items-center w-full md:w-1/2 md:float-right md:rtl:float-left p-[12px]">
     <Image
       src="/images/services/MarketingROI_1.png"
       unoptimized
@@ -206,7 +206,7 @@ const MarketingAudit: React.FC = () => {
     </div>
 
     {/* Right Section: Image */}
-    <div className="flex items-center justify-center w-full md:w-1/2 float-right p-[12px] ">
+    <div className="hidden md:flex items-center justify-center w-full md:w-1/2 md:float-right p-[12px] ">
       <Image
         src="/images/services/MarketingROI_2.png"
         unoptimized

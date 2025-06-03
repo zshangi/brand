@@ -10,13 +10,8 @@ import InboxTable from './components/InboxTable';
 import { useSelector } from 'react-redux'
 
 const Inbox = (props) => {
-  const { t } = useTranslation(['public','inbox']);
-  
- 
-  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-  const inbox = props.inbox
+ const inbox = props.inbox
   const setInbox = props.setAllInbox
-  console.log(inbox)
 
   
   return (

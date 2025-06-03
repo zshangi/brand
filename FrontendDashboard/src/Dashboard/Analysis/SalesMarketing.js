@@ -202,7 +202,7 @@ const handleInitialSetting = () => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px]   }`} style={{ width: '100%' }}>
+      <div className={`flex flex-col space-y-[32px]  }`} style={{ width: '100%' }}>
 
 
         <div className='w-full bg-[#00017b] h-[50px] '>

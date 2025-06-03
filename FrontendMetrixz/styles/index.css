@@ -56,11 +56,11 @@
 
     }
     .span-services{
-      @apply text-[14px] md:text-[15px]  text-[#343b4e] leading-[40px] ;
+      @apply text-[17px] md:text-[19px]  text-[#343b4e] leading-[40px] ;
 
     }
     .cart-services{
-      @apply text-[15px] md:text-[15px]  text-[#343b4e] leading-[32px] ;
+      @apply text-[17px] md:text-[17px]  text-[#343b4e] leading-[32px] ;
 
     }
     .ul-services{

@@ -59,7 +59,7 @@ const Communications = (props) => {
         }
       </div>
       
-        <div className='flex w-full   '>
+        <div className='flex w-full'>
 
           {datasery && (
                <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} />
