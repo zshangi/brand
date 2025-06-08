@@ -6,7 +6,7 @@ import { updateAccessToken } from '../actions/userActions';
 
 
 const baseURL = 'http://127.0.0.1:8000'
-// const baseURL = 'https://brandamooz.ir/'
+// const baseURL = 'https://dashboard.metrixz.com/'
 
 const axiosInstance = (userInfo, dispatch) => {
 

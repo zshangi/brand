@@ -32,7 +32,7 @@ function Auth() {
   const { i18n } = useTranslation();
   const isRTL = i18n.language === "fa";
 
-  const [activeTab, setActiveTab] = useState('login');
+  const [activeTab, setActiveTab] = useState('recoverpass');
   const [showForgot, setShowForgot] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [termsModal,setTermsModal] = useState(false)

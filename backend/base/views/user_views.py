@@ -316,13 +316,13 @@ def recoveryUser(request):
             token = RefreshToken.for_user(user).access_token
 
             # Prepare dynamic data for the template
-            reset_link = f"https://brandamooz.ir/#/?type=recover&token={str(token)}"
+            reset_link = f"https://dashboard.metrixz.com/#/?type=recover&token={str(token)}"
 
             # Render the HTML template with dynamic data
             html_content = render_to_string('email_templates/recovery_email.html', {
                 'username': user.username,
                 'reset_link': reset_link,
-                'logo_url': "https://brandamooz.ir/images/logowhite.svg",
+                'logo_url': "https://dashboard.metrixz.com/images/logowhite.svg",
             })
 
             # Strip HTML to create plain text fallback
@@ -399,11 +399,11 @@ def recoveryVerify(request, token):
         payload = jwt.decode(token, settings.SECRET_KEY, ['HS256'])
         user = User.objects.get(id=payload['user_id'])
         # return HttpResponseRedirect('https://dashboard.metrixz.com/#/recover-pass?token=recover')
-        return HttpResponseRedirect('https://brandamooz.ir/#/recover-pass?token=recover')
+        return HttpResponseRedirect('https://dashboard.metrixz.com/#/recover-pass?token=recover')
 
     except:
         # return HttpResponseRedirect('https://dashboard.metrixz.com/recover-pass?token=fail')
-        return HttpResponseRedirect('https://brandamooz.ir/#/recover-pass?token=fail')
+        return HttpResponseRedirect('https://dashboard.metrixz.com/#/recover-pass?token=fail')
 
 
 @api_view(['POST'])

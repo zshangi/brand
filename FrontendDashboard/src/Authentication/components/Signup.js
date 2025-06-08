@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import { Button } from 'react-bootstrap';
 import Form from 'react-bootstrap/Form';
 import { Link } from 'react-router-dom';
@@ -8,9 +8,10 @@ import { useTranslation } from 'react-i18next';
 import { register } from "../../Services/authService";
 import Message from "../../components/Message"
 import Loader from "../../components/Loader"
+import AlertModal from '../../Dashboard/components/AlertModal'
 
 function SignUp(props) {
-    const { t,i18n } = useTranslation('auth');
+    const { t, i18n } = useTranslation('auth');
 
     const activeTab = props.activeTab
     const setActiveTab = props.setActiveTab
@@ -22,55 +23,68 @@ function SignUp(props) {
     const [passwordError, setPasswordError] = useState(''); // Password error state
     const [emailError, setEmailError] = useState(''); // Email error state
     const [termsdModal, setTermsModal] = useState(false); // Handle terms checkbox
-    const [emailMessage,setEmailMessage] = useState('');
+    const [emailMessage, setEmailMessage] = useState('');
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [error, setError] = useState("");
-    const [loading,setLoading] = useState(false)
+    const [loading, setLoading] = useState(false)
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [showModal, setShowModal] = React.useState(false);
-    const [enableRegister,setEnableRegister] = useState(true)
+    const [enableRegister, setEnableRegister] = useState(true)
+    const [isAlertModalVisible, setIsAlertModalVisible] = useState(false)
+    const [isNoMatchPasswordModalVisible, setIsNoMatchPasswordModalVisible] = useState(false)
+    const [isEmailExistModal, setIsEmailExistModal] = useState(false)
 
+    const [errors, setErrors] = useState({
+        email: false,
+        password: false,
+        confirmPassword: false,
+    });
+    const validateFields = () => {
+        const newErrors = {
+            email: !email,
+            password: !password,
+            confirmPassword: !confirmPassword,
+        };
+        setErrors(newErrors);
+        return !newErrors.email && !newErrors.password && !newErrors.confirmPassword;
+    };
     const handleRegister = async (e) => {
-        setEnableRegister(false)
-        e.preventDefault();
-
-        setEmailError('');
-        setPasswordError('');
-
-        if (!email) {
-            setEmailError(t('public:required')); 
+        if (!validateFields()) {
+            setIsAlertModalVisible(true)
         }
-        if (!password) {
-            setPasswordError(t('public:required')); 
-        }
+        else {
 
-        if (email && password) {
-            if (!termsAccepted) {
-                setTermsAcceptedModal(true)
+            if (password != confirmPassword) {
+                setIsNoMatchPasswordModalVisible(true)
             } else {
 
-                e.preventDefault()
-                if (password != confirmPassword) {
-                    setMessage(t('auth:passwordnotmatch'))
+
+                if (!termsAccepted) {
+                    setTermsAcceptedModal(true)
                 } else {
                     try {
                         await register(email, password, confirmPassword);
                         localStorage.setItem("userEmail", email); // Store email temporarily
                         setActiveTab('verifycode')
 
-                    }  catch (err) {
-                        setError(err.message);
-                    }                  
+                    } catch (err) {
+                        if (err.message === 'Email already exists'){
+                            setIsEmailExistModal(true)
+                    }else{
+                                                setError(err.message);
+
+                    }
+                    }
                     setEmail('')
                     setPassword('')
                     setConfirmPassword('')
                     setMessage('')
 
-
                 }
+
 
             }
         }
@@ -97,11 +111,11 @@ function SignUp(props) {
                 {
                     loading ? <Loader />
                         : error ? <Message variant='danger' text={error} />
-                                : message ? <Message variant='danger' text={message} />
-                                    : <></>
+                            : message ? <Message variant='danger' text={message} />
+                                : <></>
                 }
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
+                {error && <p style={{ color: "red" }}>{error}</p>}
+                <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
                             {t('username')}
@@ -115,9 +129,8 @@ function SignUp(props) {
                                 placeholder={t('usernameInput')}
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                                className={`w-[100%] max-w-[490px] ${errors.email ? 'border border-red-500' : ''} pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder`}
                             />
-                            {emailError && <p className="text-red-500">{emailError}</p>} {/* Show error message for email */}
                         </div>
                     </Form.Group>
 
@@ -130,11 +143,11 @@ function SignUp(props) {
                             <img src={'/images/icons/lock.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
 
                             <Form.Control
-                type={showPassword ? "text" : "password"}
-                placeholder={t('passwordInput')}
+                                type={showPassword ? "text" : "password"}
+                                placeholder={t('passwordInput')}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder"
+                                className={`w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder ${errors.password ? 'border border-red-500' : ''}`}
                             />
                             <span onClick={togglePasswordVisibility} className='absolute ltr:right-[16px] rtl:left-[16px] top-[8px] cursor-pointer'  >
                                 {showPassword ? <img src={'/images/icons/eye.svg'} /> : <img src={'/images/icons/eye-slash.svg'} />}
@@ -151,7 +164,7 @@ function SignUp(props) {
                                 placeholder={t('passwordConfirm')}
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
-                                className="w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none  focus:ring-0 custom-placeholder"
+                                className={`${errors.confirmPassword ? 'border border-red-500' : ''} w-[100%] max-w-[490px] pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none  focus:ring-0 custom-placeholder`}
                             />
                             <span onClick={toggleConfirmPasswordVisibility} className='absolute ltr:right-[16px] rtl:left-[16px] top-[8px] cursor-pointer'  >
                                 {showConfirmPassword ? <img src={'/images/icons/eye.svg'} /> : <img src={'/images/icons/eye-slash.svg'} />}
@@ -169,8 +182,8 @@ function SignUp(props) {
                             onChange={() => setTermsAccepted(!termsAccepted)} // Allow toggling
                             className="custom-checkbox "
                         />
-                        <Form.Check.Label  className="flex items-center space-x-1 rtl:space-x-reverse">
-                            <button  className="text-[#4d4d4d] text-[10px] pr-[2px] pl-[2px] font-[500] cursor-pointer">{t('with')}</button>
+                        <Form.Check.Label className="flex items-center space-x-1 rtl:space-x-reverse">
+                            <button className="text-[#4d4d4d] text-[10px] pr-[2px] pl-[2px] font-[500] cursor-pointer">{t('with')}</button>
                             <span className="text-[10px] fontBold text-[#8E54E9]">{t('agree')}</span>
                             <span className="text-[10px] text-[#4d4d4d]">{t('terms')}</span>
                         </Form.Check.Label>
@@ -180,28 +193,28 @@ function SignUp(props) {
                 </Form>
 
                 <div className='flex flex-col  w-[100%] space-y-[16px]'>
-                <Button 
-    onClick={handleRegister}
-    disabled={!enableRegister}
-    className={`w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8] disabled:bg-gray-400 disabled:cursor-not-allowed`}
->
-    {t('signup')}
-</Button>
+                    <Button
+                        onClick={handleRegister}
+                        disabled={!enableRegister}
+                        className={`w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8] disabled:bg-gray-400 disabled:cursor-not-allowed`}
+                    >
+                        {t('signup')}
+                    </Button>
 
 
 
                     <div className='w-full'>
-                    <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-start'>
-                        <span>{t('haveAccount')}</span>
-                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('login')} > {t('login')}</Button>
-                    </div>
-                    {i18n.language === 'fa'&&
-                    <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-end'>
-                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('sms')} >ورود با رمز یکبار مصرف</Button>
+                        <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-start'>
+                            <span>{t('haveAccount')}</span>
+                            <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('login')} > {t('login')}</Button>
                         </div>
-}
+                        {i18n.language === 'fa' &&
+                            <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-end'>
+                                <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('sms')} >ورود با رمز یکبار مصرف</Button>
+                            </div>
+                        }
                     </div>
-              
+
 
                 </div>
 
@@ -215,43 +228,11 @@ function SignUp(props) {
 
 
             {termsAcceptedModal ? (
-                <>
-                    <div className="justify-center my-[100px]  flex overflow-x-hidden  fixed inset-0 z-50 outline-none focus:outline-none">
-                        <div className="relative w-[444px] h-[342px]" >
-                            {/*content*/}
-                            <div className="border-0  shadow-lg relative flex flex-col justify-content-center w-full outline-none focus:outline-none rounded-[24px] pl-[24px] pr-[24px] pt-[10px] pb-[10px]" style={{ backgroundColor: '#F5F4FF', textAlign: 'center' }}>
-
-                                <div className='flex ltr:justify-end rtl:justify-start w-full h-[20px] pt-[5px] '>
-                                    <img onClick={() => setTermsAcceptedModal(false)}
-                                        src={'/images/icons/close-square.svg'} />
-                                </div>
-
-                                <div className="relative  flex flex-col justify-content-center items-center space-y-[20px]">
-
-                                    <div className='w-full flex justify-center'>
-                                        <img src="/images/icons/danger.svg" style={{ width: '32px', height: '32px' }} />
-
-                                    </div>
-
-                                    <span className="text-[16px] font-[900] text-[#4D4D4D]">
-                                        {t('auth:modalConfirm')}
-                                    </span>
-                                    <div className='flex flex-col space-y-[1px]'>
-
-                                    </div>
-
-                                </div>
-
-
-
-
-
-
-                            </div>
-                        </div>
-                    </div>
-                    <div className="opacity-50 fixed inset-0 z-40 bg-black "></div>
-                </>
+                <AlertModal
+                    title={t('auth:modalConfirm_title')}
+                    text={t('auth:modalConfirm_text')}
+                    onClick={() => setTermsAcceptedModal(false)} // Close modal handler
+                />
             ) : null}
 
 
@@ -301,7 +282,29 @@ function SignUp(props) {
                 </>
             ) : null}
 
+            {isAlertModalVisible && (
+                <AlertModal
+                    title={t('public:required')}
+                    text={t('public:required_text')}
+                    onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+                />
+            )}
 
+            {isNoMatchPasswordModalVisible && (
+                <AlertModal
+                    title={t('auth:passwordnotmatch_title')}
+                    text={t('auth:passwordnotmatch_text')}
+                    onClick={() => setIsNoMatchPasswordModalVisible(false)} // Close modal handler
+                />
+            )}
+
+                        {isEmailExistModal && (
+                <AlertModal
+                    title={t('auth:emailExist_title')}
+                    text={t('auth:emailExist_text')}
+                    onClick={() => setIsEmailExistModal(false)} // Close modal handler
+                />
+            )}
 
         </div>
     )
