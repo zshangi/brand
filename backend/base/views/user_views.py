@@ -316,7 +316,7 @@ def recoveryUser(request):
             token = RefreshToken.for_user(user).access_token
 
             # Prepare dynamic data for the template
-            reset_link = f"https://dashboard.metrixz.com/#/?type=recover&token={str(token)}"
+            reset_link = f"https://dashboard.metrixz.com/?type=recover&token={str(token)}"
 
             # Render the HTML template with dynamic data
             html_content = render_to_string('email_templates/recovery_email.html', {
@@ -398,12 +398,12 @@ def recoveryVerify(request, token):
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, ['HS256'])
         user = User.objects.get(id=payload['user_id'])
-        # return HttpResponseRedirect('https://dashboard.metrixz.com/#/recover-pass?token=recover')
-        return HttpResponseRedirect('https://dashboard.metrixz.com/#/recover-pass?token=recover')
+        # return HttpResponseRedirect('https://dashboard.metrixz.com/recover-pass?token=recover')
+        return HttpResponseRedirect('https://dashboard.metrixz.com/recover-pass?token=recover')
 
     except:
         # return HttpResponseRedirect('https://dashboard.metrixz.com/recover-pass?token=fail')
-        return HttpResponseRedirect('https://dashboard.metrixz.com/#/recover-pass?token=fail')
+        return HttpResponseRedirect('https://dashboard.metrixz.com/recover-pass?token=fail')
 
 
 @api_view(['POST'])

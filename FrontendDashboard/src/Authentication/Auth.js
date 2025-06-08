@@ -37,7 +37,7 @@ function Auth() {
   const [isMobile, setIsMobile] = useState(false);
   const [termsModal, setTermsModal] = useState(false)
   const [supportModal, setSupportModal] = useState(false)
-  const [tokenRecover,setTokenRecover] = useState('')
+  const [token,setToken] = useState('')
 
 
 
@@ -75,7 +75,7 @@ function Auth() {
   useEffect(() => {
     if (tokenResult == 'recover') {
       setActiveTab('recoverpass')
-      setTokenRecover(tokenBack)
+      setToken(tokenBack)
     }
 
   }, [tokenResult])
@@ -185,7 +185,7 @@ function Auth() {
             {activeTab === 'sms' && <Sms activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'login' && <Login showForgot={showForgot} setShowForgot={setShowForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'verifycode' && <VerifyCode activeTab={activeTab} setActiveTab={setActiveTab} />}
-            {activeTab === 'recoverpass' && <RecoverPass tokenRecover={tokenRecover} showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
+            {activeTab === 'recoverpass' && <RecoverPass token={token} showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'support' && <Support showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
 
           </div>

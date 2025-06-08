@@ -16,7 +16,7 @@ function RecoverPass(props) {
   const activeTab = props.activeTab
   const setActiveTab = props.setActiveTab
   const showForgot = props.showForgot
-  const tokenRecover = props.tokenRecover
+  const token = props.token
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -30,7 +30,6 @@ function RecoverPass(props) {
     setShowConfirmPassword(!showConfirmPassword);
   };
   const query = useQuery();
-  const token = query.get('token');  
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -38,10 +37,10 @@ function RecoverPass(props) {
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    if (!tokenRecover) {
+    if (!token) {
       setError(t('auth:Invalidexpiredtoken'));
     }
-  }, [tokenRecover]);
+  }, [token]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -52,7 +51,7 @@ function RecoverPass(props) {
 
     try {
       const response = await axios.post('/api/v1/users/reset-password/', {
-        tokenRecover,
+        token,
         password
       });
 
