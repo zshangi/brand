@@ -40,10 +40,10 @@ const LoginWithMedia = () => {
             <FcGoogle size={'25'}  />
             <span className="text-[12px] font-[400] text-[#4d4d4d]">{t('JoinWithGoogle')}</span>
           </div>
-          <div className="flex justify-start items-center space-x-2 rtl:space-x-reverse border border-[#DCD9FF] rounded-[4px] h-[44px] pl-2 rtl:pr-2 hover:bg-[#F5F4FF]">
+          {/* <div className="flex justify-start items-center space-x-2 rtl:space-x-reverse border border-[#DCD9FF] rounded-[4px] h-[44px] pl-2 rtl:pr-2 hover:bg-[#F5F4FF]">
             <BiLogoFacebookCircle size={'25'} color={'#4676ED'} />
             <span className="text-[12px] font-[400] text-[#4d4d4d]">{t('JoinWithFaceBook')}</span>
-          </div>
+          </div> */}
           <div className="flex justify-start items-center space-x-2 rtl:space-x-reverse border border-[#DCD9FF] rounded-[4px] h-[44px] pl-2 rtl:pr-2 hover:bg-[#F5F4FF]">
             <BsLinkedin size={'22'} color={'#4467AD'} className="rounded-full" />
             <span className="text-[12px] font-[400] text-[#4d4d4d]">{t('JoinWithLinkedin')}</span>
