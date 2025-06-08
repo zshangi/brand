@@ -92,5 +92,6 @@
   "emailExist_text": "قبلا با این ایمیل در سایت ثبت نام شده است",
   "success_title": "ثبت نام شما با موفقیت انجام شد",
   "success_text": "زین پس از قسمت ورود, با وارد کردن نام کاربری و رمزعبور می توانید وارد داشبورد Metrixz شوید",
-  "gotodashboard" : "ورود به داشبورد Metrixz"
+  "gotodashboard" : "ورود به داشبورد Metrixz",
+  "resendEmail" : "ایمیل مجددا ارسال شد"
 }

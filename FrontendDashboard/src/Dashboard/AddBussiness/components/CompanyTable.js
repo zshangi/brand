@@ -420,7 +420,7 @@ const CompanyTable = (props) => {
 
                       {/* Conditionally render the edit box below the current row */}
                       <div
-                        className={`transition-all duration-500 ease-in-out overflow-hidden ${showEditBox === item._id ? 'opacity-100 max-h-[500px] scale-100' : 'opacity-0 max-h-0 scale-95 pointer-events-none'
+                        className={`transition-all duration-500 ease-in-out overflow-hidden ${showEditBox === item._id ? 'opacity-100 max-h-[500px] scale-100' : 'opacity-0 max-h-0 scale-95  mb-50px] pointer-events-none'
                           } flex w-full items-center text-[13px] p-[16px] space-x-[28px] rtl:space-x-reverse font-[500] text-[#4d4d4d] rounded-[10px] bg-[#F5F4FF]`}
                       >
                         <div className='flex items-center w-[400px] space-x-[14px] rtl:space-x-reverse'>

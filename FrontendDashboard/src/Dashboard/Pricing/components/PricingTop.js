@@ -9,7 +9,7 @@ const ProfileTop = (props) => {
     const { t,i18n } = useTranslation(['public', 'pricing']);
    
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-    const remainingDays = props.remainingDays
+    const remainingDays = props.remainingDays || 0
     const activePlan = props.activePlan
     const [brands, setBrands] = useState()
     const userProfile = props.userProfile;

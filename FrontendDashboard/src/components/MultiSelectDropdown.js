@@ -22,6 +22,7 @@ const MultiSelectDropdown = ({
   const { t, i18n } = useTranslation(['public', 'report']);
   const [HelpMono, setHelpMono] = useState(false)
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  const [isDataseriesModalVisible,setIsDataseriesModalVisible] = useState(false);
 
   const handleToggleHelpMono = () => {
     setHelpMono(!HelpMono)
@@ -63,6 +64,10 @@ const [pendingSubmission, setPendingSubmission] = useState(false);
 const [pendingReportPayload, setPendingReportPayload] = useState(null);
 
 const handleRequestReport = async () => {
+ if (selectedItems.length === 0) {
+  setIsDataseriesModalVisible(true);
+  return; // جلوگیری از ادامه درخواست گزارش
+}else{
   const date = new Date();
   const reportName = `report-${format(date, 'yyyy-MM-dd-HH-mm')}`;
   const selectedIds = selectedItems.map(item => item._id);
@@ -91,6 +96,7 @@ const handleRequestReport = async () => {
   } catch (error) {
     console.error('Error creating report:', error.response?.data || error.message);
   }
+}
 };
 
 
@@ -240,7 +246,13 @@ const confirmDuplicateSubmission = async () => {
     }}
   />
 )}
-    
+    {isDataseriesModalVisible && (
+        <AlertModal
+          title={t('report:emptyselecteditems_title')}
+          text={t('report:emptyselecteditems_text')}
+          onClick={() => setIsDataseriesModalVisible(false)} // Close modal handler
+        />
+      )}
     </>
   );
 };
