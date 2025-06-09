@@ -1,4 +1,4 @@
-import React, { useState, useEffect,useRef } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Breadcrumb from '../components/Breadcrumb'
 import Attention from '../components/Attention'
 import Hint from '../components/Hint'
@@ -33,27 +33,27 @@ const Salemarketing = (props) => {
   const [selectedBrandName, setSelectedBrandName] = useState(null);
   const [percentComplete, setPercentComplete] = useState(0);
 
-const guideRef1 = useRef(null);
-const guideRef2 = useRef(null);
-const guideRef3 = useRef(null);
-const guideRef4 = useRef(null);
+  const guideRef1 = useRef(null);
+  const guideRef2 = useRef(null);
+  const guideRef3 = useRef(null);
+  const guideRef4 = useRef(null);
 
-const getCurrentRef = () => {
-  switch (currentGuide) {
-    case 1: return guideRef1;
-    case 2: return guideRef2;
-    case 3: return guideRef3;
-    case 4: return guideRef4;
-    default: return null;
-  }
-};
+  const getCurrentRef = () => {
+    switch (currentGuide) {
+      case 1: return guideRef1;
+      case 2: return guideRef2;
+      case 3: return guideRef3;
+      case 4: return guideRef4;
+      default: return null;
+    }
+  };
 
-const currentTargetRef = getCurrentRef();
-  
+  const currentTargetRef = getCurrentRef();
+
 
   const [guideShown, setGuideShown] = useState(false);
-const dataseriesInputRef = useRef(null);
-const brandSelectorRef = useRef(null);
+  const dataseriesInputRef = useRef(null);
+  const brandSelectorRef = useRef(null);
   useEffect(() => {
     axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
       .then((response) => {
@@ -73,16 +73,29 @@ const brandSelectorRef = useRef(null);
         console.error('Error fetching brands:', error);
       });
   }, []);
- 
+
   useEffect(() => {
     axios.get(`/api/v1/userProfile/get-guide-info/${userInfo.id}`)
       .then(response => {
-        setGuideShown(response.data.guideAnalysis_shown);
+               if (response.data.guideAnalysis_shown) {
+                    setCurrentGuide(20)
+
+                } else {
+
+                    setCurrentGuide(1)
+                       axios.post(`/api/v1/userProfile/mark-guideAnalysis-shown/${userInfo?.id}/`)
+                                    .then(response => {
+                                        console.log('Guide marked as shown');
+                                    })
+                                    .catch(error => {
+                                        console.error('Error marking guide as shown:', error);
+                                    });
+                }
+
       })
       .catch(error => {
         console.error('Error fetching user data:', error);
       });
-    setCurrentGuide(1)
   }, []);
 
 
@@ -103,38 +116,38 @@ const brandSelectorRef = useRef(null);
 
 
   const HighlightOverlay = ({ highlightRef }) => {
-  const [spotlightStyle, setSpotlightStyle] = useState(null);
+    const [spotlightStyle, setSpotlightStyle] = useState(null);
 
-  useEffect(() => {
-    if (highlightRef?.current) {
-      const rect = highlightRef.current.getBoundingClientRect();
-      const padding = 10;
-      setSpotlightStyle({
-        top: rect.top - padding,
-        left: rect.left - padding,
-        width: rect.width + padding * 2,
-        height: rect.height + padding * 2,
-      });
-    }
-  }, [highlightRef]);
+    useEffect(() => {
+      if (highlightRef?.current) {
+        const rect = highlightRef.current.getBoundingClientRect();
+        const padding = 10;
+        setSpotlightStyle({
+          top: rect.top - padding,
+          left: rect.left - padding,
+          width: rect.width + padding * 2,
+          height: rect.height + padding * 2,
+        });
+      }
+    }, [highlightRef]);
 
-  return (
-    <div className="fixed inset-0 z-40 pointer-events-none">
-      <div className="absolute inset-0 bg-black opacity-60"></div>
-      {spotlightStyle && (
-        <div
-          className="absolute z-50 ring-4 ring-[#8E54E9] rounded-[12px] transition-all duration-300"
-          style={{
-            ...spotlightStyle,
-            background: 'transparent',
-            boxShadow: '0 0 0 9999px rgba(0,0,0,0.6)',
-            pointerEvents: 'none',
-          }}
-        />
-      )}
-    </div>
-  );
-};
+    return (
+      <div className="fixed inset-0 z-40 pointer-events-none">
+        <div className="absolute inset-0 bg-black opacity-60"></div>
+        {spotlightStyle && (
+          <div
+            className="absolute z-50 ring-4 ring-[#8E54E9] rounded-[12px] transition-all duration-300"
+            style={{
+              ...spotlightStyle,
+              background: 'transparent',
+              boxShadow: '0 0 0 9999px rgba(0,0,0,0.6)',
+              pointerEvents: 'none',
+            }}
+          />
+        )}
+      </div>
+    );
+  };
 
 
 
@@ -265,7 +278,7 @@ const brandSelectorRef = useRef(null);
             </div>
             <div className='flex w-[100px] h-full justify-end float-right rtl:float-left items-center'>
 
-              <button   onClick={handleInitialSetting} className={` flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] 
+              <button onClick={handleInitialSetting} className={` flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] 
               rounded-[4px] text-[#FFF] text-[13px] font-[700] 
 `}>
                 {t('public:setting')}
@@ -313,7 +326,7 @@ const brandSelectorRef = useRef(null);
                 value={dataseries_name}
               />
 
-              <button  onClick={handle_add_Dataseries} className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
+              <button onClick={handle_add_Dataseries} className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
                 {t('public:add')}
               </button>
 
@@ -330,11 +343,8 @@ const brandSelectorRef = useRef(null);
               </div>
             )}
             <div className='flex  justify-center  w-[100%] h-full   '  >
-              {dataseries ?
-                <DataSeries ref={guideRef4} dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
-                :
-                <div>Loading</div>
-              }
+               <DataSeries ref={guideRef4} dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
+              
             </div>
           </div>
 
@@ -356,9 +366,9 @@ const brandSelectorRef = useRef(null);
       )}
 
 
-{currentGuide > 0 && currentGuide <= guides.length && currentTargetRef?.current && (
-  <Spotlight targetRef={currentTargetRef} />
-)}
+      {currentGuide > 0 && currentGuide <= guides.length && currentTargetRef?.current && (
+        <Spotlight targetRef={currentTargetRef} />
+      )}
 
       {/* {selected Modal} */}
 
