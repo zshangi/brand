@@ -12,7 +12,7 @@ import { Trans } from 'react-i18next';
 import { useLanguage } from '../../context/LanguageContext';
 import { sampleChartData } from '../../utils/sampleChartData';
 import { useLocation } from 'react-router-dom';
-
+ 
 // import charts********************************************
 import LineHorizental from './components/charts/LineHorizental';
 import AreaChart from './components/charts/AreaChart';
@@ -124,6 +124,13 @@ const Dashborad = (props) => {
 
                 } else {
                     setCurrentGuide(1)
+                     axios.post(`/api/v1/userProfile/mark-guide-shown/${userInfo?.id}/`)
+                                    .then(response => {
+                                        console.log('Guide marked as shown');
+                                    })
+                                    .catch(error => {
+                                        console.error('Error marking guide as shown:', error);
+                                    });
                 }
 
             })
@@ -155,21 +162,6 @@ const Dashborad = (props) => {
 
 
 
-
-    // useEffect(() => {
-    //     axios.post(`api/v1/analysis/fastapi/${selectedBrand}/`)
-    //         .then(response => {
-    //             // setfastApi(true)
-    //             setData(response.data)
-    //             console.log('data', data)
-
-    //             setShowMoreChart(false)
-    //         })
-    //         .catch(error => {
-    //             console.error('Error Get data of Charts:', error);
-    //         });
-
-    // }, [selectedBrand]);
 
     const guides = [
         { step: 1, content: t('public:firstGuide'), top: 205 },

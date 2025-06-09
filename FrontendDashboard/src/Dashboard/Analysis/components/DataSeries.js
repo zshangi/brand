@@ -211,7 +211,8 @@ const DataSeries = (props) => {
           </div>
 
           <div className="flex flex-col  px-[20px] scrollbar-track-[#fff] overflow-x-hidden">
-            {filteredRows.map((item, index) => (
+      
+           {filteredRows.map((item, index) => (
               <React.Fragment key={index}>
 
 
