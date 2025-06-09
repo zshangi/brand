@@ -18,6 +18,7 @@ const DataSeries = (props) => {
   const dataseries = props.dataseries || [];
   const setDataseries = props.setDataseries;
   const selectedBrand = props.selectedBrand;
+  const ref = props.ref 
   const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
   const [idDelete, setIdDelete] = useState()
   const [isAlertModalChooseDataseries, setIsAlertModalChooseDataseries] = useState(false)
@@ -200,7 +201,7 @@ const DataSeries = (props) => {
 
             <div className='flex w-[calc(100%-600px)] justify-end  '>
               <div className="flex items-center px-6 py-2">
-                <Link className="w-[100px] h-[35px] flex justify-center rounded-[4px] items-center bg-[#8e54e9] text-[#fff]" to="/report">
+                <Link ref={ref} className="w-[100px] h-[35px] flex justify-center rounded-[4px] items-center bg-[#8e54e9] text-[#fff]" to="/report">
                   {t('analysis:ReportRequest')}
                 </Link>
               </div>
