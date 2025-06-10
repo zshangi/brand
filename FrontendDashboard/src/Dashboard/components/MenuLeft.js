@@ -67,7 +67,36 @@ const MenuLeft = (props) => {
             .catch((error) => {
                 console.error('Error fetching brands:', error);
             });
-    }, [userInfo?.id]);
+    }, []);
+
+    const handleCheckBrand = () => {
+        axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
+            .then((response) => {
+                const fetchedBrands = response.data;
+
+                // Find the active brand
+                const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
+                const activePercentComplete = activeBrand?.percentComplete || 0; // Default to 0 if not found
+
+                setPercentComplete(activePercentComplete);
+
+                if (fetchedBrands.length == 0) {
+
+                    setNoBrand(true);
+                    setAnalysisDisable(true)
+
+                } else {
+                    setArrowdown(true)
+                    setActiveItem(3)
+                    navigate('/sale-marketing')
+                }
+            })
+            .catch((error) => {
+                console.error('Error fetching brands:', error);
+            });
+
+    }
+
 
 
 
@@ -153,8 +182,8 @@ const MenuLeft = (props) => {
                                 {wideMenu ?
                                     <>
 
-                                        {item.id == 3 && noBrand ?
-                                            <span onClick={() => setAnalysisDisable(true)}> {item.name}</span>
+                                        {item.id == 3 ?
+                                            <span onClick={handleCheckBrand}> {item.name}</span>
 
                                             :
                                             <>
@@ -162,26 +191,21 @@ const MenuLeft = (props) => {
                                                 {item.id === 11 ? (
                                                     <span onClick={logoutHandler}> {item.name}</span>
                                                 ) : (
-                                                    <>
-                                                        {item.id === 3 ? (
-                                                            <Link to="/sale-marketing" onClick={() => [setArrowdown(true), handleClick(item.id)]}> {item.name}</Link>
-
-                                                        )
-                                                            : (
-                                                                <>
-                                                                    <Link to={item.link}>
-                                                                        <span onClick={() => [handleClick(item.id), setArrowdown(false)]}> {item.name}</span>
-                                                                    </Link>
-                                                                </>
-
-                                                            )
-                                                        }
-                                                    </>
-
-                                                )}
 
 
+                                                    <Link to={item.link}>
+                                                        <span onClick={() => [handleClick(item.id), setArrowdown(false)]}> {item.name}</span>
+                                                    </Link>
+
+
+                                                )
+                                                }
                                             </>
+
+
+
+
+
                                         }
 
                                         {item.notification > 0 &&

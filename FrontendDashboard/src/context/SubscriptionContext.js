@@ -8,6 +8,7 @@ export const useSubscription = () => useContext(SubscriptionContext);
 
 export const SubscriptionProvider = ({ children }) => {
   const [hasActiveSubscription, setHasActiveSubscription] = useState(false);
+  const [checkedSubscription, setCheckedSubscription] = useState(false); // new
 
   useEffect(() => {
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
@@ -23,12 +24,15 @@ export const SubscriptionProvider = ({ children }) => {
           });
           setHasActiveSubscription(!!active);
         })
-        .catch(error => console.error("Error fetching subscription", error));
+        .catch(error => console.error("Error fetching subscription", error))
+        .finally(() => setCheckedSubscription(true)); // set after request
+    } else {
+      setCheckedSubscription(true); // even if no user
     }
   }, []);
 
   return (
-    <SubscriptionContext.Provider value={{ hasActiveSubscription }}>
+    <SubscriptionContext.Provider value={{ hasActiveSubscription, checkedSubscription }}>
       {children}
     </SubscriptionContext.Provider>
   );

@@ -45,6 +45,7 @@ import Googlelogin from './Authentication/googlelogin'
 import Pricing from './Dashboard/Pricing/Pricing'
 import PricingResult from './Dashboard/Pricing/PricingResult'
 import { SubscriptionProvider } from './context/SubscriptionContext';
+import { useSubscription } from './context/SubscriptionContext';
 
 // admin
 import HeaderAdmin from './Admin/components/Header'
@@ -61,6 +62,12 @@ function App() {
   const [percentComplete, setPercentComplete] = useState('')
   const [image, setImage] = useState('');
 
+
+  const { hasActiveSubscription, checkedSubscription } = useSubscription();
+
+  
+
+
   useEffect(() => {
     axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
       .then((response) => {
@@ -70,23 +77,6 @@ function App() {
         console.error('Error fetching companies:', error);
       });
   }, []);
-
-  // useEffect(() => {
-  //   if (userInfo) {
-  //     setSelectedBrand(userInfo?.id);
-  //     if (selectedBrand !== 0) {
-  //       axios.get(`/api/v1/brands/id/${userInfo?.id}/`)
-  //         .then(response => {
-  //           setSelectedBrandName(response.data.name);
-  //           setPercentComplete(response.data.percentComplete)
-  //         })
-  //         .catch(error => {
-  //           console.error('Error fetching companies:', error);
-  //         });
-  //     }
-  //   }
-  // }, [userInfo, selectedBrand, selectedBrand, selectedBrandName, setSelectedBrandName]);
-
 
 
   useEffect(() => {
@@ -98,6 +88,18 @@ function App() {
         console.error('Error fetching user data:', error);
       });
   }, []);
+
+
+  // useEffect(() => {
+  //   if (checkedSubscription && !hasActiveSubscription) {
+  //     window.location.href = 'http://localhost:3000';
+  //   }
+  // }, [checkedSubscription, hasActiveSubscription]);
+
+  // if (!checkedSubscription) {
+  //   return <div>Loading...</div>; // or a spinner
+  // }
+
 
   return (
     <BrowserRouter>

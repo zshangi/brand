@@ -32,10 +32,17 @@ def add_brand_profile(request):
         user_id = data.get('user_id')
 
         # Find or create the company
-        company, created = Company.objects.get_or_create(name=company_name,typeCompany=company_type, user_id=user_id)
+        company, created = Company.objects.get_or_create(name=company_name, typeCompany=company_type, user_id=user_id)
+
+        # Check if user has any active brand
+        has_active_brand = BrandProfile.objects.filter(company__user_id=user_id, activeBrand=True).exists()
 
         # Create the brand profile
-        brand_profile = BrandProfile.objects.create(name=brand_name, company=company)
+        brand_profile = BrandProfile.objects.create(
+            name=brand_name,
+            company=company,
+            activeBrand=not has_active_brand  # Set to True if no active brand exists
+        )
 
         # Fetch updated list of brand profiles for the user
         brand_profiles = BrandProfile.objects.filter(company__user_id=user_id)
@@ -44,6 +51,7 @@ def add_brand_profile(request):
         return JsonResponse({'status': 'success', 'brand_id': brand_profile._id, 'brands': serialized_brands}, status=201)
 
     return JsonResponse({'error': 'Invalid request'}, status=400)
+
 
 
 @csrf_exempt
