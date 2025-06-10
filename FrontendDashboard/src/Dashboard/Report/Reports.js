@@ -121,11 +121,8 @@ const Reports = (props) => {
 
 
 
-        {reports ?
           <ReportTable reports={reports} />
-          :
-          <div>Loading</div>
-        }
+        
       </div >
 
 

@@ -69,75 +69,94 @@ const InboxTable = ({ inbox, setInbox }) => {
     };
 
     return (
-        <div className='flex flex-col w-[100%] h-[700px] bg-[#FFF] rounded-[12px] pl-[56px] pr-[56px]'>
-            <div className='flex justify-between h-[30px] items-center p-2'>
+        <div className='flex flex-col w-[100%]  bg-[#FFF] rounded-[12px] px-[56px] '>
+          {inbox.length > 0 &&
+            <div className='flex justify-start h-[30px] items-center  px-[15px] py-[20px] '>
                 {/* Select All checkbox */}
-                <Form.Check
-                    type="checkbox"
-                    label={t('inbox:selectAll')}
-                    checked={selectedItems.length === inbox.length}
-                    onChange={handleSelectAll}
-                    className='flex space-x-[8px] rtl:space-x-reverse text-[#8e54e9]'
-                />
+
+                <Form.Check className={`flex items-center space-x-[6px] rtl:space-x-reverse`}>
+                    <Form.Check.Input
+                        type="checkbox"
+                        checked={selectedItems.length === inbox.length}
+                        onChange={handleSelectAll}
+                        className="custom-checkbox"
+                    />
+                    <Form.Check.Label>{t('inbox:selectAll')}</Form.Check.Label>
+
+                </Form.Check>
 
                 {/* Delete Selected button */}
                 {selectedItems.length > 0 && (
                     <button className="btn btn-danger" onClick={handleDeleteSelected}>
-                                    <MdDeleteOutline size={25} color={'#8e54e9'} />
-                                    </button>
+                        <MdDeleteOutline size={25} color={'#8e54e9'} />
+                    </button>
                 )}
             </div>
- 
-            <div className="flex flex-col w-full  border border-[#DCD9FF] rounded-lg ">
-            {inbox.map((item, index) => (
+}
+
+            <div className="flex flex-col w-full py-[20px]  rounded-lg ">
+                {inbox.map((item, index) => (
                     <div
                         key={item.id}
-                        className={`flex w-full justify-start items-center h-[51px] border-b border-[#DCD9FF] last:border-b-0 hover:bg-[#f4f5ff]  `}
-                      
+                        className={`flex w-full justify-start items-center h-[60px] px-[15px]  rounded-[4px] py-[30px] border-b border-[#DCD9FF] last:border-b-0 hover:bg-[#f4f5ff]  `}
+
                         onMouseEnter={() => setHoveredIndex(index)}
                         onMouseLeave={() => setHoveredIndex(null)}
                     >
-                        <div className="flex items-center w-[5%] px-6 py-4">
+                        <div className="flex items-center w-[30px] ">
                             {/* Select checkbox */}
-                            <Form.Check
-                                checked={selectedItems.includes(item.id)}
-                                onChange={() => handleSelect(item)}
-                            />
+
+
+                            <Form.Check className={`flex items-center space-x-[6px] rtl:space-x-reverse`}>
+                                <Form.Check.Input
+                                    type="checkbox"
+
+                                    checked={selectedItems.includes(item.id)}
+                                    onChange={() => handleSelect(item)}
+                                    className="custom-checkbox"
+                                />
+                            </Form.Check>
                         </div>
 
-                        <div className="flex items-center w-[5%] px-6 py-4">
+                        <div className={`flex items-center w-[50px]  justify-center ltr:border-l-[5px] rtl:border-r-[5px] rounded-[3px] h-[40px]
+                             ${(() => {
+                                const colors = ['#75AAFF', '#FFC701', '#04D826', '#8E54E9'];
+                                const color = colors[index % colors.length];
+                                return `ltr:border-l-[${color}] rtl:border-r-[${color}]`;
+                            })()}
+                            `}>
                             {/* Star icon */}
-                            <button className="text-[15px] text-yellow-400" onClick={() => handleStar(item.id)}>
+                            <button className="text-[18px] text-yellow-400" onClick={() => handleStar(item.id)}>
                                 {item.isStared ? '★' : '☆'}
                             </button>
                         </div>
 
-                        
-                        <div className="flex items-center w-[20%] px-6 py-4">
-                        <Link  to={`/inbox-details/${item.number_inbox}`}>
-                           <span>{item.subject}</span>
-                           </Link> 
+
+                        <div className="flex items-center w-[300px] ">
+                            <Link to={`/inbox-details/${item.number_inbox}`}>
+                                <span>{item.subject}</span>
+                            </Link>
                         </div>
 
-                        <div className="flex items-center w-[50%] px-6 py-4">
+                        <div className="flex items-center w-[500px] px-6 py-4">
                             <span>{item.content.substring(0, 50)}...</span>
                         </div>
 
-                        <div className="flex justify-center items-center w-[10%] px-6 py-4">
+                        <div className="flex justify-center items-center w-[50px] px-6 py-4">
                             <span>{item.createdAt}</span>
                         </div>
-                       
+
                         {/* Hover icons */}
                         {hoveredIndex === index && (
-                            <div className="flex items-center space-x-[16px] rtl:space-x-reverse w-[10%]">
+                            <div className="flex items-center space-x-[16px] rtl:space-x-reverse w-[calc(100%-950px)]">
                                 <button onClick={() => handleRead(item.id)}>
                                     {item.isReaded ? <GoRead /> : <MdOutlineMarkEmailUnread size={20} color={'#8e54e9'} />}
                                 </button>
                                 <button onClick={() => handleArchive(item.id)}>
-                                    <MdOutlineArchive size={20}  color={'#8e54e9'} />
+                                    <MdOutlineArchive size={20} color={'#8e54e9'} />
                                 </button>
                                 <button onClick={() => handleDel(item.id)}>
-                                    <MdDeleteOutline size={20}  color={'#8e54e9'}/>
+                                    <MdDeleteOutline size={20} color={'#8e54e9'} />
                                 </button>
                             </div>
                         )}

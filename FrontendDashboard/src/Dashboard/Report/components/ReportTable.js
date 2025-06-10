@@ -8,15 +8,15 @@ import { formatToShamsi } from '../../../utils/numberUtils';
 const ReportTable = (props) => {
     const { t, i18n } = useTranslation(['public', 'report']);
 
-    const reports = props.reports
+    const reports = props.reports || ''
     const itemsPerPage = 10; // Number of reports per page
     const [currentPage, setCurrentPage] = useState(1);
 
     // Calculate total pages
-    const totalPages = Math.ceil(reports.length / itemsPerPage);
+    const totalPages = Math.ceil(reports?.length / itemsPerPage);
 
     // Get current page items
-    const currentReports = reports.slice(
+    const currentReports = reports?.slice(
         (currentPage - 1) * itemsPerPage,
         currentPage * itemsPerPage
     );
@@ -95,9 +95,9 @@ const ReportTable = (props) => {
                         {t('public:download')}
                     </div>
                 </div>
-
-                <div className={`flex flex-col w-full space-y-[20px] px-[5px] ${currentReports.length > 1 && ' '} rounded-lg overflow-hidden`}>
-                    {currentReports.map((item, index) => (
+                     { currentReports.length > 0 ?      
+                <div className={`flex flex-col w-full space-y-[20px] px-[5px] ${currentReports?.length > 1 && ' '} rounded-lg overflow-hidden`}>
+                    {currentReports?.map((item, index) => (
                         <div
                             key={index}
                             className="flex w-full justify-start items-center h-[51px] last:border-b-0 hover:bg-[#f4f5ff]"
@@ -149,6 +149,10 @@ const ReportTable = (props) => {
                         </div>
                     ))}
                 </div>
+
+                :
+                <span className='w-full justify-center  text-center p-[20px] font-[700] text-[13px]'>{t('public:nodata')}</span>
+}
 
 
 

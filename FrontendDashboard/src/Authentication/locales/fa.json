@@ -93,5 +93,8 @@
   "success_title": "ثبت نام شما با موفقیت انجام شد",
   "success_text": "زین پس از قسمت ورود, با وارد کردن نام کاربری و رمزعبور می توانید وارد داشبورد Metrixz شوید",
   "gotodashboard" : "ورود به داشبورد Metrixz",
-  "resendEmail" : "ایمیل مجددا ارسال شد"
+  "resendEmail" : "ایمیل مجددا ارسال شد",
+  "support" : "پشتیبانی",
+  "termsconditions" : "شرایط و ضوابط استفاده از Metrixz " 
+
 }

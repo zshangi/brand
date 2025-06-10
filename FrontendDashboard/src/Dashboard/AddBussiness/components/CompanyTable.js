@@ -200,6 +200,7 @@ const CompanyTable = (props) => {
                   setIsDropdownOpen(!isDropdownOpen);
                   setIsDropdownOpenBrands(false);
                   setIsDropdownOpenPercent(false);
+                  setIsDropdownOpenIndustry(false)
 
                 }}>
                 <span className='px-[32px] '>{t('addBusiness:type')}</span>
@@ -238,6 +239,8 @@ const CompanyTable = (props) => {
                   setIsDropdownOpenBrands(!isDropdownOpenBrands);
                   setIsDropdownOpen(false);
                   setIsDropdownOpenPercent(false);
+                  setIsDropdownOpenIndustry(false)
+
                 }}>
                 <span>{t('addBusiness:BusinessUnitBrand')}</span>
                 {/* <span className="text-[12px] font-[500]">{selectedBrand}</span> */}
@@ -273,6 +276,8 @@ const CompanyTable = (props) => {
                   setIsDropdownOpenPercent(!isDropdownOpenPercent);
                   setIsDropdownOpen(false);
                   setIsDropdownOpenBrands(false);
+                  setIsDropdownOpenIndustry(false)
+
                 }}>
                 <span>{t('addBusiness:status')}</span>
                 {/* <span className="text-[12px] font-[500]">{selectedPercent}</span> */}

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../utils/numberUtils'
 import axios from 'axios';
 import { HiMiniChevronLeft, HiMiniChevronRight } from "react-icons/hi2";
+import AlertModal from '../components/AlertModal'
 
 const MenuLeft = (props) => {
     const { t, i18n } = useTranslation(['public', 'analysis']);
@@ -33,15 +34,15 @@ const MenuLeft = (props) => {
         '/inbox': 6,
         '/profile': 7,
         // etc.
-      };
-      useEffect(() => {
+    };
+    useEffect(() => {
         const path = location.pathname;
-    
+
         // Try exact or prefix match
         const matchedRoute = Object.keys(routeToMenuMap).find(route =>
             path === route || path.startsWith(route + "/")
         );
-    
+
         if (matchedRoute) {
             setActiveItem(routeToMenuMap[matchedRoute]);
         }
@@ -58,8 +59,10 @@ const MenuLeft = (props) => {
 
                 setPercentComplete(activePercentComplete);
 
-                // Use activePercentComplete directly for logic
-                setNoBrand(false);
+                if (fetchedBrands.length == 0) {
+
+                    setNoBrand(true);
+                }
             })
             .catch((error) => {
                 console.error('Error fetching brands:', error);
@@ -91,16 +94,22 @@ const MenuLeft = (props) => {
     const handleClose = () => {
         setAnalysisDisable(false)
     }
+    const gotoinitialsetting = () => {
+        navigate(`/brands`)
+        setAnalysisDisable(false)
+    }
     return (
 
         <>
             <div className={` relative   bg-[#00017B] ${wideMenu ? 'w-[224px]' : 'w-[80px]'} `}>
-           
-                <div onClick={() => setWideMenu(!wideMenu)}  className={`flex justify-center items-center w-[50px] absolute h-[50px] bg-[#00017B] rounded-full ltr:right-[-18px] rtl:left-[-18px] ${arrowdown ? 'top-[480px]' : 'top-[455px]'} `}>
-                {wideMenu ? <HiMiniChevronLeft color={'white'} size={15} /> : <HiMiniChevronRight   color={'white'} size={15} />}
-                </div>
 
-                  
+                <div onClick={() => setWideMenu(!wideMenu)} className={`flex justify-center items-center w-[50px] absolute h-[50px] bg-[#00017B] rounded-full ltr:right-[-18px] rtl:left-[-18px] ${arrowdown ? 'top-[480px]' : 'top-[455px]'} `}>
+                    {wideMenu ? <HiMiniChevronLeft color={'white'} size={15} /> : <HiMiniChevronRight color={'white'} size={15} />}
+                </div>
+                {noBrand &&
+                    <span>sdsf</span>
+                }
+
 
                 {menuItems.map((item) => (
                     <div key={item.id} className='flex flex-col' style={{
@@ -144,7 +153,7 @@ const MenuLeft = (props) => {
                                 {wideMenu ?
                                     <>
 
-                                        {item.id !== 11 &&  noBrand ?
+                                        {item.id == 3 && noBrand ?
                                             <span onClick={() => setAnalysisDisable(true)}> {item.name}</span>
 
                                             :
@@ -155,13 +164,13 @@ const MenuLeft = (props) => {
                                                 ) : (
                                                     <>
                                                         {item.id === 3 ? (
-                                                            <Link to="/sale-marketing" onClick={() => [setArrowdown(true),handleClick(item.id)]}> {item.name}</Link>
+                                                            <Link to="/sale-marketing" onClick={() => [setArrowdown(true), handleClick(item.id)]}> {item.name}</Link>
 
                                                         )
                                                             : (
                                                                 <>
                                                                     <Link to={item.link}>
-                                                                        <span onClick={() => [handleClick(item.id),setArrowdown(false)]}> {item.name}</span>
+                                                                        <span onClick={() => [handleClick(item.id), setArrowdown(false)]}> {item.name}</span>
                                                                     </Link>
                                                                 </>
 
@@ -179,10 +188,10 @@ const MenuLeft = (props) => {
                                             <div className='flex float-right rtl:float-left w-[20px] h-[20px] justify-center items-center bg-[#FFD008] rounded-[4px] text-[#00017B] ml-5 rtl:mr-5'>{formatNumber(item.notification, i18n.language)}</div>
                                         }
                                         {item.subMenu && item.subMenu.name && wideMenu && !arrowdown &&
-                                            <img className='ltr:pl-[15px] rtl:pr-[15px]' onClick={() => [setArrowdown(!arrowdown),handleClick(item.id)]} src={`${arrowdown ? '/images/icons/arrow-down-purple.svg' : '/images/icons/arrow-down.svg'}`} />
+                                            <img className='ltr:pl-[15px] rtl:pr-[15px]' onClick={() => [setArrowdown(!arrowdown), handleClick(item.id)]} src={`${arrowdown ? '/images/icons/arrow-down-purple.svg' : '/images/icons/arrow-down.svg'}`} />
                                         }
-                                                                                {item.subMenu && item.subMenu.name && wideMenu &&  arrowdown &&
-                                            <img className='ltr:pl-[15px] rtl:pr-[15px]' onClick={() => [setArrowdown(!arrowdown),handleClick(item.id)]} src={'/images/icons/arrow-up-purple.svg'} />
+                                        {item.subMenu && item.subMenu.name && wideMenu && arrowdown &&
+                                            <img className='ltr:pl-[15px] rtl:pr-[15px]' onClick={() => [setArrowdown(!arrowdown), handleClick(item.id)]} src={'/images/icons/arrow-up-purple.svg'} />
                                         }
 
                                     </>
@@ -194,42 +203,42 @@ const MenuLeft = (props) => {
 
 
                         {item.subMenu && item.subMenu.name && wideMenu && arrowdown &&
-                        <>
-                            <div className='flex bg-[#00017B] h-[30px] ltr:rounded-tr-[20px] rtl:rounded-tl-[20px]' style={{ width: '100%' }}>
-                                {wideMenu ?
-                                    <div style={{ width: '25px', height: '100%', backgroundColor: '#00017B' }}></div>
-                                    :
-                                    <div style={{ width: '5px', height: '100%', backgroundColor: '#00017B' }}></div>
-                                }
-                                <div
-                                    className={`flex font-[700] ml-10 rtl:mr-10 rounded-10 w-full h-[35px] ltr:rounded-tl-[50px] ltr:rounded-bl-[50px] rtl:rounded-tr-[50px] rtl:rounded-br-[50px]  mt-3 text-[14px] justify-center float-right rtl:float-left  items-center ${activeItem === item.id ? 'text-[#FFF]' : 'text-[#fff]'}`}
-                                    style={{
-                                        width: '60%',
-                                        height: '60%',
-                                        backgroundColor: activeItem === item.id ? '#00017B' : '#000cd',
-                                        textAlign: 'center',
-                                        cursor: 'pointer',
-                                    }}
-                                    onClick={() => handleClick(item.id)}
-                                >
-                                    <Link to={item.subMenu.link} className='flex space-x-[8px] rtl:space-x-reverse items-center text-[11px]'>
-                                        <div className='w-[10px] h-[10px] rounded-full bg-[#75AAFF]'></div>
-                                        <span>{item.subMenu.name}</span>
-                                    </Link>
+                            <>
+                                <div className='flex bg-[#00017B] h-[30px] ltr:rounded-tr-[20px] rtl:rounded-tl-[20px]' style={{ width: '100%' }}>
+                                    {wideMenu ?
+                                        <div style={{ width: '25px', height: '100%', backgroundColor: '#00017B' }}></div>
+                                        :
+                                        <div style={{ width: '5px', height: '100%', backgroundColor: '#00017B' }}></div>
+                                    }
+                                    <div
+                                        className={`flex font-[700] ml-10 rtl:mr-10 rounded-10 w-full h-[35px] ltr:rounded-tl-[50px] ltr:rounded-bl-[50px] rtl:rounded-tr-[50px] rtl:rounded-br-[50px]  mt-3 text-[14px] justify-center float-right rtl:float-left  items-center ${activeItem === item.id ? 'text-[#FFF]' : 'text-[#fff]'}`}
+                                        style={{
+                                            width: '60%',
+                                            height: '60%',
+                                            backgroundColor: activeItem === item.id ? '#00017B' : '#000cd',
+                                            textAlign: 'center',
+                                            cursor: 'pointer',
+                                        }}
+                                        onClick={() => handleClick(item.id)}
+                                    >
+                                        <Link to={item.subMenu.link} className='flex space-x-[8px] rtl:space-x-reverse items-center text-[11px]'>
+                                            <div className='w-[10px] h-[10px] rounded-full bg-[#75AAFF]'></div>
+                                            <span>{item.subMenu.name}</span>
+                                        </Link>
+                                    </div>
+
                                 </div>
 
-                            </div>
+                            </>}
+                        {item.subMenu && item.subMenu.name && wideMenu && arrowdown ?
+                            <div className='' style={{ width: '100%', height: '15px', backgroundColor: '#00017B' }}></div>
 
-                        </>}
-                       {item.subMenu && item.subMenu.name && wideMenu && arrowdown ?
-                                               <div className='' style={{ width: '100%', height: '15px', backgroundColor: '#00017B' }}></div>
-
-                        :
-                        <div className='ltr:rounded-tr-[50px] rtl:rounded-tl-[50px]' style={{ width: '100%', height: '15px', backgroundColor: '#00017B' }}></div>
+                            :
+                            <div className='ltr:rounded-tr-[50px] rtl:rounded-tl-[50px]' style={{ width: '100%', height: '15px', backgroundColor: '#00017B' }}></div>
                         }
 
 
-                      
+
                         {(item.hasLine === '1') ?
                             <div className='flex justify-center items-center h-[20px] bg-[#00017B]'>
                                 {wideMenu ?
@@ -249,42 +258,19 @@ const MenuLeft = (props) => {
             {/* wellcomeModal */}
             {
                 analysisDisable ? (
-                    <>
-                        <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-60 outline-none focus:outline-none text-[#4D4D4D]">
-                            <div className="relative w-[445px] h-[344px] " >
-                                <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
-                                    <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[24px] pl-[24px] text-center space-y-[16px]">
-
-                                        <div className='flex ltr:justify-end rtl:justify-start w-full h-[20px]'>
-                                            <img onClick={handleClose} src={'/images/icons/close-square.svg'} />
-                                        </div>
-
-                                        <div className='flex flex-col justify-center items-center w-full pl-[34px] pr-[34px] text-[#4d4d4d] space-y-[28px]'>
-                                            <img src={'/images/icons/danger.svg'} className='w-[32px] h-auto' />
-                                            <span className='text-[18px] font-[700]'>
-                                                {t('analysis:modalDisableTitle')}
-                                            </span>
-                                            <span className='text-[14px] font-[500]'>
-                                                {t('analysis:modalDisableText')}
-                                            </span>
-                                            <Link to={`/brands`} onClick={() => setAnalysisDisable(false)} className="flex w-full h-[37px] justify-center items-center  rounded-[4px] text-[#FFF]  font-[700] text-[14px] bg-[#8E54E9]"
-                                                type="button"
-                                            >
-                                                {t('analysis:modalDisableTButton')}
-                                            </Link>
-
-                                        </div>
-
-
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                        <div className = "opacity-50 fixed inset-0 z-50 bg-black "></div>
-
-                    </>
+                    <AlertModal
+                        title={t('analysis:modalDisableTitle')}
+                        text={t('analysis:modalDisableText')}
+                        onClick={() => setAnalysisDisable(false)} // Close modal handler
+                        icon={'/images/icons/danger.svg'}
+                        cancleButton={true}
+                        submitButton={{
+                            text: t('public:continue'),
+                            onClick: gotoinitialsetting,
+                        }} />
                 ) : null}
+
+
         </>
     )
 }

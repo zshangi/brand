@@ -5,6 +5,9 @@ import Signup from './components/Signup';
 import Login from './components/Login';
 import Sms from './components/Sms';
 import Support from './components/Support';
+import Terms from './components/Terms';
+import Plan from './components/PlanSub';
+
 import AlertModalDB from '../Dashboard/components/AlertModalDB'
 import VerifyCode from './components/VerifyCode';
 import RecoverPass from './components/RecoverPass';
@@ -76,6 +79,9 @@ function Auth() {
     if (tokenResult == 'recover') {
       setActiveTab('recoverpass')
       setToken(tokenBack)
+    }
+    if (tokenResult == 'plan') {
+      setActiveTab('plan')
     }
 
   }, [tokenResult])
@@ -154,14 +160,15 @@ function Auth() {
               </div>
 
             </div>
-            <div className='flex flex-col justify-end h-[182px] space-y-[5px] p-[16px] text-white' style={{ direction: 'ltr' }}>
-              <div className='flex w-[full] justify-center items-center font-[500] text-[10px] space-x-2 '>
-                <button onClick={() => [setTermsModal(true), handleGetTermsData()]} >Terms & conditions</button>
+            <div className='flex flex-col justify-end h-[182px] space-y-[5px] p-[16px] text-white' >
+              <div className='flex w-[full] justify-center items-center font-[500] text-[10px] space-x-2 rtl:space-x-reverse '>
+                                <button onClick={() => setActiveTab('terms')}>{t('auth:termsconditions')}</button>
+
                 <div className='w-[5px] h-[5px] bg-white rounded-full m-2'></div>
                 {/* <div> Privacy policy</div>
               <div className='w-[5px] h-[5px] bg-white rounded-full m-2'></div> */}
 
-                <button onClick={() => setActiveTab('support')}> Support</button>
+                <button onClick={() => setActiveTab('support')}> {t('auth:support')}</button>
               </div>
               <div className='flex justify-center items-center font-[400] text-[10px] space-x-1'>
                 <img src={'/images/icons/copyright.svg'} />
@@ -187,6 +194,8 @@ function Auth() {
             {activeTab === 'verifycode' && <VerifyCode activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'recoverpass' && <RecoverPass token={token} showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'support' && <Support showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
+            {activeTab === 'terms' && <Terms showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
+            {activeTab === 'plan' && <Plan showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
 
           </div>
         </div>

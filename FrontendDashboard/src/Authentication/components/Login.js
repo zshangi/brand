@@ -8,12 +8,16 @@ import { userLoginAction, userRecoveryAction } from '../../actions/userActions'
 import { useDispatch, useSelector } from 'react-redux'
 import axios from 'axios';
 import { login } from "../../Services/authService";
-
+import { useSubscription } from '../../context/SubscriptionContext';
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
+import AlertModal from '../../Dashboard/components/AlertModal'
 
 function LogIn(props, { history }) {
   const { t } = useTranslation('auth');
+  const { hasActiveSubscription } = useSubscription();
+
+  const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
 
   const showForgot = props.showForgot
   const setShowForgot = props.setShowForgot
@@ -72,12 +76,15 @@ function LogIn(props, { history }) {
       // اینجا چک میکنیم اگر ریدایرکت مشخص شده بود
       const params = new URLSearchParams(location.search);
       const redirect = params.get('redirect');
-
+      if (hasActiveSubscription){
       if (redirect) {
         navigate(`/${redirect}`);
       } else {
         navigate('/dashboard', { state: { fromHome: true } });
       }
+    }else{
+      setIsAlertEndSubscriptionVisible(true)
+    }
 
     } catch (err) {
       setLoading(false);
@@ -148,6 +155,10 @@ function LogIn(props, { history }) {
       setPassword('');
     }
   }, [props.activeTab]);
+ const gotoinitialsetting = () => {
+        navigate(`/?type=plan`)
+        setIsAlertEndSubscriptionVisible(false)
+    }
 
   return (
     <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
@@ -248,7 +259,7 @@ function LogIn(props, { history }) {
         <div className="relative w-[445px] h-[344px]">
               <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
                 <div className=" flex flex-col justify-center items-center space-y-[16px] p-[24px] text-center">
-                  <div className='w-full justify-start'>
+                  <div className='w-full ltr:justify-end rtl:justify-start'>
                     <img onClick={() => setShowForgot(false)} src={'/images/icons/close-square.svg'} />
                   </div>
                   <img src="/images/icons/message-tick.svg" style={{ width: '32px', height: '32px' }} />
@@ -350,7 +361,18 @@ function LogIn(props, { history }) {
   ) : null
 }
 
-
+          {isAlertEndSubscriptionVisible && (
+        <AlertModal
+          title={t('public:alertendsubscription_title')}
+          text={t('public:alertendsubscription_text')}
+          onClick={() => setIsAlertEndSubscriptionVisible(false)} // Close modal handler
+                  icon={'/images/icons/danger.svg'}
+                    cancleButton={true}
+   submitButton={{
+                        text: t('public:continue'),
+                        onClick: gotoinitialsetting,
+                    }}        />
+      )}
       </div >
 
     )

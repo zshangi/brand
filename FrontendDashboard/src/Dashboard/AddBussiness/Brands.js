@@ -11,7 +11,7 @@ import AlertModal from '../../Dashboard/components/AlertModal'
 import { Link } from 'react-router-dom'
 
 import { useSubscription } from '../../context/SubscriptionContext';
-
+ 
 const AddBusiness = (props) => {
   const { t } = useTranslation('addBusiness');
   const { i18n } = useTranslation();

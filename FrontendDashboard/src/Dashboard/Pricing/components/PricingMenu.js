@@ -20,7 +20,7 @@ const ProfileMenu = (props) => {
   return (
     <div className={`flex space-x-[96px] rtl:space-x-reverse w-full h-[48px] pl-[56px] rtl:pr-[56px]  rounded-[8px] bg-[#F5F4FF] float-left rtl:float-right  ${Submitdata && 'blur-sm'}`}>
       {menuItems.map((item, index) => (
-        <div className={`flex flex-col h-full text-[14px] pt-[12px] font-[700] text-center cursor-pointer ${activeMenu == item.id ? 'text-[#4d4d4d]' : 'text-[#A5A5A5]'} `} onClick={() => handleClick(item.id)} >
+        <div className={`flex flex-col h-full text-[13px] pt-[12px] font-[700] text-center cursor-pointer ${activeMenu == item.id ? 'text-[#8e54e9]' : 'text-[#A5A5A5]'} `} onClick={() => handleClick(item.id)} >
           <span> {item.name}</span>
           {activeMenu === item.id &&
             <div className={` h-[5px]  mt-[10px] bg-[#8E54E9] rounded-[4px]`} ></div>

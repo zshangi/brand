@@ -931,7 +931,7 @@ const Dashborad = (props) => {
                             <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
                                 <div className=" flex flex-col w-full justify-center items-start  pt-[22px] pb-[42px] pr-[23px] pl-[23px] text-center ">
 
-                                    <div className='flex justify-end w-full '>
+                  <div className='flex w-full ltr:justify-end rtl:justify-start'>
                                         <img onClick={handleClose} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
                                     </div>
 
@@ -980,7 +980,7 @@ const Dashborad = (props) => {
                             <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
                                 <div className=" flex flex-col w-full justify-center items-start  pt-[22px] pb-[42px] pr-[23px] pl-[23px] text-center ">
 
-                                    <div className='flex justify-end  w-full '>
+                  <div className='flex w-full ltr:justify-end rtl:justify-start'>
                                         <img onClick={handleCloseExampleChartModal} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
                                     </div>
 
@@ -1025,7 +1025,7 @@ const Dashborad = (props) => {
                             <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
                                 <div className=" flex flex-col w-full justify-center items-start  pt-[22px] pb-[42px] pr-[23px] pl-[23px] text-center ">
 
-                                    <div className='flex justify-end w-full '>
+                  <div className='flex w-full ltr:justify-end rtl:justify-start'>
                                         <img onClick={() => setAddDataseriesModal(false)} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
                                     </div>
 

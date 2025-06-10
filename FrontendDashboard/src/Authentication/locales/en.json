@@ -92,5 +92,7 @@
   "success_title": "Your registration was successful",
   "success_text": "After the login section, you can log in to the Metrixz dashboard by entering your username and password",
   "gotodashboard" : "Enter Metrixz Dashboard",
-  "resendEmail" : "Email Resent"
+  "resendEmail" : "Email Resent",
+    "support" : "support",
+  "termsconditions" :"terms & conditions"
 }
