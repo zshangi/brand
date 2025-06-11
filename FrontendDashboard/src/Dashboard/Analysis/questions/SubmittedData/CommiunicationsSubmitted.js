@@ -28,14 +28,14 @@ const OverView = (props) => {
       .catch(error => {
         console.error('Error fetching DataSery:', error);
       });
-  }, [datasery]);
+  }, []);
 
   // Set the brand when datasery updates
   useEffect(() => {
     if (datasery) {
       setBrand(datasery.brandprofile);
     }
-  }, [datasery]);
+  }, []);
 
 
   return (
@@ -57,7 +57,7 @@ const OverView = (props) => {
           {datasery &&
             <SubmitQuestion brandprofile={datasery?.brandprofile}
               questioniare={datasery?.questioncommiunications} question={'commiunications'}
-              fields={['QB01', 'QB02', 'QB03', 'QB04', 'QB05', 'QB06', 'QB07', 'QB08', 'QB09', 'QB10', 'QB11', 'QB12', 'QB13', 'QB14', 'QB15', 'QB16', 'QB17', 'QB18', 'QB19', 'QB20', 'QB21', 'QB22', 'QB23', 'QB24']}
+              fields={['QB01', 'QB02', 'QB03', 'QB04', 'QB05', 'QB06', 'QB07', 'QB08', 'QB09', 'QB10', 'QB11', 'QB12', 'QB13', 'QB14', 'QB15', 'QB16', 'QB17', 'QB18', 'QB19', 'QB20', 'QB21','QB56', 'QB22', 'QB23', 'QB24','QB57']}
               id={id}
               onClick={() => setShowModalSubmit(false)} />
           }

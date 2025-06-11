@@ -45,7 +45,6 @@ import Googlelogin from './Authentication/googlelogin'
 import Pricing from './Dashboard/Pricing/Pricing'
 import PricingResult from './Dashboard/Pricing/PricingResult'
 import { SubscriptionProvider } from './context/SubscriptionContext';
-import { useSubscription } from './context/SubscriptionContext';
 
 // admin
 import HeaderAdmin from './Admin/components/Header'
@@ -63,7 +62,6 @@ function App() {
   const [image, setImage] = useState('');
 
 
-  const { hasActiveSubscription, checkedSubscription } = useSubscription();
 
   
 

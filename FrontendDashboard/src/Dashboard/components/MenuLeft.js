@@ -135,9 +135,7 @@ const MenuLeft = (props) => {
                 <div onClick={() => setWideMenu(!wideMenu)} className={`flex justify-center items-center w-[50px] absolute h-[50px] bg-[#00017B] rounded-full ltr:right-[-18px] rtl:left-[-18px] ${arrowdown ? 'top-[480px]' : 'top-[455px]'} `}>
                     {wideMenu ? <HiMiniChevronLeft color={'white'} size={15} /> : <HiMiniChevronRight color={'white'} size={15} />}
                 </div>
-                {noBrand &&
-                    <span>sdsf</span>
-                }
+          
 
 
                 {menuItems.map((item) => (

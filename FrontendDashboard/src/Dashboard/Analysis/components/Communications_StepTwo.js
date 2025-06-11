@@ -126,8 +126,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
         });
 
-      await navigate(`/communicationSubmitted/${id}`)
-    } else {
+    setPreviousStep(currentStep);
+      setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+      } else {
       setIsAlertModalVisible(true);
 
     }
@@ -250,7 +251,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             <button
               className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
               onClick={handleNext}>
-              {t('public:submit')}
+              {t('public:next')}
             </button>
           </div>
 

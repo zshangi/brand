@@ -5,6 +5,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { removeFormatting } from '../../../utils/numberUtils'; // Import the function
+import AlertModal from '../../../Dashboard/components/AlertModal'
 
 
 const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPreviousStep, datasery,getAnimationClass,setDatasery }) => {
@@ -16,6 +17,7 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   const [QE16, setQE16] = useState()
 
   const [dataLoaded, setDataLoaded] = useState(false);
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
 
   // Simulate data arrival with a 5-second delay
   useEffect(() => {
@@ -37,8 +39,21 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     }
   };
 
+  const [errors, setErrors] = useState({
+    QE16: false,
+
+  });
+  const validateFields = () => {
+    const newErrors = {
+      QE16: !QE16,
+
+    };
+    setErrors(newErrors);
+    return !newErrors.QE16  ;
+  };
   const handleNext = () => {
-    const url = '/api/v1/analysis/question/save-feedback/'
+    if (validateFields()) {
+          const url = '/api/v1/analysis/question/save-feedback/'
     const data = {
       'dataseries': id,
       'QE16': removeFormatting(QE16),
@@ -55,6 +70,10 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
     setPreviousStep(currentStep);
     setCurrentStep((prev) => Math.min(prev + 1, steps.length));
+    }else{
+            setIsAlertModalVisible(true);
+
+    }
   };
 
 
@@ -96,6 +115,16 @@ const StepSeven = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
         :
         <div>Loading</div>
       }
+
+               {isAlertModalVisible && (
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+        />
+      )}
+
+
     </>
   );
 };

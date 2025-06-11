@@ -171,6 +171,7 @@ class QuestionCommiunications(models.Model):
     QB23 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB24 =  models.BigIntegerField(blank=True, null=True,default=0)
     QB56 =  models.BigIntegerField(blank=True, null=True,default=0)
+    QB57 =  models.BigIntegerField(blank=True, null=True,default=0)
 
    
 
@@ -357,7 +358,7 @@ class QuestionFeedback(models.Model):
     QE14 = models.BigIntegerField(blank=True, null=True,default=0)
     QE15 = models.CharField(blank=True, null=True,max_length=100)
     QE15_type = models.CharField(blank=True, null=True,max_length=100)
-    QE16 = models.IntegerField(blank=True, null=True,default=0)
+    QE16 = models.BigIntegerField(blank=True, null=True,default=0)
     QE17 = models.IntegerField(blank=True, null=True,default=0)
     QE18 = models.IntegerField(blank=True, null=True,default=0)
 

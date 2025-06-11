@@ -65,35 +65,42 @@ function LogIn(props, { history }) {
 
 
   const handleLogin = async (e) => {
-    setLoading(true);
     e.preventDefault();
 
     try {
-      const userData = await login(email, password);
+      const userData = await login(email, password); // Your API login
       console.log("User data after login:", userData);
-      setLoading(false);
+      localStorage.setItem("userInfo", JSON.stringify(userData));
+      console.log("login", userData)
 
-      // اینجا چک میکنیم اگر ریدایرکت مشخص شده بود
+
       const params = new URLSearchParams(location.search);
       const redirect = params.get('redirect');
-      if (hasActiveSubscription){
-      if (redirect) {
-        navigate(`/${redirect}`);
+      const response = await axios.post('/api/v1/zarinpal/get-user-payments/', {
+        user_id: userData.user['id'],
+      });
+
+      const now = new Date();
+      const hasActive = response.data.some(payment => {
+        if (!payment.paidAt || !payment.duration) return false;
+        const expiry = new Date(payment.paidAt);
+        expiry.setDate(expiry.getDate() + payment.duration);
+        return expiry > now;
+      });
+
+      if (hasActive) {
+        const params = new URLSearchParams(location.search);
+        const redirect = params.get('redirect');
+        navigate(redirect ? `/${redirect}` : '/dashboard');
       } else {
-        navigate('/dashboard', { state: { fromHome: true } });
+        setIsAlertEndSubscriptionVisible(true);
       }
-    }else{
-      setIsAlertEndSubscriptionVisible(true)
-    }
 
     } catch (err) {
-      setLoading(false);
-      setError(true);
       console.error("Login failed:", err.message);
       setError(err.message);
     }
   };
-
   const handleForgerPassword = () => {
     setShowForgot(true);
 
@@ -155,10 +162,10 @@ function LogIn(props, { history }) {
       setPassword('');
     }
   }, [props.activeTab]);
- const gotoinitialsetting = () => {
-        navigate(`/?type=plan`)
-        setIsAlertEndSubscriptionVisible(false)
-    }
+  const gotoinitialsetting = () => {
+    navigate(`/?type=plan`)
+    setIsAlertEndSubscriptionVisible(false)
+  }
 
   return (
     <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
@@ -255,8 +262,8 @@ function LogIn(props, { history }) {
 
       {showForgot ? (
         <>
-           <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-        <div className="relative w-[445px] h-[344px]">
+          <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+            <div className="relative w-[445px] h-[344px]">
               <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
                 <div className=" flex flex-col justify-center items-center space-y-[16px] p-[24px] text-center">
                   <div className='w-full ltr:justify-end rtl:justify-start'>
@@ -344,38 +351,38 @@ function LogIn(props, { history }) {
                       </div>
                       :
 
-                      <span className='text-[12px] font-[400] text-[#8E54E9]'>{t('auth:resendEmail') }</span> 
+                      <span className='text-[12px] font-[400] text-[#8E54E9]'>{t('auth:resendEmail')}</span>
 
                     }
-               
+
+                  </div>
+
                 </div>
 
+
               </div>
-
-
             </div>
           </div>
-        </div>
-      <div className="opacity-50 fixed inset-0 z-40 bg-black"></div>
-    </>
-  ) : null
-}
+          <div className="opacity-50 fixed inset-0 z-40 bg-black"></div>
+        </>
+      ) : null
+      }
 
-          {isAlertEndSubscriptionVisible && (
+      {isAlertEndSubscriptionVisible && (
         <AlertModal
           title={t('public:alertendsubscription_title')}
           text={t('public:alertendsubscription_text')}
           onClick={() => setIsAlertEndSubscriptionVisible(false)} // Close modal handler
-                  icon={'/images/icons/danger.svg'}
-                    cancleButton={true}
-   submitButton={{
-                        text: t('public:continue'),
-                        onClick: gotoinitialsetting,
-                    }}        />
+          icon={'/images/icons/danger.svg'}
+          cancleButton={true}
+          submitButton={{
+            text: t('public:continue'),
+            onClick: gotoinitialsetting,
+          }} />
       )}
-      </div >
+    </div >
 
-    )
-  }
+  )
+}
 
 export default LogIn

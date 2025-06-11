@@ -59,7 +59,7 @@ def getInitialSetting(request, pk):
         initial_setting = InitialSettingBrand.objects.get(brandprofile_id = pk)
         data = {
             'QA07': initial_setting.QA07,
-            'timeInterval': initial_setting.timeInterval,
+            'typeQA07': initial_setting.typeQA07,
             'QA01': initial_setting.QA01,
             'QA08': initial_setting.QA08,
         }
@@ -591,17 +591,17 @@ def save_feedback(request):
             # Update fields if present
             for field in [
                 'QE01', 'QE02', 'QE03', 'QE04', 'QE05', 'QE06', 'QE07', 'QE08',
-                'QE09', 'QE10', 'QE11', 'QE12', 'QE13', 'QE14', 'QE15', 'QE15_type', 'QE16'
+                'QE09', 'QE10', 'QE11', 'QE12', 'QE13', 'QE14', 'QE15', 'QE15_type', 'QE16','QE17','QE18'
             ]:
                 if field in data:
                     setattr(obj, field, data[field])
 
             # Recalculate percentComplete
-            total_fields = 17
+            total_fields = 18
             filled_fields = 0
             for field in [
                 'QE01', 'QE02', 'QE03', 'QE04', 'QE05', 'QE06', 'QE07', 'QE08',
-                'QE09', 'QE10', 'QE11', 'QE12', 'QE13', 'QE14', 'QE15', 'QE15_type', 'QE16'
+                'QE09', 'QE10', 'QE11', 'QE12', 'QE13', 'QE14', 'QE15', 'QE16','QE17','QE18'
             ]:
                 value = getattr(obj, field)
                 if isinstance(value, int):

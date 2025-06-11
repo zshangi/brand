@@ -13,7 +13,7 @@ const Communications = (props) => {
   const { t } = useTranslation(['public', 'analysis', 'commiunications']);
 
   const { id } = useParams();
-  const stepPages = [StepOne, StepTwo];
+  const stepPages = [StepOne, StepTwo,StepThree];
 
   const [brand, setBrand] = useState()
   const [datasery, setDatasery] = useState()
@@ -49,21 +49,21 @@ const Communications = (props) => {
         </div>
       </div>
       <Breadcrumb title={t('commiunications:Breadcrumb')} />
-   
+
       <div className='flex flex-col space-y-[6px] h-[100%] pb-[100px]  px-[48px] '>
 
         <div className='w-full h-[300px] px-[48px] '>
 
-        {datasery &&
-          <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} dataseryID={id} />
-        }
-      </div>
-      
+          {datasery &&
+            <OverViewTop brand={brand} title={t('analysis:questlist_2_title')} dataseryID={id} />
+          }
+        </div>
+
         <div className='flex w-full'>
 
           {datasery && (
-               <QuestionBox steps={[1, 2]} stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} />
-   
+            <QuestionBox steps={[1, 2, 3]} stepPages={stepPages} getData={datasery} datasery={datasery} setDatasery={setDatasery} />
+
           )}
         </div>
       </div>
