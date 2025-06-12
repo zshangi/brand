@@ -4,7 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { loginwithcgoogle } from '../Services/authService';
-import { checkUserSubscription } from "../../Services/authService";
+import { checkUserSubscription } from "../Services/authService";
+import AlertModal from '../Dashboard/components/AlertModal'
+
 
 const GoogleLogin = () => {
   const navigate = useNavigate();
@@ -56,7 +58,10 @@ const GoogleLogin = () => {
 
 
 
-
+  const gotoinitialsetting = () => {
+    navigate(`/?type=plan`)
+    setIsAlertEndSubscriptionVisible(false)
+  }
   return (
     <>
     <div>
