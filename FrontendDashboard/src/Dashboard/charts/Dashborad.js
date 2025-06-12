@@ -59,20 +59,19 @@ const Dashborad = (props) => {
     const location = useLocation();
 
 
-    const welcomeModalShown = useRef(false);
+const welcomeModalShown = useRef(false);
 
-    useEffect(() => {
-        if (location.state?.fromHome && !welcomeModalShown.current) {
-            setWelcomeModal(true);
-            welcomeModalShown.current = true; // ensure modal won't show again
+useEffect(() => {
+  if (location.state?.fromLogin && !welcomeModalShown.current) {
+    setWelcomeModal(true);
+    welcomeModalShown.current = true;
 
-            // Remove state from history after showing modal
-            window.history.replaceState({}, document.title);
-        }
+    // This clears the state so modal doesn't show again on refresh
+    window.history.replaceState({}, document.title);
+  }
 
-        setDataLoaded(true);
-    }, [location.state]);
-
+  setDataLoaded(true);
+}, [location.state]);
     useEffect(() => {
         if (!userInfo.id) {
             return;
@@ -248,6 +247,7 @@ const Dashborad = (props) => {
 
                                         color={'#75AAFF'}
                                         onClick={() => handle_definition_modal("I6")}
+                                        type={'%'}
                                     />
                                     {/* I7 ****************************************************/}
                                     <CartChart
@@ -264,7 +264,7 @@ const Dashborad = (props) => {
                                         }
                                         color={'#FFCC00'}
                                         onClick={() => handle_definition_modal("I7")}
-
+ type={'%'}
                                     />
                                     {/* I27 ****************************************************/}
                                     <CartChart
@@ -280,6 +280,7 @@ const Dashborad = (props) => {
                                         }
                                         color={'#8E54E9'}
                                         onClick={() => handle_definition_modal("I27")}
+                                        type={t('public:currency')}
 
                                     />
                                 </div>

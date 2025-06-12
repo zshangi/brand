@@ -2,7 +2,7 @@ import React from 'react'
 import { formatNumber } from '../../../utils/numberUtils';
 import { useTranslation } from 'react-i18next';
 
-const CartChart = ({title,subTitle,value,growValue,color,onClick}) => {
+const CartChart = ({title,subTitle,value,growValue,color,onClick,type}) => {
         const { t, i18n } = useTranslation(['public', 'chart']);
     
   return (
@@ -21,12 +21,12 @@ const CartChart = ({title,subTitle,value,growValue,color,onClick}) => {
                                               
 
                                                   <div className='w-[100%] flex h-[43px] items-center '>
-                                                      <div className='w-[100%] float-left text-[20px] font-[700] fontBold'>{formatNumber(value, i18n.language)}%</div>
+                                                      <div className='w-[100%] float-left text-[20px] font-[700] fontBold'>{formatNumber(value, i18n.language)} {type}</div>
                                                       <div className='flex flex-col w-[90px] items-center float-right space-y-[8px] ' style={{ direction: 'ltr' }}>
                                                           {(growValue < 0) ?
                                                               <>
                                                                   <img src={'/images/icons/polygonRed.svg'} className='w-[25px] h-[25px]' />
-                                                                  <span className='text-[14px] font-[700] fontBold'>{formatNumber(growValue, i18n.language)}%</span>
+                                                                  <span className='text-[14px] font-[700] fontBold'>{formatNumber(growValue, i18n.language)} {type}</span>
                                                               </>
                                                               :
                                                               null
@@ -35,7 +35,7 @@ const CartChart = ({title,subTitle,value,growValue,color,onClick}) => {
                                                               <>
       
                                                                   <img src={'/images/icons/polygonGreen.svg'} className='w-[25px] h-[25px]' />
-                                                                  <span className='text-[14px] font-[700] fontBold'>{formatNumber(growValue, i18n.language)}%</span>
+                                                                  <span className='text-[14px] font-[700] fontBold'>{formatNumber(growValue, i18n.language)} {type}</span>
                                                               </>
                                                               :
                                                               null
