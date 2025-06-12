@@ -8,6 +8,8 @@ import { userLoginAction, userRecoveryAction } from '../../actions/userActions'
 import { useDispatch, useSelector } from 'react-redux'
 import axios from 'axios';
 import { login } from "../../Services/authService";
+import { checkUserSubscription } from "../../Services/authService";
+
 import { useSubscription } from '../../context/SubscriptionContext';
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
@@ -69,28 +71,14 @@ function LogIn(props, { history }) {
 
     try {
       const userData = await login(email, password); // Your API login
-      console.log("User data after login:", userData);
-      localStorage.setItem("userInfo", JSON.stringify(userData));
-      console.log("login", userData)
 
 
-      const params = new URLSearchParams(location.search);
-      const redirect = params.get('redirect');
-      const response = await axios.post('/api/v1/zarinpal/get-user-payments/', {
-        user_id: userData.user['id'],
-      });
 
-      const now = new Date();
-      const hasActive = response.data.some(payment => {
-        if (!payment.paidAt || !payment.duration) return false;
-        const expiry = new Date(payment.paidAt);
-        expiry.setDate(expiry.getDate() + payment.duration);
-        return expiry > now;
-      });
 
+
+
+      const hasActive = await checkUserSubscription(userData.user.id);
       if (hasActive) {
-        const params = new URLSearchParams(location.search);
-        const redirect = params.get('redirect');
         navigate(redirect ? `/${redirect}` : '/dashboard');
       } else {
         setIsAlertEndSubscriptionVisible(true);
@@ -101,6 +89,8 @@ function LogIn(props, { history }) {
       setError(err.message);
     }
   };
+
+
   const handleForgerPassword = () => {
     setShowForgot(true);
 

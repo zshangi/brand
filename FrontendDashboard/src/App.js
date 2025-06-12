@@ -77,26 +77,9 @@ function App() {
   }, []);
 
 
-  useEffect(() => {
-    axios.get(`/api/v1/userProfile/get-guide-info/${userInfo?.id}`)
-      .then(response => {
-        setImage(response.data.image);
-      })
-      .catch(error => {
-        console.error('Error fetching user data:', error);
-      });
-  }, []);
 
 
-  // useEffect(() => {
-  //   if (checkedSubscription && !hasActiveSubscription) {
-  //     window.location.href = 'http://localhost:3000';
-  //   }
-  // }, [checkedSubscription, hasActiveSubscription]);
 
-  // if (!checkedSubscription) {
-  //   return <div>Loading...</div>; // or a spinner
-  // }
 
 
   return (

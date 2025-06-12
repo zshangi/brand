@@ -119,3 +119,18 @@ export const changePassword = async (email,currentPassword, newPassword, confirm
         throw error;
     }
 };
+
+
+export const checkUserSubscription = async (userId) => {
+  const response = await axios.post('/api/v1/zarinpal/get-user-payments/', {
+    user_id: userId,
+  });
+
+  const now = new Date();
+  return response.data.some(payment => {
+    if (!payment.paidAt || !payment.duration) return false;
+    const expiry = new Date(payment.paidAt);
+    expiry.setDate(expiry.getDate() + payment.duration);
+    return expiry > now;
+  });
+};

@@ -62,7 +62,7 @@ const Dashborad = (props) => {
     const welcomeModalShown = useRef(false);
 
     useEffect(() => {
-        if (brands && location.state?.fromHome && !welcomeModalShown.current) {
+        if (location.state?.fromHome && !welcomeModalShown.current) {
             setWelcomeModal(true);
             welcomeModalShown.current = true; // ensure modal won't show again
 
@@ -71,7 +71,7 @@ const Dashborad = (props) => {
         }
 
         setDataLoaded(true);
-    }, [brands, location.state]);
+    }, [location.state]);
 
     useEffect(() => {
         if (!userInfo.id) {
