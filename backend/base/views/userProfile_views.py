@@ -32,6 +32,14 @@ def mark_guideAnalysis_as_shown(request,pk):
     return JsonResponse({'success': True})
 
 @api_view(['POST'])       
+def mark_guideBrands_as_shown(request,pk):
+    user_profile = UserProfile.objects.get(user_id = pk)
+    user_profile.guideBrands_shown = True
+    user_profile.save()
+    return JsonResponse({'success': True})
+
+
+@api_view(['POST'])       
 def edit_image(request,pk):
     
     data = json.loads(request.body)

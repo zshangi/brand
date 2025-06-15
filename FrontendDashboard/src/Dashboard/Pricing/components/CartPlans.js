@@ -40,7 +40,7 @@ const ChangeUsetName = () => {
     <>
       <div className='flex flex-col items-center justify-start w-full  h-[428px] float-left text-[14px] font-[400]'>
 
-        <div className='flex items-start justify-center w-full h-[72px] '>
+        {/* <div className='flex items-start justify-center w-full h-[72px] '>
           <Form.Check name='offering' className='flex items-center space-x-[5px] rtl:space-x-reverse'>
             <Form.Check.Input
               onChange={() => setWithConsultant(!withConsultant)}
@@ -49,7 +49,7 @@ const ChangeUsetName = () => {
             />
             <Form.Check.Label className='fontRegular'>{t('pricing:Iwouldliketohaveextrainpersonconsultancy')}</Form.Check.Label>
           </Form.Check>
-        </div>
+        </div> */}
 
 
 
@@ -105,7 +105,7 @@ const ChangeUsetName = () => {
                   </button>
 
                   :
-                  <button onClick={() => handlePayment(1000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px] fontBold font-bold'>
+                  <button onClick={() => handlePayment(44000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px] fontBold font-bold'>
                     {t('pricing:buyplan')}
                   </button>
 
@@ -159,7 +159,7 @@ const ChangeUsetName = () => {
                 {withConsultant ?
                   <span> {t('pricing:2extraconsultancysession')}</span>
                   :
-                  <span> {t('pricing:1extraconsultancysession')}</span>
+                  <span> {t('pricing:2extraconsultancysession')}</span>
                 }
               </div>
 
@@ -221,7 +221,7 @@ const ChangeUsetName = () => {
                 {withConsultant ?
                   <span> {t('pricing:4extraconsultancysession')}</span>
                   :
-                  <span> {t('pricing:2extraconsultancysession')}</span>
+                  <span> {t('pricing:4extraconsultancysession')}</span>
                 }
               </div>
 

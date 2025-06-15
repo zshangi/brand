@@ -31,7 +31,7 @@ import requests
 from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
-from django.utils.text import slugify  # Optional, if you need to parse names
+from django.utils.text import slugify 
 
 def emailSender(data):
     try:

@@ -72,7 +72,9 @@ useEffect(() => {
 
   setDataLoaded(true);
 }, [location.state]);
-    useEffect(() => {
+ 
+
+useEffect(() => {
         if (!userInfo.id) {
             return;
         }

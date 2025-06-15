@@ -136,7 +136,7 @@ const Pricing: React.FC = () => {
 
             {/* Toggle Switch */}
             <div className="mt-6 flex justify-center items-center space-x-[8px] rtl:space-x-reverse text-[15px] text-[#6c6c6c] " >
-              {!withConsultant ?
+              {/* {!withConsultant ?
                 <>
                   <MdRadioButtonUnchecked onClick={() => setWithConsultant(true)} size={20} color={'#7777fc'} />
                   <span>{t('Iwouldliketohaveextrainpersonconsultancy')}</span>
@@ -146,7 +146,7 @@ const Pricing: React.FC = () => {
                   <MdRadioButtonChecked onClick={() => setWithConsultant(false)} size={20} color={'#7777fc'} />
                   <span>{t('Iwouldliketohaveextrainpersonconsultancy')}</span>
                 </>
-              }
+              } */}
 
 
 

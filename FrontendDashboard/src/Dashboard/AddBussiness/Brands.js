@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Breadcrumb from '../components/Breadcrumb_Simple'
 import CompanyTable from './components/CompanyTable'
 import Attention from '../components/Attention'
@@ -9,9 +9,11 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../utils/numberUtils'
 import AlertModal from '../../Dashboard/components/AlertModal'
 import { Link } from 'react-router-dom'
+import GuideModal from './components/GuideModal';
+import Spotlight from './components/Spotlight';
 
 import { useSubscription } from '../../context/SubscriptionContext';
- 
+
 const AddBusiness = (props) => {
   const { t } = useTranslation('addBusiness');
   const { i18n } = useTranslation();
@@ -36,6 +38,68 @@ const AddBusiness = (props) => {
   const [isExistingCompany, setIsExistingCompany] = useState(false);
 
 
+  // ******************************************************************************
+
+  const scrollTargetRef = useRef(null); // add this near top
+  const [currentGuide, setCurrentGuide] = useState(1); // Controls which guide is visible
+
+  const guideRef1 = useRef(null);
+  const guideRef2 = useRef(null);
+  const guideRef3 = useRef(null);
+
+  const getCurrentRef = () => {
+    switch (currentGuide) {
+      case 1: return guideRef1;
+      case 2: return guideRef2;
+      case 3: return guideRef3;
+      default: return null;
+    }
+  };
+
+  const currentTargetRef = getCurrentRef();
+
+  useEffect(() => {
+    axios.get(`/api/v1/userProfile/get-guide-info/${userInfo.id}`)
+      .then(response => {
+        if (response.data.guideBrands_shown) {
+          setCurrentGuide(1)
+
+        } else {
+
+          setCurrentGuide(1)
+          setTimeout(() => {
+            scrollTargetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300); // wait a bit for render
+
+          axios.post(`/api/v1/userProfile/mark-guideBrands-shown/${userInfo?.id}/`)
+            .then(response => {
+              console.log('Guide marked as shown');
+            })
+            .catch(error => {
+              console.error('Error marking guide as shown:', error);
+            });
+        }
+
+      })
+      .catch(error => {
+        console.error('Error fetching user data:', error);
+      });
+  }, []);
+
+
+
+  const guides = [
+    { step: 1, content: t('addBusiness:firstGuide'), top: 690, corner: 780 },
+    { step: 2, content: t('addBusiness:secondGuide'), top: 870, corner: 80 },
+    { step: 3, content: t('addBusiness:thirdGuide'), top: 1100, corner: 80 },
+
+
+  ];
+  const handleGuideClose = () => {
+    setCurrentGuide(currentGuide + 1);
+  };
+  // ************************************************************************************
+
 
   const [HelpMono, setHelpMono] = useState(false)
   const handleToggleHelpMono = () => {
@@ -47,7 +111,7 @@ const AddBusiness = (props) => {
   }
   useEffect(() => {
     if (!userInfo?.id) return;
-  
+
     axios.get(`/api/v1/brands/user/${userInfo.id}/`)
       .then((response) => {
         setBrands(response.data);
@@ -56,10 +120,10 @@ const AddBusiness = (props) => {
         console.error('Error fetching brands:', error);
       });
   }, [userInfo?.id]);
-  
+
   useEffect(() => {
     if (!userInfo?.id) return;
-  
+
     axios.get(`/api/v1/companies/user/${userInfo.id}/`)
       .then(response => {
         setCompanies(response.data);
@@ -68,7 +132,7 @@ const AddBusiness = (props) => {
         console.error('Error fetching companies:', error);
       });
   }, [userInfo?.id]);
-  
+
 
 
   const handleCompanyChange = (e) => {
@@ -80,29 +144,29 @@ const AddBusiness = (props) => {
     if (company === '' || brand === '' || typeCompany === '') {
       setIsAlertModalVisible(true)
     } else {
-      if (!hasActiveSubscription){
+      if (!hasActiveSubscription) {
         setIsAlertEndSubscriptionVisible(true)
-      }else{
-      e.preventDefault();
-      const data = {
-        company_name: company,
-        company_type: typeCompany,
-        brand_name: brand,
-        user_id: userInfo.id
-      };
+      } else {
+        e.preventDefault();
+        const data = {
+          company_name: company,
+          company_type: typeCompany,
+          brand_name: brand,
+          user_id: userInfo.id
+        };
 
-      axios.post('api/v1/brands/add-brand-profile/', data)
-        .then(response => {
-          console.log('Brand profile created:', response.data.brands);
-          setBrands(response.data.brands);
-          setBrand('')
-          setCompany('')
-        })
-        .catch(error => {
-          console.error('Error creating brand profile:', error);
-        });
-    };
-  }
+        axios.post('api/v1/brands/add-brand-profile/', data)
+          .then(response => {
+            console.log('Brand profile created:', response.data.brands);
+            setBrands(response.data.brands);
+            setBrand('')
+            setCompany('')
+          })
+          .catch(error => {
+            console.error('Error creating brand profile:', error);
+          });
+      };
+    }
 
   }
 
@@ -128,185 +192,185 @@ const AddBusiness = (props) => {
           setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} />
 
 
-          <div className='flex flex-col px-[64px] space-y-[32px] w-full '>
-          
-            <div className='flex flex-col mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
-              <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('title')}</span>
-              <span className='text-[13px] font-[400] text-[#4d4d4d] ' style={{ lineHeight: '22px' }}>
-                {t('firstText')}
-              </span>
-              <span className='text-[13px] font-[400] text-[#4d4d4d]' style={{ lineHeight: '22px' }}>
-                {t('addBusiness:secondText')}
-              </span>
-            </div>
+        <div className='flex flex-col px-[64px] space-y-[32px] w-full '>
 
-            <Hint text={t('hint')}  />
+          <div className='flex flex-col mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
+            <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('title')}</span>
+            <span className='text-[13px] font-[400] text-[#4d4d4d] ' style={{ lineHeight: '22px' }}>
+              {t('firstText')}
+            </span>
+            <span className='text-[13px] font-[400] text-[#4d4d4d]' style={{ lineHeight: '22px' }}>
+              {t('addBusiness:secondText')}
+            </span>
+          </div>
 
-            <Attention title={t('addBusiness:attention')} />
+          <Hint text={t('hint')} />
 
-            <div className='flex flex-col mt-[37px]'  >
+          <Attention title={t('addBusiness:attention')} />
 
-              <div className='flex flex-col w-full min-h-[140px]'>
+          <div className='flex flex-col mt-[37px]'  >
 
-                <div className='flex w-full h-[25px] space-x-[22px] rtl:space-x-reverse'>
-                  <div className='flex rounded-full w-[25px] bg-[#8E54E9] justify-center items-center text-[#FFF]'>  {formatNumber(1, i18n.language)}</div>
-                  <div className="h-[25px] font-[700] text-[13px] fontBold ">
-                    {t('addBusiness:firstStepTitle')}
+            <div className='flex flex-col w-full min-h-[140px]'>
+
+              <div className='flex w-full h-[25px] space-x-[22px] rtl:space-x-reverse'>
+                <div className='flex rounded-full w-[25px] bg-[#8E54E9] justify-center items-center text-[#FFF]'>  {formatNumber(1, i18n.language)}</div>
+                <div className="h-[25px] font-[700] text-[13px] fontBold ">
+                  {t('addBusiness:firstStepTitle')}
+                </div>
+              </div>
+
+              <div className='flex w-full h-[100%] '>
+
+                <div className='flex w-[25px] justify-center '>
+                  <div className='w-[3px] h-[100%] border-dashed border-l-[1px] border-l-[#8E54E9]'></div>
+                </div>
+
+                <div className="flex flex-col w-[calc(100%-25px)]  ">
+                  <div className='flex flex-col'>
+
+                    <div className='text-[13px] font-[400] text-[#4d4d4d] mb-[8px] leading-[30px] relative'>
+                      <span>{t('addBusiness:firstStepQuestion')}</span>
+                      <span className='text-[#8E54E9] pl-[4px] inline'>*</span>
+                      <img
+                        onClick={handleToggleHelpMono}
+                        src={!HelpMono ? '/images/icons/arrow-square-down.svg' : '/images/icons/arrow-square-up.svg'}
+                        className={`inline transition-transform duration-300 ml-[4px] ${HelpMono ? 'rotate-180' : ''}`}
+                        style={{ verticalAlign: 'middle' }}
+                      />
+                    </div>
+
+                    {/* HelpMono div with animation */}
+                    <div className={`help-content rounded-[10px] ${HelpMono ? 'show' : ''}`}>
+                      <div className='p-[16px] space-y-[12px]'>
+                        <span className='leading-[32px] text-[13px]'>{t('helpText_1')}</span>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div className='flex w-full space-x-[65px] h-[50px] items-center rtl:space-x-reverse ltr:pl-[38px] rtl:pr-[38px]'>
+                    {[t('addBusiness:firstStepAnswer_1'), t('addBusiness:firstStepAnswer_2')].map((type) => (
+                      <Form.Check key={type} name='offering' className='flex items-center space-x-[15px] rtl:space-x-reverse'>
+                        <Form.Check.Input
+                          onChange={() => setTypeCompany(type)}
+                          checked={typeCompany === type}
+                          type='radio'
+                          className='custom-radio'
+                        />
+                        <Form.Check.Label>{type.charAt(0).toUpperCase() + type.slice(1)}</Form.Check.Label>
+                      </Form.Check>
+                    ))}
                   </div>
                 </div>
 
-                <div className='flex w-full h-[100%] '>
 
-                  <div className='flex w-[25px] justify-center '>
-                    <div className='w-[3px] h-[100%] border-dashed border-l-[1px] border-l-[#8E54E9]'></div>
-                  </div>
+              </div>
+            </div>
 
-                  <div className="flex flex-col w-[calc(100%-25px)]  ">
-                    <div className='flex flex-col'>
+            <div className='flex flex-col space-y-[10px]  w-full h-fit'>
+              <div className='flex w-full h-[25px] space-x-[22px] rtl:space-x-reverse'>
+                <div className='flex rounded-full w-[25px] bg-[#8E54E9] justify-center items-center text-[#FFF]'>{formatNumber(2, i18n.language)}</div>
+                <div className="h-[25px] font-[700] text-[13px] fontBold">
+                  {t('addBusiness:secondStepTitle')}
+                </div>
+              </div>
 
-                      <div className='text-[13px] font-[400] text-[#4d4d4d] mb-[8px] leading-[30px] relative'>
-                        <span>{t('addBusiness:firstStepQuestion')}</span>
+              <div className='flex w-full h-[100%]'>
+                <div className='flex w-[25px] justify-center h-[100%]'>
+                  <div className='w-[3px] h-[100%]'></div>
+                </div>
+
+                <div className="flex flex-col w-full space-y-[32px]">
+                  <div className='flex flex-col '>
+
+                    <div className='flex flex-col text-[13px] space-y-[10px] font-[400] text-[#4d4d4d]'>
+                      {/* Use split to insert the image at the placeholder location */}
+                      <span>{t('addBusiness:secondStepQuestion_1')}</span>
+                      <div className='flex space-x-[4px] rtl:space-x-reverse'>
+                        <span>{t('addBusiness:secondStepQuestion_2')}</span>
+                        <span className='flex'>(<img src={'/images/icons/edit.svg'} />)</span>
+                        <span>{t('addBusiness:secondStepQuestion_3')}</span>
                         <span className='text-[#8E54E9] pl-[4px] inline'>*</span>
                         <img
-                          onClick={handleToggleHelpMono}
-                          src={!HelpMono ? '/images/icons/arrow-square-down.svg' : '/images/icons/arrow-square-up.svg'}
-                          className={`inline transition-transform duration-300 ml-[4px] ${HelpMono ? 'rotate-180' : ''}`}
+                          onClick={handleToggleHelpsecondStep}
+                          src={!HelpMonosecondStep ? '/images/icons/arrow-square-down.svg' : '/images/icons/arrow-square-up.svg'}
+                          className={`inline transition-transform duration-300 ml-[4px] ${HelpMonosecondStep ? 'rotate-180' : ''}`}
                           style={{ verticalAlign: 'middle' }}
                         />
                       </div>
-
-                      {/* HelpMono div with animation */}
-                      <div className={`help-content rounded-[10px] ${HelpMono ? 'show' : ''}`}>
-                        <div className='p-[16px] space-y-[12px]'>
-                          <span className='leading-[32px] text-[13px]'>{t('helpText_1')}</span>
-
-                        </div>
-
-                      </div>
-
                     </div>
 
-                    <div className='flex w-full space-x-[65px] h-[50px] items-center rtl:space-x-reverse ltr:pl-[38px] rtl:pr-[38px]'>
-                      {[t('addBusiness:firstStepAnswer_1'), t('addBusiness:firstStepAnswer_2')].map((type) => (
-                        <Form.Check key={type} name='offering' className='flex items-center space-x-[15px] rtl:space-x-reverse'>
-                          <Form.Check.Input
-                            onChange={() => setTypeCompany(type)}
-                            checked={typeCompany === type}
-                            type='radio'
-                            className='custom-radio'
-                          />
-                          <Form.Check.Label>{type.charAt(0).toUpperCase() + type.slice(1)}</Form.Check.Label>
-                        </Form.Check>
-                      ))}
+                    {/* HelpMonosecondStep div with animation */}
+                    <div className={` rounded-[10px] mt-[8px] help-content ${HelpMonosecondStep ? 'show' : ''}`}>
+                      <div className='p-[16px] leading-[32px] text-[13px]'>
+                        <span >{t('secondStephelp')}</span></div>
                     </div>
-                  </div>
 
-
-                </div>
-              </div>
-
-              <div className='flex flex-col space-y-[10px]  w-full h-fit'>
-                <div className='flex w-full h-[25px] space-x-[22px] rtl:space-x-reverse'>
-                  <div className='flex rounded-full w-[25px] bg-[#8E54E9] justify-center items-center text-[#FFF]'>{formatNumber(2, i18n.language)}</div>
-                  <div className="h-[25px] font-[700] text-[13px] fontBold">
-                    {t('addBusiness:secondStepTitle')}
-                  </div>
-                </div>
-
-                <div className='flex w-full h-[100%]'>
-                  <div className='flex w-[25px] justify-center h-[100%]'>
-                    <div className='w-[3px] h-[100%]'></div>
-                  </div>
-
-                   <div className="flex flex-col w-full space-y-[32px]">
-                    <div className='flex flex-col '>
-
-                      <div className='flex flex-col text-[13px] space-y-[10px] font-[400] text-[#4d4d4d]'>
-                        {/* Use split to insert the image at the placeholder location */}
-                        <span>{t('addBusiness:secondStepQuestion_1')}</span>
-                        <div className='flex space-x-[4px] rtl:space-x-reverse'>
-                          <span>{t('addBusiness:secondStepQuestion_2')}</span>
-                          <span className='flex'>(<img src={'/images/icons/edit.svg'} />)</span>
-                          <span>{t('addBusiness:secondStepQuestion_3')}</span>
-                          <span className='text-[#8E54E9] pl-[4px] inline'>*</span>
-                          <img
-                            onClick={handleToggleHelpsecondStep}
-                            src={!HelpMonosecondStep ? '/images/icons/arrow-square-down.svg' : '/images/icons/arrow-square-up.svg'}
-                            className={`inline transition-transform duration-300 ml-[4px] ${HelpMonosecondStep ? 'rotate-180' : ''}`}
-                            style={{ verticalAlign: 'middle' }}
-                          />
-                        </div>
-                      </div>
-
-                      {/* HelpMonosecondStep div with animation */}
-                      <div className={` rounded-[10px] mt-[8px] help-content ${HelpMonosecondStep ? 'show' : ''}`}>
-                        <div className='p-[16px] leading-[32px] text-[13px]'>
-                          <span >{t('secondStephelp')}</span></div>
-                      </div>
-
-                    </div>
                   </div>
                 </div>
               </div>
-
             </div>
-
-
-            {/* Add New Company/Brand */}
-
-            <div className='flex w-full items-center mt-[30px] mb-[30px] text-[13px] space-x-[40px] rtl:space-x-reverse font-[500] text-[#4d4d4d]'>
-              <div className='flex items-center space-x-[4px] rtl:space-x-reverse'>
-                <span className='ltr:pr-[8px] rtl:pl-[8px]'>{t('OrganizationCompanyForm')}<span className='text-[#8E54E9]'>*</span></span>
-
-                <div>
-                  <Form.Control
-                    className={`flex justify-center items-center p-2   w-[290px] h-[37px]  bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[13px] font-[300] custom-placeholder`}
-                    placeholder={t('OrganizationCompanyFormplaceholder')}
-                    key={company._id}
-                    list="company-list"
-                    id="company"
-                    name="company"
-                    value={company}
-                    onChange={handleCompanyChange}
-                  />
-                  <datalist
-                    className='bg-[#F5F4FF] w-[290px]'
-                    id="company-list">
-                    {companies.map(company => (
-                      <option className='bg-[#F5F4FF] w-[190px]'
-                        key={company._id} value={company.name} />
-                    ))}
-                  </datalist>
-                </div>
-              </div>
-
-              <div className='flex items-center space-x-[4px] rtl:space-x-reverse'>
-
-                <span className='ltr:pr-[8px] rtl:pl-[8px]'>{t('BusinessUnitBrandForm')}<span className='text-[#8E54E9]'>*</span></span>
-
-                <Form.Control
-                  className={`flex justify-center items-center p-2   w-[269px] h-[37px]  bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[13px] font-[300] custom-placeholder`}
-                  placeholder={t('BusinessUnitBrandFormplaceholder')}
-                  value={brand}
-                  onChange={(e) => setBrand(e.target.value)}
-                />
-              </div>
-              <button onClick={!hasActiveSubscription ? ()=> setIsAlertEndSubscriptionVisible(true) : handleSubmit}
-                className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px] '>{t('add')}</button>
-            </div>
-
-            <div className='flex  w-[100%]   text-justify  pt-[16px] pb-[16px] rounded-[8px]'  >
-              {brands &&
-              brands.length >0 ?
-                <CompanyTable brands={brands} setBrands={setBrands} userInfo={userInfo} />
-                :
-                <span className='w-full text-center text-[#4d4d4d] font-[700]'>{t('public:nodata')}</span>
-              }
-            </div>
-
-
 
           </div>
+
+
+          {/* Add New Company/Brand */}
+
+          <div ref={scrollTargetRef} className='flex w-full items-center mt-[30px] mb-[30px] text-[13px] space-x-[40px] rtl:space-x-reverse font-[500] text-[#4d4d4d]'>
+            <div className='flex items-center space-x-[4px] rtl:space-x-reverse'>
+              <span className='ltr:pr-[8px] rtl:pl-[8px]'>{t('OrganizationCompanyForm')}<span className='text-[#8E54E9]'>*</span></span>
+
+              <div>
+                <Form.Control
+                  className={`flex justify-center items-center p-2   w-[290px] h-[37px]  bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[13px] font-[300] custom-placeholder`}
+                  placeholder={t('OrganizationCompanyFormplaceholder')}
+                  key={company._id}
+                  list="company-list"
+                  id="company"
+                  name="company"
+                  value={company}
+                  onChange={handleCompanyChange}
+                />
+                <datalist
+                  className='bg-[#F5F4FF] w-[290px]'
+                  id="company-list">
+                  {companies.map(company => (
+                    <option className='bg-[#F5F4FF] w-[190px]'
+                      key={company._id} value={company.name} />
+                  ))}
+                </datalist>
+              </div>
+            </div>
+
+            <div className='flex items-center space-x-[4px] rtl:space-x-reverse'>
+
+              <span className='ltr:pr-[8px] rtl:pl-[8px]'>{t('BusinessUnitBrandForm')}<span className='text-[#8E54E9]'>*</span></span>
+
+              <Form.Control
+                className={`flex justify-center items-center p-2   w-[269px] h-[37px]  bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[13px] font-[300] custom-placeholder`}
+                placeholder={t('BusinessUnitBrandFormplaceholder')}
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
+              />
+            </div>
+            <button onClick={!hasActiveSubscription ? () => setIsAlertEndSubscriptionVisible(true) : handleSubmit}
+              className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px] '>{t('add')}</button>
+          </div>
+
+          <div className='flex  w-[100%]   text-justify  pt-[16px] pb-[16px] rounded-[8px]'  >
+            {brands &&
+              brands.length > 0 ?
+              <CompanyTable brands={brands} setBrands={setBrands} userInfo={userInfo} />
+              :
+              <span className='w-full text-center text-[#4d4d4d] font-[700]'>{t('public:nodata')}</span>
+            }
+          </div>
+
+
+
+        </div>
 
       </div>
       {isAlertModalVisible && (
@@ -317,17 +381,33 @@ const AddBusiness = (props) => {
         />
       )}
 
-          {isAlertEndSubscriptionVisible && (
+      {isAlertEndSubscriptionVisible && (
         <AlertModal
           title={t('public:alertendsubscription_title')}
           text={t('public:alertendsubscription_text')}
           onClick={() => setIsAlertEndSubscriptionVisible(false)} // Close modal handler
-                  icon={'/images/icons/danger.svg'}
-                    cancleButton={true}
-                    submitButton={`/pricing`}
+          icon={'/images/icons/danger.svg'}
+          cancleButton={true}
+          submitButton={`/pricing`}
         />
       )}
 
+      {/* Guide Modal */}
+      {currentGuide > 0 && currentGuide <= guides.length && (
+        <GuideModal
+          step={guides[currentGuide - 1].step}
+          content={guides[currentGuide - 1].content}
+          onClose={handleGuideClose}
+          top={guides[currentGuide - 1].top}
+          corner={guides[currentGuide - 1].corner}
+
+        />
+      )}
+
+
+      {currentGuide > 0 && currentGuide <= guides.length && currentTargetRef?.current && (
+        <Spotlight targetRef={currentTargetRef} />
+      )}
     </>
 
   )

@@ -14,8 +14,8 @@ const GoogleLogin = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation('auth');
   const location = useLocation();
-    const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
-  
+  const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
+
   useEffect(() => {
 
     const searchParams = new URLSearchParams(location.search);
@@ -40,7 +40,7 @@ const GoogleLogin = () => {
 
           const hasActive = await checkUserSubscription(userData.user.id);
           if (hasActive) {
-            navigate(redirect ? `/${redirect}` : '/dashboard');
+            navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
           } else {
             setIsAlertEndSubscriptionVisible(true);
           }
@@ -53,7 +53,7 @@ const GoogleLogin = () => {
       }
     };
 
-    handleLogin(); // <--- You forgot to call it
+    handleLogin(); 
   }, [code]);
 
 
@@ -64,24 +64,24 @@ const GoogleLogin = () => {
   }
   return (
     <>
-    <div>
-      <div class=" w-full rounded-md border border-blue-300 p-4">
-        <div class="flex animate-pulse space-x-4">
-          <div class="size-10 rounded-full bg-gray-200"></div>
-          <div class="flex-1 space-y-6 py-1">
-            <div class="h-2 rounded bg-gray-200"></div>
-            <div class="space-y-3">
-              <div class="grid grid-cols-3 gap-4">
-                <div class="col-span-2 h-2 rounded bg-gray-200"></div>
-                <div class="col-span-1 h-2 rounded bg-gray-200"></div>
-              </div>
+      <div>
+        <div class=" w-full rounded-md border border-blue-300 p-4">
+          <div class="flex animate-pulse space-x-4">
+            <div class="size-10 rounded-full bg-gray-200"></div>
+            <div class="flex-1 space-y-6 py-1">
               <div class="h-2 rounded bg-gray-200"></div>
+              <div class="space-y-3">
+                <div class="grid grid-cols-3 gap-4">
+                  <div class="col-span-2 h-2 rounded bg-gray-200"></div>
+                  <div class="col-span-1 h-2 rounded bg-gray-200"></div>
+                </div>
+                <div class="h-2 rounded bg-gray-200"></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-          {isAlertEndSubscriptionVisible && (
+      {isAlertEndSubscriptionVisible && (
         <AlertModal
           title={t('public:alertendsubscription_title')}
           text={t('public:alertendsubscription_text')}

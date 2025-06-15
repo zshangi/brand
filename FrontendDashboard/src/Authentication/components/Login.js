@@ -17,7 +17,6 @@ import AlertModal from '../../Dashboard/components/AlertModal'
 
 function LogIn(props, { history }) {
   const { t } = useTranslation('auth');
-  const { hasActiveSubscription } = useSubscription();
 
   const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
 
@@ -70,18 +69,14 @@ function LogIn(props, { history }) {
     e.preventDefault();
 
     try {
-      const userData = await login(email, password); // Your API login
-
-
-
-
+      const userData = await login(email, password); 
 
       const params = new URLSearchParams(location.search);
       const redirect = params.get('redirect');
 
       const hasActive = await checkUserSubscription(userData.user.id);
       if (hasActive) {
-navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
+        navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
       } else {
         setIsAlertEndSubscriptionVisible(true);
       }

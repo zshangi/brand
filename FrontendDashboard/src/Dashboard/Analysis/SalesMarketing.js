@@ -110,8 +110,6 @@ const Salemarketing = (props) => {
   ];
   const handleGuideClose = () => {
     setCurrentGuide(currentGuide + 1);
-
-
   };
 
 
