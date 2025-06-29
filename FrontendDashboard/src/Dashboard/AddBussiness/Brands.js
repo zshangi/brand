@@ -62,14 +62,14 @@ const AddBusiness = (props) => {
     axios.get(`/api/v1/userProfile/get-guide-info/${userInfo.id}`)
       .then(response => {
         if (response.data.guideBrands_shown) {
-          setCurrentGuide(1)
+          setCurrentGuide(4)
 
         } else {
 
           setCurrentGuide(1)
-          setTimeout(() => {
-            scrollTargetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 300); // wait a bit for render
+          // setTimeout(() => {
+          //   scrollTargetRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // }, 300); // wait a bit for render
 
           axios.post(`/api/v1/userProfile/mark-guideBrands-shown/${userInfo?.id}/`)
             .then(response => {
@@ -89,9 +89,9 @@ const AddBusiness = (props) => {
 
 
   const guides = [
-    { step: 1, content: t('addBusiness:firstGuide'), top: 690, corner: 780 },
-    { step: 2, content: t('addBusiness:secondGuide'), top: 870, corner: 80 },
-    { step: 3, content: t('addBusiness:thirdGuide'), top: 1100, corner: 80 },
+    { step: 1, content: t('addBusiness:firstGuide'), top: 310, corner: 780 },
+    { step: 2, content: t('addBusiness:secondGuide'), top: 490, corner: 80 },
+    { step: 3, content: t('addBusiness:thirdGuide'), top: 650, corner: 780 },
 
 
   ];
@@ -176,7 +176,7 @@ const AddBusiness = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]  h-[1600px]  }`} >
+      <div ref={guideRef3} className={`flex flex-col space-y-[32px]   bg-white w-[100%]  h-[1600px]  }`} >
 
         <div className='w-full bg-[#00017b] h-[50px] '>
           <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -187,27 +187,28 @@ const AddBusiness = (props) => {
             }
           </div>
         </div>
+
         <Breadcrumb title={t('addBusiness:Breadcrumb')}
           brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand}
           setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} />
 
 
-        <div className='flex flex-col px-[64px] space-y-[32px] w-full '>
+        <div className={`flex flex-col px-[64px] space-y-[32px] w-full `}>
+          <div className={` ${currentGuide === 4 ? 'flex' : 'hidden'}  flex-col  space-y-[32px]`}>
+            <div className='flex  flex-col mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
+              <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('title')}</span>
+              <span className='text-[13px] font-[400] text-[#4d4d4d] ' style={{ lineHeight: '22px' }}>
+                {t('firstText')}
+              </span>
+              <span className='text-[13px] font-[400] text-[#4d4d4d]' style={{ lineHeight: '22px' }}>
+                {t('addBusiness:secondText')}
+              </span>
+            </div>
 
-          <div className='flex flex-col mb-[29px]  text-justify space-y-[32px] ' style={{ width: '100%' }} >
-            <span className='text-[13px] font-[700] text-[#4d4d4d]'>{t('title')}</span>
-            <span className='text-[13px] font-[400] text-[#4d4d4d] ' style={{ lineHeight: '22px' }}>
-              {t('firstText')}
-            </span>
-            <span className='text-[13px] font-[400] text-[#4d4d4d]' style={{ lineHeight: '22px' }}>
-              {t('addBusiness:secondText')}
-            </span>
+            <Hint text={t('hint')} />
+
+            <Attention title={t('addBusiness:attention')} />
           </div>
-
-          <Hint text={t('hint')} />
-
-          <Attention title={t('addBusiness:attention')} />
-
           <div className='flex flex-col mt-[37px]'  >
 
             <div className='flex flex-col w-full min-h-[140px]'>
@@ -405,9 +406,7 @@ const AddBusiness = (props) => {
       )}
 
 
-      {currentGuide > 0 && currentGuide <= guides.length && currentTargetRef?.current && (
-        <Spotlight targetRef={currentTargetRef} />
-      )}
+
     </>
 
   )

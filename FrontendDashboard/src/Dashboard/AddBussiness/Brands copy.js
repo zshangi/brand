@@ -56,29 +56,6 @@ const AddBusiness = (props) => {
 
   const currentTargetRef = getCurrentRef();
 
-  useEffect(() => {
-    axios.get(`/api/v1/userProfile/get-guide-info/${userInfo.id}`)
-      .then(response => {
-               if (response.data.guideBrands_shown) {
-                    setCurrentGuide(1)
-
-                } else {
-
-                    setCurrentGuide(1)
-                       axios.post(`/api/v1/userProfile/mark-guideBrands-shown/${userInfo?.id}/`)
-                                    .then(response => {
-                                        console.log('Guide marked as shown');
-                                    })
-                                    .catch(error => {
-                                        console.error('Error marking guide as shown:', error);
-                                    });
-                }
-
-      })
-      .catch(error => {
-        console.error('Error fetching user data:', error);
-      });
-  }, []);
 
 
 
@@ -95,82 +72,18 @@ const AddBusiness = (props) => {
 // ************************************************************************************
 
 
-  const [HelpMono, setHelpMono] = useState(false)
-  const handleToggleHelpMono = () => {
-    setHelpMono(!HelpMono)
+useEffect(() => {
+  if (guideRef3.current) {
+    guideRef3.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  const [HelpMonosecondStep, setHelpMonosecondStep] = useState(false)
-  const handleToggleHelpsecondStep = () => {
-    setHelpMonosecondStep(!HelpMonosecondStep)
-  }
-  useEffect(() => {
-    if (!userInfo?.id) return;
-  
-    axios.get(`/api/v1/brands/user/${userInfo.id}/`)
-      .then((response) => {
-        setBrands(response.data);
-      })
-      .catch((error) => {
-        console.error('Error fetching brands:', error);
-      });
-  }, [userInfo?.id]);
-  
-  useEffect(() => {
-    if (!userInfo?.id) return;
-  
-    axios.get(`/api/v1/companies/user/${userInfo.id}/`)
-      .then(response => {
-        setCompanies(response.data);
-      })
-      .catch(error => {
-        console.error('Error fetching companies:', error);
-      });
-  }, [userInfo?.id]);
-  
-
-
-  const handleCompanyChange = (e) => {
-    setCompany(e.target.value);
-    setIsExistingCompany(companies.some(company => company.name === e.target.value));
-  };
-
-  const handleSubmit = async (e) => {
-    if (company === '' || brand === '' || typeCompany === '') {
-      setIsAlertModalVisible(true)
-    } else {
-      if (!hasActiveSubscription){
-        setIsAlertEndSubscriptionVisible(true)
-      }else{
-      e.preventDefault();
-      const data = {
-        company_name: company,
-        company_type: typeCompany,
-        brand_name: brand,
-        user_id: userInfo.id
-      };
-
-      axios.post('api/v1/brands/add-brand-profile/', data)
-        .then(response => {
-          console.log('Brand profile created:', response.data.brands);
-          setBrands(response.data.brands);
-          setBrand('')
-          setCompany('')
-        })
-        .catch(error => {
-          console.error('Error creating brand profile:', error);
-        });
-    };
-  }
-
-  }
-
+}, []);
 
 
   return (
     <>
 
 
-      <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]  h-[1600px]  }`} >
+      <div ref={guideRef3} className={`flex flex-col space-y-[32px]   bg-white w-[100%]  h-[1600px]  }`} >
 
         <div className='w-full bg-[#00017b] h-[50px] '>
           <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
@@ -367,24 +280,7 @@ const AddBusiness = (props) => {
           </div>
 
       </div>
-      {isAlertModalVisible && (
-        <AlertModal
-          title={t('public:required')}
-          text={t('public:required_text')}
-          onClick={() => setIsAlertModalVisible(false)} // Close modal handler
-        />
-      )}
 
-          {isAlertEndSubscriptionVisible && (
-        <AlertModal
-          title={t('public:alertendsubscription_title')}
-          text={t('public:alertendsubscription_text')}
-          onClick={() => setIsAlertEndSubscriptionVisible(false)} // Close modal handler
-                  icon={'/images/icons/danger.svg'}
-                    cancleButton={true}
-                    submitButton={`/pricing`}
-        />
-      )}
 
       {/* Guide Modal */}
       {currentGuide > 0 && currentGuide <= guides.length && (
