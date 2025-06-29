@@ -2,6 +2,8 @@ import React, { useState } from 'react'
 import Form from 'react-bootstrap/Form';
 import ChangeEmailAddress from './ChangeEmailAddress';
 import CartPlans from './CartPlans';
+import CartPlansExtra from './CartPlansExtra';
+
 import Multibusiness from './Multibusiness';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +15,7 @@ const AccountSetting = () => {
 
     const menuItems = [
         { id: 1, name: t('pricing:onebusiness') },
-        // { id: 2, name: t('profile:changeEmail') },
+        { id: 2, name: t('pricing:buyExtraReportConsulting') },
         { id: 3, name:  t('pricing:multibusiness') },
 
     ];
@@ -46,11 +48,11 @@ const AccountSetting = () => {
                     </div>
                 }
 
-                {/* {activeMenu === 2 &&
-                    <div className={` inset-0 w-[665px] h-[176px]  ${getAnimationClass(2)}`}>
-                        <ChangeEmailAddress/>
+                {activeMenu === 2 &&
+                    <div className={` inset-0 w-[665px] h-[176px] `}>
+                        <CartPlansExtra/>
                     </div>
-                } */}
+                }
 
                 {activeMenu === 3 &&
                       <div className={` inset-0 w-[665px] h-[176px] `}>
