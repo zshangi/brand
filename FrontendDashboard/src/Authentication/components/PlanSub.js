@@ -39,7 +39,7 @@ const ChangeUsetName = () => {
   return (
     <>
       <div className='flex flex-col items-center justify-start w-full  h-[428px] float-left text-[14px] font-[400]'>
-
+{/* 
         <div className='flex items-start justify-center w-full h-[72px] '>
           <Form.Check name='offering' className='flex items-center space-x-[5px] rtl:space-x-reverse'>
             <Form.Check.Input
@@ -49,11 +49,11 @@ const ChangeUsetName = () => {
             />
             <Form.Check.Label className='fontRegular'>{t('pricing:Iwouldliketohaveextrainpersonconsultancy')}</Form.Check.Label>
           </Form.Check>
-        </div>
+        </div> */}
 
 
 
-        <div className='grid grid-cols-3   gap-[24px]  items-center max-w-[1200px] '>
+        <div className='grid grid-cols-3   gap-[24px]  items-center  '>
           {/* 3months */}
       
       
@@ -159,7 +159,7 @@ const ChangeUsetName = () => {
                 {withConsultant ?
                   <span> {t('pricing:2extraconsultancysession')}</span>
                   :
-                  <span> {t('pricing:1extraconsultancysession')}</span>
+                  <span> {t('pricing:2extraconsultancysession')}</span>
                 }
               </div>
 
@@ -221,7 +221,7 @@ const ChangeUsetName = () => {
                 {withConsultant ?
                   <span> {t('pricing:4extraconsultancysession')}</span>
                   :
-                  <span> {t('pricing:2extraconsultancysession')}</span>
+                  <span> {t('pricing:4extraconsultancysession')}</span>
                 }
               </div>
 

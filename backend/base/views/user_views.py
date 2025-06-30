@@ -33,6 +33,9 @@ from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
 from django.utils.text import slugify 
 
+
+
+
 def emailSender(data):
     try:
         email = EmailMessage(
@@ -110,13 +113,14 @@ def login(request):
     return Response({"message": "Login successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
 
 
+
+
 @api_view(['POST'])
 def verify_code(request):
-    """Verify the user using the code."""
     data = request.data
     email = data.get('email')
     code = data.get('code')
-    print(email,code)
+    language = data.get('language', 'en')  # default to English
 
     try:
         user = User.objects.get(email=email)
@@ -126,22 +130,40 @@ def verify_code(request):
             profile.is_verified = True
             profile.save()
 
-            # Generate token after verification
-            token, created = Token.objects.get_or_create(user=user)
-            user_info = {
-                    'id': user.id,
-                    'email': user.email,
-                    'username': user.username,
+            # Send welcome email based on language
+            subject = "Welcome to MetrixZ" if language == "en" else "به Metrixz خوش آمدید"
+            from_email = 'metrixz.site@gmail.com'
+            to_email = [user.email]
+
+            html_template = f'email_templates/welcome_email_{language}.html'
+            html_content = render_to_string(html_template, {
+                'username': user.username,
+                'email': user.email,
+            })
+
+            text_content = f"Hi {user.username},\nWelcome to MetrixZ!" if language == "en" else f"{user.username} عزیز،\nبه متریکز خوش آمدید!"
+
+            email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+            email.attach_alternative(html_content, "text/html")
+            email.send()
+
+            # Return success
+            token, _ = Token.objects.get_or_create(user=user)
+            return Response({
+                "message": "Verification successful",
+                "token": token.key,
+                "user": {
+                    "id": user.id,
+                    "email": user.email,
+                    "username": user.username,
                 }
-            return Response({"message": "Verification successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
+            }, status=status.HTTP_200_OK)
         else:
             return Response({"error": "Invalid code"}, status=status.HTTP_400_BAD_REQUEST)
-    
+
     except User.DoesNotExist:
         return Response({"error": "User not found"}, status=status.HTTP_404_NOT_FOUND)
-    
-    
-    
+
 class GoogleLoginView(APIView):
     def post(self, request):
         code = request.data.get("code")

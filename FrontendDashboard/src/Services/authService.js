@@ -67,11 +67,11 @@ export const loginwithcgoogle = async (code) => {
 };
 
 // Verify Code Function
-export const verifyCode = async (email, code) => {
+export const verifyCode = async (email, code, language) => {
     const response = await fetch(`/api/v1/users/verify/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, code }),
+        body: JSON.stringify({ email, code, language }),
     });
 
     const data = await response.json();

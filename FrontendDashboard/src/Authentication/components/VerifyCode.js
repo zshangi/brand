@@ -12,7 +12,7 @@ import { verifyCode } from "../../Services/authService";
 
 
 function VerifyCode(props) {
-    const { t } = useTranslation('auth');
+    const { t ,i18n} = useTranslation('auth');
 
     const activeTab = props.activeTab
     const setActiveTab = props.setActiveTab
@@ -23,19 +23,18 @@ function VerifyCode(props) {
     const [ModalRedirectLogin, setModalRedirectLogin] = useState(false)
     const [ModalIncorrectCode, setModalIncorrectCode] = useState(false)
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
-    const [isSuccess,setIsSucess] = useState(false)
+    const [isSuccess, setIsSucess] = useState(false)
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
     const navigate = useNavigate();
     const email = localStorage.getItem("userEmail"); // Get email stored during registration
     const location = useLocation()
-    const [redirect,setRedirect]= useState('')
+    const [redirect, setRedirect] = useState('')
 
     const handleSubmit = async () => {
         try {
-            console.log("code", code)
-            await verifyCode(email, otp);
-            localStorage.removeItem("userEmail"); // Remove email from localStorage
+            await verifyCode(email, otp,i18n.language);
+            localStorage.removeItem("userEmail"); 
             const params = new URLSearchParams(location.search);
             const redirect = params.get('redirect');
             setIsSucess(true)
@@ -48,15 +47,16 @@ function VerifyCode(props) {
         }
     };
 
-        const handleIsSuccess =  () => {
-        
-    
-            if (redirect) {
-                navigate(`/${redirect}`);
-            } else {
-                navigate('/dashboard', { state: { fromHome: true } });
-            } // Redirect after successful verification
-      
+    const handleIsSuccess = async () => {
+
+
+        // if (redirect) {
+        //     navigate(`/${redirect}`);
+        // } else {
+        //     navigate('/dashboard', { state: { fromHome: true } });
+        // } // Redirect after successful verification
+        setActiveTab('login')
+
     };
 
     const hableChangeEmail = () => {
@@ -149,7 +149,7 @@ function VerifyCode(props) {
                             {/*content*/}
                             <div className="border-0  shadow-lg relative flex flex-col justify-content-center w-full outline-none focus:outline-none rounded-[24px] pl-[24px] pr-[24px] pt-[10px] pb-[10px]" style={{ backgroundColor: '#F5F4FF', textAlign: 'center' }}>
 
-                                <div className='flex justify-end  w-full h-[25px] pt-[5px] '>
+                                <div className='flex ltr:justify-end rtl:justify-start  w-full h-[25px] pt-[5px] '>
                                     <img onClick={() => setShowModalVerify(false)}
                                         src={'/images/icons/close-square.svg'} />
                                 </div>
@@ -202,7 +202,7 @@ function VerifyCode(props) {
                             {/*content*/}
                             <div className="border-0  shadow-lg relative flex flex-col justify-content-center w-full outline-none focus:outline-none rounded-[24px] pl-[24px] pr-[24px] pt-[10px] pb-[10px]" style={{ backgroundColor: '#F5F4FF', textAlign: 'center' }}>
 
-                                <div className='flex justify-end  w-full h-[25px] pt-[5px] '>
+                                <div className='flex  ltr:justify-end rtl:justify-start  w-full h-[25px] pt-[5px] '>
                                     <img onClick={() => setreShowModalVerify(false)}
                                         src={'/images/icons/close-square.svg'} />
                                 </div>
@@ -249,14 +249,14 @@ function VerifyCode(props) {
             ) : null}
 
 
-                        {isSuccess ? (
+            {isSuccess ? (
                 <>
                     <div className="justify-center my-[150px] flex overflow-x-hidden  fixed inset-0 z-50 outline-none focus:outline-none">
                         <div className="relative w-[444px] h-[342px]" >
                             {/*content*/}
                             <div className="border-0  shadow-lg relative flex flex-col justify-content-center w-full outline-none focus:outline-none rounded-[24px] pl-[24px] pr-[24px] pt-[10px] pb-[10px]" style={{ backgroundColor: '#F5F4FF', textAlign: 'center' }}>
 
-                                <div className='flex justify-end  w-full h-[25px] pt-[5px] '>
+                                <div className='flex justify-start  w-full h-[25px] pt-[5px] '>
                                     <img onClick={() => setreShowModalVerify(false)}
                                         src={'/images/icons/close-square.svg'} />
                                 </div>
@@ -270,7 +270,7 @@ function VerifyCode(props) {
 
                                     <span className="text-[16px] font-[900] text-[#4D4D4D]">{t('auth:success_title')}</span>
                                     <div className='flex flex-col space-y-[1px]'>
-                                      
+
                                         <span className="text-center text-[12px] font-[500]  " style={{ lineHeight: '30px' }}>
                                             {t('auth:success_text')}
                                         </span>
@@ -354,7 +354,7 @@ function VerifyCode(props) {
                 />
             )}
 
-                    
+
         </>
     )
 }

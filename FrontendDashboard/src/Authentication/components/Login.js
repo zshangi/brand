@@ -69,7 +69,7 @@ function LogIn(props, { history }) {
     e.preventDefault();
 
     try {
-      const userData = await login(email, password); 
+      const userData = await login(email, password);
 
       const params = new URLSearchParams(location.search);
       const redirect = params.get('redirect');
@@ -150,7 +150,8 @@ function LogIn(props, { history }) {
     }
   }, [props.activeTab]);
   const gotoinitialsetting = () => {
-    navigate(`/?type=plan`)
+    setActiveTab('plan')
+    // navigate(`/?type=plan`)
     setIsAlertEndSubscriptionVisible(false)
   }
 
@@ -325,11 +326,10 @@ function LogIn(props, { history }) {
                     {t('auth:sendCode', { email: `${emailRecovery}` })}
                   </span>
 
-                  <div className='flex space-x-[8px] rtl:space-x-reverse pt-[56px]'>
-                    {emailResent ?
+                  <div className='flex space-x-[8px] rtl:space-x-reverse '>
+                    {!emailResent ?
                       <div className='flex space-x-[8px] rtl:space-x-reverse pt-[56px]'>
-
-
+                        
                         <span className='text-[12px] font-[400]'>{t('auth:doNotRecieveEmail')}</span>
                         <button onClick={() => setEmailResent(!emailResent)} className='text-[12px] fontBold text-[#8E54E9]'>
 
@@ -337,9 +337,10 @@ function LogIn(props, { history }) {
                         </button>
                       </div>
                       :
+                      <div className='flex space-x-[8px] rtl:space-x-reverse pt-[56px]'>
 
                       <span className='text-[12px] font-[400] text-[#8E54E9]'>{t('auth:resendEmail')}</span>
-
+</div>
                     }
 
                   </div>
