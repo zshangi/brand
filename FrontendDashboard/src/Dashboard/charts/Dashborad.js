@@ -80,7 +80,7 @@ const Dashborad = (props) => {
             return;
         }
 
-        axios.get(`/api/v1/brands/user/{$userInfo?.id}/`)
+        axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
             .then((response) => {
                 const fetchedBrands = response.data;
                 setBrands(fetchedBrands);
@@ -126,7 +126,7 @@ const Dashborad = (props) => {
 
                 } else {
                     setCurrentGuide(1)
-                    axios.post(`/api/v1/userProfile/mark-guide-shown/{$userInfo?.id}/`)
+                    axios.post(`/api/v1/userProfile/mark-guide-shown/${userInfo?.id}/`)
                         .then(response => {
                             console.log('Guide marked as shown');
                         })
