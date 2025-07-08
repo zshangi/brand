@@ -36,6 +36,7 @@ const Dashborad = (props) => {
     const lang = i18n.language === 'fa' ? 'fa' : 'en';
 
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+    console.log("print",userInfo)
     const [brands, setBrands] = useState([]);
     const [has_dataseries, setHas_dataseries] = useState(false)
     const [selectedBrand, setSelectedBrand] = useState(0);
@@ -75,11 +76,11 @@ useEffect(() => {
  
 
 useEffect(() => {
-        if (!userInfo.id) {
+        if (!userInfo?.id) {
             return;
         }
 
-        axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
+        axios.get(`/api/v1/brands/user/{$userInfo?.id}/`)
             .then((response) => {
                 const fetchedBrands = response.data;
                 setBrands(fetchedBrands);
@@ -118,14 +119,14 @@ useEffect(() => {
         setWelcomeModal(false)
 
 
-        axios.get(`/api/v1/userProfile/get-guide-info/${userInfo?.id}`)
+        axios.get(`/api/v1/userProfile/get-guide-info/34`)
             .then(response => {
                 if (response.data.guide_shown) {
                     setCurrentGuide(20)
 
                 } else {
                     setCurrentGuide(1)
-                     axios.post(`/api/v1/userProfile/mark-guide-shown/${userInfo?.id}/`)
+                     axios.post(`/api/v1/userProfile/mark-guide-shown/{$userInfo?.id}/`)
                                     .then(response => {
                                         console.log('Guide marked as shown');
                                     })
@@ -202,7 +203,7 @@ useEffect(() => {
             {dataLoaded ?
                 <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]    }`} >
                     <div className='w-full bg-[#00017b] h-[50px] '>
-                        <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
+                        <div className='flex justify-center items-center w-full text-[12px] bg-[#DCD9FF] h-[50px] px-[20px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
                             <span className='hidden md:block'>
                                 <Trans
                                     i18nKey="chart:dashboard_instruction"
@@ -440,7 +441,6 @@ useEffect(() => {
 
 
                         {/* Part 2  */}
-                        {showMoreChart &&
                             <>
 
                                 <div className='flex justify-start items-start   space-x-[19px] rtl:space-x-reverse  w-[100%]    text-[#4d4d4d]  ' >
@@ -902,14 +902,14 @@ useEffect(() => {
 
                             </>
 
-                        }
+                        
 
-                        <div className='flex justify-center items-center   w-[100%]  h-[50px] text-[#000] '>
+                        {/* <div className='flex justify-center items-center   w-[100%]  h-[50px] text-[#000] '>
                             {!showMoreChart &&
                                 <button onClick={handleMoreCharts}
                                     className='bg-[#8E54E9] hover:bg-[#6200EE] rounded-[4px]  text-[#FFF] w-[87px] h-[37px] cursor-pointer '>{t('public:more')}</button>
                             }
-                        </div>
+                        </div> */}
 
                     </div>
 

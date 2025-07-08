@@ -41,9 +41,9 @@ const businesssmarter = ({ mainBox }: { mainBox: MainBox }) => {
     {/* Subtitle List */}
 
 {subtitle.length > 0 && (
-<div className="flex flex-col space-y-[16px] xl:flex-row xl:space-x-[50px] xl:space-y-0 ">
+<div className="flex flex-col space-y-[16px] xl:flex-row xl:space-x-[40px]  xl:space-y-0 ">
 {subtitle.map((item, index) => (
-  <div key={index} className="w-full xl:w-fit">
+  <div key={index} className="flex flex-col space-y-[20px] px-[20px] w-full xl:w-fit ">
     <Image
       src={item.image} // Dynamic image rendering
       unoptimized
@@ -70,10 +70,10 @@ const businesssmarter = ({ mainBox }: { mainBox: MainBox }) => {
 
   const imageContent = (
     <div
-      className="flex fadeInUp justify-center items-center relative mx-auto text-center  px-[40px] lg:m-0"
+      className="flex fadeInUp w-full  justify-center items-center relative mx-auto text-center  lg:m-0"
       data-wow-delay=".15s"
     >
-      <video autoPlay loop muted className="w-[600px] lg:w-full  rounded-lg bg-[#f4f5ff]">
+      <video autoPlay loop muted className="w-[600px] xl:w-full  rounded-lg bg-[#f4f5ff]">
         <source src="/video/addbusiness.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>

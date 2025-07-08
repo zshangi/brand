@@ -17,14 +17,14 @@ export default function Theme({ textContent, imageContent,  textFloat,
         const { t, locale } = useLanguage();
         const isRTL = locale === "fa" ;
   return (
-    <div className="containerHero space-y-[50px]  xl:space-y-0 w-full fa-font pb-[50px] xl:pb-[100px] px-[20px]">
+    <div className=" space-y-[50px]  xl:space-y-0 w-full xl:space-x-[6%] fa-font pb-[50px] xl:pb-[100px] px-[5%] ">
 
-      <div className={`flex h-fit items-start justify-center w-full xl:w-[50%] ${isRTL? imagesFloat : textFloat}`}  >
+      <div className={`flex h-fit items-start justify-center w-full xl:w-[47%] ${isRTL? imagesFloat : textFloat}`}  >
         {textContent}
       </div>
 
 
-      <div className={` ${imagesShow} h-fit w-full  items-center justify-center xl:flex xl:w-[50%] ${isRTL? textFloat : imagesFloat}` }>
+      <div className={` ${imagesShow} h-fit    w-full  items-center justify-center xl:flex xl:w-[47%] ${isRTL? textFloat : imagesFloat}` }>
         {imageContent}
       </div>
 

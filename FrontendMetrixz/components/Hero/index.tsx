@@ -55,7 +55,7 @@ const Hero: React.FC = () => {
       </h1>
       <h2 className="flex flex-col text-[17px]  md:text-[25px] font-bold leading-tight space-y-[12px] text-[#fff] sm:leading-tight xl:text-[30px] xl:leading-tight">
         <span>{t("heroh2")}</span>
-        <span>{t("heroh21")}</span>
+        <span className="ltr:pr-[20px] rtl:pl-[20px]">{t("heroh21")}</span>
       </h2>
       <h3 className="mb-12 text-[15px] text-[#d3d3d4] xl:px-0 ltr:xl:pr-[100px] rtl:xl:pl-[100px] xl:text-[20px] leading-relaxed">
         {t("hero_p_1")}

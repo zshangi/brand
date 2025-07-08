@@ -89,5 +89,6 @@ admin.site.register(Index, IndexAdmin)
 admin.site.register(Plan)
 admin.site.register(PayZarin)
 
-
+admin.site.register(Questionnaire)
+admin.site.register(QuestionnaireItems)
 

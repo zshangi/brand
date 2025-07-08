@@ -98,7 +98,7 @@ const InitialSetting = (props) => {
     ];
 
     const handleSubmit = async () => {
-        if (!stepOne || !stepThree) {
+        if (!QA01 || !QA07) {
             setIsAlertModalEmpty(true);
             setTextMesssage(t('analysis:completeThreeStep'));
             return;
@@ -259,7 +259,7 @@ return (
 
 
                         </div>
-                        <div className='flex justify-end'>
+                        {/* <div className='flex justify-end'>
                             <button onClick={() =>
                                 QA07 ? [setTextMesssage(t('analysis:AverageTimeForSale')),
                                 setIsAlertModalVisible(true), setStepOne(true)] : setIsAlertModalEmpty(true)
@@ -267,7 +267,7 @@ return (
                                 className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
                                 {t('public:submit')}
                             </button>
-                        </div>
+                        </div> */}
 
                     </div>
 
@@ -294,7 +294,7 @@ return (
 
                                     />
 
-                                    <button
+                                    {/* <button
 
                                         onClick={() =>
                                             QA01 ? [setTextMesssage(t('analysis:AverageTimeForAnalysis')),
@@ -302,7 +302,7 @@ return (
                                         }
                                         className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
                                         {t('public:submit')}
-                                    </button>
+                                    </button> */}
                                 </div>
                             </div>
                         </div>

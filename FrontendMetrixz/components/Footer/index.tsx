@@ -25,52 +25,56 @@ const Footer: React.FC = () => {
   }, [isModalOpen]);
   return (
     <>
-      <div className="containerHero h-[200px>] text-[12px]" >
-        <div className="flex flex-col bg-[#fff] w-full ">
-          <div className="flex space-x-[32px] rtl:space-x-reverse h-[50px] p-[16px] items-center justify-center md:justify-start border-b border-[#dadbf0]">
-
-          </div>
-
-          <div className="flex flex-col w-full">
+      <div className="flex p-[50px] h-[200px] text-[12px]" >
+        <div className="flex flex-col bg-[#fff] w-full border-t border-[#dadbf0] ">
 
 
-            <div className="w-full items-center space-x-[32px] h-[70px] p-[16px]  justify-center ">
-              {isRTL &&
-                <Link target="_blank" href="https://trustseal.enamad.ir/?id=565170&Code=Kbr2n0yD97LaHmAmT526m74QQOcVXz58" className="float-end">
-                  <Image src="/images/common/logo-enamad.png" alt="" unoptimized width={60} height={30} />
-                </Link>
-              }
 
-              <div className="flex items-center h-[70px]  space-x-[16px] rtl:space-x-reverse float-start">
 
+<div className="w-full p-[30px] ">
+  <div className="flex w-[calc(100%-100px)] items-center h-[90px]   justify-start float-right ">
+
+
+              <div className="w-[150px]">
                 <Link href="/" >
                   <Image
                     src="/images/logo/logo-2.svg"
                     alt="logo"
-                    width={60}
-                    height={10}
+                    width={100}
+                    height={50}
                   />
                 </Link>
-
-                <button onClick={() => setIsModalOpen(true)}>{t('TermsandPrivacy')}</button>
-
-                <div className="hidden lg:flex  items-center  h-[70px]  justify-center  w-[2px]">|</div>
-
-                <p className="hidden md:block text-center text-[14px] text-body-color">
-                  {t('footerDesc')}
-                </p>
               </div>
+             <div className="w-[150px]  " >
+              <button onClick={() => setIsModalOpen(true)}>{t('TermsandPrivacy')}</button>
+             </div>
 
-            </div>
-
-            <div className="flex flex-col items-center space-y-[12px] h-[70px] p-[16px] justify-center  md:float-center">
-
-              <p className="text-center text-[12px] text-body-color">
-                {t('footerDesc2')}
+              <div className="hidden xl:block px-[30px]">
+              <p className="text-center text-[14px] text-body-color">
+                {t('footerDesc')}
               </p>
+              </div>
+            
             </div>
+            <div className="float-end w-[100px]">
+                {isRTL &&
+                <Link target="_blank" href="https://trustseal.enamad.ir/?id=565170&Code=Kbr2n0yD97LaHmAmT526m74QQOcVXz58" className="float-end">
+                  <Image src="/images/common/logo-enamad.png" alt="" unoptimized width={60} height={30} />
+                </Link>
+              }
+            </div>
+</div>
 
+            
+
+
+          <div className="flex flex-col items-center space-y-[12px] h-[70px] p-[16px] justify-center  md:float-center">
+
+            <p className="text-center text-[12px] text-body-color">
+              {t('footerDesc2')}
+            </p>
           </div>
+
         </div>
       </div>
 

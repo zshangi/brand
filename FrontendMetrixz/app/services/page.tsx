@@ -42,9 +42,9 @@ const Services: React.FC = () => {
   const [selectedServiceIndex, setSelectedServiceIndex] = useState<number | null>(0);
   const [showDetails, setShowDetails] = useState(true);
   const [showDetailsPage, setShowDetailsPage] = useState(false);
-  
+
   // Set initial value of serviceLink to null instead of ""
-  const [serviceLink, setServiceLink] = useState<ServiceLink | null>(null); 
+  const [serviceLink, setServiceLink] = useState<ServiceLink | null>(null);
 
   const isRTL = locale === "fa";
 
@@ -63,73 +63,75 @@ const Services: React.FC = () => {
 
       <div className="flex w-full flex-col items-start space-y-[50px]  h-fit ">
 
-       
 
-          <div className="flex flex-col w-full md:py-[200px] md:flex-row md:space-x-[56px] md:rtl:space-x-reverse h-fit rounded-[8px]   ">
-        
-            <div className="flex w-full md:w-[420px]  flex-nowrap overflow-x-auto md:overflow-hidden pb-[10px] mb-[30px] md:pb-0 md:mb-0 scroll-m-0  md:px-[24px] space-x-[12px]  rtl:space-x-reverse md:space-x-0 md:flex-col md:space-y-[20px] items-start ">
-              {servicesData.map((service, index) => (
+
+        <div className="flex flex-col w-full md:py-[200px] md:flex-row md:space-x-[56px] md:rtl:space-x-reverse h-fit rounded-[8px]   ">
+
+          <div className="flex w-full md:w-[420px]  flex-nowrap overflow-x-auto md:overflow-hidden pb-[10px] mb-[30px] md:pb-0 md:mb-0 scroll-m-0  md:px-[24px] space-x-[12px]  rtl:space-x-reverse md:space-x-0 md:flex-col md:space-y-[20px] items-start ">
+            {servicesData.map((service, index) => (
+              <div
+                key={index}
+                onClick={() => [setSelectedServiceIndex(index), setShowDetails(true), setShowDetailsPage(false)]}
+                className={`flex min-w-[300px] md:w-full h-[50px] border ${selectedServiceIndex === index ? "bg-[#7777fc]" : "bg-[#bebefd]"} rounded-[16px] text-[13px] md:text-[17px] font-bold ${selectedServiceIndex === index ? "text-[#fff]" : "text-[#ffff]"} justify-center items-center cursor-pointer p-[8px] md:p-[12px]`}
+              >
+                {service.title}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex w-full md:w-[calc(100%-300px)] justify-start   items-start h-fit">
+            {showDetails ? (
+              servicesData.map((service, index) => (
                 <div
                   key={index}
-                  onClick={() => [setSelectedServiceIndex(index), setShowDetails(true), setShowDetailsPage(false)]}
-                  className={`flex min-w-[300px] md:w-full h-[50px] border ${selectedServiceIndex === index ? "bg-[#7777fc]" : "bg-[#bebefd]"} rounded-[16px] text-[13px] md:text-[17px] font-bold ${selectedServiceIndex === index ? "text-[#fff]" : "text-[#ffff]"} justify-center items-center cursor-pointer p-[8px] md:p-[12px]`}
+                  className={`flex flex-col w-full transition-opacity duration-500 ease-in-out ${selectedServiceIndex === index ? "block" : "hidden"}`}
                 >
-                  {service.title}
-                </div>
-              ))}
-            </div>
-
-            <div className="flex w-full md:w-[calc(100%-300px)] justify-start   items-start h-fit">
-              {showDetails ? (
-                servicesData.map((service, index) => (
-                  <div
-                    key={index}
-                    className={`flex w-full transition-opacity duration-500 ease-in-out ${selectedServiceIndex === index ? "block" : "hidden"}`}
-                  >
-                    <div className="hidden xl:flex w-full xl:w-[500px] h-[600px] justify-center items-start  ">
-                      <Image
-                        src={`/images/services/${service.href}.png`}
-                        unoptimized
-                        className="rounded-full"
-                        alt={service.title}
-                        width={400}
-                        height={400}
-                      />
-                    </div>
-                    <div className="flex flex-col w-full xl:w-[calc(100%-500px)] rounded-[16px] space-y-[20px] md:space-y-[30px] px-[16px]  md:px-[50px] d:py-0 text-[15px] md:text-[17px] text-[#343b4e] justify-start items-center md:items-start">
-                      <span className="text-[#7777fc] text-[20px] md:text-[30px] font-bold leading-[30px]">
-                        {service.title}
-                      </span>
-                      <span className="leading-[24px] md:leading-[30px] text-justify">
-                        {service.paragraph1}
-                      </span>
-                      <span className="leading-[24px] md:leading-[30px]  text-justify">
-                        {service.paragraph2}
-                      </span>
-                      <div className="flex w-[130px] h-[50px] border border-[#7777fc] text-[#7777fc] hover:bg-[#7777fc] hover:text-[#ffffff] items-center justify-center rounded-[8px] space-x-[8px] rtl:space-x-reverse">
-                        <button
-                          onClick={() => [setShowDetails(false), setShowDetailsPage(true), setServiceLink(service.href as ServiceLink)]} // Narrow to valid ServiceLink
-                          className="flex justify-center items-center h-[50px] w-full space-x-[8px] rtl:space-x-reverse"
-                        >
-                          <span>{t("more")}</span>
-                          {locale === "en" ? (
-                            <FaArrowRightLong size={20} />
-                          ) : (
-                            <FaArrowLeftLong size={20}  />
-                          )}
-                        </button>
+                  <div className="flex flex-col w-full  rounded-[16px] space-y-[20px] md:space-y-[30px] px-[16px]  md:px-[50px] d:py-0 text-[15px] md:text-[17px] text-[#343b4e] justify-start items-center md:items-start">
+                    <span className="text-[#7777fc] text-[20px] md:text-[30px] font-bold leading-[50px]">
+                      {service.title}
+                    </span>
+                    <span className="leading-[24px] md:leading-[40px] text-justify">
+                      {service.paragraph1}
+                    </span>
+                    <span className="leading-[24px] md:leading-[40px]  text-justify">
+                      {service.paragraph2}
+                    </span>
+                    <div className=" w-full ">
+                      <button
+                        onClick={() => [setShowDetails(false), setShowDetailsPage(true), setServiceLink(service.href as ServiceLink)]} // Narrow to valid ServiceLink
+                        className="flex w-[130px]  justify-center rounded-[4px] border border-[#7777fc] text-[#7777fc] hover:bg-[#7777fc] hover:text-[#ffffff]  items-center h-[50px]  space-x-[8px] rtl:space-x-reverse float-start"
+                      >
+                        <span>{t("more")}</span>
+                        {locale === "en" ? (
+                          <FaArrowRightLong size={20} />
+                        ) : (
+                          <FaArrowLeftLong size={20} />
+                        )}
+                      </button>
+                      <div className="hidden xl:flex w-full xl:w-[500px] justify-center items-start float-end  ">
+                        <Image
+                          src={`/images/services/${service.href}.png`}
+                          unoptimized
+                          className="rounded-full"
+                          alt={service.title}
+                          width={400}
+                          height={400}
+                        />
                       </div>
                     </div>
                   </div>
-                ))
-              ) : (
-                // Check for null before trying to render component
-                serviceLink && componentMap[serviceLink]
-                  ? React.createElement(componentMap[serviceLink])
-                  : null
-              )}
-            </div>
+
+
+                </div>
+              ))
+            ) : (
+              // Check for null before trying to render component
+              serviceLink && componentMap[serviceLink]
+                ? React.createElement(componentMap[serviceLink])
+                : null
+            )}
           </div>
+        </div>
 
 
       </div>

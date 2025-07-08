@@ -72,9 +72,9 @@ const Pricing: React.FC = () => {
   return (
 
     <>
-      <div className="flex flex-col xl:flex-row ltr:md:space-x-[50px] rtl:md:space-x-reverse   w-full h-fit fa-font  ">
+      <div className="flex flex-col 2xl:flex-row    w-full h-fit fa-font  ">
         {/* Image Section */}
-        <div className="flex flex-col items-center sm:w-full md:w-full lg:w-full xl:w-1/3 md:items-start mt-[150px] md:p-0 space-y-[32px] text-left  rtl:text-right ">
+        <div className="flex flex-col items-center w-full 2xl:w-[700px]  md:items-start mt-[150px] md:p-0 space-y-[32px] text-left  rtl:text-right ">
 
           <div className="flex  h-[40px] w-[130px] items-center justify-center rounded-[18px]  bg-[#01017b] text-[15px] text-[#fff]">
             {t("pricingboxTitle")}
@@ -107,14 +107,13 @@ const Pricing: React.FC = () => {
         </div>
 
 
-        <div className={`flex flex-col  items-start sm:w-full md:w-full lg:w-full  mt-[50px]  xl:w-2/3 justify-start   h-[700px]`}>
+        <div className={`flex flex-col  items-start w-full  mt-[50px]   2xl:w-[1500px] justify-start   h-[700px]`}>
           <div
-            className="flex flex-col fadeInUp justify-center items-center w-full mx-auto  text-center "
+            className="flex flex-col fadeInUp   w-full  mt-[50px]  justify-start   h-[700px] mx-auto  text-center "
             data-wow-delay=".15s"
           >
             <div className="flex w-full justify-center text-[#6c6c6c] text-[15px]">
               {t('Howwouldyoulikeyourbusinesstobeanalised')}
-
             </div>
             <div className="mt-8 flex w-full justify-center space-x-4 rtl:space-x-reverse">
               <button
@@ -136,17 +135,7 @@ const Pricing: React.FC = () => {
 
             {/* Toggle Switch */}
             <div className="mt-6 flex justify-center items-center space-x-[8px] rtl:space-x-reverse text-[15px] text-[#6c6c6c] " >
-              {/* {!withConsultant ?
-                <>
-                  <MdRadioButtonUnchecked onClick={() => setWithConsultant(true)} size={20} color={'#7777fc'} />
-                  <span>{t('Iwouldliketohaveextrainpersonconsultancy')}</span>
-                </>
-                :
-                <>
-                  <MdRadioButtonChecked onClick={() => setWithConsultant(false)} size={20} color={'#7777fc'} />
-                  <span>{t('Iwouldliketohaveextrainpersonconsultancy')}</span>
-                </>
-              } */}
+     
 
 
 
@@ -158,7 +147,7 @@ const Pricing: React.FC = () => {
                 <div
 
                 >
-                  <div className="flex w-full justify-center items-center space-x-[16px] relative  ">
+                  <div className="flex w-full justify-center items-center relative  ">
 
 
                     {mainBoxData
@@ -176,7 +165,7 @@ const Pricing: React.FC = () => {
 
 
                   <div className="flex justify-center ">
-                    <div className=" w-[550px]   rounded-[8px] ">
+                    <div className=" w-[500px]   rounded-[8px] ">
                       <div className="flex items-center h-[50px] mb-1 p-[8px] text-[15px] bg-[#f5f5ff] rounded-[16px] space-x-[20px]">
                         <div className="flex w-[220px]  text-center justify-center text-[12px] text-[#212529]">{t('numberbusiness')}</div>
                         {durations.map((duration) => (
@@ -202,7 +191,7 @@ const Pricing: React.FC = () => {
                           </div>
                         ))}
                       </div>
-                      <table className="rounded-[8px] w-[550px]  ">
+                      <table className="rounded-[8px] w-[500px]  ">
 
                         {Object.entries(groupedByTypePlan).map(([typePaln, plans]) => (
                           <tr className=" " key={typePaln}>
@@ -264,9 +253,8 @@ const Pricing: React.FC = () => {
 
             </div>
           </div>
-        </div>
 
-
+</div>
 
 
 

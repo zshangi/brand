@@ -122,6 +122,33 @@ class DataSeries(models.Model):
     def __str__(self):
         return f"{self.name} "    
 
+class Questionnaire(models.Model):
+    _id = models.AutoField(primary_key=True, editable=False)
+    nameEn = models.CharField(blank=True, null=True,max_length=100)
+    nameFa= models.CharField(blank=True, null=True,max_length=100)
+    descEn = models.CharField(blank=True, null=True,max_length=200)
+    descFa = models.CharField(blank=True, null=True,max_length=200)
+    numberItems= models.CharField(blank=True, null=True,max_length=5)
+    color = models.CharField(blank=True, null=True,max_length=10)
+
+
+    def __str__(self):
+        return f"{self.nameEn} " 
+    
+class QuestionnaireItems(models.Model):
+    _id = models.AutoField(primary_key=True, editable=False)
+    QuestionID = models.CharField(blank=True, null=True,max_length=5)
+    indexEn = models.CharField(blank=True, null=True,max_length=5)
+    indexFa= models.CharField(blank=True, null=True,max_length=5)
+    questionnaire = models.ForeignKey(Questionnaire, on_delete=models.SET_NULL, null=True,blank=True)
+    questionEn = models.CharField(blank=True, null=True,max_length=500)
+    questionFa = models.CharField(blank=True, null=True,max_length=500)
+    questionType = models.CharField(blank=True, null=True,max_length=50)
+    position = models.CharField(blank=True, null=True,max_length=5)
+    dependency = models.CharField(blank=True, null=True,max_length=5)
+    def __str__(self):
+        return f"{self.questionFa} " 
+
 class QuestionOverview(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
@@ -331,7 +358,7 @@ class QuestionSystemCapacity(models.Model):
     QD03 =  models.CharField(blank=True, null=True,max_length=100)
     QD04 =  models.CharField(blank=True, null=True,max_length=100,default=0)
     QD05 = models.CharField(blank=True, null=True,max_length=400)
-    QD06 = models.BigIntegerField(blank=True, null=True,max_length=100,default=0)
+    QD06 = models.BigIntegerField(blank=True, null=True,default=0)
 
     percentComplete =models.IntegerField(default=0,blank=True, null=True)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)

@@ -2,7 +2,7 @@ from django.urls import path
 from base.views import user_views as views
 
 urlpatterns = [
-    path('login/', views.login, name='token-obtain-pair'),
+    path('login/', views.login, name='login'),
     path('profile/', views.getUserProfile, name='users-profile'),
     path('profile/update/', views.updatePassword, name='user-profile-update'),
     path('', views.getUsers, name='users'),

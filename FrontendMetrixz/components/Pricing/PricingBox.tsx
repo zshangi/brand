@@ -22,7 +22,7 @@ const PricingBoxx = ({ pricingBox }: { pricingBox: PricingBox }) => {
   return (
     <>
     <div
-      className={`absolute h-[400px] w-[300px] rounded-lg bg-[#f5f5ff] pb-[32px] pt-[32px] shadow-md transition-transform duration-300 top-[${top}px]`}
+      className={`absolute h-[450px] w-[280px] rounded-lg bg-[#f5f5ff] pb-[32px] pt-[32px] shadow-md transition-transform duration-300 top-[${top}px]`}
   
       style={{
         top: `${top}px`,
@@ -44,7 +44,7 @@ const PricingBoxx = ({ pricingBox }: { pricingBox: PricingBox }) => {
         <div className="border-b-1 m-[32px] flex h-[50px] items-center justify-center border-b border-[#e1e1e0]">
           <h3 className="text-[20px] font-bold text-[#545a6a]">{price}</h3>
         </div>
-        <div className="items-left rtl:items-right m-[16px] flex flex-col text-[13px] h-[120px]  px-[25px]  text-[#868686] ">
+        <div className="items-left rtl:items-right m-[16px] flex flex-col space-y-[15px] text-[13px] h-[150px]  px-[20px]  text-[#868686] ">
           <span className="flex items-center space-x-[8px] rtl:space-x-reverse ">
             {locale === "en" ? (
               <FaArrowRightLong size={10} color="#7777fc" />
@@ -97,7 +97,7 @@ const PricingBoxx = ({ pricingBox }: { pricingBox: PricingBox }) => {
 }
         </div>
 
-        <div className="m-[32px] flex h-[50px] items-center  justify-center">
+        <div className="m-[32px] flex h-[80px] items-center  justify-center">
           <div className="boreder-2 flex h-[45px] w-[130px] items-center justify-center rounded-[8px] border border-[#7777fc] text-[#7777fc] hover:bg-[#7777fc] hover:text-white ">
             <Link href="https://dashboard.metrixz.com/?redirect=pricing">{t("createaccount")}</Link>
           </div>
