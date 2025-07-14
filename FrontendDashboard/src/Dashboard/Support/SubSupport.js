@@ -226,7 +226,7 @@ const Subcategory = () => {
 
         {/* Sub Menus - Vertical */}
         < div className="flex w-full  px-[50px]" >
-          <div className='flex flex-col w-[250px] '>
+          <div className='flex flex-col w-[270px] '>
             {filteredSubMenus.map(sub => (
               <div key={sub._id}>
                 <button
@@ -240,7 +240,7 @@ const Subcategory = () => {
             ))}
           </div>
 
-          <div className='flex w-[calc(100% - 250px)] px-[50px] leading-[25px] pb-[50px] '>
+          <div className='flex w-[calc(100%-270px)] px-[50px] leading-[35px] pb-[50px] '>
             {content ? (
               <>
                 {/* <h4 className="text-xl font-bold mb-4">
