@@ -129,7 +129,7 @@ const Support = () => {
                 <div className='flex items-center h-full '><img src={'/images/icons/close-square.svg'} /></div>
               </div>
 
-              <div className='flex flex-col space-y-[20px] items-center justify-center w-[399px] h-[115px] ltr:border-l-[8px] rtl:border-r-[8px] border-[#8e54e9] rounded-[20px] bg-white'>
+              <div className='flex flex-col space-y-[20px] items-center justify-center w-[399px] h-[115px] ltr:border-l-[8px] rtl:border-r-[8px] border-[#8e54e9] rounded-[20px] bg-white shadow-md'>
                 <img src={'/images/metrixz-typography.svg'} />
                 <span className='text-[14px] font-bold text-[#a5a5a5]'>
                   {currentLang === 'en' ? 'To get started, use the guides here.' :
