@@ -2,30 +2,31 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import Breadcrumb from '../components/Breadcrumb'
+import Breadcrumb from '../components/Breadcrumb';
 import TopBoxMainPage from '../components/TopBoxMainPage';
 import { Form } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import Attention from '../components/Attention'
+import Attention from '../components/Attention';
 
 const Subcategory = () => {
-  const { id } = useParams(); // This will be subCategory._id
+  const { id } = useParams();
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language;
 
   const [data, setData] = useState(null);
   const [activeMainMenu, setActiveMainMenu] = useState(null);
   const [activeSubMenu, setActiveSubMenu] = useState(null);
+  const [content, setContent] = useState(null);     // ✅ Moved up
+  const [loading, setLoading] = useState(false);    // ✅ Moved up
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-
-
-
 
   const [brands, setBrands] = useState([]);
   const [selectedBrand, setSelectedBrand] = useState(null);
   const [selectedBrandName, setSelectedBrandName] = useState(null);
   const [percentComplete, setPercentComplete] = useState(0);
+
+  // --- Effects go below ---
 
   useEffect(() => {
     axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
@@ -33,21 +34,19 @@ const Subcategory = () => {
         const fetchedBrands = response.data;
         setBrands(fetchedBrands);
 
-        // Find the active brand
         const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
-        console.log(activeBrand)
-        setSelectedBrand(activeBrand._id);
-        setPercentComplete(activeBrand.percentComplete)
-        setSelectedBrandName(activeBrand.name)
-
-
+        if (activeBrand) {
+          setSelectedBrand(activeBrand._id);
+          setPercentComplete(activeBrand.percentComplete);
+          setSelectedBrandName(activeBrand.name);
+        }
       })
       .catch((error) => {
         console.error('Error fetching brands:', error);
       });
   }, []);
+
   useEffect(() => {
-    // Fetch full data for this subCategory
     axios.get(`/api/v1/content/categories/${id}/`)
       .then(response => {
         setData(response.data);
@@ -60,7 +59,6 @@ const Subcategory = () => {
   useEffect(() => {
     if (!data) return;
 
-    // Filter mainMenus that belong to this subCategory
     const filteredMainMenus = data.category.mainMenus.filter(
       menu => menu.subCategory === parseInt(id)
     );
@@ -73,7 +71,6 @@ const Subcategory = () => {
   useEffect(() => {
     if (!activeMainMenu || !data) return;
 
-    // Filter subMenus related to selected mainMenu
     const filteredSubMenus = data.category.subMenus.filter(
       sub => sub.mainMenu === activeMainMenu._id
     );
@@ -83,6 +80,24 @@ const Subcategory = () => {
     }
   }, [activeMainMenu, data]);
 
+  useEffect(() => {
+    if (!data || !activeSubMenu) return;
+
+    setLoading(true);
+
+    const foundContent = data.category.contents.find(
+      c => c.subMenu === activeSubMenu._id
+    );
+
+    const timer = setTimeout(() => {
+      setContent(foundContent);
+      setLoading(false);
+    }, 200);
+
+    return () => clearTimeout(timer);
+  }, [data, activeSubMenu]); // ✅ Ensures content updates when these change
+
+  // --- Event Handlers ---
   const handleMainMenuClick = (menu) => {
     setActiveMainMenu(menu);
   };
@@ -91,11 +106,11 @@ const Subcategory = () => {
     setActiveSubMenu(submenu);
   };
 
+  // --- Render Logic ---
   if (!data) return <div>Loading...</div>;
 
   const { category, subCategory } = data;
 
-  // Filter mainMenus, subMenus, contents based on current selection
   const filteredMainMenus = category.mainMenus.filter(
     menu => menu.subCategory === parseInt(id)
   );
@@ -104,10 +119,8 @@ const Subcategory = () => {
     sub => sub.mainMenu === activeMainMenu?._id
   );
 
-  const content = category.contents.find(
-    c => c.subMenu === activeSubMenu?._id
-  );
 
+  
   return (
     <div className="flex flex-col space-y-[52px] bg-white  w-full    ">
 
@@ -225,8 +238,8 @@ const Subcategory = () => {
         </div>
 
         {/* Sub Menus - Vertical */}
-        < div className="flex w-full  px-[50px]" >
-          <div className='flex flex-col w-[270px] '>
+        < div className="flex w-full  px-[50px] space-x-[80px] rtl:space-x-reverse" >
+          <div className='flex flex-col w-[270px]   '>
             {filteredSubMenus.map(sub => (
               <div key={sub._id}>
                 <button
@@ -240,12 +253,14 @@ const Subcategory = () => {
             ))}
           </div>
 
-          <div className='flex w-[calc(100%-270px)] px-[50px] leading-[35px] pb-[50px] '>
-            {content ? (
+          <div className='flex flex-col  w-[calc(100%-270px)]    leading-[35px] pb-[50px] '>
+            {loading ? (
+              <p>{t('Loading...')}</p>
+            ) : content ? (
               <>
-                {/* <h4 className="text-xl font-bold mb-4">
-                {currentLang === 'en' ? activeSubMenu?.name_en : activeSubMenu?.name_fa}
-              </h4> */}
+                <h4 className="text-[14px] font-bold mb-4">
+                  {currentLang === 'en' ? activeSubMenu?.name_en : activeSubMenu?.name_fa}
+                </h4>
                 <div
                   className="prose max-w-none"
                   dangerouslySetInnerHTML={{
@@ -254,7 +269,7 @@ const Subcategory = () => {
                 />
               </>
             ) : (
-              <p>Select a section to view content.</p>
+              <p>{t('No content available for this section.')}</p>
             )}
           </div>
 
