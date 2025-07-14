@@ -51,7 +51,9 @@ INSTALLED_APPS = [
     'ckeditor',
     # my apps
     'base.apps.BaseConfig',
-    'mainwebsite.apps.MainwebsiteConfig'
+    'mainwebsite.apps.MainwebsiteConfig',
+    'dashboardContent.apps.DashboardcontentConfig',
+    
 
 ]
 

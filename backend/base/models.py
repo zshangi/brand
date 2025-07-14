@@ -134,12 +134,22 @@ class Questionnaire(models.Model):
 
     def __str__(self):
         return f"{self.nameEn} " 
+class DataSerie_Questionnaire(models.Model):
+    _id = models.AutoField(primary_key=True, editable=False)
+    dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
+    questionnaire = models.ForeignKey(Questionnaire, on_delete=models.SET_NULL, null=True,blank=True)
+    numberComplete =models.IntegerField(default=0,blank=True, null=True)
+    percentComplete =models.IntegerField(default=0,blank=True, null=True)
+    createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
+
+    def __str__(self):
+        return f"{self.percentComplete} "      
     
 class QuestionnaireItems(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     QuestionID = models.CharField(blank=True, null=True,max_length=5)
-    indexEn = models.CharField(blank=True, null=True,max_length=5)
-    indexFa= models.CharField(blank=True, null=True,max_length=5)
+    indexEn = models.CharField(blank=True, null=True,max_length=100)
+    indexFa= models.CharField(blank=True, null=True,max_length=100)
     questionnaire = models.ForeignKey(Questionnaire, on_delete=models.SET_NULL, null=True,blank=True)
     questionEn = models.CharField(blank=True, null=True,max_length=500)
     questionFa = models.CharField(blank=True, null=True,max_length=500)

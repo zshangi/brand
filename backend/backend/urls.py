@@ -34,6 +34,7 @@ urls = [
     path('blog/', include('mainwebsite.urls.blog_urls')),
     path('alert/', include('mainwebsite.urls.alert_urls')),
     path('questionnaire/', include('base.urls.questionnaire_urls')),
+    path('content/', include('dashboardContent.urls')),
 
 
 

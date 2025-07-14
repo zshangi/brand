@@ -91,4 +91,5 @@ admin.site.register(PayZarin)
 
 admin.site.register(Questionnaire)
 admin.site.register(QuestionnaireItems)
+admin.site.register(DataSerie_Questionnaire)
 
