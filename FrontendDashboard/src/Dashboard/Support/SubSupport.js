@@ -238,13 +238,17 @@ const Subcategory = () => {
         </div>
 
         {/* Sub Menus - Vertical */}
-        < div className="flex w-full  px-[50px] space-x-[80px] rtl:space-x-reverse" >
+        < div className="flex w-full pt-[50px]  px-[50px] space-x-[80px] rtl:space-x-reverse" >
+         
           <div className='flex flex-col w-[270px]   '>
+            <h4 className="text-[13px] font-semibold mb-4">
+                  {currentLang === 'en' ? activeMainMenu?.name_en : activeMainMenu?.name_fa}
+                </h4>
             {filteredSubMenus.map(sub => (
               <div key={sub._id}>
                 <button
                   onClick={() => handleSubMenuClick(sub)}
-                  className={`block w-full text-start px-4 py-2  border-b  border-b-[#dcd9ff] ${activeSubMenu?._id === sub._id ? ' text-[#8e54e9] font-[700]' : null
+                  className={`block w-full text-start px-4 py-2  border-t  border-t-[#dcd9ff] ${activeSubMenu?._id === sub._id ? ' text-[#8e54e9] font-[700]' : null
                     }`}
                 >
                   {currentLang === 'en' ? sub.name_en : sub.name_fa}
@@ -253,7 +257,7 @@ const Subcategory = () => {
             ))}
           </div>
 
-          <div className='flex flex-col  w-[calc(100%-270px)]    leading-[35px] pb-[50px] '>
+          <div className='flex flex-col  w-[calc(100%-270px)]  pt-[20px]  leading-[35px] pb-[50px] '>
             {loading ? (
               <p>{t('Loading...')}</p>
             ) : content ? (
