@@ -27,6 +27,7 @@ import FeedbacksSubmitted from './Dashboard/Analysis/questions/SubmittedData/Fee
 
 import Questionnaires from './Dashboard/Questionnaire/Questionnaires';
 import QuestionBox from './Dashboard/Questionnaire/QuestionBox';
+import ReviewAnswers from './Dashboard/Questionnaire/ReviewAnswers';
 
 
 
@@ -131,6 +132,9 @@ function App() {
 
 
       <Route path="/questionbox" element={<Main><QuestionBox /></Main>} />
+      
+      <Route path="/analysis/review" element={<Main><ReviewAnswers /></Main>} />
+      
         <Route path="/questionList/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><QuestionList setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
        
         <Route path="/overview/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><OverView brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />

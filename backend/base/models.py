@@ -154,10 +154,23 @@ class QuestionnaireItems(models.Model):
     questionEn = models.CharField(blank=True, null=True,max_length=500)
     questionFa = models.CharField(blank=True, null=True,max_length=500)
     questionType = models.CharField(blank=True, null=True,max_length=50)
-    position = models.CharField(blank=True, null=True,max_length=5)
+    questionInsideFa = models.CharField(blank=True, null=True,max_length=50)
+    questionInsideEn = models.CharField(blank=True, null=True,max_length=50)
+    questionHelpEn = models.CharField(blank=True, null=True,max_length=500)
+    questionHelpFa = models.CharField(blank=True, null=True,max_length=500)
+    step = models.CharField(blank=True, null=True,max_length=5)
     dependency = models.CharField(blank=True, null=True,max_length=5)
     def __str__(self):
         return f"{self.questionFa} " 
+    
+class Questionnaire_Answers(models.Model):
+    _id = models.AutoField(primary_key=True, editable=False)
+    dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
+    questionnaireItems = models.ForeignKey(QuestionnaireItems, on_delete=models.SET_NULL, null=True,blank=True)
+    answer = models.CharField(blank=True, null=True,max_length=100)
+    createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
+    def __str__(self):
+        return f"{self.questionnaireItems.questionFa} "     
 
 class QuestionOverview(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
