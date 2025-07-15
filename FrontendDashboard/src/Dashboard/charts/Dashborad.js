@@ -293,7 +293,7 @@ const Dashborad = (props) => {
                                 <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
                                     <div className='flex w-[100%]'>
                                         <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                            <span className='text-[13px] font-[700] fontBold'>{t('chart:I34')}</span>
+                                            <span className='text-[13px] font-[700]  '>{t('chart:I34')}</span>
                                         </div>
                                         <div onClick={() => handle_definition_modal("I34")} className='flex flex-col float-right w-[18px] cursor-pointer'>
                                             <img className="cursor-pointer" src={'/images/icons/menu.svg'} />
@@ -515,7 +515,7 @@ const Dashborad = (props) => {
                                     <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
                                         <div className='flex w-[100%]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700] fontBold'>{t('chart:I2_title')}</span>
+                                                <span className='text-[13px] font-[700]  '>{t('chart:I2_title')}</span>
                                                 <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I2_text', { SP: `${QA07}` })}</span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
@@ -644,7 +644,7 @@ const Dashborad = (props) => {
                                     <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '400px' }}>
                                         <div className='flex w-[100%] h-[50px]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700] fontBold'>{t('chart:I31_title')}</span>
+                                                <span className='text-[13px] font-[700]  '>{t('chart:I31_title')}</span>
                                                 <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
@@ -664,7 +664,7 @@ const Dashborad = (props) => {
                                     <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '407px' }}>
                                         <div className='flex w-[100%] h-[50px]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700] fontBold'>{t('chart:I28')}</span>
+                                                <span className='text-[13px] font-[700]  '>{t('chart:I28')}</span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
                                                 <img src={'/images/icons/menu.svg'} />
@@ -682,7 +682,7 @@ const Dashborad = (props) => {
                                     <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '۳07px' }}>
                                         <div className='flex w-[100%] h-[50px]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700] fontBold'>{t('chart:I32')}</span>
+                                                <span className='text-[13px] font-[700]  '>{t('chart:I32')}</span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
                                                 <img src={'/images/icons/menu.svg'} />
@@ -719,7 +719,7 @@ const Dashborad = (props) => {
                                         <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%' }}>
                                             <div className='flex w-[100%]'>
                                                 <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                    <span className='text-[13px] font-[700] fontBold'>{t('chart:promotionism')}</span>
+                                                    <span className='text-[13px] font-[700]  '>{t('chart:promotionism')}</span>
                                                     <span className='text-[11px] font-[400] text-[#7F8184]'></span>
                                                 </div>
                                                 <div className='flex flex-col float-right w-[18px]'>
@@ -785,7 +785,7 @@ const Dashborad = (props) => {
                                     <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
                                         <div className='flex w-[100%] h-[50px]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700] fontBold'>{t('chart:I5_title')}</span>
+                                                <span className='text-[13px] font-[700]  '>{t('chart:I5_title')}</span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
                                                 <img src={'/images/icons/menu.svg'} />
@@ -873,7 +873,7 @@ const Dashborad = (props) => {
                                         <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%' }}>
                                             <div className='flex w-[100%]'>
                                                 <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                    <span className='text-[13px] font-[700] fontBold'>{t('chart:extroversion')}</span>
+                                                    <span className='text-[13px] font-[700]  '>{t('chart:extroversion')}</span>
                                                     <span className='text-[11px] font-[400] text-[#7F8184]'></span>
                                                 </div>
                                                 <div className='flex flex-col float-right w-[18px]'>

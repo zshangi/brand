@@ -121,7 +121,7 @@ useEffect(() => {
 
                 <div className='flex w-full h-[25px] space-x-[22px] rtl:space-x-reverse'>
                   <div className='flex rounded-full w-[25px] bg-[#8E54E9] justify-center items-center text-[#FFF]'>  {formatNumber(1, i18n.language)}</div>
-                  <div className="h-[25px] font-[700] text-[13px] fontBold ">
+                  <div className="h-[25px] font-[700] text-[13px]   ">
                     {t('addBusiness:firstStepTitle')}
                   </div>
                 </div>
@@ -179,7 +179,7 @@ useEffect(() => {
               <div className='flex flex-col space-y-[10px]  w-full h-fit'>
                 <div className='flex w-full h-[25px] space-x-[22px] rtl:space-x-reverse'>
                   <div className='flex rounded-full w-[25px] bg-[#8E54E9] justify-center items-center text-[#FFF]'>{formatNumber(2, i18n.language)}</div>
-                  <div className="h-[25px] font-[700] text-[13px] fontBold">
+                  <div className="h-[25px] font-[700] text-[13px]  ">
                     {t('addBusiness:secondStepTitle')}
                   </div>
                 </div>

@@ -251,7 +251,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {/* offering type */}
             <div className='flex  w-[100%] '>
               <div className='flex justify-start items-center w-[430px]   h-[32px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
-                <span className='text-[13px] fontBold'>{t('addBusiness:q1')}</span>
+                <span className='text-[13px]  '>{t('addBusiness:q1')}</span>
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
@@ -525,7 +525,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             <div className='flex  w-[100%] '>
 
               <div className='flex justify-start items-center w-[430px] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
-                <span className='text-[13px] fontBold'> {t('addBusiness:commonCurrency')}</span>
+                <span className='text-[13px]  '> {t('addBusiness:commonCurrency')}</span>
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 

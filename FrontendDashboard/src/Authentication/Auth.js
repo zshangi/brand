@@ -108,16 +108,17 @@ function Auth() {
     <>
       <div className='flex justify-content-center  fontRegular' style={{ width: '100%', backgroundColor: '#000230' }}>
         {!isMobile && (
-          <div className={`flex flex-col justify-start h-screen w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
+          <div className={`flex flex-col justify-start h-screen w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' || activeTab === 'terms' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
+           
             <div className='flex relative w-full h-[511px]'>
-              <Button className='absolute text-[15px] fontBold' style={{ right: i18n.language === 'en' ? 20 : 487, top: 193, color: activeTab === 'signup' ? '#4D4D4D' : '#fff' }} onClick={() => handleTabChange('signup')}>
+              <Button className='absolute text-[15px]  ' style={{ right: i18n.language === 'en' ? 20 : 487, top: 193, color: activeTab === 'signup' || activeTab === 'terms' ? '#4D4D4D' : '#fff' }} onClick={() => handleTabChange('signup')}>
                 {i18n.language === 'en' ?
                   <span>Sign up</span>
                   :
                   <span>ثبت نام</span>
                 }
               </Button>
-              <Button className='absolute text-[15px] fontBold' style={{ right: i18n.language === 'en' ? 25 : 507, top: 274, color: activeTab === 'signup' ? '#fff' : '#4D4D4D' }} onClick={() => handleTabChange('login')}>
+              <Button className='absolute text-[15px]  ' style={{ right: i18n.language === 'en' ? 25 : 507, top: 274, color: activeTab === 'signup' || activeTab === 'terms' ? '#fff' : '#4D4D4D' }} onClick={() => handleTabChange('login')}>
                 {i18n.language === 'en' ?
                   <span>Login</span>
                   :

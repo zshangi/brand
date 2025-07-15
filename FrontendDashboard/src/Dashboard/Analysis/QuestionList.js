@@ -137,13 +137,13 @@ const Questionlist = (props) => {
                                                     <Link to={item.link} className='flex space-x-[8px] rtl:space-x-reverse w-[100%] '>
 
                                                         {item.percentComplete === 0 || item.percentComplete > 0 ?
-                                                            <span className='fontBold '>{item.percentComplete}% </span>
+                                                            <span className='  '>{item.percentComplete}% </span>
                                                             :
-                                                            <span className="fontBold">0%</span>
+                                                            <span className=" ">0%</span>
                                                         }
                                                         <span> {t('public:completed')} - </span>
                                                         {(item.percentComplete == 0) ?
-                                                            <span className='text-[#8E54E9] fontBold'> {t('public:start')}</span>
+                                                            <span className='text-[#8E54E9]  '> {t('public:start')}</span>
                                                             :
                                                             (item.percentComplete == 100) ?
                                                                 <span className='text-[#8E54E9] font-bold'> {t('public:view')}</span>

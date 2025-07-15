@@ -53,11 +53,11 @@ const Breadcrumb = (props) => {
 
             <div className='flex flex-col w-fit h-[35px] justify-center text-[11px] font-[500] space-y-[10px]'>
               <div className='w-[100%] pl-2'>
-                <span className='font-[700] fontBold'> {percentComplete}% </span>  
+                <span className='font-[700]  '> {percentComplete}% </span>  
                 <span> {t('public:Breadcrumb_2')}</span> 
 
                 <span className='text-[#8E54E9]'> - </span> 
-                <span className='text-[#8E54E9] text-[11px] font-[700] fontBold'>
+                <span className='text-[#8E54E9] text-[11px] font-[700]  '>
                   {percentComplete === 0 ?
                       <Link to={`/brands`}>{t('public:start')}</Link>
                     :

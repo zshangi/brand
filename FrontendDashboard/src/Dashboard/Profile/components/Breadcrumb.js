@@ -29,7 +29,7 @@ const Breadcrumb = (props) => {
 
             <div className='flex flex-col w-fit h-[35px] justify-center text-[11px] font-[500] space-y-[10px]'>
               <div className='flex w-[100%] px-2 space-x-[8px] rtl:space-x-reverse'>
-                <span className='font-[700] fontBold'>{formatNumber(percentComplete,i18n.language)}% </span>  
+                <span className='font-[700]  '>{formatNumber(percentComplete,i18n.language)}% </span>  
                 <span> {t('profile:Breadcrumb_2')}</span> 
 
   

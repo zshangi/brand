@@ -79,7 +79,7 @@ const ChangeUsetName = () => {
 
               <div className='flex w-full h-[80px] items-center justify-center '>
               
-                  <button onClick={() => handlePayment(10000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px] fontBold font-bold'>
+                  <button onClick={() => handlePayment(10000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
                     {t('pricing:buyplan')}
                   </button>
 
@@ -118,7 +118,7 @@ const ChangeUsetName = () => {
 
               <div className='flex w-full h-[80px] items-center justify-center '>
             
-                  <button onClick={() => handlePayment(15000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px] fontBold font-bold'>
+                  <button onClick={() => handlePayment(15000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
                     {t('pricing:buyplan')}
                   </button>
 

@@ -229,7 +229,7 @@ const DataSeries = (props) => {
 
 
                   <div className="flex flex-col justify-center  items-start text-left w-[250px] h-[40px] px-6 py-4 rounded-[2px]">
-                    <Link className='fontBold' to={`/questionList/${item._id}`}>{item.name}</Link>
+                    <Link className=' ' to={`/questionList/${item._id}`}>{item.name}</Link>
                     <span className='text-[11px] font-[500]'>
                       {i18n.language === 'en' ?
                         <span className="text-[11px] font-[500]">    {format(new Date(item.createdAt), 'dd MMM. yyyy')}</span>
@@ -242,7 +242,7 @@ const DataSeries = (props) => {
 
                   <div className="flex justify-center items-center  w-[300px] ">
                     <div className="flex flex-col items-center w-full text-center">
-                      <span className="text-[13px] font-[700] fontBold">{formatNumber(item.percentComplete, i18n.language)}%</span>
+                      <span className="text-[13px] font-[700]  ">{formatNumber(item.percentComplete, i18n.language)}%</span>
                       <span className="text-[11px] font-[400]">
                         {item.percentComplete === 100 &&
                           <span>{t('public:completed')}</span>

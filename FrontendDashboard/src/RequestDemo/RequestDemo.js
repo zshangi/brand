@@ -44,7 +44,7 @@ function Auth() {
         <div className={`lg:flex flex-col justify-start h-screen hidden lg:w-[572px] bg-[#00017B] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
           <div className='flex relative w-full h-[511px]'>
 
-            <Button className='absolute text-[13px] fontBold' style={{ right: i18n.language === 'en' ? 10 : 490, top: 280, color: activeTab === 'signup' ? '#fff' : '#4D4D4D' }} >
+            <Button className='absolute text-[13px]  ' style={{ right: i18n.language === 'en' ? 10 : 490, top: 280, color: activeTab === 'signup' ? '#fff' : '#4D4D4D' }} >
               {i18n.language === 'en' ?
                 <span>Request demo</span>
                 :

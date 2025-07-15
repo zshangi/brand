@@ -169,7 +169,7 @@ function LogIn(props, { history }) {
         <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[24px] text-[12px]  '>
 
           <Form.Group Id className="flex flex-col space-y-[8px] w-full " controlId="exampleForm.ControlInput1">
-            <Form.Label className=' text-[13px] text-[#4d4d4d] fontBold '> {t('username')}<span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
+            <Form.Label className=' text-[13px] text-[#4d4d4d]   '> {t('username')}<span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
             <div className='relative items-center w-[100%] ' >
               <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
               <Form.Control
@@ -183,7 +183,7 @@ function LogIn(props, { history }) {
           </Form.Group>
 
           <Form.Group className="flex flex-col space-y-[8px] w-full " controlId="exampleForm.ControlInput1">
-            <Form.Label className=' text-[13px] text-[#4d4d4d] fontBold'>{t('password')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
+            <Form.Label className=' text-[13px] text-[#4d4d4d]  '>{t('password')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
             <div className='relative items-center  '  >
               <img src={'/images/icons/lock.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
               <Form.Control
@@ -227,13 +227,13 @@ function LogIn(props, { history }) {
 
         <div className='flex flex-col  w-[100%] space-y-[16px]'>
           <Button onClick={handleLogin}
-            className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[12px] fontBold bg-[#8E54E9] hover:bg-[#6200EE] '>
+            className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[12px]   bg-[#8E54E9] hover:bg-[#6200EE] '>
             {t('login')}
           </Button>
 
           <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500]'>
             <span>{t('donthaveaccount')}</span>
-            <Button className=' text-[#8E54E9] ltr:pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('signup')} > {t('signup')}</Button>
+            <Button className=' text-[#8E54E9] ltr:pr-[4px] rtl:pl-[4px]  ' onClick={() => setActiveTab('signup')} > {t('signup')}</Button>
           </div>
         </div>
 
@@ -259,7 +259,7 @@ function LogIn(props, { history }) {
                   </div>
                   <img src="/images/icons/message-tick.svg" style={{ width: '32px', height: '32px' }} />
 
-                  <span className="text-[18px] fontBold text-[#4d4d4d]">  {t('auth:Forgotyourpassword')}</span>
+                  <span className="text-[18px]   text-[#4d4d4d]">  {t('auth:Forgotyourpassword')}</span>
 
                   <span className="text-[#4d4d4d] text-[12px] pl-[70px] pr-[70px]">
                     {t('auth:sendLink')}
@@ -270,7 +270,7 @@ function LogIn(props, { history }) {
                   <div className="flex  flex-col text-left rtl:text-right   ">
                     <Form noValidate validated={validated} onSubmit={handleSubmit}>
                       <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                        <Form.Label className='text-[14px] fontBold'>{t('username')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
+                        <Form.Label className='text-[14px]  '>{t('username')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
                         <div className='relative items-center w-[395px]  mt-2' >
                           <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
                           <Form.Control
@@ -287,7 +287,7 @@ function LogIn(props, { history }) {
                       </Form.Group>
 
                       <Button
-                        className="w-full h-[37px] rounded text-white background-transparent  outline-none focus:outline-none mb-1 bg-[#8E54E9] hover:bg-[#6200EE] text-[14px] fontBold"
+                        className="w-full h-[37px] rounded text-white background-transparent  outline-none focus:outline-none mb-1 bg-[#8E54E9] hover:bg-[#6200EE] text-[14px]  "
                         type="submit"
                       >
                         {t('auth:recovery')}
@@ -320,7 +320,7 @@ function LogIn(props, { history }) {
 
                 <div className="flex  flex-col  justify-center items-center p-6  rounded-b space-y-[21px]" style={{ textAlign: 'center' }}>
                   <img src={'/images/icons/key-square.svg'} className='mt-5' />
-                  <span className="text-[18px] fontBold text-[#4d4d4d]">  {t('auth:Forgotyourpassword')}</span>
+                  <span className="text-[18px]   text-[#4d4d4d]">  {t('auth:Forgotyourpassword')}</span>
 
                   <span className=' h-[60px] text-[14px] font-[500] pt-[16px] leading-[30px]'>
                     {t('auth:sendCode', { email: `${emailRecovery}` })}
@@ -331,7 +331,7 @@ function LogIn(props, { history }) {
                       <div className='flex space-x-[8px] rtl:space-x-reverse pt-[56px]'>
                         
                         <span className='text-[12px] font-[400]'>{t('auth:doNotRecieveEmail')}</span>
-                        <button onClick={() => setEmailResent(!emailResent)} className='text-[12px] fontBold text-[#8E54E9]'>
+                        <button onClick={() => setEmailResent(!emailResent)} className='text-[12px]   text-[#8E54E9]'>
 
                           {t('auth:resendCode')}
                         </button>

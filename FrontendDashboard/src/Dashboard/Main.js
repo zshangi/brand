@@ -167,7 +167,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                             />
 
                             {notification && (
-                                <div className="absolute flex items-center justify-center text-[9px] fontBold w-[18px] h-[18px] rounded-full bg-[#ffd008] top-[-2px] right-[-7px] text-[#00017B]">
+                                <div className="absolute flex items-center justify-center text-[9px]   w-[18px] h-[18px] rounded-full bg-[#ffd008] top-[-2px] right-[-7px] text-[#00017B]">
                                     {formatNumber(notificationNo, i18n.language)}
                                 </div>
                             )}

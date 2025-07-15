@@ -76,14 +76,14 @@ const ResultModal = (props) => {
                                 </div>
                                 <img src="/images/icons/message-tick.svg" style={{ width: '32px', height: '32px' }} />
 
-                                <span className="text-[18px] fontBold text-[#4d4d4d]">  {t('admin:reportModalTitle')}</span>
+                                <span className="text-[18px]   text-[#4d4d4d]">  {t('admin:reportModalTitle')}</span>
 
 
 
                                 <div className="flex  flex-col text-left rtl:text-right   ">
                                     <Form noValidate onSubmit={handleSubmitReport}>
                                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                                            <Form.Label className='text-[14px] fontBold'>{t('admin:reportName')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
+                                            <Form.Label className='text-[14px]  '>{t('admin:reportName')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
                                             <div className='relative items-center w-[395px]  mt-2' >
                                                 <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
                                                 <Form.Control
@@ -99,7 +99,7 @@ const ResultModal = (props) => {
                                         </Form.Group>
 
                                         <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                                            <Form.Label className='text-[14px] fontBold'>{t('admin:fileReport')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
+                                            <Form.Label className='text-[14px]  '>{t('admin:fileReport')}<span className='text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]' >*</span></Form.Label>
                                             <div className="custom-file-input space-x-2">
                                                 <input
                                                     type="file"
@@ -131,7 +131,7 @@ const ResultModal = (props) => {
                                         </Form.Group>
 
                                         <Button
-                                            className="w-full h-[37px] rounded text-white background-transparent  outline-none focus:outline-none mb-1 bg-[#8E54E9] hover:bg-[#6200EE] text-[14px] fontBold"
+                                            className="w-full h-[37px] rounded text-white background-transparent  outline-none focus:outline-none mb-1 bg-[#8E54E9] hover:bg-[#6200EE] text-[14px]  "
                                             type="submit"
                                         >
                                             {t('public:submit')}
@@ -153,7 +153,7 @@ const ResultModal = (props) => {
                                 </div>
                                 <img src="/images/icons/message-tick.svg" style={{ width: '32px', height: '32px' }} />
 
-                                <span className="text-[18px] fontBold text-[#4d4d4d]">  {t('admin:submitReport')}</span>
+                                <span className="text-[18px]   text-[#4d4d4d]">  {t('admin:submitReport')}</span>
 
 
 

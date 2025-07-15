@@ -116,7 +116,7 @@ const FormRequest = (props) => {
 
                 <div className='flex w-full  space-x-[20px] rtl:space-x-reverse'>
                     <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('auth:firstname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -133,7 +133,7 @@ const FormRequest = (props) => {
                         </div>
                     </Form.Group>
                     <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('auth:lastname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -151,7 +151,7 @@ const FormRequest = (props) => {
                     </Form.Group>
 
                     <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('auth:email')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -173,7 +173,7 @@ const FormRequest = (props) => {
                 <div className='flex w-full space-x-[20px] rtl:space-x-reverse'>
                   
                     <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('auth:phonenumber')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -191,7 +191,7 @@ const FormRequest = (props) => {
                     </Form.Group>
                    
                    <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('auth:country')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -261,7 +261,7 @@ const FormRequest = (props) => {
 
 
                     <Form.Group className="flex flex-col space-y-[8px] w-[200px]" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('auth:companyname')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -284,7 +284,7 @@ const FormRequest = (props) => {
      
 
                 <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
-                    <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                    <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                         {t('public:desc')}
                     </Form.Label>
                     <div className="relative items-center">
@@ -303,7 +303,7 @@ const FormRequest = (props) => {
 
 
                 <Button onClick={submitHandler}
-                    className=' w-[100%] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                    className=' w-[100%] h-[37px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                     {t('public:submit')}
                 </Button>
 

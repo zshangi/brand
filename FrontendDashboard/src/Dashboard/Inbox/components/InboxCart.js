@@ -20,15 +20,15 @@ const InboxTable = (props) => {
                 <div key={index} className="flex  flex-col w-full justify-start items-start h-fit border p-4 space-y-4  border-[#DCD9FF] rounded-[8px] hover:bg-white ">
 
                     <div className="flex  items-center space-x-1 rtl:space-x-reverse  ">
-                        <span className='fontBold'>{t('inbox:sender')}:  </span> <span> {item.sender.username}</span>
+                        <span className=' '>{t('inbox:sender')}:  </span> <span> {item.sender.username}</span>
                     </div>
 
                     <div className="flex  items-center space-x-1 rtl:space-x-reverse   ">
-                        <span className='fontBold'>{t('inbox:reciever')}: </span> <span> {item.receiver.username}</span>
+                        <span className=' '>{t('inbox:reciever')}: </span> <span> {item.receiver.username}</span>
                     </div>
 
                     <div className="flex  items-center space-x-1 rtl:space-x-reverse   ">
-                        <span className='fontBold'>{t('inbox:subject')}: </span> <span>{item.subject}</span>
+                        <span className=' '>{t('inbox:subject')}: </span> <span>{item.subject}</span>
                     </div>
 
                     <div className="flex  items-center ">

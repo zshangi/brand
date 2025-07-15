@@ -341,7 +341,7 @@ const Dashborad = (props) => {
                                     <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
                                         <div className='flex w-[100%]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700] fontBold'>{t('chart:I34')}</span>
+                                                <span className='text-[13px] font-[700]  '>{t('chart:I34')}</span>
                                             </div>
                                             <div onClick={() => handle_definition_modal("I34")}  className='flex flex-col float-right w-[18px] cursor-pointer'>
                                                 <img  className="cursor-pointer" src={'/images/icons/menu.svg'} />
@@ -554,7 +554,7 @@ const Dashborad = (props) => {
                                             <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
                                                 <div className='flex w-[100%]'>
                                                     <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I2_title')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I2_title')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I2_text', { SP: `${QA07}` })}</span>
                                                     </div>
                                                     <div className='flex flex-col float-right w-[18px]'>
@@ -571,16 +571,16 @@ const Dashborad = (props) => {
                                                 {/* I8 ****************************************************/}
                                                 <div className='flex flex-col w-[33%] bg-[#F5F4FF] space-y-[10px] rounded-[20px] pt-[18px] pb-[18px] pl-[27px] pr-[27px] ltr:border-l-8 ltr:border-l-[#75AAFF] rtl:border-r-8 rtl:border-r-[#75AAFF]  text-[#4d4d4d]' >
                                                     <div className='flex flex-col w-full  justify-center space-y-[9px]'>
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I8_title')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I8_title')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I8_text', { SP: `${QA07}` })}</span>
                                                     </div>
                                                     <div className='w-[100%] flex h-[43px] items-center '>
-                                                        <div className='w-[100%] float-left text-[20px] font-[700] fontBold'>{formatNumber(I35, i18n.language)}%</div>
+                                                        <div className='w-[100%] float-left text-[20px] font-[700]  '>{formatNumber(I35, i18n.language)}%</div>
                                                         <div className='flex flex-col w-[90px] items-center float-right space-y-[8px] ' style={{ direction: 'ltr' }}>
                                                             {(I35_grow < 0) ?
                                                                 <>
                                                                     <img src={'/images/icons/polygonRed.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I35_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I35_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -589,7 +589,7 @@ const Dashborad = (props) => {
                                                                 <>
 
                                                                     <img src={'/images/icons/polygonGreen.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I35_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I35_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -603,17 +603,17 @@ const Dashborad = (props) => {
                                                 <div className='flex flex-col w-[33%] bg-[#F5F4FF] space-y-[10px] rounded-[20px] pt-[18px] pb-[18px] pl-[27px] pr-[27px] ltr:border-l-8 ltr:border-l-[#FFCC00] rtl:border-r-8 rtl:border-r-[#FFCC00]  text-[#4d4d4d]' >
                                                     <div className='flex flex-col w-full  justify-center space-y-[9px]'>
 
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I21')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I21')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I1_text', { AP: `${QA01}` })}</span>
                                                     </div>
 
                                                     <div className='w-[100%] flex h-[43px] items-center '>
-                                                        <div className='w-[100%] float-left text-[24px] font-[700] fontBold'>{formatNumber(I39, i18n.language)}%</div>
+                                                        <div className='w-[100%] float-left text-[24px] font-[700]  '>{formatNumber(I39, i18n.language)}%</div>
                                                         <div className='flex flex-col w-[90px] items-center float-right space-y-[8px]'>
                                                             {(I39_grow < 0) ?
                                                                 <>
                                                                     <img src={'/images/icons/polygonRed.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I39_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I39_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -622,7 +622,7 @@ const Dashborad = (props) => {
                                                                 <>
 
                                                                     <img src={'/images/icons/polygonGreen.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I39_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I39_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -634,16 +634,16 @@ const Dashborad = (props) => {
                                                 <div className='flex flex-col w-[33%] bg-[#F5F4FF] space-y-[10px] rounded-[20px] pt-[18px] pb-[18px] pl-[27px] pr-[27px] ltr:border-l-8 ltr:border-l-[#8E54E9] rtl:border-r-8 rtl:border-r-[#8E54E9]  text-[#4d4d4d]' >
                                                     <div className='flex flex-col w-full  justify-center space-y-[9px]'>
 
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I22')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I22')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I1_text', { AP: `${QA01}` })}</span>
                                                     </div>
                                                     <div className='w-[100%] flex h-[43px] items-center '>
-                                                        <div className='w-[100%] float-left text-[24px] font-[700] fontBold'>{formatNumber(I22, i18n.language)}%</div>
+                                                        <div className='w-[100%] float-left text-[24px] font-[700]  '>{formatNumber(I22, i18n.language)}%</div>
                                                         <div className='flex flex-col w-[90px] items-center float-right space-y-[8px]'>
                                                             {(I22_grow < 0) ?
                                                                 <>
                                                                     <img src={'/images/icons/polygonRed.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I22_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I22_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -652,7 +652,7 @@ const Dashborad = (props) => {
                                                                 <>
 
                                                                     <img src={'/images/icons/polygonGreen.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I22_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I22_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -715,7 +715,7 @@ const Dashborad = (props) => {
                                             <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '400px' }}>
                                                 <div className='flex w-[100%] h-[50px]'>
                                                     <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I31_title')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I31_title')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                                     </div>
                                                     <div className='flex flex-col float-right w-[18px]'>
@@ -736,7 +736,7 @@ const Dashborad = (props) => {
                                             <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '407px' }}>
                                                 <div className='flex w-[100%] h-[50px]'>
                                                     <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I28')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I28')}</span>
                                                     </div>
                                                     <div className='flex flex-col float-right w-[18px]'>
                                                         <img src={'/images/icons/menu.svg'} />
@@ -756,16 +756,16 @@ const Dashborad = (props) => {
                                                 {/* I23 ****************************************************/}
                                                 <div className='flex flex-col w-[33%] bg-[#F5F4FF] space-y-[10px] rounded-[20px] pt-[18px] pb-[18px] pl-[27px] pr-[27px] ltr:border-l-8 ltr:border-l-[#75AAFF] rtl:border-r-8 rtl:border-r-[#75AAFF]  text-[#4d4d4d]' >
                                                     <div className='flex flex-col w-full  justify-center space-y-[9px]'>
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I23')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I23')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                                     </div>
                                                     <div className='w-[100%] flex h-[43px] items-center '>
-                                                        <div className='w-[100%] float-left text-[20px] font-[700] fontBold'>{formatNumber(I23, i18n.language)}%</div>
+                                                        <div className='w-[100%] float-left text-[20px] font-[700]  '>{formatNumber(I23, i18n.language)}%</div>
                                                         <div className='flex flex-col w-[90px] items-center float-right space-y-[8px] ' style={{ direction: 'ltr' }}>
                                                             {(I35_grow < 0) ?
                                                                 <>
                                                                     <img src={'/images/icons/polygonRed.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I35_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I35_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -774,7 +774,7 @@ const Dashborad = (props) => {
                                                                 <>
 
                                                                     <img src={'/images/icons/polygonGreen.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I35_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I35_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -788,17 +788,17 @@ const Dashborad = (props) => {
                                                 <div className='flex flex-col w-[33%] bg-[#F5F4FF] space-y-[10px] rounded-[20px] pt-[18px] pb-[18px] pl-[27px] pr-[27px] ltr:border-l-8 ltr:border-l-[#FFCC00] rtl:border-r-8 rtl:border-r-[#FFCC00]  text-[#4d4d4d]' >
                                                     <div className='flex flex-col w-full  justify-center space-y-[9px]'>
 
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I11_title')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I11_title')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
                                                     </div>
 
                                                     <div className='w-[100%] flex h-[43px] items-center '>
-                                                        <div className='w-[100%] float-left text-[24px] font-[700] fontBold'>{formatNumber(I39, i18n.language)}%</div>
+                                                        <div className='w-[100%] float-left text-[24px] font-[700]  '>{formatNumber(I39, i18n.language)}%</div>
                                                         <div className='flex flex-col w-[90px] items-center float-right space-y-[8px]'>
                                                             {(I39_grow < 0) ?
                                                                 <>
                                                                     <img src={'/images/icons/polygonRed.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I39_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I39_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -807,7 +807,7 @@ const Dashborad = (props) => {
                                                                 <>
 
                                                                     <img src={'/images/icons/polygonGreen.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I39_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I39_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -819,16 +819,16 @@ const Dashborad = (props) => {
                                                 <div className='flex flex-col w-[33%] bg-[#F5F4FF] space-y-[10px] rounded-[20px] pt-[18px] pb-[18px] pl-[27px] pr-[27px] ltr:border-l-8 ltr:border-l-[#8E54E9] rtl:border-r-8 rtl:border-r-[#8E54E9]  text-[#4d4d4d]' >
                                                     <div className='flex flex-col w-full  justify-center space-y-[9px]'>
 
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I22')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I22')}</span>
                                                         <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I1_text', { AP: `${QA01}` })}</span>
                                                     </div>
                                                     <div className='w-[100%] flex h-[43px] items-center '>
-                                                        <div className='w-[100%] float-left text-[24px] font-[700] fontBold'>{formatNumber(I22, i18n.language)}%</div>
+                                                        <div className='w-[100%] float-left text-[24px] font-[700]  '>{formatNumber(I22, i18n.language)}%</div>
                                                         <div className='flex flex-col w-[90px] items-center float-right space-y-[8px]'>
                                                             {(I22_grow < 0) ?
                                                                 <>
                                                                     <img src={'/images/icons/polygonRed.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I22_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I22_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -837,7 +837,7 @@ const Dashborad = (props) => {
                                                                 <>
 
                                                                     <img src={'/images/icons/polygonGreen.svg'} className='w-[25px] h-[25px]' />
-                                                                    <span className='text-[14px] font-[700] fontBold'>{formatNumber(I22_grow, i18n.language)}%</span>
+                                                                    <span className='text-[14px] font-[700]  '>{formatNumber(I22_grow, i18n.language)}%</span>
                                                                 </>
                                                                 :
                                                                 null
@@ -865,7 +865,7 @@ const Dashborad = (props) => {
                                             <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '۳07px' }}>
                                                 <div className='flex w-[100%] h-[50px]'>
                                                     <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I32')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I32')}</span>
                                                     </div>
                                                     <div className='flex flex-col float-right w-[18px]'>
                                                         <img src={'/images/icons/menu.svg'} />
@@ -898,7 +898,7 @@ const Dashborad = (props) => {
                                                 <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%' }}>
                                                     <div className='flex w-[100%]'>
                                                         <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                            <span className='text-[13px] font-[700] fontBold'>{t('chart:promotionism')}</span>
+                                                            <span className='text-[13px] font-[700]  '>{t('chart:promotionism')}</span>
                                                             <span className='text-[11px] font-[400] text-[#7F8184]'></span>
                                                         </div>
                                                         <div className='flex flex-col float-right w-[18px]'>
@@ -964,7 +964,7 @@ const Dashborad = (props) => {
                                             <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
                                                 <div className='flex w-[100%] h-[50px]'>
                                                     <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                        <span className='text-[13px] font-[700] fontBold'>{t('chart:I5_title')}</span>
+                                                        <span className='text-[13px] font-[700]  '>{t('chart:I5_title')}</span>
                                                     </div>
                                                     <div className='flex flex-col float-right w-[18px]'>
                                                         <img src={'/images/icons/menu.svg'} />
@@ -1052,7 +1052,7 @@ const Dashborad = (props) => {
                                                 <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%' }}>
                                                     <div className='flex w-[100%]'>
                                                         <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                            <span className='text-[13px] font-[700] fontBold'>{t('chart:extroversion')}</span>
+                                                            <span className='text-[13px] font-[700]  '>{t('chart:extroversion')}</span>
                                                             <span className='text-[11px] font-[400] text-[#7F8184]'></span>
                                                         </div>
                                                         <div className='flex flex-col float-right w-[18px]'>

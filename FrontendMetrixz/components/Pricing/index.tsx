@@ -299,7 +299,7 @@ const Pricing: React.FC = () => {
                 </div>
                
                 <div className="flex flex-col space-y-[8px] w-full">
-                  <div className="text-[13px] text-[#4d4d4d] fontBold">
+                  <div className="text-[13px] text-[#4d4d4d]  ">
                     {t('namecompay')}
                     <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                   </div>
@@ -314,7 +314,7 @@ const Pricing: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col space-y-[8px] w-full" >
-                  <div className="text-[13px] text-[#4d4d4d] fontBold">
+                  <div className="text-[13px] text-[#4d4d4d]  ">
                     {t('email')}
                     <span className="text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]">*</span>
                   </div>
@@ -329,7 +329,7 @@ const Pricing: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col space-y-[8px] w-full" >
-                  <div className="text-[13px] text-[#4d4d4d] fontBold">
+                  <div className="text-[13px] text-[#4d4d4d]  ">
                     {t('numberofbrand')}
                     <span className="text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]">*</span>
                   </div>
@@ -345,7 +345,7 @@ const Pricing: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col space-y-[8px] w-full" >
-                  <div className="text-[13px] text-[#4d4d4d] fontBold">
+                  <div className="text-[13px] text-[#4d4d4d]  ">
                     {t('desc')}
                     <span className="text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]">*</span>
                   </div>
@@ -362,7 +362,7 @@ const Pricing: React.FC = () => {
 
                 <div className="w-full h-[40px] flex items-center">
                   <button   onClick={() => [setShowModalMore(false),setShowModalConfirm(true)]}
-                        className=' w-[100%] h-[37px] mt-[32px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                        className=' w-[100%] h-[37px] mt-[32px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('sendmore')}
                     </button>
                     </div>

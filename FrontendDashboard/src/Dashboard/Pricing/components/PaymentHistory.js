@@ -70,7 +70,7 @@ const DataSeries = (props) => {
                                             })()}
                                 `}>
                                             <div className="flex flex-col justify-start  items-start px-[16px]  w-[300px] h-[40px] ">
-                                                <Link className='fontBold' to={`/questionList/${item._id}`}>{item.ref_id || '---'}</Link>
+                                                <Link className=' ' to={`/questionList/${item._id}`}>{item.ref_id || '---'}</Link>
                                                 <span className='text-[11px] font-[500]'>
                                                     {i18n.language === 'en' ?
                                                         <span className="text-[11px] font-[500]">    {format(new Date(item.createdAt), 'dd MMM. yyyy')}</span>

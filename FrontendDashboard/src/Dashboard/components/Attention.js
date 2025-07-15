@@ -23,7 +23,7 @@ const Attention = (props) => {
           <span className='text-[14px] font-[700] pr-[16px] pl-[8px]'>  توجه </span>
         }
 
-        <span className='text-[12px] font-[500] h-full pl-[24px] rtl:pr-[24px] fontBold '>
+        <span className='text-[12px] font-[500] h-full pl-[24px] rtl:pr-[24px]   '>
           {title}
         </span>
       </div>

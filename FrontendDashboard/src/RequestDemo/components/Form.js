@@ -131,7 +131,7 @@ function SignUp(props) {
 
                         <div className='flex w-full  space-x-[20px] rtl:space-x-reverse'>
                             <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
-                                <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                                <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                                     {t('firstname')}
                                     <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                                 </Form.Label>
@@ -148,7 +148,7 @@ function SignUp(props) {
                                 </div>
                             </Form.Group>
                             <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
-                                <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                                <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                                     {t('lastname')}
                                     <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                                 </Form.Label>
@@ -169,7 +169,7 @@ function SignUp(props) {
 
                         <div className='flex w-full space-x-[20px] rtl:space-x-reverse'>
                             <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
-                                <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                                <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                                     {t('email')}
                                     <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                                 </Form.Label>
@@ -186,7 +186,7 @@ function SignUp(props) {
                                 </div>
                             </Form.Group>
                             <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
-                                <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                                <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                                     {t('phonenumber')}
                                     <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                                 </Form.Label>
@@ -208,7 +208,7 @@ function SignUp(props) {
 
                         <div className='flex w-full space-x-[20px] rtl:space-x-reverse'>
                             <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
-                                <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                                <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                                     {t('country')}
                                     <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                                 </Form.Label>
@@ -277,7 +277,7 @@ function SignUp(props) {
                             </Form.Group>
 
                             <Form.Group className="flex flex-col space-y-[8px] w-1/2" controlId="exampleForm.ControlInput1">
-                                <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                                <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                                     {t('companyname')}
                                     <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                                 </Form.Label>
@@ -297,7 +297,7 @@ function SignUp(props) {
                         </div>
 
                         <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
-                            <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                            <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                                 {t('howwecanhelpyou')}
                             </Form.Label>
                             <div className="relative items-center">
@@ -316,7 +316,7 @@ function SignUp(props) {
 
 
                         <Button onClick={submitHandler}
-                            className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                            className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                             {t('SchedulemyDemo')}
                         </Button>
 

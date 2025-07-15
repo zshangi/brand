@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
 function Terms(props) {
+   const activeTab = props.activeTab
+    const setActiveTab = props.setActiveTab
+
     const { t, i18n } = useTranslation('auth');
 
     return (

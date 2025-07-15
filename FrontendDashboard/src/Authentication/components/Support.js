@@ -64,7 +64,7 @@ function SignUp(props) {
                 </div>
                 <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('namefamily')}
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -80,7 +80,7 @@ function SignUp(props) {
                     </Form.Group>
 
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('profile:mobile')}
 
                         </Form.Label>
@@ -98,7 +98,7 @@ function SignUp(props) {
 
 
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             {t('message')}
                             <span className="text-[#8E54E9] ltr:pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -128,7 +128,7 @@ function SignUp(props) {
                 <div className='flex flex-col  w-[100%] space-y-[16px]'>
 
                     <Button onClick={handleSupport}
-                        className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                        className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('sendsupport')}
                     </Button>
 

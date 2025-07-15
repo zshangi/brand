@@ -360,7 +360,7 @@ const CompanyTable = (props) => {
                           className={`flex flex-col justify-center items-start text-left w-[300px] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px]`}
                           style={i18n.language === 'en' ? { borderLeftColor: color } : { borderRightColor: color }}
                         >
-                          <span className='fontBold'>{item.company.name}</span>
+                          <span className=' '>{item.company.name}</span>
 
                           {i18n.language === 'en' ?
                             <span className="text-[11px] font-[500]">{format(new Date(item.company.createdAt), 'dd MMM. yyyy')}</span>
@@ -372,14 +372,14 @@ const CompanyTable = (props) => {
                         </div>
 
                         <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[300px] px-6 py-4 cursor-pointer">
-                          <div className="flex flex-col items-center fontBold">
+                          <div className="flex flex-col items-center  ">
                             <span>{item.name}</span>
                           </div>
                         </div>
 
                         <div onClick={() => handleNavigateBusinessForm(item._id)} className="flex justify-center items-center w-[300px] px-6 py-4">
                           <div className="flex flex-col text-center">
-                            <span className='fontBold'>{item.percentComplete}%</span>
+                            <span className=' '>{item.percentComplete}%</span>
                             <span className="text-[11px] font-[500]">
                               {item.percentComplete === 100 &&
                                 <span>{t('public:completed')}</span>

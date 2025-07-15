@@ -31,7 +31,7 @@ const LoginWithMedia = () => {
       <div>
         <div className="flex w-[100%] max-w-[490px] items-center mt-10 mb-10">
           <div className="flex-1 h-[1px] w-[50%] bg-[#DCD9FF]"></div>
-          <div className="ml-2 mr-2 text-[14px] fontBold text-[#4D4D4D]">{t('or')}</div>
+          <div className="ml-2 mr-2 text-[14px]   text-[#4D4D4D]">{t('or')}</div>
           <div className="flex-1 h-[1px] w-[50%] bg-[#DCD9FF]"></div>
         </div>
 

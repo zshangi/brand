@@ -80,7 +80,7 @@ function SignUp(props) {
             <div className={`flex flex-col  w-[100%] max-w-[490px] space-y-[48px] items-center `}>
        <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
-                        <Form.Label className="text-[13px] text-[#4d4d4d] fontBold">
+                        <Form.Label className="text-[13px] text-[#4d4d4d]  ">
                             شماره تلفن همراه
                             <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
                         </Form.Label>
@@ -111,7 +111,7 @@ function SignUp(props) {
                         />
                         <Form.Check.Label  className="flex items-center space-x-1 rtl:space-x-reverse">
                             <button  className="text-[#4d4d4d] text-[10px] pr-[2px] pl-[2px] font-[500] cursor-pointer">{t('with')}</button>
-                            <span className="text-[10px] fontBold text-[#8E54E9]">{t('agree')}</span>
+                            <span className="text-[10px]   text-[#8E54E9]">{t('agree')}</span>
                             <span className="text-[10px] text-[#4d4d4d]">{t('terms')}</span>
                         </Form.Check.Label>
                     </Form.Check>
@@ -122,17 +122,17 @@ function SignUp(props) {
                 <div className='flex flex-col  w-[100%] space-y-[16px]'>
 
                     <Button 
-                        className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px] fontBold bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
+                        className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('signup')}
                     </Button>
                     <div className='w-full'>
                     <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-start'>
                         <span>{t('haveAccount')}</span>
-                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('login')} > {t('login')}</Button>
+                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px]  ' onClick={() => setActiveTab('login')} > {t('login')}</Button>
                     </div>
                     {i18n.language === 'fa'&&
                     <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-end'>
-                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px] fontBold' onClick={() => setActiveTab('signup')} > ورود از طریق ایمیل </Button>
+                        <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px]  ' onClick={() => setActiveTab('signup')} > ورود از طریق ایمیل </Button>
                         </div>
 }
                     </div>
@@ -208,7 +208,7 @@ function SignUp(props) {
                                         <img src="/images/icons/danger.svg" style={{ width: '32px', height: '32px' }} />
 
                                     </div>
-                                    <span className='text-[14px] fontBold'>Terms and Condiditions</span>
+                                    <span className='text-[14px]  '>Terms and Condiditions</span>
                                     <span className="text-[12px] font-400  text-[#4D4D4D] leading-[25px]">
                                         Businesses operating online are connected to a world wide web of potential customers, but you’re also exposed to several risks — sometimes at the hands of those same consumers.
 

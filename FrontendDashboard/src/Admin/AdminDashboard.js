@@ -42,7 +42,7 @@ const AdminDashboard = () => {
       ) : (
         <div className='w-[70%]'>
           {/* Table header */}
-          <div className='flex justify-between border-b-[1px] border-b-[#8E55E9] font-[700] fontbold text-[#8E55E9]'>
+          <div className='flex justify-between border-b-[1px] border-b-[#8E55E9] font-[700]   text-[#8E55E9]'>
             <div className='text-right w-1/4'>Data Series</div>
             <div className='text-right w-1/4'>Company</div>
             <div className='text-right w-1/4'>Brand</div>

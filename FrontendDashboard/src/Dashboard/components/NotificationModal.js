@@ -17,13 +17,13 @@ const NotificationModal = ({ isOpen, notifications, onClose, position }) => {
     >
       <div className="flex border-b">
         <button
-          className={`w-1/2 py-2 fontBold ${activeTab === 'unread' ? 'border-b-2 border-blue-500' : ''}`}
+          className={`w-1/2 py-2   ${activeTab === 'unread' ? 'border-b-2 border-blue-500' : ''}`}
           onClick={() => setActiveTab('unread')}
         >
           {t('inbox:unread')}
         </button>
         <button
-          className={`w-1/2 py-2 fontBold ${activeTab === 'whatsnew' ? 'border-b-2 border-blue-500' : ''}`}
+          className={`w-1/2 py-2   ${activeTab === 'whatsnew' ? 'border-b-2 border-blue-500' : ''}`}
           onClick={() => setActiveTab('whatsnew')}
         >
            {t('inbox:whatsnew')}
@@ -37,7 +37,7 @@ const NotificationModal = ({ isOpen, notifications, onClose, position }) => {
                 <li key={index} className="border-b p-2">
                     <div className='flex w-full space-x-[50px] rtl:space-x-reverse' >
                     <Link className='flex w-full space-x-[50px] rtl:space-x-reverse'  to={`/inbox-details/${notification.number_inbox}`}>
-                    <span className='fontBold'>{notification.subject}</span>
+                    <span className=' '>{notification.subject}</span>
                   <span>{notification.content.substring(0, 50)}...</span>
                   </Link>
                   </div>
@@ -50,7 +50,7 @@ const NotificationModal = ({ isOpen, notifications, onClose, position }) => {
         )}
         {activeTab === 'whatsnew' && (
           <p>
-Stay up to date with our latest features and announcements. Check out our blog for more details!          </p>
+از آخرین ویژگی‌ها و اطلاعیه‌های ما مطلع شوید. برای اطلاعات بیشتر به وبلاگ ما مراجعه کنید!     </p>
         )}
       </div>
      

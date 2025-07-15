@@ -154,7 +154,7 @@ const Support = () => {
 
 
         {/* SubCategories List Using Cart Component */}
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-[1120px] px-4'>
+        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-[1120px] px-4 pb-[50px]'>
           {category.subCategories && category.subCategories.length > 0 ? (
             category.subCategories.map((sub) => (
               <Cart
