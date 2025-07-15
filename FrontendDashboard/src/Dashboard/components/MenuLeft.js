@@ -284,7 +284,7 @@ const MenuLeft = (props) => {
                         title={t('analysis:modalDisableTitle')}
                         text={t('analysis:modalDisableText')}
                         onClick={() => setAnalysisDisable(false)} // Close modal handler
-                        icon={'/images/icons/danger.svg'}
+          icon={'/images/icons/warning.svg'}
                         cancleButton={true}
                         submitButton={{
                             text: t('public:continue'),

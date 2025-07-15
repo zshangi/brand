@@ -13,9 +13,10 @@ import { useNavigate } from 'react-router-dom';
 
 const MainForm = (props) => {
     const { t, i18n } = useTranslation('addBusiness');
-     const navigate = useNavigate();
+    const navigate = useNavigate();
 
     const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
+    const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false)
 
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     const dispatch = useDispatch();
@@ -53,25 +54,25 @@ const MainForm = (props) => {
         );
     }, [id])
 
-  const confirmData = () =>{
-      
-    const url = '/api/v1/brands/confirm-data/';
-    const data = {
-      id,
+    const confirmData = () => {
+        const url = '/api/v1/brands/confirm-data/';
+        const data = {
+            id,
+        };
+
+        axios.post(url, data)
+            .then(response => {
+                setIsAlertModalSubmit(true);
+
+                // Close modal after 10 seconds and then redirect
+                setTimeout(() => {
+                    navigate('/brands');
+                }, 10000); // 10 seconds delay
+            })
+            .catch(error => {
+                console.error('Error creating brand profile:', error);
+            });
     };
-
-    axios.post(url, data)
-      .then(response => {
-        navigate('/brands')
-
-
-      })
-      .catch(error => {
-        console.error('Error creating brand profile:', error);
-      });
-
-
-  } 
     const gotoinitialsetting = () => {
         navigate(`/add-business/${id}`)
     }
@@ -92,309 +93,322 @@ const MainForm = (props) => {
                 <Breadcrumb title={t('addBusiness:Breadcrumb')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} selectedBrandName={selectedBrandName} setSelectedBrandName={setSelectedBrandName} />
                 <div className='h-screen overflow-y-auto'>
 
-                <div className='flex flex-col  space-y-[32px] px-[64px]'>
-                    <div className='flex'>
-                        <Attention title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
+                    <div className='flex flex-col  space-y-[32px] px-[64px]'>
+                        <div className='flex'>
+                            <Attention title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
+                        </div>
+                        {brand &&
+
+
+
+
+                            <>
+                                <div className='w-full  bg-white'>
+                                    <div className=' flex flex-col items-start w-full  space-y-[16px] p-[56px] rounded-[4px] bg-[#f4f5ff] '>
+                                        <div className='flex w-full space-x-[20px] border-b border-[#DCD9FF] rtl:space-x-reverse items-center justify-start'>
+                                            <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
+                                                <img src={brand.logo_image} className='w-[80px] h-auto rounded-full' />
+
+                                            </div>
+                                            <div className='flex flex-col items-start font-bold justify-center space-y-[8px] w-[calc(100%-100px)] h-[150px]'>
+                                                <span>{brand.company.name}</span>
+                                                <span>{brand.name}</span>
+                                            </div>
+                                        </div>
+                                        <div className='grid grid-cols-3 gap-[32px] py-[20px]'>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:offering')}</span>
+                                                <span className=' text-[13px] font-[700]'>{brand.offering_type}</span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessType')}</span>
+                                                <span className=' text-[13px] font-[700]'>
+                                                    {typeof brand.business_type === 'string' && brand.business_type.startsWith('[')
+                                                        ? JSON.parse(brand.business_type).join(', ')
+                                                        : brand.business_type
+                                                    }                      </span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:industry')}</span>
+                                                <span className=' text-[13px] font-[700]'>
+                                                    {typeof brand.industry === 'string' && brand.industry.startsWith('[')
+                                                        ? JSON.parse(brand.industry).join(', ')
+                                                        : brand.industry
+                                                    }
+                                                </span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>{t('addBusiness:YearinOperation')}</span>
+                                                <span className=' text-[13px] font-[700]'>{brand.years_in_operation}</span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('public:year')}</span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>{t('addBusiness:EmployeeCount')}</span>
+                                                <span className=' text-[13px] font-[700]'> {brand.employee_count}</span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            ارز رایج برند شما
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            ِYour brans's currency:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {brand.currency}</span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            بازار کسب و کار شما
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            ِYour brand's Marketing :
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {brand.business_market_description}</span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            رقبای کسب و کار شما
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            ِYour brand's Competitor :
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {brand.serious_competitors_count}</span>
+                                                <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                            </div>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            آدرس محل کار :
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            Address:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {brand.postal_address}</span>
+
+                                            </div>
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            تلفن محل کار :
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            Phone Number:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {brand.work_phone}</span>
+
+                                            </div>
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            وب سایت :
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            Web Site:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {(brand.website) ? brand.website : '--'}</span>
+
+                                            </div>
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            فیس بوک  :
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            facebook:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {(brand.facebook) ? brand.facebook : '--'}</span>
+
+                                            </div>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            اینستاگرام   :
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            Instagram:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {(brand.instagram) ? brand.instagram : '--'}</span>
+
+                                            </div>
+
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            یوتوب   :
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            youtube:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {(brand.youtube) ? brand.youtube : '--'}</span>
+
+                                            </div>
+
+                                            <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                                <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                                <span className='text-[13px]  font-[400] '>
+                                                    {i18n.language === 'fa' ?
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            لینکدین   :
+                                                        </span>
+                                                        :
+                                                        <span className='text-[13px]  font-[400] '>
+                                                            Linkedin:
+                                                        </span>
+                                                    }
+                                                </span>
+                                                <span className=' text-[13px] font-[700]'> {(brand.linkedin) ? brand.linkedin : '--'}</span>
+
+                                            </div>
+
+
+                                        </div>
+                                        <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
+                                            <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
+                                            <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessOperation')}</span>
+                                            <span className=' text-[13px] font-[700]'>
+                                                {typeof brand.business_operation_type === 'string' && brand.business_operation_type.startsWith('[')
+                                                    ? JSON.parse(brand.business_operation_type).join(', ')
+                                                    : brand.business_operation_type
+                                                }
+                                            </span>
+                                            <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+
+                                        </div>
+
+                                        <div className="flex  w-full  items-center justify-end  p-[16px]  space-x-[16px] rtl:space-x-reverse">
+
+                                            <button onClick={() => setIsAlertModalEdit(true)}
+                                                className="flex justify-center  items-center w-[70px] h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
+                                                type="button"
+                                            >
+                                                {t('public:edit')}
+                                            </button>
+                                            {brand.percentComplete < 100 &&
+                                                <button onClick={confirmData}
+                                                    className="flex justify-center  items-center w-[70px] h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
+                                                    type="button"
+                                                >
+                                                    {t('public:submit')}
+                                                </button>
+                                            }
+
+                                        </div>
+
+
+
+                                    </div>
+
+                                </div>
+
+                                {isAlertModalEdit && (
+                                    <AlertModal
+                                        title={t('addBusiness:modalEditBusinessTitle')}
+                                        text={t('addBusiness:modalEditBusinessText')}
+                                        onClick={() => setIsAlertModalEdit(false)} // Close modal handler
+                                        icon={'/images/icons/danger.svg'}
+                                        cancleButton={true}
+                                        submitButton={{
+                                            text: t('public:confirm'),
+                                            onClick: gotoinitialsetting,
+                                        }}
+                                    />
+                                )}
+
+
+                                {isAlertModalSubmit && (
+                                    <AlertModal
+                                        title={t('public:submitmodal_title')}
+                                        text={t('public:submitmodal_text')}
+                                        onClick={() => {
+                                            setIsAlertModalSubmit(false); // Close modal
+                                            navigate('/brands');              // Redirect immediately
+                                        }} icon={'/images/icons/tick-square.svg'}
+
+                                    />
+                                )}
+                            </>
+
+                        }
+
+
                     </div>
-                    {brand &&
-
-
-
-
-                        <>
-                        <div className='w-full  bg-white'>
-                            <div className=' flex flex-col items-start w-full  space-y-[16px] p-[56px] rounded-[4px] bg-[#f4f5ff] '>
-                                <div className='flex w-full space-x-[20px] border-b border-[#DCD9FF] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
-                                        <img src={brand.logo_image} className='w-[80px] h-auto rounded-full' />
-
-                                    </div>
-                                    <div className='flex flex-col items-start font-bold justify-center space-y-[8px] w-[calc(100%-100px)] h-[150px]'>
-                                        <span>{brand.company.name}</span>
-                                        <span>{brand.name}</span>
-                                    </div>
-                                </div>
-                                <div className='grid grid-cols-3 gap-[32px] py-[20px]'>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:offering')}</span>
-                                    <span className=' text-[13px] font-[700]'>{brand.offering_type}</span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessType')}</span>
-                                    <span className=' text-[13px] font-[700]'>
-                                        {typeof brand.business_type === 'string' && brand.business_type.startsWith('[')
-                                            ? JSON.parse(brand.business_type).join(', ')
-                                            : brand.business_type
-                                        }                      </span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
-                             
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:industry')}</span>
-                                    <span className=' text-[13px] font-[700]'>
-                                        {typeof brand.industry === 'string' && brand.industry.startsWith('[')
-                                            ? JSON.parse(brand.industry).join(', ')
-                                            : brand.industry
-                                        }
-                                    </span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>{t('addBusiness:YearinOperation')}</span>
-                                    <span className=' text-[13px] font-[700]'>{brand.years_in_operation}</span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('public:year')}</span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>{t('addBusiness:EmployeeCount')}</span>
-                                    <span className=' text-[13px] font-[700]'> {brand.employee_count}</span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                ارز رایج برند شما
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                ِYour brans's currency:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {brand.currency}</span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                بازار کسب و کار شما
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                ِYour brand's Marketing :
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {brand.business_market_description}</span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                رقبای کسب و کار شما
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                ِYour brand's Competitor :
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {brand.serious_competitors_count}</span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                            آدرس محل کار :
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                Address:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {brand.postal_address}</span>
-
-                                </div>
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                تلفن محل کار :
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                            Phone Number:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {brand.work_phone}</span>
-
-                                </div>
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                وب سایت :
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                Web Site:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {(brand.website) ? brand.website : '--'}</span>
-
-                                </div>
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                فیس بوک  :
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                 facebook:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {(brand.facebook) ? brand.facebook : '--'}</span>
-
-                                </div>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                اینستاگرام   :
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                 Instagram:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {(brand.instagram) ? brand.instagram : '--'}</span>
-
-                                </div>
-
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                یوتوب   :
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                 youtube:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {(brand.youtube) ? brand.youtube : '--'}</span>
-
-                                </div>
-
-                                <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px]  font-[400] '>
-                                        {i18n.language === 'fa' ?
-                                            <span className='text-[13px]  font-[400] '>
-                                                لینکدین   :
-                                            </span>
-                                            :
-                                            <span className='text-[13px]  font-[400] '>
-                                                 Linkedin:
-                                            </span>
-                                        }
-                                    </span>
-                                    <span className=' text-[13px] font-[700]'> {(brand.linkedin) ? brand.linkedin : '--'}</span>
-
-                                </div>
-  
-
-                                </div>
-                                 <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
-                                    <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessOperation')}</span>
-                                    <span className=' text-[13px] font-[700]'>
-                                        {typeof brand.business_operation_type === 'string' && brand.business_operation_type.startsWith('[')
-                                            ? JSON.parse(brand.business_operation_type).join(', ')
-                                            : brand.business_operation_type
-                                        }
-                                    </span>
-                                    <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
-
-                                </div>
-
-                                <div className="flex  w-full  items-center justify-end  p-[16px]  space-x-[16px] rtl:space-x-reverse">
-
-                                    <button onClick={() => setIsAlertModalEdit(true)}
-                                        className="flex justify-center  items-center w-[70px] h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
-                                        type="button"
-                                    >
-                                        {t('public:edit')}
-                                    </button>
-                                      {brand.percentComplete < 100 &&
-                                    <button onClick={confirmData}
-                                        className="flex justify-center  items-center w-[70px] h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
-                                        type="button"
-                                    >
-                                        {t('public:confirm')}
-                                    </button>
-                    }
-
-                                </div>
-
-
-
-                            </div>
-
-</div>
-
-                            {isAlertModalEdit && (
-                                <AlertModal
-                                    title={t('addBusiness:modalEditBusinessTitle')}
-                                    text={t('addBusiness:modalEditBusinessText')}
-                                    onClick={() => setIsAlertModalEdit(false)} // Close modal handler
-                                    icon={'/images/icons/danger.svg'}
-                                    cancleButton={true}
-   submitButton={{
-                        text: t('public:confirm'),
-                        onClick: gotoinitialsetting,
-                    }}
-                                />
-                            )}
-                        </>
-
-                    }
-
-
-                </div>
                 </div>
             </div>
         </div>

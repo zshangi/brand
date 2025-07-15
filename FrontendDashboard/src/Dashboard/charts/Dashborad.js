@@ -492,7 +492,7 @@ const Dashborad = (props) => {
                                         {/* I20 ****************************************************/}
                                      
                                         <CartChart
-                                            title={t('chart:I20_title')}
+                                            title={t('chart:I20')}
                                             subTitle={t('chart:I3_text', { SP: `${QA07}` })}
                                             value={(!exampleChart_shown) ? (data?.params?.I20 || '') : '4.1'}
                                             growValue={

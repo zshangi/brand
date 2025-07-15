@@ -87,7 +87,11 @@
   "confirmDelete" : "آیا از حذف اطلاعات مطمئن هستید؟",
   "alertendsubscription_title" : "شما اشتراک فعالی ندارید",
   "alertendsubscription_text" :"آیا میخواهد طرح اشتراک خریداری نمایید",
-  "submitmodal_title" : "اطلاعات با موفقیت ثبت شد"
+  "submitmodal_title" : "با موفقیت ثبت شد",
+  "submitmodal_text" : "پاسخ های شما با موفقیت ثبت گردید",
+  "review_information" : "مرور اطلاعات"
+
+
 
   
 

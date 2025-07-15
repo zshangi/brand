@@ -71,12 +71,12 @@ function SignUp(props) {
                         setActiveTab('verifycode')
 
                     } catch (err) {
-                        if (err.message === 'Email already exists'){
+                        if (err.message === 'Email already exists') {
                             setIsEmailExistModal(true)
-                    }else{
-                                                setError(err.message);
+                        } else {
+                            setError(err.message);
 
-                    }
+                        }
                     }
                     setEmail('')
                     setPassword('')
@@ -251,7 +251,9 @@ function SignUp(props) {
                                 <div className="relative  flex flex-col justify-content-center items-center space-y-[20px]">
 
                                     <div className='w-full flex justify-center'>
-                                        <img src="/images/icons/danger.svg" style={{ width: '32px', height: '32px' }} />
+                                        <img
+                                            src={'/images/icons/warning.svg'}
+                                            style={{ width: '32px', height: '32px' }} />
 
                                     </div>
                                     <span className='text-[14px]  '>Terms and Condiditions</span>
@@ -287,6 +289,8 @@ function SignUp(props) {
                     title={t('public:required')}
                     text={t('public:required_text')}
                     onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+
                 />
             )}
 
@@ -298,7 +302,7 @@ function SignUp(props) {
                 />
             )}
 
-                        {isEmailExistModal && (
+            {isEmailExistModal && (
                 <AlertModal
                     title={t('auth:emailExist_title')}
                     text={t('auth:emailExist_text')}

@@ -36,7 +36,7 @@ const AddBusiness = (props) => {
   const [brand, setBrand] = useState('')
   const [companies, setCompanies] = useState([]);
   const [isExistingCompany, setIsExistingCompany] = useState(false);
-
+ const [isAlertModalSubmit,setIsAlertModalSubmit] = useState(false);
 
   // ******************************************************************************
 
@@ -161,6 +161,7 @@ const AddBusiness = (props) => {
             setBrands(response.data.brands);
             setBrand('')
             setCompany('')
+            setIsAlertModalSubmit(true)
           })
           .catch(error => {
             console.error('Error creating brand profile:', error);
@@ -404,7 +405,17 @@ const AddBusiness = (props) => {
 
         />
       )}
+         {isAlertModalSubmit && (
+                                    <AlertModal
+                                        title={t('public:submitmodal_title')}
+                                        text={t('public:submitmodal_text')}
+                                        onClick={() => 
+                                            setIsAlertModalSubmit(false) // Close modal
+                                                        // Redirect immediately
+                                        } icon={'/images/icons/tick-square.svg'}
 
+                                    />
+                                )}
 
 
     </>

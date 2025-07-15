@@ -369,9 +369,9 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 {t('public:back')}
               </button>
               <button
-                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#ffffff] text-[14px] font-[700]'
+                className='w-[88px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#ffffff] text-[14px] font-[700]'
                 onClick={handleSubmit}>
-                {t('public:submit')}
+                {t('public:review_information')}
               </button>
             </div>
 
@@ -508,6 +508,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
           title={t('public:required')}
           text={t('public:required_text')}
           onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+
         />
       )}
 

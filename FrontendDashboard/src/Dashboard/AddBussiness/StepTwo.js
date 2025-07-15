@@ -504,6 +504,8 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           title={t('public:required')}
           text={t('public:required_text')}
           onClick={() => setIsAlertModalVisible(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+
         />
       )}
 
