@@ -60,7 +60,7 @@ const QuestionOneInput = (props) => {
     };
 
     return (
-        <div className='flex w-full items-start'>
+        <div className='flex w-full items-start '>
             <div className='flex flex-col w-[70%] h-[60px] px-[40px] '>
 
                 <div className={`flex justify-start items-start space-x-[8px] rtl:space-x-reverse w-[100%] h-fit text-[14px] ${style}`}>

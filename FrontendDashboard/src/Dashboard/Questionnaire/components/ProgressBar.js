@@ -45,7 +45,7 @@ const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousSte
   }, [currentStep]);
 
   return (
-    <div className="step-bar-container mt-[10px] mb-[10px]">
+    <div className="step-bar-container ">
       {steps.map((step, index) => (
         <React.Fragment key={index} className="flex space-x-[16px] rtl:space-x-reverse">
           <div

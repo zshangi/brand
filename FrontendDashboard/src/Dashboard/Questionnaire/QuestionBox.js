@@ -28,7 +28,10 @@ const QuestionBox = () => {
   const dataseriesId = searchParams.get('dataseries');
   const questionnaireId = searchParams.get('questionnaire');
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
-  const [validateFields, setValidateFields] = useState(true); // Whether fields must be validated before allowing step change
+  const [validateFields, setValidateFields] = useState(true);
+  const [groupedQuestions, setGroupedQuestions] = useState({});
+  const [sortedSteps, setSortedSteps] = useState([]);
+  // Whether fields must be validated before allowing step change
   // Fetch all necessary data on mount
   useEffect(() => {
     if (!dataseriesId || !questionnaireId) {
@@ -42,6 +45,7 @@ const QuestionBox = () => {
         // Fetch DataSeries
         const dsResponse = await axios.get(`/api/v1/analysis/data-series/byid/${dataseriesId}/`);
         setDatasery(dsResponse.data);
+        console.log('datasery', datasery)
         setBrand(dsResponse.data.brandprofile);
 
         // Fetch Questions
@@ -49,8 +53,24 @@ const QuestionBox = () => {
           `/api/v1/questionnaire/questionnaire-item/questionnaire/${questionnaireId}/`
         );
         const items = qnItemsResponse.data;
-        const sorted = [...items].sort((a, b) => Number(a.step) - Number(b.step));
-        setSortedQuestions(sorted);
+        // Group questions by step
+        const groupedByStep = items.reduce((acc, item) => {
+          const stepKey = item.step;
+          if (!acc[stepKey]) acc[stepKey] = [];
+          acc[stepKey].push(item);
+          return acc;
+        }, {});
+
+        // Get sorted steps (as numbers)
+        const uniqueSteps = Object.keys(groupedByStep)
+          .map(step => Number(step))
+          .sort((a, b) => a - b);
+
+        // Save both grouped questions and list of steps
+        setGroupedQuestions(groupedByStep);
+        setSortedSteps(uniqueSteps);
+        setCurrentStep(0); // currentStep now refers to index in `sortedSteps`
+
         setCurrentStep(0);
 
         // Fetch Answers
@@ -74,15 +94,9 @@ const QuestionBox = () => {
     fetchData();
   }, [dataseriesId, questionnaireId, navigate, t]);
 
-  const currentQuestion = sortedQuestions[currentStep];
+  const currentStepNumber = sortedSteps[currentStep]; // e.g., step=3
+  const currentQuestions = groupedQuestions[currentStepNumber] || [];
 
-  const handleChange = e => {
-    const newValue = e.target.value;
-    setAnswers(prev => ({
-      ...prev,
-      [currentQuestion._id]: newValue
-    }));
-  };
 
   const saveAnswer = async (questionItemId, answerValue) => {
     if (!dataseriesId || !questionItemId || answerValue === undefined) return;
@@ -98,20 +112,39 @@ const QuestionBox = () => {
     }
   };
 
+  const saveCurrentStepAnswers = async () => {
+    for (const question of currentQuestions) {
+      const answer = answers[question._id];
+      if (answer !== undefined && answer !== null) {
+        try {
+          await axios.post('/api/v1/questionnaire/answers/save/', {
+            dataseries: dataseriesId,
+            questionnaireItems: question._id,
+            answer: answer
+          });
+        } catch (error) {
+          console.error(`Error saving answer for ${question._id}:`, error);
+        }
+      }
+    }
+  };
   const handleNext = async () => {
-    const currentAnswer = answers[currentQuestion._id];
+    // Validate all answers in current step
+    const unanswered = currentQuestions.some(q => !answers[q._id]?.trim());
 
-    if (!currentAnswer || currentAnswer.trim() === '') {
+    if (unanswered) {
       setIsAlertModalVisible(true);
-      setValidateFields(false); // This will prevent clicking on other steps
+      setValidateFields(false);
       return;
     }
 
-    setValidateFields(true); // Reset validation flag
+    setValidateFields(true);
 
-    await saveAnswer(currentQuestion._id, currentAnswer);
+    // Save all answers in this step
+    await saveCurrentStepAnswers();
 
-    if (currentStep < sortedQuestions.length - 1) {
+    // Move to next step or submit
+    if (currentStep < sortedSteps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
       await handleSubmit();
@@ -166,17 +199,16 @@ const QuestionBox = () => {
 
         <Breadcrumb title={t('analysis:questionlst_Breadcrumb')} />
 
-        <div className="flex flex-col w-full px-[64px]">
-                    {datasery && <TopBox brand={brand} title={t('analysis:questlist_1_title')} />}
+        <div className="flex flex-col space-y-[10px] w-full px-[64px]">
+          {datasery && <TopBox brand={brand} title={t('analysis:questlist_1_title')} />}
 
-          <div className="flex justify-start items-start w-full">
+          <div className="flex justify-start items-start w-full px-[30px]">
             <ProgressBar
-              steps={sortedQuestions} // array of questions used as steps
+              steps={sortedSteps}
               currentStep={currentStep}
               setCurrentStep={setCurrentStep}
-              onStepChange={(step) => {
-                // Optional: handle logic when step changes via click
-                console.log('Step changed to:', step);
+              onStepChange={(stepIndex) => {
+                // Optional handler
               }}
               validateFields={validateFields}
               setvalidateFields={setValidateFields}
@@ -186,26 +218,32 @@ const QuestionBox = () => {
           </div>
 
 
-          <div className="flex flex-col w-[100%] ltr:pl-[20px] rtl:pr-[20px] items-start justify-start overflow-x-hidden">
-            <div className="flex w-full justify-start items-start">
-              {currentQuestion && (
-                <QuestionOneInput
-                  question={getLocalizedValue(currentQuestion.questionEn, currentQuestion.questionFa)}
-                  star={1}
-                  help={getLocalizedValue(currentQuestion.questionHelpEn, currentQuestion.questionHelpFa)}
-                  sizeInput={117}
-                  textInside={getLocalizedValue(currentQuestion.questionInsideEn, currentQuestion.questionInsideFa)}
-                  position={currentQuestion.step}
-                  questionType={currentQuestion.questionType}
-                  placeholder={getLocalizedValue(currentQuestion.questionInsideEn, currentQuestion.questionInsideFa)}
-                  value={answers[currentQuestion._id] || ''}
-                  onChange={handleChange}
-                  hasError={!!(answers[currentQuestion._id]?.trim() === '')}
-                />
-              )}
+          <div className="flex flex-col w-[100%] px-[30px] pt-[30px]  items-start justify-start overflow-x-hidden">
+            <div className="flex flex-col space-y-[30px] w-full justify-start items-start">
+              {currentQuestions.map(question => (
+                  <QuestionOneInput key={question._id}
+                    question={getLocalizedValue(question.questionEn, question.questionFa)}
+                    star={1}
+                    help={getLocalizedValue(question.questionHelpEn, question.questionHelpFa)}
+                    sizeInput={117}
+                    textInside={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
+                    position={question.step}
+                    questionType={question.questionType}
+                    placeholder={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
+                    value={answers[question._id] || ''}
+                    onChange={(e) => {
+                      const newValue = e.target.value;
+                      setAnswers(prev => ({
+                        ...prev,
+                        [question._id]: newValue
+                      }));
+                    }}
+                    hasError={!answers[question._id]}
+                  />
+              ))}
             </div>
 
-            <div className="flex justify-end w-[100%] space-x-[16px] pb-[50px] rtl:space-x-reverse">
+            <div className="flex justify-end w-[100%] space-x-[16px] py-[50px] rtl:space-x-reverse">
               <button
                 className="w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]"
                 onClick={handleBack}

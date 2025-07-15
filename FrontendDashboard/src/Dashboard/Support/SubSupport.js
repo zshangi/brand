@@ -178,7 +178,7 @@ const Subcategory = () => {
                 <Link to="/pricing" className='flex w-[97px] h-[37px] bg-[#8e54e9] rounded-[4px] items-center justify-center text-white font-[700] ' >
                   {currentLang === 'fa' ? 'خرید اشتراک' : 'purchase subscription'}
                 </Link>
-                <Link to="/pricing" className='flex w-[97px] h-[37px] border border-1 border-[#8e54e9] rounded-[4px] items-center justify-center text-[#8e54e9] font-[700] ' >
+                <Link to="/support" className='flex w-[97px] h-[37px] border border-1 border-[#8e54e9] rounded-[4px] items-center justify-center text-[#8e54e9] font-[700] ' >
                   {currentLang === 'fa' ? 'صفحه قبل ' : 'Previous Page '}
                 </Link>
               </div>
