@@ -206,12 +206,12 @@ const Questionlist = (props) => {
                                                 </div>
                                             </div>
                                             <div className='flex flex-col w-[80px] float-right'>
-                                          <Link
-    to={`/questionbox?dataseries=${id}&questionnaire=${item._id}`}
-    className='flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
->
-    {buttonLabel}
-</Link>
+                                                <Link
+                                                    to={`/questionbox?dataseries=${id}&questionnaire=${item._id}`}
+                                                    className='flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                                                >
+                                                    {buttonLabel}
+                                                </Link>
                                             </div>
                                         </div>
                                     </div>

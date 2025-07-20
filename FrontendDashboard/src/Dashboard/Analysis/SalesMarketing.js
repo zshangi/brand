@@ -23,6 +23,7 @@ const Salemarketing = (props) => {
   const [disableDataSeries, setDisableDataSeries] = useState(false)
   const [disablePage, setDisablePage] = useState(true)
   const [currentGuide, setCurrentGuide] = useState(20); // Controls which guide is visible
+ const [isAlertModalSubmit,setIsAlertModalSubmit] = useState(false);
 
   const [selectedBrandModal, setSelectedBrandModal] = useState(false)
   const [modalNoSetting, setModalNoSetting] = useState(false)
@@ -349,7 +350,7 @@ const Salemarketing = (props) => {
         </div>
       </div>
 
-
+ 
 
       {/* Guide Modal */}
       {currentGuide > 0 && currentGuide <= guides.length && (
@@ -386,6 +387,17 @@ const Salemarketing = (props) => {
 
       }
 
+      {isAlertModalSubmit && (
+                                    <AlertModal
+                                        title={t('public:submitmodal_title')}
+                                        text={t('public:submitmodal_text')}
+                                        onClick={() => 
+                                            setIsAlertModalSubmit(false) // Close modal
+                                                        // Redirect immediately
+                                        } icon={'/images/icons/tick-square.svg'}
+
+                                    />
+                                )}
     </>
   );
 };

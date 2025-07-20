@@ -31,8 +31,7 @@ const QuestionBox = () => {
   const [validateFields, setValidateFields] = useState(true);
   const [groupedQuestions, setGroupedQuestions] = useState({});
   const [sortedSteps, setSortedSteps] = useState([]);
-  // Whether fields must be validated before allowing step change
-  // Fetch all necessary data on mount
+
   useEffect(() => {
     if (!dataseriesId || !questionnaireId) {
       alert(t('public:missing_params'));
@@ -42,18 +41,15 @@ const QuestionBox = () => {
 
     const fetchData = async () => {
       try {
-        // Fetch DataSeries
         const dsResponse = await axios.get(`/api/v1/analysis/data-series/byid/${dataseriesId}/`);
         setDatasery(dsResponse.data);
-        console.log('datasery', datasery)
         setBrand(dsResponse.data.brandprofile);
 
-        // Fetch Questions
         const qnItemsResponse = await axios.get(
           `/api/v1/questionnaire/questionnaire-item/questionnaire/${questionnaireId}/`
         );
         const items = qnItemsResponse.data;
-        // Group questions by step
+        console.log('items', items)
         const groupedByStep = items.reduce((acc, item) => {
           const stepKey = item.step;
           if (!acc[stepKey]) acc[stepKey] = [];
@@ -66,10 +62,9 @@ const QuestionBox = () => {
           .map(step => Number(step))
           .sort((a, b) => a - b);
 
-        // Save both grouped questions and list of steps
         setGroupedQuestions(groupedByStep);
         setSortedSteps(uniqueSteps);
-        setCurrentStep(0); // currentStep now refers to index in `sortedSteps`
+        setCurrentStep(0);
 
         setCurrentStep(0);
 
@@ -79,10 +74,15 @@ const QuestionBox = () => {
         );
 
         const answerMap = {};
+
         answersResponse.data.forEach(answer => {
-          answerMap[answer.questionnaireItems] = answer.answer;
+          const qId = answer.questionnaireItems;
+          answerMap[qId] = answer.answer; // either '0' or input value
         });
+
         setAnswers(answerMap);
+        console.log('answer', answers)
+
       } catch (error) {
         console.error('Error fetching data:', error);
         alert(t('public:error_loading_data'));
@@ -98,34 +98,22 @@ const QuestionBox = () => {
   const currentQuestions = groupedQuestions[currentStepNumber] || [];
 
 
-  const saveAnswer = async (questionItemId, answerValue) => {
-    if (!dataseriesId || !questionItemId || answerValue === undefined) return;
-
+  const saveAnswer = async (questionId, value) => {
     try {
       await axios.post('/api/v1/questionnaire/answers/save/', {
         dataseries: dataseriesId,
-        questionnaireItems: questionItemId,
-        answer: answerValue
+        questionnaireItems: questionId,
+        answer: value,
       });
     } catch (error) {
-      console.error('Error saving answer:', error.response?.data || error.message);
+      console.error('Error saving answer:', error);
     }
   };
 
   const saveCurrentStepAnswers = async () => {
     for (const question of currentQuestions) {
-      const answer = answers[question._id];
-      if (answer !== undefined && answer !== null) {
-        try {
-          await axios.post('/api/v1/questionnaire/answers/save/', {
-            dataseries: dataseriesId,
-            questionnaireItems: question._id,
-            answer: answer
-          });
-        } catch (error) {
-          console.error(`Error saving answer for ${question._id}:`, error);
-        }
-      }
+      const value = answers[question._id];
+      await saveAnswer(question._id, value);
     }
   };
   const handleNext = async () => {
@@ -140,10 +128,8 @@ const QuestionBox = () => {
 
     setValidateFields(true);
 
-    // Save all answers in this step
     await saveCurrentStepAnswers();
 
-    // Move to next step or submit
     if (currentStep < sortedSteps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
@@ -154,14 +140,24 @@ const QuestionBox = () => {
     setIsSubmitting(true);
 
     try {
-      // Loop through all answers and save any unsaved ones
-      const answerPromises = Object.entries(answers).map(([questionId, answerValue]) =>
-        saveAnswer(questionId, answerValue)
-      );
+      // Save all answers (radio + input)
+      const answerPromises = currentQuestions.flatMap(question => {
+        const radioAnswer = answers[question._id];
+        const inputAnswer = answers[`storesCount-${question._id}`];
+
+        const promises = [];
+        if (radioAnswer !== undefined) {
+          promises.push(saveAnswer(question._id, radioAnswer, 'radio'));
+        }
+        if (inputAnswer !== undefined) {
+          promises.push(saveAnswer(question._id, inputAnswer, 'input'));
+        }
+
+        return promises;
+      });
 
       await Promise.all(answerPromises);
 
-      // Redirect to review page
       navigate(`/analysis/review?dataseries=${dataseriesId}&questionnaire=${questionnaireId}`);
     } catch (error) {
       console.error('Error submitting answers:', error);
@@ -221,25 +217,30 @@ const QuestionBox = () => {
           <div className="flex flex-col w-[100%] px-[30px] pt-[30px]  items-start justify-start overflow-x-hidden">
             <div className="flex flex-col space-y-[30px] w-full justify-start items-start">
               {currentQuestions.map(question => (
-                  <QuestionOneInput key={question._id}
-                    question={getLocalizedValue(question.questionEn, question.questionFa)}
-                    star={1}
-                    help={getLocalizedValue(question.questionHelpEn, question.questionHelpFa)}
-                    sizeInput={117}
-                    textInside={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
-                    position={question.step}
-                    questionType={question.questionType}
-                    placeholder={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
-                    value={answers[question._id] || ''}
-                    onChange={(e) => {
-                      const newValue = e.target.value;
-                      setAnswers(prev => ({
-                        ...prev,
-                        [question._id]: newValue
-                      }));
-                    }}
-                    hasError={!answers[question._id]}
-                  />
+                <QuestionOneInput key={question._id}
+                  topText={getLocalizedValue(question.topTextEn, question.topTextFa)}
+                  hasRadio={question.hasRadio}
+                  textRadio={getLocalizedValue(question.textRadioEn, question.textRadioFa)}
+                  question={getLocalizedValue(question.questionEn, question.questionFa)}
+                  star={1}
+                  help={getLocalizedValue(question.questionHelpEn, question.questionHelpFa)}
+                  sizeInput={117}
+                  textInside={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
+                  position={question.step}
+                  questionType={question.questionType}
+                  placeholder={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
+                  value={{
+                    radio: answers[question._id] === '0' ? 'no' : 'yes',
+                    input: answers[question._id] !== '0' ? answers[question._id] : '',
+                  }}
+                  onChange={(newValues) => {
+                    setAnswers((prev) => ({
+                      ...prev,
+                      [question._id]: newValues.radio === 'yes' ? newValues.input : '0',
+                    }));
+                  }}
+                  hasError={!answers[question._id]}
+                />
               ))}
             </div>
 
@@ -252,11 +253,11 @@ const QuestionBox = () => {
                 {t('public:back')}
               </button>
               <button
-                className="w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]"
+                className="w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]"
                 onClick={handleNext}
                 disabled={isSubmitting}
               >
-                {currentStep === sortedQuestions.length - 1 ? t('public:submit') : t('public:next')}
+                {(currentStep < sortedSteps.length - 1) ? t('public:next') : t('public:review_information')}
               </button>
             </div>
           </div>
