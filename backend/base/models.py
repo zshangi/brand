@@ -148,17 +148,17 @@ class DataSerie_Questionnaire(models.Model):
 class QuestionnaireItems(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     QuestionID = models.CharField(blank=True, null=True,max_length=5)
+    questionNumber = models.IntegerField(default=0,blank=True, null=True)
+    position = models.IntegerField(default=0,blank=True, null=True)
     indexEn = models.CharField(blank=True, null=True,max_length=100)
     indexFa= models.CharField(blank=True, null=True,max_length=100)
     questionnaire = models.ForeignKey(Questionnaire, on_delete=models.SET_NULL, null=True,blank=True)
-    topTextEn = models.CharField(blank=True, null=True,max_length=500)
-    topTextFa = models.CharField(blank=True, null=True,max_length=500)
-    hasRadio = models.BooleanField(default=False)
     textRadioEn =  models.CharField(blank=True, null=True,max_length=500)
     textRadioFa =  models.CharField(blank=True, null=True,max_length=500)
     questionEn = models.CharField(blank=True, null=True,max_length=500)
     questionFa = models.CharField(blank=True, null=True,max_length=500)
     questionType = models.CharField(blank=True, null=True,max_length=50)
+    answerType = models.CharField(blank=True, null=True,max_length=50)
     questionInsideFa = models.CharField(blank=True, null=True,max_length=50)
     questionInsideEn = models.CharField(blank=True, null=True,max_length=50)
     questionHelpEn = models.CharField(blank=True, null=True,max_length=500)
@@ -168,15 +168,21 @@ class QuestionnaireItems(models.Model):
     def __str__(self):
         return f"{self.questionFa} " 
     
-class Questionnaire_Answers(models.Model):
+class Questionnaire_Answer(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
-    dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)
-    questionnaireItems = models.ForeignKey(QuestionnaireItems, on_delete=models.SET_NULL, null=True,blank=True)
-    answer = models.CharField(blank=True, null=True,max_length=100)
-    createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
-    def __str__(self):
-        return f"{self.questionnaireItems.questionFa} "     
+    dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True, blank=True)
+    questionnaireItems = models.ForeignKey(QuestionnaireItems, on_delete=models.SET_NULL, null=True, blank=True)
+    question_number = models.IntegerField(blank=True, null=True)
+    question_type = models.CharField(max_length=50, blank=True, null=True)
+    question_id = models.CharField(max_length=10, blank=True, null=True)  # <-- Add this line
+    answer = models.TextField(blank=True, null=True)
+    is_valid = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return f"{self.answer}"
+    
 class QuestionOverview(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)

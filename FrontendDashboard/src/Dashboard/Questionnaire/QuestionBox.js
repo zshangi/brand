@@ -1,9 +1,11 @@
+
+
 import React, { useState, useEffect } from 'react';
-import ProgressBar from './components/ProgressBar';
 import axios from 'axios';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import QuestionOneInput from './components/QuestionOneInput';
+import ProgressBar from './components/ProgressBar';
 import TopBox from './components/TopBox';
 import Breadcrumb from '../components/Breadcrumb_Simple';
 import AlertModal from '../components/AlertModal'
@@ -11,26 +13,25 @@ import AlertModal from '../components/AlertModal'
 const QuestionBox = () => {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language;
+  const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
 
   const location = useLocation();
   const navigate = useNavigate();
-
-  const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
-
-  const [currentStep, setCurrentStep] = useState(0);
-  const [sortedQuestions, setSortedQuestions] = useState([]);
-  const [datasery, setDatasery] = useState(null);
-  const [brand, setBrand] = useState(null);
-  const [answers, setAnswers] = useState({});
-  const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const searchParams = new URLSearchParams(location.search);
   const dataseriesId = searchParams.get('dataseries');
   const questionnaireId = searchParams.get('questionnaire');
-  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
-  const [validateFields, setValidateFields] = useState(true);
+  const [datasery, setDatasery] = useState(null);
+  const [brand, setBrand] = useState(null);
+
+  const [currentStep, setCurrentStep] = useState(0);
   const [groupedQuestions, setGroupedQuestions] = useState({});
   const [sortedSteps, setSortedSteps] = useState([]);
+  const [answers, setAnswers] = useState({});
+  const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
+  const [validateFields, setValidateFields] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!dataseriesId || !questionnaireId) {
@@ -49,7 +50,7 @@ const QuestionBox = () => {
           `/api/v1/questionnaire/questionnaire-item/questionnaire/${questionnaireId}/`
         );
         const items = qnItemsResponse.data;
-        console.log('items', items)
+
         const groupedByStep = items.reduce((acc, item) => {
           const stepKey = item.step;
           if (!acc[stepKey]) acc[stepKey] = [];
@@ -57,32 +58,29 @@ const QuestionBox = () => {
           return acc;
         }, {});
 
-        // Get sorted steps (as numbers)
         const uniqueSteps = Object.keys(groupedByStep)
-          .map(step => Number(step))
+          .map((step) => Number(step))
           .sort((a, b) => a - b);
 
         setGroupedQuestions(groupedByStep);
         setSortedSteps(uniqueSteps);
         setCurrentStep(0);
 
-        setCurrentStep(0);
-
-        // Fetch Answers
         const answersResponse = await axios.get(
           `/api/v1/questionnaire/answers/dataseries/${dataseriesId}/questionnaire/${questionnaireId}/`
         );
 
         const answerMap = {};
 
-        answersResponse.data.forEach(answer => {
-          const qId = answer.questionnaireItems;
-          answerMap[qId] = answer.answer; // either '0' or input value
+        answersResponse.data.forEach((answer) => {
+          answerMap[answer.questionnaireItems] = {
+            answer: answer.answer,
+            question_number: answer.question_number,
+            question_type: answer.question_type,
+          };
         });
 
         setAnswers(answerMap);
-        console.log('answer', answers)
-
       } catch (error) {
         console.error('Error fetching data:', error);
         alert(t('public:error_loading_data'));
@@ -94,31 +92,51 @@ const QuestionBox = () => {
     fetchData();
   }, [dataseriesId, questionnaireId, navigate, t]);
 
-  const currentStepNumber = sortedSteps[currentStep]; // e.g., step=3
+  const currentStepNumber = sortedSteps[currentStep];
   const currentQuestions = groupedQuestions[currentStepNumber] || [];
-
-
+  console.log('All questions:', currentQuestions);
   const saveAnswer = async (questionId, value) => {
+    console.log('Sending answer to backend:', {
+      questionId,
+      value
+    });
+
     try {
       await axios.post('/api/v1/questionnaire/answers/save/', {
         dataseries: dataseriesId,
         questionnaireItems: questionId,
         answer: value,
       });
+      console.log('✅ Answer saved:', questionId, value);
     } catch (error) {
-      console.error('Error saving answer:', error);
+      console.error('❌ Error saving answer:', questionId, error);
     }
   };
 
-  const saveCurrentStepAnswers = async () => {
-    for (const question of currentQuestions) {
-      const value = answers[question._id];
+const saveCurrentStepAnswers = async () => {
+  console.log('Saving current step answers...');
+  for (const question of currentQuestions) {
+    const value = answers[question._id]?.answer;
+    console.log('Processing question:', {
+      _id: question._id,
+      questionID: question.questionID,
+      value,
+      isValid: value !== undefined && value !== null
+    });
+
+    if (value !== undefined && value !== null) {
+      console.log('Calling saveAnswer with:', {
+        questionId: question._id,
+        value
+      });
       await saveAnswer(question._id, value);
     }
-  };
+  }
+};
   const handleNext = async () => {
-    // Validate all answers in current step
-    const unanswered = currentQuestions.some(q => !answers[q._id]?.trim());
+    console.log('currentQuestions', answers)
+
+    const unanswered = currentQuestions.some((q) => q.star === 1 && !answers[q._id]?.trim());
 
     if (unanswered) {
       setIsAlertModalVisible(true);
@@ -133,54 +151,17 @@ const QuestionBox = () => {
     if (currentStep < sortedSteps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      await handleSubmit();
-    }
-  };
-  const handleSubmit = async () => {
-    setIsSubmitting(true);
-
-    try {
-      // Save all answers (radio + input)
-      const answerPromises = currentQuestions.flatMap(question => {
-        const radioAnswer = answers[question._id];
-        const inputAnswer = answers[`storesCount-${question._id}`];
-
-        const promises = [];
-        if (radioAnswer !== undefined) {
-          promises.push(saveAnswer(question._id, radioAnswer, 'radio'));
-        }
-        if (inputAnswer !== undefined) {
-          promises.push(saveAnswer(question._id, inputAnswer, 'input'));
-        }
-
-        return promises;
-      });
-
-      await Promise.all(answerPromises);
-
       navigate(`/analysis/review?dataseries=${dataseriesId}&questionnaire=${questionnaireId}`);
-    } catch (error) {
-      console.error('Error submitting answers:', error);
-      alert(t('public:error_submitting_answers'));
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
   const handleBack = () => {
-    if (currentStep > 0) {
-      setCurrentStep(currentStep - 1);
-    }
+    if (currentStep > 0) setCurrentStep(currentStep - 1);
   };
 
   if (loading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        {t('public:loading')}...
-      </div>
-    );
+    return <div>Loading...</div>;
   }
-
   return (
     <>
       <div className="flex flex-col w-full items-center space-y-[30px] justify-start">
@@ -214,32 +195,48 @@ const QuestionBox = () => {
           </div>
 
 
-          <div className="flex flex-col w-[100%] px-[30px] pt-[30px]  items-start justify-start overflow-x-hidden">
-            <div className="flex flex-col space-y-[30px] w-full justify-start items-start">
-              {currentQuestions.map(question => (
-                <QuestionOneInput key={question._id}
-                  topText={getLocalizedValue(question.topTextEn, question.topTextFa)}
-                  hasRadio={question.hasRadio}
-                  textRadio={getLocalizedValue(question.textRadioEn, question.textRadioFa)}
+          <div className="flex flex-col w-[100%] px-[30px] pt-[30px] items-start justify-start">
+            <div className="flex flex-col space-y-[30px] w-full">
+              {currentQuestions.map((question) => (
+                <QuestionOneInput
+                  key={question._id}
+                  _id={question._id}
                   question={getLocalizedValue(question.questionEn, question.questionFa)}
-                  star={1}
                   help={getLocalizedValue(question.questionHelpEn, question.questionHelpFa)}
-                  sizeInput={117}
-                  textInside={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
-                  position={question.step}
                   questionType={question.questionType}
-                  placeholder={getLocalizedValue(question.questionInsideEn, question.questionInsideFa)}
+                  questionInsideEn={question.questionInsideEn}
+                  questionInsideFa={question.questionInsideFa}
+                  dependency={question.dependency}
+                  questionID={question.questionID}
+                  questionNumber={question.questionNumber}
+                  star={question.star}
+                  allAnswers={answers}
                   value={{
-                    radio: answers[question._id] === '0' ? 'no' : 'yes',
-                    input: answers[question._id] !== '0' ? answers[question._id] : '',
+                    radio: answers[question._id]?.answer === 'yes' ? 'yes' : 'no',
+                    input: answers[question._id]?.answer || '',
                   }}
                   onChange={(newValues) => {
+                    const answerValue =
+                      question.questionType === 'input'
+                        ? newValues.input
+                        : newValues.radio === 'yes'
+                          ? 'yes'
+                          : 'no';
+
+                    console.log('Question type:', question.questionType);
+                    console.log('New answer value:', answerValue);
+                    console.log('Saving to question ID:', question.questionID);
+
                     setAnswers((prev) => ({
                       ...prev,
-                      [question._id]: newValues.radio === 'yes' ? newValues.input : '0',
+                      [question._id]: {
+                        answer: answerValue,
+                        question_number: question.questionNumber,
+                        question_type: question.questionType,
+                      },
                     }));
                   }}
-                  hasError={!answers[question._id]}
+
                 />
               ))}
             </div>
@@ -278,3 +275,5 @@ const QuestionBox = () => {
 };
 
 export default QuestionBox;
+
+

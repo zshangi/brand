@@ -14,7 +14,6 @@ function SubmitQuestion(props) {
     const questions = props.questions
     const answers = props.answers
     const datasery = props.datasery
-    console.log('datasery', datasery)
     const id = props.id
     // const gotoinitialsetting = () => {
     //     navigate(`/${question}/${id}`)

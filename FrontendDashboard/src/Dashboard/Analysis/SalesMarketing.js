@@ -173,6 +173,7 @@ const Salemarketing = (props) => {
             .then(response => {
               setDataseries(response.data.dataseries);
               setDataseries_name('')
+              setIsAlertModalSubmit(true)
             })
             .catch(error => {
               console.error('Error creating DataSeries:', error);

@@ -187,7 +187,7 @@ const Questionlist = (props) => {
                                             <div className='w-[100%] float-left text-[10px] font-[400]'>
                                                 <div className='flex flex-col w-[245px] h-[30px] text-[10px] space-y-[8px]'>
                                                     <Link to={item.link} className='flex space-x-[8px] rtl:space-x-reverse w-[100%]'>
-                                                        <span className=' '>{percent}%</span>
+                                                        {/* <span className=' '>{percent}%</span> */}
                                                         <span>{actionText}</span>
                                                     </Link>
                                                     <div className='w-full'>

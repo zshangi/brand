@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework import serializers
-from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,Report,ReportSection,UserProfile,Inbox,RequestDemo,Index,QuestionAffiliateRetails,PayZarin,Questionnaire,DataSerie_Questionnaire,QuestionnaireItems,Questionnaire_Answers
+from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,Report,ReportSection,UserProfile,Inbox,RequestDemo,Index,QuestionAffiliateRetails,PayZarin,Questionnaire,DataSerie_Questionnaire,QuestionnaireItems,Questionnaire_Answer
 
 
 
@@ -78,8 +78,8 @@ class QuestionnaireItemsSerializer(serializers.ModelSerializer):
 
 class QuestionnaireAnswerSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Questionnaire_Answers
-        fields = ['_id', 'dataseries', 'questionnaireItems', 'answer', 'createdAt']
+        model = Questionnaire_Answer
+        fields = ['_id', 'dataseries', 'questionnaireItems', 'answer', 'created_at']
 
 
 
