@@ -225,9 +225,9 @@ const handleNext = async () => {
 question={replaceVariables(getLocalizedValue(q.questionEn, q.questionFa))}
     help={getLocalizedValue(q.questionHelpEn, q.questionHelpFa)}
     questionType={q.questionType}
-    questionInsideEn={q.questionInsideEn}
-    questionInsideFa={q.questionInsideFa}
+    questionInside={getLocalizedValue(q.questionInsideEn, q.questionInsideFa)}
     dependency={q.dependency}
+    textRadio = {getLocalizedValue(q.textRadioEn, q.textRadioFa)}
     star={q.star}
     allAnswers={answers} // ← This holds all saved answers
     answerType={q.answerType} // 'currency', 'percent', etc.
