@@ -172,9 +172,6 @@ class Questionnaire_Answer(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True, blank=True)
     questionnaireItems = models.ForeignKey(QuestionnaireItems, on_delete=models.SET_NULL, null=True, blank=True)
-    question_number = models.IntegerField(blank=True, null=True)
-    question_type = models.CharField(max_length=50, blank=True, null=True)
-    question_id = models.CharField(max_length=10, blank=True, null=True)  # <-- Add this line
     answer = models.TextField(blank=True, null=True)
     is_valid = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)

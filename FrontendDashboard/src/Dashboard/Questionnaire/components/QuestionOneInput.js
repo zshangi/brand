@@ -15,11 +15,13 @@ const QuestionOneInput = ({
   onChange,
   answerType,
   textRadio,
+    showError,
+  ...rest
 }) => {
   const { t, i18n } = useTranslation();
 
   const [HelpMono, setHelpMono] = useState(false);
-  const [radioValue, setRadioValue] = useState(value?.radio || (textRadio ? 'no' : 'yes')); // default yes if no checkbox
+  const [radioValue, setRadioValue] = useState(value?.input ?  'yes' : 'no'); // default yes if no checkbox
   const [inputValue, setInputValue] = useState(value?.input || '');
   const [hasError, setHasError] = useState(false);
 
@@ -44,18 +46,18 @@ const QuestionOneInput = ({
     return formattedVal.replace(/[^0-9]/g, '');
   };
 
-  const isDependentOn = (depId) => {
-    const depAnswer = allAnswers[depId]?.answer;
-    return depAnswer === 'yes';
-  };
+  // const isDependentOn = (depId) => {
+  //   const depAnswer = allAnswers[depId]?.answer;
+  //   return depAnswer === 'yes';
+  // };
 
-  const isVisible = () => {
-    if (!dependency) return true;
-    return isDependentOn(dependency);
-  };
+  // const isVisible = () => {
+  //   if (!dependency) return true;
+  //   return isDependentOn(dependency);
+  // };
 
   useEffect(() => {
-    if (!isVisible()) return;
+    // if (!isVisible()) return;
 
     const required =
       star === 1 ||
@@ -66,15 +68,15 @@ const QuestionOneInput = ({
     let valid = true;
 
     if (required && isEmpty) valid = false;
+    
     if (answerType === 'percent' && inputValue) {
       const num = parseInt(parseRaw(inputValue), 10);
       if (num < 0 || num > 100) valid = false;
     }
 
     setHasError(!valid);
-  }, [inputValue, radioValue, star, questionType, isVisible()]);
+  }, [inputValue, radioValue, star, questionType]);
 
-  if (!isVisible()) return null;
 
   const handleInputChange = (e) => {
     const rawValue = e.target.value;
@@ -84,16 +86,20 @@ const QuestionOneInput = ({
     const finalValue = answerType ? parseRaw(formatted) : formatted;
 
     onChange({
-      radio: radioValue,
       input: formatted,
       raw: finalValue,
     });
   };
-
+const handleHeaderChange = (opt) => {
+  setInputValue(opt);
+  onChange({
+    input: opt,
+    raw: opt,
+  });
+};
   const handleRadioChange = (newVal) => {
     setRadioValue(newVal);
     onChange({
-      radio: newVal,
       input: newVal === 'yes' ? inputValue : '',
       raw: newVal === 'yes' ? parseRaw(inputValue) : '',
     });
@@ -129,8 +135,8 @@ const QuestionOneInput = ({
                      type='radio'
                     // className='custom-radio'
                   name={`header-${_id}`}
-                  checked={radioValue === opt}
-                  onChange={() => handleRadioChange(opt)}
+                  checked={inputValue === opt}
+                  onChange={()=>handleHeaderChange(opt)}
                 />
                 <Form.Check.Label>{t(`public:${opt}`)}</Form.Check.Label>
               </Form.Check>
@@ -139,10 +145,10 @@ const QuestionOneInput = ({
         </div>
       )}
 
+    
       {/* Input Type with Optional Checkbox */}
-      {/* Input Type with Optional Checkbox */}
-      {/* Input Type with Optional Checkbox */}
-      {questionType === 'input' && (
+{(questionType === 'input' 
+) && (
         <>
           {/* Checkbox (textRadio) */}
           {textRadio && (
@@ -194,11 +200,12 @@ const QuestionOneInput = ({
                   type="text"
                   value={inputValue}
                   onChange={handleInputChange}
-                  className={`p-2 w-[200px] h-[37px] bg-[#F5F4FF] rounded focus:outline-none ${hasError ? 'border border-red-500' : ''
+                  className={`p-2 w-[200px] h-[37px] bg-[#F5F4FF] rounded focus:outline-none ${showError ? 'border border-red-500' : ''
                     }`}
                   inputMode="numeric"
                 />
-                <span className="text-[#7F8184]">{questionInside}</span>
+          
+                <span className="text-[#7F8184] text-[11px]">{questionInside}</span>
               </div>
  </div>
 
