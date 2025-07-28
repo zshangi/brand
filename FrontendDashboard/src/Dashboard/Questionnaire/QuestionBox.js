@@ -233,7 +233,7 @@ const QuestionBox = () => {
     if (currentStep < sortedSteps.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
-      navigate(`/analysis/review?dataseries=${dataseriesId}&questionnaire=${questionnaireId}`);
+      navigate(`/review?dataseries=${dataseriesId}&questionnaire=${questionnaireId}`);
     }
   };
 
@@ -304,7 +304,7 @@ const QuestionBox = () => {
                   const depAnswer = answers[dependencyQuestion?._id]?.input || answers[dependencyQuestion?._id]?.answer;
 
                   // Only show if dependency is explicitly "yes"
-                  if( depAnswer?.toLowerCase() === 'no'){
+                  if( depAnswer?.toLowerCase() === 'no' || ''){
                     return null
                   }
                 }

@@ -9,6 +9,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
+from django.db.models import Q
 
 from ..utils.formulas import compute_all_indicators, get_answers_for_dataseries
 
@@ -42,6 +43,7 @@ def get_answers_by_dataseries_and_questionnaire(request, ds_id, qn_id):
     except Exception as e:
         return Response({'error': str(e)}, status=500)
 
+
 @csrf_exempt
 @require_http_methods(["POST"])
 def save_answer(request):
@@ -55,24 +57,83 @@ def save_answer(request):
         if not all([dataseries_id, questionnaire_item_id]):
             return JsonResponse({'error': 'Missing required fields'}, status=400)
 
+        # Fetch related objects
         dataseries = DataSeries.objects.get(_id=dataseries_id)
         questionnaire_item = QuestionnaireItems.objects.get(_id=questionnaire_item_id)
 
+        # Save or update the answer
         answer_obj, created = Questionnaire_Answer.objects.update_or_create(
             dataseries=dataseries,
             questionnaireItems=questionnaire_item,
-            defaults={
-                'answer': answer_value,
-            }
+            defaults={'answer': answer_value}
         )
 
+        # === Recalculate percentComplete for the parent DataSerie_Questionnaire ===
+        questionnaire = questionnaire_item.questionnaire
+
+        # Get or create the tracking object
+        data_serie_questionnaire, _ = DataSerie_Questionnaire.objects.get_or_create(
+            dataseries=dataseries,
+            questionnaire=questionnaire,
+            defaults={'numberComplete': 0, 'percentComplete': 0}
+        )
+
+        # Define filter: include only questions that are:
+        # - questionType == 'input' (or whatever valid input types you have)
+        # - dependency is null or empty string
+        # - textRadioEn and textRadioFa are both blank (i.e., not used)
+        relevant_questions = QuestionnaireItems.objects.filter(
+            questionnaire=questionnaire,
+            questionType='input'  # adjust if needed: e.g. __in=['input', 'text', 'number']
+        ).filter(
+            Q(dependency__isnull=True) | Q(dependency="")
+        ).filter(
+            Q(textRadioEn__isnull=True) | Q(textRadioEn=""),
+            Q(textRadioFa__isnull=True) | Q(textRadioFa="")
+        )
+
+        total_relevant = relevant_questions.count()
+
+        if total_relevant == 0:
+            percent_complete = 100  # Avoid division by zero; or set to 0
+            number_complete = 0
+        else:
+            # Count how many have non-empty answers
+            answered_count = Questionnaire_Answer.objects.filter(
+                dataseries=dataseries,
+                questionnaireItems__in=relevant_questions
+            ).exclude(
+                answer__isnull=True
+            ).exclude(
+                answer=""
+            ).count()
+
+            percent_complete = int((answered_count / total_relevant) * 100)
+            number_complete = answered_count
+
+            # Update the DataSerie_Questionnaire
+            data_serie_questionnaire.numberComplete = number_complete
+            data_serie_questionnaire.percentComplete = percent_complete
+            data_serie_questionnaire.save()
+
+        # Also update parent DataSeries.percentComplete as average?
+        # Optional: update overall completion across all questionnaires
+        # Left out unless requested
+
         return JsonResponse({
-            'message': 'Answer saved successfully',
+            'message': 'Answer saved and progress updated',
             'created': created,
             'questionnaire_item_id': questionnaire_item_id,
-            'answer': answer_value
+            'answer': answer_value,
+            'percentComplete': percent_complete,
+            'numberComplete': number_complete,
+            'totalRelevantQuestions': total_relevant
         }, status=200)
 
+    except DataSeries.DoesNotExist:
+        return JsonResponse({'error': 'DataSeries not found'}, status=404)
+    except QuestionnaireItems.DoesNotExist:
+        return JsonResponse({'error': 'Questionnaire item not found'}, status=404)
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
 

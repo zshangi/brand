@@ -7,17 +7,19 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 function SubmitQuestion(props) {
     const { t, i18n } = useTranslation(['public', 'analysis', 'overview', 'commiunications', 'salesProcess', 'systemCapacity', 'feedback']);
-    const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
-    const [apValue, setApValue] = useState(); // default value, can be changed by user
+const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
+    let navigate = useNavigate();
+        const [apValue, setApValue] = useState(); // default value, can be changed by user
     const [spValue, setSpValue] = useState(); // default value, can be changed by user
 
     const questions = props.questions
     const answers = props.answers
     const datasery = props.datasery
     const id = props.id
-    // const gotoinitialsetting = () => {
-    //     navigate(`/${question}/${id}`)
-    // }
+    const questionnaireId = props.questionnaireId
+    const gotoinitialsetting = () => {
+        navigate(`/questionbox?dataseries=${datasery?._id}&questionnaire=${questionnaireId}`)
+    }
     useEffect(() => {
         if (datasery) {
             setApValue(datasery?.brandprofile?.initialsettingbrand.QA01);
@@ -42,8 +44,8 @@ function SubmitQuestion(props) {
                     <div className='flex w-full space-x-[12px] rtl:space-x-reverse border-b-[1px] border-[#DCD9FF] p-[24px]'>
 
                         <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
-                            {datasery?.brand?.logo_image ?
-                                <img src={datasery?.brand?.logo_image} className='w-[80px] h-auto rounded-full' />
+                            {datasery?.brandprofile?.logo_image ?
+                                <img src={datasery?.brandprofile?.logo_image} className='w-[80px] h-auto rounded-full' />
                                 :
                                 <PiImagesSquareThin color={'#8E54E9'} size={50} />
 
@@ -52,8 +54,8 @@ function SubmitQuestion(props) {
 
 
                         <div className='flex flex-col  justify-center w-[100%]  '>
-                            <span className='flex w-full justify-start text-[13px] font-[700]'>{datasery?.brand?.company.name}</span>
-                            <span className='flex w-full justify-start text-[13px] font-[700]'>{datasery?.brande?.name}</span>
+                            <span className='flex w-full justify-start text-[13px] font-[700]'>{datasery?.brandprofile?.company.name}</span>
+                            <span className='flex w-full justify-start text-[13px] font-[700]'>{datasery?.brandprofile?.name}</span>
                         </div>
 
                     </div>
@@ -106,7 +108,7 @@ function SubmitQuestion(props) {
                         >
                             {t('public:edit')}
                         </button>
-                        <Link to={`/questionlist/${id}`}
+                        <Link to={`/questionnaire/${questionnaireId}`}
                             className="flex justify-center items-center  w-[70px]  h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                             type="button"
                         >
@@ -118,7 +120,7 @@ function SubmitQuestion(props) {
 
 
             </div>
-            {/* {isAlertModalEdit && (
+            {isAlertModalEdit && (
                 <AlertModal
                     title={t('addBusiness:modalEditBusinessTitle')}
                     text={t('public:editmodaltext')}
@@ -130,7 +132,7 @@ function SubmitQuestion(props) {
                         onClick: gotoinitialsetting,
                     }}
                 />
-            )} */}
+            )}
         </>
     )
 }

@@ -133,7 +133,7 @@ function App() {
 
       <Route path="/questionbox" element={<Main><QuestionBox /></Main>} />
       
-      <Route path="/analysis/review" element={<Main><ReviewAnswers /></Main>} />
+      <Route path="/review" element={<Main><ReviewAnswers /></Main>} />
       
         <Route path="/questionList/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><QuestionList setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
        

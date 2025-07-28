@@ -22,7 +22,7 @@ const QuestionOneInput = ({
 
   const [HelpMono, setHelpMono] = useState(false);
   const [radioValue, setRadioValue] = useState(value?.input ?  'yes' : 'no'); // default yes if no checkbox
-  const [inputValue, setInputValue] = useState(value?.input || '');
+  const [inputValue, setInputValue] = useState(questionType === 'header' ?  (value?.input || 'no') : (value?.input || ''));
   const [hasError, setHasError] = useState(false);
 
   const localizedHelp = help;
@@ -129,7 +129,7 @@ const handleHeaderChange = (opt) => {
             </div>
           )}
           <div className="flex space-x-[20px] rtl:space-x-reverse w-full px-[40px]">
-            {['yes', 'no'].map((opt) => (
+       {['yes', 'no'].map((opt) => (
               <Form.Check key={opt} name='offering' className='flex items-center space-x-1 rtl:space-x-reverse '>
                 <Form.Check
                      type='radio'

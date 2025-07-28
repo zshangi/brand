@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import ReviewAnswerBox from './components/ReviewAnswerBox';
 import { Link, useParams } from 'react-router-dom';
 import { PiImagesSquareThin } from "react-icons/pi";
+import AlertModal from '../../Dashboard/components/AlertModal'
 
 const ReviewAnswers = () => {
   const { t, i18n } = useTranslation(['public', 'analysis', 'overview']);
@@ -53,6 +54,7 @@ const ReviewAnswers = () => {
   }, [dataseriesId, questionnaireId]);
 
   return (
+    <>
 
     <div className="flex flex-col space-y-[32px] bg-white overflow-y-auto h-screen w-full">
 
@@ -67,13 +69,17 @@ const ReviewAnswers = () => {
       <div className='flex flex-col space-y-[6px]  '>
 
         {questions &&
-          <ReviewAnswerBox questions={questions} answers={answers} datasery={datasery}
+          <ReviewAnswerBox questionnaireId={questionnaireId}  questions={questions} answers={answers} datasery={datasery}
           />
         }
 
       </div>
     </div>
 
+
+
+
+</>
   )
 
 

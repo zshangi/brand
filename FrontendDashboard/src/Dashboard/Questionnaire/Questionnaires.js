@@ -10,10 +10,32 @@ import { PiImagesSquareThin } from "react-icons/pi";
 const Questionlist = (props) => {
 
     const { t, i18n } = useTranslation(['public', 'analysis']);
+    const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
-    const brands = props.brands
+    const [brands, setBrands] = useState([]);
+    const [selectedBrand, setSelectedBrand] = useState(null);
+    const [selectedBrandName, setSelectedBrandName] = useState(null);
+    const [percentComplete, setPercentComplete] = useState(0);
+
+    useEffect(() => {
+        axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
+            .then((response) => {
+                const fetchedBrands = response.data;
+                setBrands(fetchedBrands);
+
+                // Find the active brand
+                const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
+                console.log(activeBrand)
+                setSelectedBrand(activeBrand._id);
+                setPercentComplete(activeBrand.percentComplete)
+                setSelectedBrandName(activeBrand.name)
 
 
+            })
+            .catch((error) => {
+                console.error('Error fetching brands:', error);
+            });
+    }, []);
     const [datasery, setDatasery] = useState()
     const [dataLoaded, setDataLoaded] = useState(false)
 
@@ -105,8 +127,11 @@ const Questionlist = (props) => {
                     </div>
                     <div className="flex-none">
 
-                        <Breadcrumb title={t('analysis:questionlst_Breadcrumb')} brands={brands}
-                            selectedBrand={datasery.brandprofile._id} selectedBrandName={datasery.brandprofile.name} />
+                        <Breadcrumb
+                            title={t('analysis:questionlst_Breadcrumb')}
+                            brands={brands}
+                            selectedBrand={datasery.brandprofile._id}
+                            selectedBrandName={datasery.brandprofile.name} />
 
                     </div>
 
