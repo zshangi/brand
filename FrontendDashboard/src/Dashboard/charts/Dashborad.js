@@ -34,6 +34,26 @@ import CartChart from './components/CartChart';
 const Dashborad = (props) => {
     const { t, i18n } = useTranslation(['public', 'chart']);
     const lang = i18n.language === 'fa' ? 'fa' : 'en';
+    const [brands, setBrands] = useState([]);
+    const [has_dataseries, setHas_dataseries] = useState(false)
+    const [selectedBrand, setSelectedBrand] = useState(0);
+    const [selectedBrandName, setSelectedBrandName] = useState(null);
+    const [percentComplete, setPercentComplete] = useState(0);
+    const [data, setData] = useState()
+    const [dataLoaded, setDataLoaded] = useState(false);
+    const [currentGuide, setCurrentGuide] = useState(20); // Controls which guide is visible
+    const [datadefinition, setDatadefinition] = useState()
+    const [moreCharts, setMoreCharts] = useState(false)
+    const [welcomeModal, setWelcomeModal] = useState(false);
+    const [isdefinitionModal, setIsdefinitionModal] = useState(false)
+    const [exampleChartModal, setExampleChartModal] = useState(false)
+    const [exampleChart_shown, setExampleChart_shown] = useState(true)
+    const [addDataseriesModal, setAddDataseriesModal] = useState(false)
+    const [commiunication, setCommiunication] = useState();
+    const [saleProcess, setSaleProcess] = useState();
+    const [QA01, setQAO1] = useState(90);
+    const [QA07, setQAO7] = useState(180);
+
 
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     console.log("print", userInfo)
@@ -48,7 +68,7 @@ const Dashborad = (props) => {
             .then((response) => {
                 const fetchedBrands = response.data;
                 setBrands(fetchedBrands);
-
+                console.log('brands',brands)
                 const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
                 setSelectedBrand(activeBrand._id);
                 setSelectedBrandName(activeBrand.name);
@@ -79,128 +99,24 @@ const Dashborad = (props) => {
 
 
 
+    const handle_definition_modal = (name) => {
+        const data = { "name": name }
+        axios.post(`/api/v1/index/byname/`, data)
+            .then(response => {
+                setDatadefinition(response.data)
+                setIsdefinitionModal(true)
+            })
+            .catch(error => {
+                console.error('Error creating brand profile:', error);
+            });
 
+    }
 
 
     return (
         
          
-                <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]    }`} >
-                    <div className='w-full bg-[#00017b] h-[50px] '>
-                        <div className='flex justify-center items-center w-full text-[12px] bg-[#DCD9FF] h-[50px] px-[20px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-                            <span className='hidden md:block'>
-                                <Trans
-                                    i18nKey="chart:dashboard_instruction"
-                                    components={{
-                                        link: <Link className='text-[#8e54e9] font-bold' to="/brands" />
-                                    }}
-                                />
-
-                            </span>
-                        </div>
-                    </div>
-                 
-
-                    <div className={`flex  flex-col justify-start bg-white items-start space-y-[19px]   w-[100%] px-[48px]   text-[#4d4d4d] `} >
-
-                        <div className='flex justify-start items-start   space-x-[19px] rtl:space-x-reverse   w-[100%]    text-[#4d4d4d]  ' >
-
-                            <div className='flex flex-col space-y-[19px] h-fit  ltr:float-right rtl:float-left' style={{ width: 'calc(100% - 385px)' }}>
-
-                                {/* Three Cards  */}
-                                <div className='flex space-x-[20px] rtl:space-x-reverse' style={{ width: '100%', height: '125px' }}>
-
-                                    {/* I6 ****************************************************/}
-                                    <CartChart
-                                        title={t('chart:salesGrowth')}
-                                        subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={(!exampleChart_shown) ? (data?.params?.I6 || '') : '4.1'}
-                                        growValue={
-                                            (!exampleChart_shown) ?
-                                                (data?.params?.I6) == ''
-                                                    ? ''
-                                                    : (data?.params?.I6_grow == '' ? '0' : data?.params?.I6_grow)
-                                                : '+9'
-                                        }
-
-                                        color={'#75AAFF'}
-                                        onClick={() => handle_definition_modal("I6")}
-                                        type={'%'}
-                                    />
-                                    {/* I7 ****************************************************/}
-                                    <CartChart
-                                        title={t('chart:Salesopportunities')}
-                                        subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={(!exampleChart_shown) ? (data?.params?.I7 || '') : '120'}
-                                        growValue={
-                                            (!exampleChart_shown) ?
-                                                (data?.params?.I7) == ''
-                                                    ? ''
-                                                    : (data?.params?.I7_grow == '' ? '0' : data?.params?.I7_grow)
-                                                :
-                                                '-5'
-                                        }
-                                        color={'#FFCC00'}
-                                        onClick={() => handle_definition_modal("I7")}
-                                        type={'%'}
-                                    />
-                                    {/* I27 ****************************************************/}
-                                    <CartChart
-                                        title={t('chart:addedvalue')}
-                                        subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={(!exampleChart_shown) ? Number((data?.params?.I27)) || '' : '10'}
-                                        growValue={(!exampleChart_shown) ?
-                                            (data?.params?.I27) == ''
-                                                ? ''
-                                                : (data?.params?.I27_grow == '' ? '0' : data?.params?.I27_grow)
-                                            :
-                                            '-23'
-                                        }
-                                        color={'#8E54E9'}
-                                        onClick={() => handle_definition_modal("I27")}
-                                        type={t('public:currency')}
-
-                                    />
-                                </div>
-
-                                {/* I34 ****************************************************/}
-
-                                <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
-                                    <div className='flex w-[100%]'>
-                                        <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                            <span className='text-[13px] font-[700]  '>{t('chart:I34')}</span>
-                                        </div>
-                                        <div onClick={() => handle_definition_modal("I34")} className='flex flex-col float-right w-[18px] cursor-pointer'>
-                                            <img className="cursor-pointer" src={'/images/icons/menu.svg'} />
-                                        </div>
-                                    </div>
-                                    <AreaChart
-                                        data={!exampleChart_shown ? data?.I34_params : sampleChartData.I34[lang]}
-                                        dataKey="I34"
-                                        yLabel={t('public:people')}
-                                    // xLabel={t('chart:I34')}
-                                    />
-                                </div>
-
-                                {/*  ****************************************************/}
-
-
-
-
-                        </div>
-
-
-
-
-
-
-                    </div>
-
-
-
-
-                </div>
-                </div>
+           <></>
 
              
        
