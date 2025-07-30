@@ -1,5 +1,6 @@
 
 
+
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -142,93 +143,53 @@ const QuestionBox = () => {
       }
     }
   };
+
+
   const handleNext = async () => {
     const newShowErrors = new Set();
 
-    const unansweredRequiredInputs = currentQuestions.filter((q) => {
+    const unansweredIds = currentQuestions
+      .filter((q) => {
+        if (q.questionType !== 'input') return false;
 
-      if (q.questionType === 'input' && !q.dependency && !q.textRadio) {
-        const answer = answers[q._id]?.answer || answers[q._id]?.input;
-        return !answer || answer.toString().trim() === '';
-      }
+        // 1. Dependency check
+        const dependencySatisfied = (() => {
+          if (!q.dependency) return true;
+          const depQ = currentQuestions.find(
+            (item) => item.questionNumber === Number(q.dependency)
+          );
+          const depAns = answers[depQ?._id]?.answer || answers[depQ?._id]?.input;
+          return depAns?.toLowerCase() === 'yes';
+        })();
+        if (!dependencySatisfied) return false;
 
-      if (q.questionType === 'input' && q.dependency && !q.textRadio) {
-        const dependencyQuestion = currentQuestions.find(
-          (item) => item.questionNumber === Number(q.dependency)
-        );
+        const inputValue = answers[q._id]?.answer || '';
+        const hasTextRadio = q.textRadio && q.textRadio.trim() !== '';
 
-        const dependencyAnswer =
-          answers[dependencyQuestion?._id]?.answer ||
-          answers[dependencyQuestion?._id]?.input;
-
-        if (dependencyAnswer === 'yes') {
-          const answer = answers[q._id]?.answer || answers[q._id]?.input;
-          return !answer || answer.toString().trim() === '';
+        // 2. If question has checkbox and input is empty → means checkbox is unchecked → skip validation
+        if (hasTextRadio && inputValue.trim() === '') {
+          return false;
         }
 
-      }
-
-
-      const answer = answers[q._id]?.answer || answers[q._id]?.input;
-      const isEmpty = !answer || answer.toString().trim() === '';
-
-      if (!q.dependency) {
+        // 3. If input is shown and empty → validation error
+        const isEmpty = inputValue.trim() === '';
         if (isEmpty) {
           newShowErrors.add(q._id);
           return true;
         }
+
         return false;
-      }
-
-      const dependencyQuestion = currentQuestions.find(
-        (item) => item.questionNumber === Number(q.dependency)
-      );
-
-      const dependencyAnswer =
-        answers[dependencyQuestion?._id]?.answer ||
-        answers[dependencyQuestion?._id]?.input;
-
-      if (dependencyAnswer === 'yes' && isEmpty) {
-        newShowErrors.add(q._id);
-        return true;
-      }
-
-      return false;
-    });
-
-
-    const unansweredIds = currentQuestions
-      .filter((q) => {
-        const answer = answers[q._id]?.answer;
-
-        const isInput = q.questionType === 'input';
-
-        const isDependencyYes = q.dependency
-          ? Object.values(answers).find(
-            (a) => a.question_number === parseInt(q.dependency)
-          )?.answer?.toLowerCase() === 'yes'
-          : true;
-
-        const isEmptyAnswer = !answer || answer === '';
-
-        return isInput && isDependencyYes && isEmptyAnswer;
       })
       .map((q) => q._id);
 
     if (unansweredIds.length > 0) {
-      setShowErrors(new Set(unansweredIds));
-      setIsAlertModalVisible(true); // Your alert logic
-      // 👈 Highlight missing inputs
-      return;                                // 👈 Stop here
+      setShowErrors(newShowErrors);
+      setIsAlertModalVisible(true);
+      return;
     }
 
-    if (unansweredRequiredInputs.length > 0) {
-
-      setIsAlertModalVisible(true); // Your alert logic
-      return; // Stop going to next step
-    }
     await saveCurrentStepAnswers();
-    setShowErrors(new Set()); // clear errors
+    setShowErrors(new Set());
 
     if (currentStep < sortedSteps.length - 1) {
       setCurrentStep(currentStep + 1);
@@ -236,6 +197,8 @@ const QuestionBox = () => {
       navigate(`/review?dataseries=${dataseriesId}&questionnaire=${questionnaireId}`);
     }
   };
+
+
 
 
   const handleBack = () => {
@@ -296,18 +259,21 @@ const QuestionBox = () => {
               {currentQuestions.map((q) => {
 
                 if (q.dependency) {
-
                   const dependencyQuestion = currentQuestions.find(
                     (item) => item.questionNumber === Number(q.dependency)
                   );
-
-                  const depAnswer = answers[dependencyQuestion?._id]?.input || answers[dependencyQuestion?._id]?.answer;
-
-                  // Only show if dependency is explicitly "yes"
-                  if( depAnswer?.toLowerCase() === 'no' || ''){
-                    return null
+                  if (!dependencyQuestion) return null;
+                  console.log('dependencyQuestion',dependencyQuestion)
+                  const depAnswer =
+                    answers[dependencyQuestion._id]?.input?.toLowerCase?.() ||
+                    answers[dependencyQuestion._id]?.answer?.toLowerCase?.();
+console.log('depAnswer',depAnswer)
+                  // Only show if explicitly answered "yes"
+                  if (depAnswer !== 'yes') {
+                    return null;
                   }
                 }
+
 
                 return (
                   <QuestionOneInput
@@ -335,6 +301,7 @@ const QuestionBox = () => {
                     }}
                     onChange={(newValue) => {
                       const finalAnswer = newValue.raw || newValue.input;
+
                       setAnswers((prev) => ({
                         ...prev,
                         [q._id]: {
@@ -343,7 +310,14 @@ const QuestionBox = () => {
                           question_type: q.questionType,
                         },
                       }));
-                      console.log(answers)
+
+                      setShowErrors((prev) => {
+                        const updated = new Set(prev);
+                        if (finalAnswer && finalAnswer.toString().trim() !== '') {
+                          updated.delete(q._id); // remove error when field becomes valid
+                        }
+                        return updated;
+                      });
                     }}
                   />
                 );
@@ -386,5 +360,3 @@ const QuestionBox = () => {
 };
 
 export default QuestionBox;
-
-

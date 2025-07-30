@@ -147,7 +147,7 @@ class DataSerie_Questionnaire(models.Model):
     
 class QuestionnaireItems(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
-    QuestionID = models.CharField(blank=True, null=True,max_length=5)
+    QuestionID = models.CharField(blank=True, null=True,max_length=10)
     questionNumber = models.IntegerField(default=0,blank=True, null=True)
     position = models.IntegerField(default=0,blank=True, null=True)
     indexEn = models.CharField(blank=True, null=True,max_length=100)

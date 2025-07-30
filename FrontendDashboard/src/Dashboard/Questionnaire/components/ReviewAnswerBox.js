@@ -108,7 +108,7 @@ const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
                         >
                             {t('public:edit')}
                         </button>
-                        <Link to={`/questionnaire/${questionnaireId}`}
+                        <Link to={`/questionnaire/${datasery?._id}`}
                             className="flex justify-center items-center  w-[70px]  h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                             type="button"
                         >

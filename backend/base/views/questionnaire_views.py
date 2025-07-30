@@ -9,7 +9,6 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-from django.db.models import Q
 
 from ..utils.formulas import compute_all_indicators, get_answers_for_dataseries
 
@@ -42,7 +41,6 @@ def get_answers_by_dataseries_and_questionnaire(request, ds_id, qn_id):
         return Response(serializer.data)
     except Exception as e:
         return Response({'error': str(e)}, status=500)
-
 
 @csrf_exempt
 @require_http_methods(["POST"])
@@ -78,13 +76,10 @@ def save_answer(request):
             defaults={'numberComplete': 0, 'percentComplete': 0}
         )
 
-        # Define filter: include only questions that are:
-        # - questionType == 'input' (or whatever valid input types you have)
-        # - dependency is null or empty string
-        # - textRadioEn and textRadioFa are both blank (i.e., not used)
+        # Define filter: include only relevant questions
         relevant_questions = QuestionnaireItems.objects.filter(
             questionnaire=questionnaire,
-            questionType='input'  # adjust if needed: e.g. __in=['input', 'text', 'number']
+            questionType__in=['input', 'header']
         ).filter(
             Q(dependency__isnull=True) | Q(dependency="")
         ).filter(
@@ -95,10 +90,10 @@ def save_answer(request):
         total_relevant = relevant_questions.count()
 
         if total_relevant == 0:
-            percent_complete = 100  # Avoid division by zero; or set to 0
+            # No relevant questions → consider complete?
             number_complete = 0
+            percent_complete = 100  # or 0? depends on business logic
         else:
-            # Count how many have non-empty answers
             answered_count = Questionnaire_Answer.objects.filter(
                 dataseries=dataseries,
                 questionnaireItems__in=relevant_questions
@@ -108,17 +103,19 @@ def save_answer(request):
                 answer=""
             ).count()
 
+            # Prevent overflow
+            answered_count = min(answered_count, total_relevant)  # Safety clamp
+
             percent_complete = int((answered_count / total_relevant) * 100)
             number_complete = answered_count
 
-            # Update the DataSerie_Questionnaire
-            data_serie_questionnaire.numberComplete = number_complete
-            data_serie_questionnaire.percentComplete = percent_complete
-            data_serie_questionnaire.save()
+        # ✅ Always cap at 100%
+        percent_complete = min(100, percent_complete)
 
-        # Also update parent DataSeries.percentComplete as average?
-        # Optional: update overall completion across all questionnaires
-        # Left out unless requested
+        # ✅ Always save the updated values (even when total_relevant == 0)
+        data_serie_questionnaire.numberComplete = number_complete
+        data_serie_questionnaire.percentComplete = percent_complete
+        data_serie_questionnaire.save()
 
         return JsonResponse({
             'message': 'Answer saved and progress updated',
@@ -160,7 +157,10 @@ def get_all_dataseries_with_all_indicators(brand_profile):
 @api_view(['GET'])
 def dashboard_data_all_indicators(request,pk):
     try:
-   
+        # Assuming the user is authenticated and has a brandprofile
+        # if not hasattr(request.user, 'brandprofile'):
+        #     return Response({'error': 'User not associated with a brand profile'}, status=400)
+            
         brand_profile = BrandProfile.objects.get(_id=pk)
         dataseries_with_indicators = get_all_dataseries_with_all_indicators(brand_profile)
         
@@ -169,3 +169,9 @@ def dashboard_data_all_indicators(request,pk):
         })
     except Exception as e:
         return Response({'error': str(e)}, status=500)
+    
+    
+    
+    
+    
+ 
