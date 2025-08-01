@@ -7,9 +7,11 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 function SubmitQuestion(props) {
     const { t, i18n } = useTranslation(['public', 'analysis', 'overview', 'commiunications', 'salesProcess', 'systemCapacity', 'feedback']);
-const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
+    const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
+    const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false)
+
     let navigate = useNavigate();
-        const [apValue, setApValue] = useState(); // default value, can be changed by user
+    const [apValue, setApValue] = useState(); // default value, can be changed by user
     const [spValue, setSpValue] = useState(); // default value, can be changed by user
 
     const questions = props.questions
@@ -81,14 +83,14 @@ const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
                                                 <span className="text-[12px] font-[400]">
                                                     {questionFaWithReplace} {q.questionInsideFa}
                                                 </span>
-                                                <strong>پاسخ شما: {answers[q._id] || 'Not answered'}</strong>
+                                                <strong>پاسخ شما: {answers[q._id] || '-----'}</strong>
                                             </>
                                         ) : (
                                             <>
                                                 <span className="text-[12px] font-[400]">
                                                     {questionEnWithReplace} {q.questionInsideEn}
                                                 </span>
-                                                <strong>Your Answer: {answers[q._id] || 'Not answered'}</strong>
+                                                <strong>Your Answer: {answers[q._id] || '----'}</strong>
                                             </>
                                         )}
                                     </div>
@@ -108,12 +110,12 @@ const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
                         >
                             {t('public:edit')}
                         </button>
-                        <Link to={`/questionnaire/${datasery?._id}`}
+                        <button onClick={() => setIsAlertModalSubmit(true)}
                             className="flex justify-center items-center  w-[70px]  h-[37px] rounded-[4px] text-white  font-[700] tex-[14px]   bg-[#8E54E9]"
                             type="button"
                         >
                             {t('public:submit')}
-                        </Link>
+                        </button>
 
                     </div>
                 </div>
@@ -133,6 +135,21 @@ const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
                     }}
                 />
             )}
+
+
+            {isAlertModalSubmit && (
+                <AlertModal
+                    title={t('public:submitmodal_title')}
+                    text={t('public:submitmodal_text')}
+                    onClick={() => [
+                        setIsAlertModalSubmit(false),
+                        navigate(`/questionnaire/${datasery?._id}`)
+                    ]}
+                    icon={'/images/icons/tick-square.svg'}
+
+                />
+            )}
+
         </>
     )
 }

@@ -9,7 +9,7 @@ from django.http import JsonResponse
 from django.views.decorators.http import require_http_methods
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
-
+from django.db.models import Q
 from ..utils.formulas import compute_all_indicators, get_answers_for_dataseries
 
 @api_view(http_method_names=['GET'])

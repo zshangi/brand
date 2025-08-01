@@ -43,12 +43,16 @@ const ReviewAnswers = () => {
           answerMap[a.questionnaireItems] = a.answer;
         });
 
+        // Sort questions by their 'position' before setting state
+        const sortedQuestions = qnRes.data.sort((a, b) => a.position - b.position);
+
         setAnswers(answerMap);
-        setQuestions(qnRes.data);
+        setQuestions(sortedQuestions);
       } catch (error) {
         console.error('Error fetching data for review:', error);
       }
     };
+
 
     fetchData();
   }, [dataseriesId, questionnaireId]);
@@ -56,30 +60,30 @@ const ReviewAnswers = () => {
   return (
     <>
 
-    <div className="flex flex-col space-y-[32px] bg-white overflow-y-auto h-screen w-full">
+      <div className="flex flex-col space-y-[32px] bg-white  w-full">
 
 
-      <div className='w-full bg-[#00017b] h-[50px]  '>
-        <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-          {t('analysis:banner', { brand: `”${datasery?.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+        <div className='w-full bg-[#00017b] h-[50px]  '>
+          <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
+            {t('analysis:banner', { brand: `”${datasery?.brandprofile.name}“`, sp: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })}
+
+          </div>
+        </div>
+        <Breadcrumb title={t('affiliateretails:Breadcrumb')} />
+        <div className='flex flex-col space-y-[6px] pb-[50px] '>
+
+          {questions &&
+            <ReviewAnswerBox questionnaireId={questionnaireId} questions={questions} answers={answers} datasery={datasery}
+            />
+          }
 
         </div>
       </div>
-      <Breadcrumb title={t('affiliateretails:Breadcrumb')} />
-      <div className='flex flex-col space-y-[6px]  '>
-
-        {questions &&
-          <ReviewAnswerBox questionnaireId={questionnaireId}  questions={questions} answers={answers} datasery={datasery}
-          />
-        }
-
-      </div>
-    </div>
 
 
 
 
-</>
+    </>
   )
 
 

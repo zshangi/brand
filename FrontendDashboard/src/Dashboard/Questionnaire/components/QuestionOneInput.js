@@ -199,18 +199,30 @@ const handleRadioChange = (newVal) => {
 
                   <div className='flex flex-col w-[70%] h-[60px] ltr:pr-[32px] rtl:pl-[32px]'>
 
-                    <div className={`flex justify-start items-start space-x-[8px] rtl:space-x-reverse w-[100%] h-fit text-[14px] `}>
+                    <div className={`flex justify-start items-start space-x-[8px] rtl:space-x-reverse w-[100%] h-fit text-[14px]  `}>
 
-                      <span>{question}</span>
-                      {star === 1 && <span className="text-[#8E54E9] px-[4px]">*</span>}
-                      {localizedHelp && (
-                        <span onClick={() => setHelpMono((v) => !v)} className="cursor-pointer">
-                          <img
-                            src="/images/icons/arrow-square-down.svg"
-                            className={`w-[17px] h-[17px] ${HelpMono ? 'rotate-180' : ''} transition-transform`}
-                          />
+                  
+
+
+                                          <span className='flex flex-wrap items-center'>
+                        <span>{question}
+                            {star === 1 && (
+                                <span className='text-[#8E54E9] pl-[4px] pr-[4px]'>
+                                    *
+                                </span>
+                            )}
+
+                            {localizedHelp && (
+                                <span className='inline-flex items-center'
+                                 onClick={() => setHelpMono((v) => !v)}
+
+                                ><img src={'/images/icons/arrow-square-down.svg'}
+                                    className={`transition-transform w-[17px] h-[17px] duration-300 ${HelpMono ? 'rotate-180' : ''}`} /></span>
+                            )}
                         </span>
-                      )}
+                    </span>
+
+
                     </div>
 
 
@@ -221,7 +233,7 @@ const handleRadioChange = (newVal) => {
                     )}
                   </div>
 
-                  <div className="flex w-[30%] items-center space-x-2 rtl:space-x-reverse mt-2">
+                  <div className="flex w-[30%]  h-[60px] items-start space-x-2 rtl:space-x-reverse">
                     <Form.Control
                       type="text"
                       value={inputValue}
