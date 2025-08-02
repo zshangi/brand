@@ -10,6 +10,7 @@ def get_answers_for_dataseries(dataseries):
                 answers[question_id] = float(ans.answer) if ans.answer else 0
             except ValueError:
                 answers[question_id] = 0
+    print(answers)            
     return answers
 
 
@@ -619,10 +620,18 @@ FORMULA_FUNCTIONS = {
 
 def compute_all_indicators(answers):
     results = {}
+
+    # Compute all I1 to I51
     for indicator_name, compute_func in FORMULA_FUNCTIONS.items():
         try:
             results[indicator_name] = compute_func(answers)
         except Exception as e:
             print(f"Error computing {indicator_name}: {e}")
             results[indicator_name] = 0
+
+    # Create a dict of QB.01 to QB.17
+    qb_keys = [f"QB.{i:02d}" for i in range(1, 18)]
+    qb_dict = {key: answers.get(key, 0) for key in qb_keys}
+    results["QB"] = qb_dict
+
     return results

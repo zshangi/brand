@@ -32,6 +32,7 @@ const CompanyTable = (props) => {
   const [companyId, setCompanyId] = useState('')
   const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
   const [idDelete, setIdDelete] = useState()
+  const [successDelete, setSuccessDelete] = useState(false)
 
   // Get unique company names, brand names, and percentages
   const uniqueCompanies = [...new Set(brands.map((item) => item.company.name))];
@@ -136,6 +137,7 @@ const CompanyTable = (props) => {
         },
       });
       setBrands(brands.filter(brand => brand._id !== idDelete));
+      setSuccessDelete(true)
     } catch (error) {
       console.error('There was an error deleting the brand!', error);
     }
@@ -542,6 +544,18 @@ const CompanyTable = (props) => {
 
         </>
       )}
+
+              {successDelete && (
+                                    <AlertModal
+                                        title={t('public:delete_modal_title')}
+                                        text={t('public:delete_modal_text')}
+                                        onClick={() => 
+                                            setSuccessDelete(false) // Close modal
+                                                        // Redirect immediately
+                                        } icon={'/images/icons/tick-square.svg'}
+
+                                    />
+                                )}
 
       {/* ******************************************************************************* */}
 

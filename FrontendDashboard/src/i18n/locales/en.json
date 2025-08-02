@@ -89,5 +89,7 @@
   "alertendsubscription_text": "Do you want to purchase a subscription plan?",
   "submitmodal_title": "Successfully Submitted",
   "submitmodal_text": "Your responses have been successfully submitted.",
-  "review_information": "Review Information"
+  "review_information": "Review Information",
+  "delete_modal_title" : "Delete information",
+"delete_modal_text" : "Information successfully deleted"
 }

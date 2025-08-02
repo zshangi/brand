@@ -174,7 +174,7 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
     <>
       {dataLoaded ? (
         <>
-          <div className={`flex flex-col w-[100%] p-[32px] text-[#4d4d4d] space-y-[48px] ${getAnimationClass}`}>
+          <div className={`flex flex-col w-[100%] py-[32px] text-[#4d4d4d] space-y-[48px] ${getAnimationClass}`}>
 
             <div className='flex  w-[100%] '>
 

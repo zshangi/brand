@@ -353,7 +353,7 @@ const InitialSetting = (props) => {
                     title={t('public:required')}
                     text={t('public:required_text')}
                     onClick={() => setIsAlertModalEmpty(false)}
-                    icon={'/images/icons/danger.svg'}
+                    icon={'/images/icons/warning.svg'}
                 />
             )}
             {isAlertModalCalculate && (
@@ -361,7 +361,7 @@ const InitialSetting = (props) => {
                     title={t('analysis:error_initila_settingTitle')}
                     text={t('analysis:error_initila_settingText')}
                     onClick={() => setIsAlertModalCalculate(false)}
-                    icon={'/images/icons/danger.svg'}
+                    icon={'/images/icons/warning.svg'}
                 />
             )}
             {isAlertModalSubmit && (

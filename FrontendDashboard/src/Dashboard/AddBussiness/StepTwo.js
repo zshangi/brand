@@ -29,6 +29,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const [haveLinkedin, setHaveLinkedin] = useState(false);
   const [dataLoaded, setDataLoaded] = useState(false);
   const [percentComplete, setPercentComplete] = useState()
+  const [errorPostalCode, setErrorPostalCode] = useState(false)
 
   const fileInputRef = useRef(null);
   const fileInputRefResume = useRef(null);
@@ -114,7 +115,12 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   const handleNextStep = () => {
-
+    const isPostalAddressValid = organizationPostBox === '' || /^\d{10}$/.test(organizationPostBox);
+    if (!isPostalAddressValid) {
+      setErrorPostalCode(true)
+      setvalidateFields(false);
+      return;
+    }
     if ((haveWebsite && !website) || (haveFacebook && !facebook) || (haveInstagram && !instagram) || (haveLinkedin && !linkedin) || (haveYoutube && !youtube)) {
       setIsAlertModalVisible(true)
       setvalidateFields(false)
@@ -155,7 +161,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   return (
     <>
       {dataLoaded ? (
-        <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px]  ${getAnimationClass}`}>
+        <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] space-y-[32px]  ${getAnimationClass}`}>
           <div className="flex w-full h-[50px]">
             <div className="flex ltr:float-left rtl:float-right w-full">
               <div className="flex justify-start items-center space-x-[16px] rtl:space-x-reverse w-[100%] h-[18px] text-[13px] font-[500]">
@@ -241,11 +247,14 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </div>
                 <Form.Control
                   type="text"
-                  placeholder={''}
+                  placeholder={'0123456789'}
                   className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={organizationPostBox}
                   onChange={(e) => setOrganizationPostBox(e.target.value)}
                 />
+                {errorPostalCode &&
+                <span className='text-[#FF0101]' >فرمت کدپستی صحیح نیست</span>
+                }
               </div>
             </div>
             <div className="flex ltr:float-right rtl:float-left w-[50%]">
@@ -255,7 +264,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </div>
                 <Form.Control
                   type="text"
-                  placeholder={''}
+                  placeholder={'0212252228'}
                   className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={workPhone}
                   onChange={(e) => setWorkPhone(e.target.value)}
@@ -504,7 +513,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           title={t('public:required')}
           text={t('public:required_text')}
           onClick={() => setIsAlertModalVisible(false)} // Close modal handler
-                    icon={'/images/icons/warning.svg'}
+          icon={'/images/icons/warning.svg'}
 
         />
       )}

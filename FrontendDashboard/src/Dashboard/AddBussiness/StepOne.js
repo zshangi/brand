@@ -78,6 +78,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     { value: t('addBusiness:a2-36'), label: t('addBusiness:a2-36') },
     { value: t('addBusiness:a2-37'), label: t('addBusiness:a2-37') },
     { value: t('addBusiness:a2-38'), label: t('addBusiness:a2-38') },
+    { value: t('addBusiness:a2-40'), label: t('addBusiness:a2-40') },
     { value: t('addBusiness:a2-39'), label: t('addBusiness:a2-39') },
 
 
@@ -246,7 +247,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ? (
         <>
 
-          <div className={`flex flex-col w-full  p-[32px] text-[#4d4d4d] space-y-[32px] pb-[250px] ${getAnimationClass}`}>
+          <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] space-y-[32px] pb-[250px] ${getAnimationClass}`}>
 
             {/* offering type */}
             <div className='flex  w-[100%] '>
@@ -298,11 +299,11 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
                 </div>
-                <div className="flex justify-start items-start text-[14px] h-[60px] w-[calc(100%-430px)] font-[500] z-10">
+                <div className="flex justify-start items-start  text-[14px] h-[60px] w-[calc(100%-430px)] font-[500] z-10">
                   <Dropdown
                     className="bg-[#F5F4FF] rounded-[8px]"
                     show={dropdownOpen}
-                    onToggle={() => setDropdownOpen(!dropdownOpen)}
+                    onToggle={() => setDropdownOpen(!dropdownOpen)} 
                   >
                     <Dropdown.Toggle
                       as={Button}
@@ -339,13 +340,13 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                       />
                     </Dropdown.Toggle>
                     <Dropdown.Menu
-                      className="w-[400px] h-[170px] bg-[#F5F4FF] overflow-y-scroll overflow-x-hidden p-[16px] shadow-lg scrollbar-visible"
+                      className="w-[400px] h-[300px] px-[20px]  bg-[#F5F4FF] overflow-y-scroll overflow-x-hidden p-[16px] shadow-lg scrollbar-visible"
                       show={dropdownOpen}
                       hidden={!dropdownOpen}
                     >
-                      <InputGroup className="mb-1 bg-[#DCD9FF] rounded-[8px] flex flex-col justify-center items-center ">
+                      <InputGroup className="mb-1  bg-[#DCD9FF] rounded-[8px] flex flex-col justify-center items-center ">
                         <FormControl
-                          className="p-[8px]  bg-[#DCD9FF] w-[390px] border-0 focus:border-0 focus:outline-none focus:ring-0 placeطolder-white rounded-[4px] hover:bg-[#DCD9FF]"
+                          className="p-[8px] bg-[#DCD9FF] w-[390px] border-0 focus:border-0 focus:outline-none focus:ring-0 placeطolder-white rounded-[4px] hover:bg-[#DCD9FF]"
                           placeholder={t("search")}
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}

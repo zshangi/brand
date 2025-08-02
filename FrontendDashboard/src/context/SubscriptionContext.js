@@ -11,7 +11,6 @@ export const SubscriptionProvider = ({ children }) => {
   useEffect(() => {
     const checkSubscription = async () => {
       try {
-        console.log("🔄 Checking subscription...");
 
         const userInfo = JSON.parse(localStorage.getItem("userInfo"));
         if (!userInfo?.id) {
@@ -24,7 +23,6 @@ export const SubscriptionProvider = ({ children }) => {
           user_id: userInfo.id
         });
 
-        console.log("📦 Subscription API response:", data);
 
         const now = new Date();
         const hasActive = data.some(payment => {

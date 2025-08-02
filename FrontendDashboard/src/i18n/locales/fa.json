@@ -89,7 +89,10 @@
   "alertendsubscription_text" :"آیا میخواهد طرح اشتراک خریداری نمایید",
   "submitmodal_title" : "با موفقیت ثبت شد",
   "submitmodal_text" : "پاسخ های شما با موفقیت ثبت گردید",
-  "review_information" : "مرور اطلاعات"
+  "review_information" : "مرور اطلاعات",
+  "delete_modal_title" : "حذف اطلاعات",
+  "delete_modal_text" :  "اطلاعات با موفقیت حذف شد"
+
 
 
 

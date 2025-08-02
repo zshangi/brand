@@ -2,7 +2,15 @@ import React from 'react'
 import { formatNumber } from '../../../utils/numberUtils';
 import { useTranslation } from 'react-i18next';
 
-const CartChart = ({title,subTitle,value,growValue,color,onClick,type}) => {
+const CartChart = (props) => {
+    const value = props.value || 0
+    const growValue = props.growValue || 0
+      const title = props.title
+
+      const subTitle = props.subTitle
+       const color = props.color
+        const onClick = props.onClick
+         const type = props.type
         const { t, i18n } = useTranslation(['public', 'chart']);
     
   return (

@@ -9,7 +9,7 @@ export default function App(props) {
   // Transform and filter the data
   const transformedData = Object.keys(data)
     .filter((key) => {
-      const match = key.match(/^QB(\d{2})$/); // Match keys like QB01, QB02, etc.
+      const match = key.match(/^QB.(\d{2})$/); // Match keys like QB01, QB02, etc.
       if (match) {
         const num = parseInt(match[1], 10); // Extract and parse the numeric part
         return num >= 1 && num <= 17; // Limit to QB01 to QB17
