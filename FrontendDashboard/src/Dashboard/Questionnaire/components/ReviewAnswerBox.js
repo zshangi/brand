@@ -4,11 +4,15 @@ import { Link, useParams } from 'react-router-dom';
 import { PiImagesSquareThin } from "react-icons/pi";
 import AlertModal from '../../components/AlertModal';
 import { useLocation, useNavigate } from "react-router-dom";
+import { formatNumber } from '../../../utils/numberUtils'
 
 function SubmitQuestion(props) {
     const { t, i18n } = useTranslation(['public', 'analysis', 'overview', 'commiunications', 'salesProcess', 'systemCapacity', 'feedback']);
     const [isAlertModalEdit, setIsAlertModalEdit] = useState(false)
     const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false)
+    const currentLang = i18n.language;
+
+    const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
 
     let navigate = useNavigate();
     const [apValue, setApValue] = useState(); // default value, can be changed by user
@@ -78,21 +82,16 @@ function SubmitQuestion(props) {
                                 >
                                     <div className="w-[10px] h-[10px] rounded-full bg-[#8E54E9]"></div>
                                     <div className="flex flex-col w-full space-x-[8px] rtl:space-x-reverse text-left rtl:text-right">
-                                        {i18n.language === 'fa' ? (
-                                            <>
+
+                                       
+                                       
                                                 <span className="text-[12px] font-[400]">
-                                                    {questionFaWithReplace} {q.questionInsideFa}
+                                                    {getLocalizedValue(questionEnWithReplace,questionFaWithReplace)}   
+                                                    <strong className='text-[#8e54e9]'>  {formatNumber(answers[q._id], i18n.language) || '-----'} {getLocalizedValue(q.questionInsideEn,q.questionInsideFa)} </strong>
                                                 </span>
-                                                <strong>پاسخ شما: {answers[q._id] || '-----'}</strong>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <span className="text-[12px] font-[400]">
-                                                    {questionEnWithReplace} {q.questionInsideEn}
-                                                </span>
-                                                <strong>Your Answer: {answers[q._id] || '----'}</strong>
-                                            </>
-                                        )}
+                                                
+                                   
+                                     
                                     </div>
                                 </div>
                             );

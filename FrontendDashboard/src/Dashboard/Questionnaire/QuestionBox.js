@@ -98,6 +98,7 @@ const QuestionBox = () => {
   const currentStepNumber = sortedSteps[currentStep];
   const currentQuestions = (groupedQuestions[currentStepNumber] || []).sort((a, b) => a.position - b.position);
   console.log('currentQuestions', currentQuestions)
+  
   const replaceVariables = (text) => {
     if (!text) return '';
     return text
@@ -330,7 +331,7 @@ console.log('depAnswer',depAnswer)
               <button
                 className="w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]"
                 onClick={handleBack}
-                disabled={currentStep === 0}
+                hidden={currentStep === 0}
               >
                 {t('public:back')}
               </button>
