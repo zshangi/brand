@@ -13,7 +13,9 @@ function SubmitQuestion(props) {
     const currentLang = i18n.language;
 
     const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
-
+    const isIntegerString = (val) => {
+        return typeof val === 'string' && /^\d+$/.test(val);
+    };
     let navigate = useNavigate();
     const [apValue, setApValue] = useState(); // default value, can be changed by user
     const [spValue, setSpValue] = useState(); // default value, can be changed by user
@@ -83,15 +85,24 @@ function SubmitQuestion(props) {
                                     <div className="w-[10px] h-[10px] rounded-full bg-[#8E54E9]"></div>
                                     <div className="flex flex-col w-full space-x-[8px] rtl:space-x-reverse text-left rtl:text-right">
 
-                                       
-                                       
-                                                <span className="text-[12px] font-[400]">
-                                                    {getLocalizedValue(questionEnWithReplace,questionFaWithReplace)}   
-                                                    <strong className='text-[#8e54e9]'>  {formatNumber(answers[q._id], i18n.language) || '-----'} {getLocalizedValue(q.questionInsideEn,q.questionInsideFa)} </strong>
-                                                </span>
-                                                
-                                   
-                                     
+
+
+                                        <span className=" flex space-x-[4px] rtl:space-x-reverse text-[12px] font-[400]">
+                                           <span>{getLocalizedValue(questionEnWithReplace, questionFaWithReplace)}</span> 
+                                            <strong className='text-[#8e54e9]'>
+                                                {isIntegerString(answers[q._id])
+                                                    ? formatNumber(Number(answers[q._id]), i18n.language)
+                                                    :
+                                                    answers[q._id] === 'yes' || answers[q._id] === 'no' ?
+                                                        t(`public:${answers[q._id]}`)
+                                                        :
+
+                                                        (answers[q._id] || '-----')}
+                                                 {getLocalizedValue(q.questionInsideEn, q.questionInsideFa)} </strong>
+                                        </span>
+
+
+
                                     </div>
                                 </div>
                             );

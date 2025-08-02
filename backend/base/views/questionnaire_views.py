@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from django.views.decorators.csrf import csrf_exempt
 import json
-from base.models import Questionnaire,DataSerie_Questionnaire,QuestionnaireItems,DataSeries,Questionnaire_Answer,BrandProfile
+from base.models import Questionnaire,DataSerie_Questionnaire,QuestionnaireItems,DataSeries,Questionnaire_Answer,BrandProfile,InitialSettingBrand
 from base.serializers import QuestionnaireSerializer,DataSerie_QuestionnaireSerializer,QuestionnaireItemsSerializer,QuestionnaireAnswerSerializer
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
@@ -136,13 +136,25 @@ def save_answer(request):
 
 # === ADD THIS FUNCTION ===
 def get_all_dataseries_with_all_indicators(brand_profile):
+    from base.models import InitialSettingBrand  # import inside function if necessary
+
     dataseries_list = DataSeries.objects.filter(brandprofile=brand_profile).order_by('-createdAt')
     
+    # Get the shared QA.01 and QA.07 from InitialSettingBrand
+    settings = InitialSettingBrand.objects.filter(brandprofile=brand_profile).first()
+    qa01_value = float(settings.QA01) if settings and settings.QA01 else 0
+    qa07_value = float(settings.QA07) if settings and settings.QA07 else 0
+
     result = []
     for ds in dataseries_list:
         answers = get_answers_for_dataseries(ds)
+
+        # Inject QA.01 and QA.07 from initial settings
+        answers['QA.01'] = qa01_value
+        answers['QA.07'] = qa07_value
+
         indicators = compute_all_indicators(answers)
-        
+
         result.append({
             'id': ds._id,
             'name': ds.name,

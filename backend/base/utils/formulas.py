@@ -28,7 +28,7 @@ def QB_01_17(answers):
 
 def I1(answers):
     try:
-        return answers.get("QA.01", 0) / answers.get("QA.07", 1)
+        return answers.get("QA.01", 0) / answers.get("QA.07", 0)
     except Exception:
         return 0
 
