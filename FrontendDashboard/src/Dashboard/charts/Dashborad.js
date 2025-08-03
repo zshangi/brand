@@ -117,7 +117,7 @@ const Dashborad = (props) => {
                 console.error('Error fetching brands:', error);
             });
     }, [selectedBrand, exampleChart_shown]);
-   
+
     const getTransformedDataByIndicator = (indicatorKey) => {
         return dataseries.map(ds => ({
             datasery: ds.name,
@@ -126,37 +126,37 @@ const Dashborad = (props) => {
     };
 
     const calculateGrowth = (indicatorKey) => {
-    if (dataseries.length < 2) return null; // Not enough data
+        if (dataseries.length < 2) return null; // Not enough data
 
-    // If needed, sort by date (optional, based on your use case)
-    const sorted = [...dataseries].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+        // If needed, sort by date (optional, based on your use case)
+        const sorted = [...dataseries].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 
-    const prev = sorted[sorted.length - 2]; // second last
-    const last = sorted[sorted.length - 1]; // last
+        const prev = sorted[sorted.length - 2]; // second last
+        const last = sorted[sorted.length - 1]; // last
 
-    const prevValue = prev.indicators?.[indicatorKey] ?? 0;
-    const lastValue = last.indicators?.[indicatorKey] ?? 0;
+        const prevValue = prev.indicators?.[indicatorKey] ?? 0;
+        const lastValue = last.indicators?.[indicatorKey] ?? 0;
 
-    if (prevValue === 0 && lastValue === 0) return { change: 0, type: 'no change' };
-    if (prevValue === 0) return { change: 100, type: 'growth' }; // Infinite growth from 0
-    if (lastValue === 0) return { change: 100, type: 'reduction' }; // Full reduction to 0
+        if (prevValue === 0 && lastValue === 0) return { change: 0, type: 'no change' };
+        if (prevValue === 0) return { change: 100, type: 'growth' }; // Infinite growth from 0
+        if (lastValue === 0) return { change: 100, type: 'reduction' }; // Full reduction to 0
 
-    const diff = lastValue - prevValue;
-    const change = Math.abs((diff / prevValue) * 100).toFixed(2);
+        const diff = lastValue - prevValue;
+        const change = Math.abs((diff / prevValue) * 100).toFixed(2);
 
-    return {
-        change: parseFloat(change),
-        type: diff > 0 ? '+' : diff < 0 ? '-' : 'no change',
-        lastValue,
-        prevValue
+        return {
+            change: parseFloat(change),
+            type: diff > 0 ? '+' : diff < 0 ? '-' : 'no change',
+            lastValue,
+            prevValue
+        };
     };
-};
-const result = calculateGrowth("41");
+    const result = calculateGrowth("41");
 
-if (result) {
-    console.log(`I41 changed by ${result.change}% (${result.type})`);
-    // You can use result.lastValue and result.prevValue too
-}
+    if (result) {
+        console.log(`I41 changed by ${result.change}% (${result.type})`);
+        // You can use result.lastValue and result.prevValue too
+    }
     const handleClose = () => {
         setWelcomeModal(false)
 
@@ -238,12 +238,12 @@ if (result) {
         }
 
     };
-const sortedSeries = [...dataseries].sort(
-  (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-);
-const lastDataSeries = sortedSeries[0];
-const lastQB = lastDataSeries?.indicators?.QB || {};
-console.log(lastQB)
+    const sortedSeries = [...dataseries].sort(
+        (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+    );
+    const lastDataSeries = sortedSeries[0];
+    const lastQB = lastDataSeries?.indicators?.QB || {};
+    console.log(lastQB)
 
     return (
         <>
@@ -273,21 +273,20 @@ console.log(lastQB)
                         setPercentComplete={setPercentComplete}
                     />
 
-                    <div className={`flex  flex-col justify-start bg-white items-start space-y-[19px]   w-[100%] px-[48px]   text-[#4d4d4d] `} >
+                    <div className={`flex  flex-col justify-start bg-white items-start space-y-[19px]   w-[100%] px-[48px] pb-[40px]   text-[#4d4d4d] `} >
 
                         <div className='flex justify-start items-start   space-x-[19px] rtl:space-x-reverse   w-[100%]    text-[#4d4d4d]  ' >
 
-                            <div className='flex flex-col space-y-[19px] h-fit  ltr:float-right rtl:float-left' style={{ width: 'calc(100% - 385px)' }}>
+                            <div className='flex flex-col space-y-[19px] h-fit  ltr:float-right rtl:float-left  w-[100%]  xl:w-[calc(100% - 385px)]' >
                                 {/* Three Cards  */}
-                                <div className='flex space-x-[20px] rtl:space-x-reverse' style={{ width: '100%', height: '125px' }}>
+                                <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-[20px]' style={{ width: '100%', height: '125px' }}>
                                     {/* I6 ****************************************************/}
                                     <CartChart
                                         title={t('chart:salesGrowth')}
                                         subTitle={t('chart:I3_text', { SP: `${QA07}` })}
                                         value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I12) : '4.1'}
-                                        growValue={calculateGrowth('I41')
+                                        growValue={!exampleChart_shown ? calculateGrowth('I12') : '-79'
                                         }
-
                                         color={'#75AAFF'}
                                         onClick={() => handle_definition_modal("I12")}
                                         type={'%'}
@@ -296,7 +295,7 @@ console.log(lastQB)
                                     <CartChart
                                         title={t('chart:Salesopportunities')}
                                         subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I10) : '4.1'}
+                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I10) : '-3.2'}
                                         growValue={'+9'
                                         }
                                         color={'#FFCC00'}
@@ -325,13 +324,13 @@ console.log(lastQB)
                                         <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                             <span className='text-[13px] font-[700]  '>{t('chart:I34')}</span>
                                         </div>
-                                        <div onClick={() => handle_definition_modal("I34")} className='flex flex-col float-right w-[18px] cursor-pointer'>
+                                        <div onClick={() => handle_definition_modal("I19")} className='flex flex-col float-right w-[18px] cursor-pointer'>
                                             <img className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                         </div>
                                     </div>
                                     <AreaChart
-                                        data={getTransformedDataByIndicator("I19")}
-                                        dataKey="I19"
+                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I19") : sampleChartData.I34[lang]}
+                                        dataKey={!exampleChart_shown ? 'I19' : 'I34'}
                                         yLabel={t('public:people')}
                                     // xLabel={t('chart:I34')}
                                     />
@@ -339,7 +338,7 @@ console.log(lastQB)
 
 
 
-                                                      {/*  ****************************************************/}
+                                {/*  ****************************************************/}
 
 
 
@@ -367,11 +366,51 @@ console.log(lastQB)
                                                 <img onClick={() => handle_definition_modal("I46")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
-                                        <BarHorizental 
-                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I44") || '' : sampleChartData.I36[lang]}
-                                            dataKey="I44" />
+                                        <BarHorizental
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I44") || '' : sampleChartData.I34[lang]}
+                                            dataKey={!exampleChart_shown ? 'I44' : 'I34'} />
                                     </div>
                                 </div>
+
+
+                                {/* I20 ****************************************************/}
+                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '264px' }}>
+                                    <div className='flex flex-col justify-center  items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
+                                        <div className='flex w-[100%]'>
+                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
+                                                <span className='text-[13px] font-[700]'>{t('chart:I20_title')}</span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I20_text', { AP: `${QA01}` })}</span>
+                                            </div>
+                                            <div onClick={() => handle_definition_modal("I20")} className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I1")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
+                                            </div>
+                                        </div>
+                                        <BarSimpel 
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I20") || '' : sampleChartData.I34[lang]}
+                                            dataKey={!exampleChart_shown ? "I20" : "I34"}
+                                            color={'#8E54E9'} yLabel={t('chart:costcurrency')} xLabel={t('chart:I4_title')} />
+
+                                    </div>
+
+                                    {/* I10 ****************************************************/}
+                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
+                                        <div className='flex w-[100%]'>
+                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
+                                                <span className='text-[13px] font-[700]'>{t('chart:I3_title')}</span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
+                                            </div>
+                                            <div className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I10")} className='cursor-pointer' src={'/images/icons/menu.svg'} />
+                                            </div>
+                                        </div>
+                                        <GaugeChart percentage={!exampleChart_shown ? Number(data?.dataseries[data.dataseries.length - 1]?.indicators?.I10)?.toFixed(0) || '' : '20'} grayColor={'#EBEBEE'} purpleColor={'#04D826'} />
+
+                                    </div>
+                                </div>
+
+
+                                {/* ************************************************* */}
+
 
                             </div>
 
@@ -381,14 +420,16 @@ console.log(lastQB)
 
 
 
-                            <div className='flex flex-col  space-y-[19px]  w-[367px] h-[100%] ltr:float-left rtl:float-right' >
+                            <div className='hidden xl:flex flex-col  space-y-[19px]  w-[367px] h-[100%] ltr:float-left rtl:float-right ' >
 
 
 
                                 <div className='flex flex-col  space-y-[19px]  w-[367px] h-[100%] ltr:float-left rtl:float-right' >
 
-                                    <div className='flex w-[100%] h-[1072px] bg-[#F5F4FF] rounded-[20px] text-[#4d4d4d]'>
-<LineHorizental QA01={QA01} data={lastQB} />
+                                    <div className='flex w-[100%] h-[1060px] bg-[#F5F4FF] rounded-[20px] text-[#4d4d4d]'>
+                                        <LineHorizental QA01={QA01} data={!exampleChart_shown ? lastQB || '' : sampleChartData.Icommiunication} />
+
+
                                     </div>
 
                                     {/* I4 ****************************************************/}
@@ -404,14 +445,12 @@ console.log(lastQB)
                                         </div>
                                         <div className='flex w-[100%]  h-[100%]'>
 
-                                            <BarSimpel data={!exampleChart_shown ? data?.I12_params || '' : sampleChartData.I12[lang]}
-                                                dataKey="I12" color={'#8E54E9'} yLabel={t('chart:costcurrency')} xLabel={t('chart:I4_title')} />
                                         </div>
                                     </div>
 
                                 </div>
                             </div>
-                            
+
 
 
 
@@ -421,7 +460,6 @@ console.log(lastQB)
 
 
 
-                        {/* Part 2  */}
 
 
 

@@ -129,12 +129,12 @@ const InitialSetting = (props) => {
                     }
                 }
             );
-                setIsAlertModalSubmit(true);
+            setIsAlertModalSubmit(true);
 
-                // Close modal after 10 seconds and then redirect
-                setTimeout(() => {
-                    navigate(`/initialSettingSubmitted/${selectedBrand}`)
-                }, 10000);
+            // Close modal after 10 seconds and then redirect
+            setTimeout(() => {
+                navigate(`/initialSettingSubmitted/${selectedBrand}`)
+            }, 10000);
             // navigate(`/initialSettingSubmitted/${selectedBrand}`)
         } catch (error) {
             console.error('Error creating brand profile:', error);
@@ -215,17 +215,20 @@ const InitialSetting = (props) => {
                                                 name="group1"
                                                 type={'radio'}
                                                 id={`1`}
+                                                checked={typeQA07 === 'lessThanOneYear'} // <-- this is the fix
 
                                             />
                                             {/* Duration Option */}
                                             <Form.Control
-                                                className={`w-[177px] text-[10px] h-[37px] bg-[#F5F4FF]  text-center rounded-[4px] focus:outline-none ${typeQA07 == 'lessThanOneYear' ? null : 'disabled'}`} type="text"
-
+                                                className={`w-[177px] text-[10px] h-[37px] bg-[#F5F4FF]  text-center rounded-[4px] focus:outline-none ${typeQA07 === 'lessThanOneYear' ? '' : 'disabled'}`}
+                                                type="text"
                                                 placeholder={t('analysis:DurationPalceholder')}
                                                 value={value}
                                                 onChange={(e) => {
-                                                    setValue(e.target.value);
-                                                    setQA07(e.target.value); // Set to "duration" when typing in the text box
+                                                    const val = e.target.value;
+                                                    setTypeQA07('lessThanOneYear');  // Automatically check the radio
+                                                    setValue(val);
+                                                    setQA07(val);
                                                 }}
                                             />
                                             <span className='text-[#7F8184] text-[13px] font-[500] pl-[4px] rtl:pr-[4px]'>{t('analysis:day_days')}</span>
@@ -234,8 +237,15 @@ const InitialSetting = (props) => {
                                         <span className='flex w-[100%] text-[12px] font-[400] text-[#4d4d4d]'>
                                             {t('analysis:q1_days_text', { days: `(${value})` })}
                                         </span>
-                                        <Range value={value} setValue={setValue} setQA07={setQA07} />
-                                    </div>
+                                        <Range
+                                            value={value}
+                                            setValue={(val) => {
+                                                setTypeQA07('lessThanOneYear'); // Automatically check the radio
+                                                setValue(val);
+                                                setQA07(val);
+                                            }}
+                                            setQA07={setQA07}
+                                        />                                    </div>
                                 </div>
 
 
@@ -266,15 +276,7 @@ const InitialSetting = (props) => {
 
 
                             </div>
-                            {/* <div className='flex justify-end'>
-                            <button onClick={() =>
-                                QA07 ? [setTextMesssage(t('analysis:AverageTimeForSale')),
-                                setIsAlertModalVisible(true), setStepOne(true)] : setIsAlertModalEmpty(true)
-                            }
-                                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                                {t('public:submit')}
-                            </button>
-                        </div> */}
+
 
                         </div>
 
@@ -368,11 +370,11 @@ const InitialSetting = (props) => {
                 <AlertModal
                     title={t('public:submitmodal_title')}
                     text={t('public:submitmodal_text')}
-                      onClick={() => {
-                                            setIsAlertModalSubmit(false); // Close modal
-                                            navigate(`/initialSettingSubmitted/${selectedBrand}`);              // Redirect immediately
-                                        }}
-                                         icon={'/images/icons/tick-square.svg'}
+                    onClick={() => {
+                        setIsAlertModalSubmit(false); // Close modal
+                        navigate(`/initialSettingSubmitted/${selectedBrand}`);              // Redirect immediately
+                    }}
+                    icon={'/images/icons/tick-square.svg'}
 
 
                 />

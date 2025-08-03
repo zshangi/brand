@@ -73,12 +73,14 @@ function LogIn(props, { history }) {
 
       const params = new URLSearchParams(location.search);
       const redirect = params.get('redirect');
-
-      const hasActive = await checkUserSubscription(userData.user.id);
-      if (hasActive) {
-        navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
-      } else {
-        setIsAlertEndSubscriptionVisible(true);
+      if (userData){
+        console.log(userData)
+        const hasActive = await checkUserSubscription(userData.user.id);
+        if (hasActive) {
+          navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
+        } else {
+          setIsAlertEndSubscriptionVisible(true);
+        }
       }
 
     } catch (err) {

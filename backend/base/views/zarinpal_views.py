@@ -1,7 +1,7 @@
 from django.conf import settings
 import requests
 import json
-from django.http import JsonResponse
+from django.http import JsonResponse,HttpResponseRedirect
 from django.http import HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from zeep import Client 
@@ -15,7 +15,7 @@ from rest_framework.decorators import api_view, permission_classes
 from base.serializers import PayZarinSerializer
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
-
+from rest_framework import status
 
 client = Client('https://www.zarinpal.com/pg/services/WebGate/wsdl')  # ✅ Correct usage
 MERCHANT = "55b15189-24ba-4961-952c-35f04ad9a62b"
@@ -93,9 +93,47 @@ def verify(request):
 @api_view(['POST'])
 def get_user_payments(request):
     user_id = request.data.get('user_id')
-    if not user_id:
-        return Response({'error': 'User ID is required'}, status=400)
-    
-    payments = PayZarin.objects.filter(user__id=user_id).order_by('-createdAt')
-    serializer = PayZarinSerializer(payments, many=True)
-    return Response(serializer.data)
+    if user_id:
+        payments = PayZarin.objects.filter(user__id=user_id).order_by('-createdAt')
+        serializer = PayZarinSerializer(payments, many=True)
+        return Response(serializer.data)
+
+
+@api_view(['POST'])
+def verify_special_code(request):
+    data = json.loads(request.body)
+    code = data.get('code')
+    user_id = data.get('userID')
+    plan_id = data.get('planID')
+
+    try:
+        user = User.objects.get(id=user_id)
+        plan = Plan.objects.get(_id=plan_id)
+    except (User.DoesNotExist, Plan.DoesNotExist):
+        return JsonResponse({"error": "User or plan not found"}, status=404)
+
+    if code == '7B120AYS':
+        existing_payment = PayZarin.objects.filter(
+            user=user,
+            plan=plan,
+            ref_id=code,
+            isPaid=True
+        ).first()
+
+        if existing_payment:
+            # Already verified, just return success
+            return Response({"message": "Already verified"}, status=status.HTTP_200_OK)
+
+        # Create new free access record
+        PayZarin.objects.create(
+            user=user,
+            plan=plan,
+            price=0,
+            ref_id=code,
+            isPaid=True,
+            paidAt=timezone.now()
+        )
+        return Response({"message": "Login successful"}, status=status.HTTP_200_OK)
+
+    else:
+        return JsonResponse({"error": "Invalid credentials"}, status=401)

@@ -99,17 +99,12 @@ const ChangeUsetName = () => {
               </div>
 
               <div className='flex w-full h-[80px] items-center justify-center '>
-                {withConsultant ?
-                  <button onClick={() => handlePayment(59000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
-                    {t('pricing:buyplan')}
-                  </button>
-
-                  :
+              
                   <button onClick={() => handlePayment(44000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
                     {t('pricing:buyplan')}
                   </button>
 
-                }
+                
 
 
               </div>
@@ -163,18 +158,13 @@ const ChangeUsetName = () => {
                 }
               </div>
 
-              <div className='flex w-full h-[80px] items-center justify-center '>
-                {withConsultant ?
-                  <button onClick={() => handlePayment(77000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
+              <div className='flex  fleex-col w-full h-[80px] items-center justify-center '>
+             
+                  <button onClick={() => handlePayment(66000000)} className='w-[150px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
                     {t('pricing:buyplan')}
                   </button>
 
-                  :
-                  <button onClick={() => handlePayment(66000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
-                    {t('pricing:buyplan')}
-                  </button>
-
-                }
+                
 
 
               </div>
@@ -226,17 +216,12 @@ const ChangeUsetName = () => {
               </div>
 
               <div className='flex w-full h-[80px] items-center justify-center '>
-                {withConsultant ?
-                  <button onClick={() => handlePayment(120000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
-                    {t('pricing:buyplan')}
-                  </button>
-
-                  :
+               
                   <button onClick={() => handlePayment(99000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
                     {t('pricing:buyplan')}
                   </button>
 
-                }
+                
 
 
               </div>

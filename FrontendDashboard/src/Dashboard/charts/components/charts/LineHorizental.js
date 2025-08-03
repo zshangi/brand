@@ -42,7 +42,7 @@ const LineHorizental = (props) => {
 
     return (
         <>
-                <div className='flex flex-col w-[100%] h-[1072px] bg-[#F5F4FF] rounded-[20px] p-[24px] text-[#4d4d4d]'>
+                <div className='flex flex-col w-[100%] h-[1060px] bg-[#F5F4FF] rounded-[20px] p-[24px] text-[#4d4d4d]'>
                     <div className="w-full justify-end">
                         <img src={'/images/icons/menu.svg'} className="float-right rtl:float-left w-[17px] h-[17px]"/>
                     </div>

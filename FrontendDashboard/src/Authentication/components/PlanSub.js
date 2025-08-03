@@ -3,6 +3,7 @@ import Form from 'react-bootstrap/Form';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../Dashboard/components/AlertModal'
 import axios from 'axios';
+import { useLocation, useNavigate } from "react-router-dom";
 
 const ChangeUsetName = () => {
 
@@ -11,6 +12,8 @@ const ChangeUsetName = () => {
 
   const [withConsultant, setWithConsultant] = useState('');
   const [planID, setPlanID] = useState('');
+  const [code, setCode] = useState('');
+  const navigate = useNavigate();
 
 
 
@@ -18,16 +21,34 @@ const ChangeUsetName = () => {
     const url = '/api/v1/zarinpal/request/';
     const data = {
       'amount': amount,
-      'planID' : 1,
-      'userID' : userInfo.id
+      'planID': planID,
+      'userID': userInfo.id
     };
 
     axios.post(url, data)
       .then(response => {
         if (response.status === 200) {
-          // If the response is a redirect URL
           window.location.href = response.data.redirect_url;
-          console.log(response.data)
+        }
+      })
+      .catch(error => {
+        console.error('Error during payment request:', error);
+      });
+  };
+
+    const handleVerify = () => {
+    const url = '/api/v1/zarinpal/verify-special-code/';
+    const data = {
+      'planID': 2,
+      'userID': userInfo.id,
+      'code': code
+    };
+
+    axios.post(url, data)
+      .then(response => {
+        if (response.data ) {
+                  navigate('/dashboard', { state: { fromLogin: true } });
+
         }
       })
       .catch(error => {
@@ -38,25 +59,15 @@ const ChangeUsetName = () => {
 
   return (
     <>
-      <div className='flex flex-col items-center justify-start w-full  h-[428px] float-left text-[14px] font-[400]'>
-{/* 
-        <div className='flex items-start justify-center w-full h-[72px] '>
-          <Form.Check name='offering' className='flex items-center space-x-[5px] rtl:space-x-reverse'>
-            <Form.Check.Input
-              onChange={() => setWithConsultant(!withConsultant)}
-              type='checkbox'
-              className='custom-checkbox'
-            />
-            <Form.Check.Label className='fontRegular'>{t('pricing:Iwouldliketohaveextrainpersonconsultancy')}</Form.Check.Label>
-          </Form.Check>
-        </div> */}
+      <div className='flex flex-col items-center justify-start w-full space-y-[40px]  h-[428px] float-left text-[14px] font-[400]'>
+
 
 
 
         <div className='grid grid-cols-3   gap-[24px]  items-center  '>
           {/* 3months */}
-      
-      
+
+
           <div className='flex flex-col items-center w-[240px] h-[356px] bg-[#F5F4FF] rounded-[8px]'>
 
             <div className='flex items-center justify-center w-full h-[42px] mt-[18px] bg-[#A9A1FF] rounded-[4px] '>
@@ -248,6 +259,25 @@ const ChangeUsetName = () => {
 
 
         </div>
+
+        <div className="flex w-[100%] max-w-[490px] h-[20px] items-center ">
+          <div className="flex-1 h-[1px] w-[50%] bg-[#DCD9FF]"></div>
+          <div className="ml-2 mr-2 text-[14px]   text-[#4D4D4D]">ورود با کد اشتراک ویژه</div>
+          <div className="flex-1 h-[1px] w-[50%] bg-[#DCD9FF]"></div>
+        </div>
+        <div className="flex w-[100%] max-w-[490px] h-[20px] justify-center space-x-[10px] rtl:space-x-reverse items-center ">
+          <Form.Control
+            type="email"
+            placeholder={'کد اشتراک را وارد کنید'}
+                onChange={(e) => setCode(e.target.value)}
+            className="w-[100%] max-w-[150px] px-[10px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus focus:outline-none  focus:ring-0  "
+          />
+          <button onClick={handleVerify} className='bg-[#8e54e9] text-white h-[37px] rounded-[4px] w-[100px]'>
+            بررسی کد
+          </button>
+
+        </div>
+
 
       </div>
 

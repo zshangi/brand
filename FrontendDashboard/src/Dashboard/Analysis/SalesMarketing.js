@@ -380,11 +380,19 @@ const Salemarketing = (props) => {
 
       {
         modalNoSetting ? (
-          <AlertModal title={t('analysis:modalNoSetting_title')} text={t('analysis:modalNosetting_text')} onClick={() => setModalNoSetting(false)} />
+          <AlertModal 
+          title={t('analysis:modalNoSetting_title')}
+           text={t('analysis:modalNosetting_text')} 
+           onClick={() => setModalNoSetting(false)}
+           icon={'/images/icons/warning.svg'} />
         ) : null}
 
       {isDataseryEmpty &&
-        <AlertModal title={t('public:required')} text={t('public:required_text')} onClick={() => setIsDataseryEmpty(false)} />
+        <AlertModal 
+        title={t('public:required')}
+         text={t('public:required_text')} 
+         onClick={() => setIsDataseryEmpty(false)} 
+         />
 
       }
 

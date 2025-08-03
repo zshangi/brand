@@ -410,7 +410,9 @@ const Dashborad = (props) => {
                                 <div className='flex flex-col  space-y-[19px]  w-[367px] h-[100%] ltr:float-left rtl:float-right' >
 
                                     <div className='flex w-[100%] h-[1072px] bg-[#F5F4FF] rounded-[20px] text-[#4d4d4d]'>
-                                        <LineHorizental QA01={QA01} data={!exampleChart_shown ? data?.communication || '' : sampleChartData.Icommiunication} />
+                                        <LineHorizental QA01={QA01} 
+                                        data={!exampleChart_shown ? data?.communication || '' : sampleChartData.Icommiunication}
+                                         />
                                     </div>
 
                                     {/* I4 ****************************************************/}

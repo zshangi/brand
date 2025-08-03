@@ -10,14 +10,11 @@ import { formatNumber } from '../../utils/numberUtils'
 import AlertModal from '../../Dashboard/components/AlertModal'
 import { Link } from 'react-router-dom'
 import GuideModal from './components/GuideModal';
-import Spotlight from './components/Spotlight';
 
-import { useSubscription } from '../../context/SubscriptionContext';
 
 const AddBusiness = (props) => {
   const { t } = useTranslation('addBusiness');
   const { i18n } = useTranslation();
-  const { hasActiveSubscription } = useSubscription();
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
   const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
@@ -36,7 +33,7 @@ const AddBusiness = (props) => {
   const [brand, setBrand] = useState('')
   const [companies, setCompanies] = useState([]);
   const [isExistingCompany, setIsExistingCompany] = useState(false);
- const [isAlertModalSubmit,setIsAlertModalSubmit] = useState(false);
+  const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false);
 
   // ******************************************************************************
 
@@ -144,9 +141,6 @@ const AddBusiness = (props) => {
     if (company === '' || brand === '' || typeCompany === '') {
       setIsAlertModalVisible(true)
     } else {
-      if (!hasActiveSubscription) {
-        setIsAlertEndSubscriptionVisible(true)
-      } else {
         e.preventDefault();
         const data = {
           company_name: company,
@@ -169,7 +163,7 @@ const AddBusiness = (props) => {
       };
     }
 
-  }
+  
 
 
 
@@ -357,7 +351,7 @@ const AddBusiness = (props) => {
                 onChange={(e) => setBrand(e.target.value)}
               />
             </div>
-            <button onClick={!hasActiveSubscription ? () => setIsAlertEndSubscriptionVisible(true) : handleSubmit}
+            <button onClick={handleSubmit}
               className='w-[78px] h-[37px] text-[#FFF] bg-[#8E54E9] text-[13px] font-[700] rounded-[4px] '>{t('add')}</button>
           </div>
 
@@ -405,17 +399,17 @@ const AddBusiness = (props) => {
 
         />
       )}
-         {isAlertModalSubmit && (
-                                    <AlertModal
-                                        title={t('public:submitmodal_title')}
-                                        text={t('public:submitmodal_text')}
-                                        onClick={() => 
-                                            setIsAlertModalSubmit(false) // Close modal
-                                                        // Redirect immediately
-                                        } icon={'/images/icons/tick-square.svg'}
+      {isAlertModalSubmit && (
+        <AlertModal
+          title={t('public:submitmodal_title')}
+          text={t('public:submitmodal_text')}
+          onClick={() =>
+            setIsAlertModalSubmit(false) // Close modal
+            // Redirect immediately
+          } icon={'/images/icons/tick-square.svg'}
 
-                                    />
-                                )}
+        />
+      )}
 
 
     </>
