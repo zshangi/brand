@@ -298,7 +298,7 @@ const Dashborad = (props) => {
                                         title={getLocalizedValue(index['I12']?.titleEn, index['I12']?.titleFa)}
                                         subTitle={t('chart:I3_text', { SP: `${QA07}` })}
                                         value={!exampleChart_shown ? data?.dataseries[data.dataseries.length - 1]?.indicators?.I12 : '4.1'}
-                                        growValue={!exampleChart_shown ? calculateGrowth('I12') : '-79'}
+                                        growValue={!exampleChart_shown ? calculateGrowth('I12') : '-7'}
                                         color={'#75AAFF'}
                                         onClick={() => handle_definition_modal("I12")}
                                         type={'%'}
@@ -314,16 +314,16 @@ const Dashborad = (props) => {
                                         onClick={() => handle_definition_modal("I11")}
                                         type={'%'}
                                     />
-                                    {/* I40 ****************************************************/}
+                                    {/* I13 ****************************************************/}
                                     <CartChart
                                         title={getLocalizedValue(index['I13']?.titleEn, index['I13']?.titleFa)}
                                         subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I13) : '40000000'}
+                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I13) : '+15'}
                                         growValue={!exampleChart_shown ? calculateGrowth('I13') : '+7'}
 
                                         color={'#8E54E9'}
                                         onClick={() => handle_definition_modal("I13")}
-                                        type={t('public:currency')}
+                                        type={'%'}
 
                                     />
 
@@ -466,7 +466,7 @@ const Dashborad = (props) => {
                                         growValue={!exampleChart_shown ? calculateGrowth('I40') : '+7'}
                                         color={'#8E54E9'}
                                         onClick={() => handle_definition_modal("I40")}
-                                        type={'%'}
+                                        type={t('public:currency')}
 
                                     />
 
@@ -517,7 +517,7 @@ const Dashborad = (props) => {
                                     <BarSimpel
                                         data={!exampleChart_shown ? getTransformedDataByIndicator("I6") || '' : sampleChartData.I34[lang]}
                                         dataKey={!exampleChart_shown ? "I5" : "I34"}
-                                        color={'#EE6002'} 
+                                        color={'#75AAFF'} 
                                         yLabel={t('chart:costcurrency')} 
                                         xLabel={t('chart:I4_title')} />
 
@@ -539,7 +539,7 @@ const Dashborad = (props) => {
                                         </div>
                                     </div>
                                     <CustomShapeBarChart
-                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I19") : sampleChartData.I34[lang]}
+                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I7") : sampleChartData.I34[lang]}
                                         dataKey={!exampleChart_shown ? 'I7' : 'I34'}
                                         yLabel={t('public:currency')}
                                     // xLabel={t('chart:I34')}

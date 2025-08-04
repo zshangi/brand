@@ -7,7 +7,7 @@ const BarVertical = (props) => {
   // Transform incoming data
   const data = rawData.map(item => ({
     name: item.datasery,
-    uv: item.I10,
+    uv: item.I7,
   }));
 
   const colors = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', 'red', 'pink'];

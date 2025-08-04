@@ -98,7 +98,7 @@ const QuestionBox = () => {
   const currentStepNumber = sortedSteps[currentStep];
   const currentQuestions = (groupedQuestions[currentStepNumber] || []).sort((a, b) => a.position - b.position);
   console.log('currentQuestions', currentQuestions)
-  
+
   const replaceVariables = (text) => {
     if (!text) return '';
     return text
@@ -135,13 +135,19 @@ const QuestionBox = () => {
         isValid: value !== undefined && value !== null
       });
 
-      if (value !== undefined && value !== null) {
-        console.log('Calling saveAnswer with:', {
-          questionId: question._id,
-          value
-        });
-        await saveAnswer(question._id, value);
-      }
+      const isVisible = !question.dependency || (() => {
+        const depQuestion = currentQuestions.find(q => q.questionNumber === Number(question.dependency));
+        const depAnswer = answers[depQuestion?._id]?.input || answers[depQuestion?._id]?.answer;
+        return depAnswer?.toLowerCase() === 'yes';
+      })();
+
+      // Save real value if visible, otherwise save 0
+      const toSaveValue = isVisible
+        ? value
+        : 'no';
+
+      await saveAnswer(question._id, toSaveValue);
+
     }
   };
 
@@ -165,12 +171,6 @@ const QuestionBox = () => {
         if (!dependencySatisfied) return false;
 
         const inputValue = answers[q._id]?.answer || '';
-        const hasTextRadio = q.textRadio && q.textRadio.trim() !== '';
-
-        // 2. If question has checkbox and input is empty → means checkbox is unchecked → skip validation
-        if (hasTextRadio && inputValue.trim() === '') {
-          return false;
-        }
 
         // 3. If input is shown and empty → validation error
         const isEmpty = inputValue.trim() === '';
@@ -264,11 +264,11 @@ const QuestionBox = () => {
                     (item) => item.questionNumber === Number(q.dependency)
                   );
                   if (!dependencyQuestion) return null;
-                  console.log('dependencyQuestion',dependencyQuestion)
+                  console.log('dependencyQuestion', dependencyQuestion)
                   const depAnswer =
                     answers[dependencyQuestion._id]?.input?.toLowerCase?.() ||
                     answers[dependencyQuestion._id]?.answer?.toLowerCase?.();
-console.log('depAnswer',depAnswer)
+                  console.log('depAnswer', depAnswer)
                   // Only show if explicitly answered "yes"
                   if (depAnswer !== 'yes') {
                     return null;
