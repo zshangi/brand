@@ -5,10 +5,16 @@ import json
 from base.models import Index
 from base.serializers import IndexSerializer
 
+@api_view(http_method_names=['GET'])
+def getIndex(request):
+    index = Index.objects.all()
+    serializer = IndexSerializer(index, many=True)
+    return Response(serializer.data)
+
+
 @api_view(['POST'])
 def getIndexByname(request):
     data = json.loads(request.body)
-    print(data)
     name = data.get('name')
     index = Index.objects.get(name = name)
     serializer = IndexSerializer(index, many=False)

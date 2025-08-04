@@ -24,13 +24,11 @@ import axios from 'axios';
 function Auth() {
   const location = useLocation();
 
-  const [payload] = useSearchParams()
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
   const navigate = useNavigate();
 
-  const userLogin = useSelector(state => state.userLogin)
-  const { error, userInfo, loading } = userLogin
-
+  
   const { t } = useTranslation('auth');
   const { i18n } = useTranslation();
   const isRTL = i18n.language === "fa";
@@ -63,7 +61,12 @@ function Auth() {
   const handleResize = () => {
     setIsMobile(window.innerWidth <= 768);
   };
+  useEffect(() => {
+    if (userInfo) {
+     navigate('/dashboard')
+    }
 
+  }, [userInfo])
   useEffect(() => {
     handleResize();
     window.addEventListener('resize', handleResize);
