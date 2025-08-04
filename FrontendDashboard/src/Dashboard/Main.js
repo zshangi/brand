@@ -85,8 +85,12 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                 .catch((error) => {
                     console.error('Error fetching inbox:', error);
                 });
+        }else{
+            navigate('/')
         }
         setUsername(userInfo?.username)
+        
+             
     }, []);
 
 
