@@ -167,9 +167,9 @@ EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'server478.bertina.biz'
 EMAIL_PORT = 465
 EMAIL_HOST_USER = 'noreply@metrixz.com'
-EMAIL_HOST_PASSWORD = 'NqMm!HR8$UT+'  # Ensure this password is correct
-EMAIL_USE_SSL = None
-EMAIL_USE_TLS = None
+EMAIL_HOST_PASSWORD = 'NqMm!HR8$UT+' 
+EMAIL_USE_SSL = True
+EMAIL_USE_TLS = False
 EMAIL_TIMEOUT = 10 
 
 
