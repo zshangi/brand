@@ -1,11 +1,11 @@
 import axios from "axios";
 
 // Register Function
-export const register = async (email, password, confirmPassword) => {
+export const register = async (email, password, confirmPassword, mobile, verificationCode) => {
     const response = await fetch(`/api/v1/users/register/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, confirmPassword }),
+        body: JSON.stringify({ email, password, confirmPassword, mobile, verificationCode }),
     });
 
     const data = await response.json();
@@ -13,7 +13,6 @@ export const register = async (email, password, confirmPassword) => {
 
     return data;
 };
-
 // Login Function
 export const login = async (email, password) => {
     try {

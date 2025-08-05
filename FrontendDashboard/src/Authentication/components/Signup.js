@@ -9,7 +9,7 @@ import { register } from "../../Services/authService";
 import Message from "../../components/Message"
 import Loader from "../../components/Loader"
 import AlertModal from '../../Dashboard/components/AlertModal'
-
+import axios from 'axios'
 function SignUp(props) {
     const { t, i18n } = useTranslation('auth');
 
@@ -36,60 +36,92 @@ function SignUp(props) {
     const [isAlertModalVisible, setIsAlertModalVisible] = useState(false)
     const [isNoMatchPasswordModalVisible, setIsNoMatchPasswordModalVisible] = useState(false)
     const [isEmailExistModal, setIsEmailExistModal] = useState(false)
+    const [mobile, setMobile] = useState("");
+const generateVerificationCode = () => {
+  return Math.floor(100000 + Math.random() * 900000).toString(); // 6-digit code
+};
+const sendSMS = async (mobile,verificationCode) => {
+  const payload = {
+    sending_type: 'peer_to_peer',
+    from_number: '+9890002459',
+    params:  [
+    {
+      "recipients": [
+        "+989121539183",
+      ],
+      "message": verificationCode
+    }
+  ]
+  };
+
+  try {
+    const response = await axios.post(`https://edge.ippanel.com/v1/api/send`, payload, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'OWY4ZjQyNjYtMmMxMC00OWU1LTlhODEtOTA1NDEwOWI4OTFkMDUxZWNiNTM3ZDI4MmVmYjE2MDczMGRkY2VjODNiY2I='
+      }
+    });
+
+    console.log('✅ Message sent:', response.data);
+    return response.data;
+
+  } catch (error) {
+    console.error('❌ SMS NOT SENT:', error?.response?.data?.meta?.message || error.message);
+    return null;
+  }
+
+  
+};
+
+
 
     const [errors, setErrors] = useState({
         email: false,
+        mobile: false,
         password: false,
         confirmPassword: false,
     });
     const validateFields = () => {
         const newErrors = {
             email: !email,
+            mobile: !mobile,
             password: !password,
             confirmPassword: !confirmPassword,
         };
         setErrors(newErrors);
-        return !newErrors.email && !newErrors.password && !newErrors.confirmPassword;
+        return !newErrors.email && !newErrors.password && !newErrors.confirmPassword && !newErrors.mobile;
     };
-    const handleRegister = async (e) => {
+  const handleRegister = async (e) => {
         if (!validateFields()) {
-            setIsAlertModalVisible(true)
-        }
-        else {
+            setIsAlertModalVisible(true);
+        } else if (password !== confirmPassword) {
+            setIsNoMatchPasswordModalVisible(true);
+        } else if (!termsAccepted) {
+            setTermsAcceptedModal(true);
+        } else {
+            const verificationCode = generateVerificationCode(); // 👈 generate code
 
-            if (password != confirmPassword) {
-                setIsNoMatchPasswordModalVisible(true)
-            } else {
+            try {
+                await register(email, password, confirmPassword, mobile, verificationCode); // send to backend
 
+                await sendSMS(mobile, verificationCode); // send to phone
 
-                if (!termsAccepted) {
-                    setTermsAcceptedModal(true)
+                localStorage.setItem("userEmail", email);
+                setActiveTab('verifycode');
+            } catch (err) {
+                if (err.message === 'Email already exists') {
+                    setIsEmailExistModal(true);
                 } else {
-                    try {
-                        await register(email, password, confirmPassword);
-                        localStorage.setItem("userEmail", email); // Store email temporarily
-                        setActiveTab('verifycode')
-
-                    } catch (err) {
-                        if (err.message === 'Email already exists') {
-                            setIsEmailExistModal(true)
-                        } else {
-                            setError(err.message);
-
-                        }
-                    }
-                    setEmail('')
-                    setPassword('')
-                    setConfirmPassword('')
-                    setMessage('')
-
+                    setError(err.message);
                 }
-
-
             }
-        }
 
-    }
+            setEmail('');
+            setPassword('');
+            setConfirmPassword('');
+            setMessage('');
+        }
+    };
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
@@ -106,7 +138,6 @@ function SignUp(props) {
 
     return (
         <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
-
             <div className={`flex flex-col  w-[100%] max-w-[490px] space-y-[48px] items-center `}>
                 {
                     loading ? <Loader />
@@ -133,6 +164,26 @@ function SignUp(props) {
                             />
                         </div>
                     </Form.Group>
+                    {i18n.language === 'fa' &&
+
+                        <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
+                            <Form.Label className="text-[13px] text-[#4d4d4d]  ">
+                                تلفن همراه
+                                <span className="text-[#8E54E9] pl-[4px] rtl:pr-[4px]">*</span>
+                            </Form.Label>
+                            <div className="relative items-center w-[100%]">
+                                <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
+
+                                <Form.Control
+                                    type="text"
+                                    placeholder={'09123456789'}
+                                    value={mobile}
+                                    onChange={(e) => setMobile(e.target.value)}
+                                    className={`w-[100%] max-w-[490px] ${errors.mobile ? 'border border-red-500' : ''} pt-2 pb-2 ltr:pl-[48px] rtl:pr-[48px] h-[37px] bg-[#F5F4FF] rounded-[4px] focus:outline-none focus:ring-0 custom-placeholder`}
+                                />
+                            </div>
+                        </Form.Group>
+                    }
 
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d]  ">

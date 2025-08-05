@@ -59,6 +59,7 @@ function LogIn(props, { history }) {
   const [emptyInput, setEmptyInput] = useState('');
   const [loading, setLoading] = useState(false)
   const [email, setEmail] = useState("");
+  const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();

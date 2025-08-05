@@ -32,6 +32,7 @@ from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate
 from rest_framework.authtoken.models import Token
 from django.utils.text import slugify 
+import json
 
 
 
@@ -52,45 +53,43 @@ def emailSender(data):
     
 
 
-#login and register
 @api_view(['POST'])
 def register(request):
-    """Register a new user"""
     data = request.data
     email = data.get('email')
     password = data.get('password')
     confirm_password = data.get('confirmPassword')
- 
+    mobile = data.get('mobile')
+    verification_code = data.get('verificationCode')  # 👈 from frontend
+
     if password != confirm_password:
-        return Response({"error": "Passwords do not match"}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"error": "Passwords do not match"}, status=400)
 
     if User.objects.filter(username=email).exists():
-        return Response({"error": "Email already exists"}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({"error": "Email already exists"}, status=400)
 
     user = User.objects.create_user(username=email, email=email, password=password)
     user_profile = UserProfile.objects.create(user=user)
-
-    verification_code = random.randint(100000, 999999)
-
-    user_profile.verification_code = str(verification_code)
-    user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)  # Code valid for 10 minutes
+    user_profile.verification_code = verification_code
+    user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)
     user_profile.save()
 
     subject = "MetrixZ Activation Email"
     from_email = 'MetrixZ <noreply@metrixz.com>'
-    to_email = [user.email]
+    to_email = [email]
 
     html_content = render_to_string('email_templates/activation_email.html', {
         'username': user.username,
         'verification_code': verification_code,
     })
+
     text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
 
-    email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-    email.attach_alternative(html_content, "text/html")
+    email_obj = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+    email_obj.attach_alternative(html_content, "text/html")
+    email_obj.send()
 
-    email.send()
-    return Response({"message": "Verification code sent to email"}, status=status.HTTP_201_CREATED)
+    return Response({"message": "Verification code sent via email and SMS"}, status=201)
 
 
 @api_view(['POST'])
@@ -565,3 +564,43 @@ def change_password(request):
     user.save()
 
     return Response({'message': 'Password changed successfully'}, status=status.HTTP_200_OK)
+
+
+
+@csrf_exempt
+def send_sms(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        from_num = data.get('fromNum')
+        to_num = data.get('toNum')
+        content = data.get('content')
+        pattern_id = data.get('patternID')
+        sms_type = data.get('type')
+        token = data.get('token')
+
+        soap_body = f"""
+        <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wbs="http://wbs.webservice/">
+            <soapenv:Header/>
+            <soapenv:Body>
+                <wbs:SendSMSByPattern>
+                    <fromNum>{from_num}</fromNum>
+                    <toNum>{to_num}</toNum>
+                    <Content>{content}</Content>
+                    <patternID>{pattern_id}</patternID>
+                    <Type>{sms_type}</Type>
+                    <token>{token}</token>
+                </wbs:SendSMSByPattern>
+            </soapenv:Body>
+        </soapenv:Envelope>"""
+
+        headers = {
+            'Content-Type': 'text/xml;charset=UTF-8',
+            'Content-Length': str(len(soap_body))
+        }
+
+        response = requests.post('https://my.hiro-sms.com/wbs/send.php?wsdl', data=soap_body, headers=headers)
+        
+        return HttpResponse(response.content, status=response.status_code, content_type='text/xml')
+    else:
+        return JsonResponse({'error': 'Invalid request method'}, status=400)
+
