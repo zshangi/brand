@@ -65,6 +65,7 @@ function LogIn(props, { history }) {
   const navigate = useNavigate();
 
 
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -96,7 +97,12 @@ function LogIn(props, { history }) {
 
   }
 
+  useEffect(() => {
+    if (userInfo && !isAlertEndSubscriptionVisible) {
+     navigate('/dashboard')
+    }
 
+  }, [userInfo])
 
 
   const handleSubmit = async (event) => {
@@ -152,6 +158,7 @@ function LogIn(props, { history }) {
       setPassword('');
     }
   }, [props.activeTab]);
+  
   const gotoinitialsetting = () => {
     setActiveTab('plan')
     // navigate(`/?type=plan`)

@@ -23,7 +23,7 @@ const Salemarketing = (props) => {
   const [disableDataSeries, setDisableDataSeries] = useState(false)
   const [disablePage, setDisablePage] = useState(true)
   const [currentGuide, setCurrentGuide] = useState(20); // Controls which guide is visible
- const [isAlertModalSubmit,setIsAlertModalSubmit] = useState(false);
+  const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false);
 
   const [selectedBrandModal, setSelectedBrandModal] = useState(false)
   const [modalNoSetting, setModalNoSetting] = useState(false)
@@ -78,20 +78,20 @@ const Salemarketing = (props) => {
   useEffect(() => {
     axios.get(`/api/v1/userProfile/get-guide-info/${userInfo.id}`)
       .then(response => {
-               if (response.data.guideAnalysis_shown) {
-                    setCurrentGuide(20)
+        if (response.data.guideAnalysis_shown) {
+          setCurrentGuide(20)
 
-                } else {
+        } else {
 
-                    setCurrentGuide(1)
-                       axios.post(`/api/v1/userProfile/mark-guideAnalysis-shown/${userInfo?.id}/`)
-                                    .then(response => {
-                                        console.log('Guide marked as shown');
-                                    })
-                                    .catch(error => {
-                                        console.error('Error marking guide as shown:', error);
-                                    });
-                }
+          setCurrentGuide(1)
+          axios.post(`/api/v1/userProfile/mark-guideAnalysis-shown/${userInfo?.id}/`)
+            .then(response => {
+              console.log('Guide marked as shown');
+            })
+            .catch(error => {
+              console.error('Error marking guide as shown:', error);
+            });
+        }
 
       })
       .catch(error => {
@@ -343,15 +343,15 @@ const Salemarketing = (props) => {
               </div>
             )}
             <div className='flex  justify-center  w-[100%] h-full   '  >
-               <DataSeries ref={guideRef4} dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
-              
+              <DataSeries ref={guideRef4} dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
+
             </div>
           </div>
 
         </div>
       </div>
 
- 
+
 
       {/* Guide Modal */}
       {currentGuide > 0 && currentGuide <= guides.length && (
@@ -380,33 +380,33 @@ const Salemarketing = (props) => {
 
       {
         modalNoSetting ? (
-          <AlertModal 
-          title={t('analysis:modalNoSetting_title')}
-           text={t('analysis:modalNosetting_text')} 
-           onClick={() => setModalNoSetting(false)}
-           icon={'/images/icons/warning.svg'} />
+          <AlertModal
+            title={t('analysis:modalNoSetting_title')}
+            text={t('analysis:modalNosetting_text')}
+            onClick={() => setModalNoSetting(false)}
+            icon={'/images/icons/warning.svg'} />
         ) : null}
 
       {isDataseryEmpty &&
-        <AlertModal 
-        title={t('public:required')}
-         text={t('public:required_text')} 
-         onClick={() => setIsDataseryEmpty(false)} 
-         />
+        <AlertModal
+          title={t('public:required')}
+          text={t('public:required_text')}
+          onClick={() => setIsDataseryEmpty(false)}
+        />
 
       }
 
       {isAlertModalSubmit && (
-                                    <AlertModal
-                                        title={t('public:submitmodal_title')}
-                                        text={t('public:submitmodal_text')}
-                                        onClick={() => 
-                                            setIsAlertModalSubmit(false) // Close modal
-                                                        // Redirect immediately
-                                        } icon={'/images/icons/tick-square.svg'}
+        <AlertModal
+          title={t('public:submitmodal_title')}
+          text={t('public:submitmodal_text')}
+          onClick={() =>
+            setIsAlertModalSubmit(false) // Close modal
+            // Redirect immediately
+          } icon={'/images/icons/tick-square.svg'}
 
-                                    />
-                                )}
+        />
+      )}
     </>
   );
 };
