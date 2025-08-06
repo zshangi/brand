@@ -26,7 +26,7 @@ const ProgressBar = (props) => {
     }, []);
 
     const stepWidth = screenWidth / steps.length; // Adjust step width based on screen width
-    const line = stepWidth + (screenWidth / steps.length) - 570; // Adjust line width based on screen width
+    const line = stepWidth + (screenWidth / steps.length) - 500; // Adjust line width based on screen width
 
     const isRTL = document.documentElement.dir === 'rtl'; // Check if the layout is RTL
 
@@ -41,7 +41,7 @@ const ProgressBar = (props) => {
                     }} 
                 />
                 {steps.map(step => (
-                    <div key={step} className='flex space-x-2 rtl:space-x-reverse justify-start items-center w-[100%] text-[14px] font-[400] text-[#4d4d4d]'>
+                    <div key={step} className='flex space-x-[20px] rtl:space-x-reverse justify-start items-center w-[100%] text-[14px] font-[400] text-[#4d4d4d]'>
                         <div 
                             onClick={() => handleStepClick(step)}
                             className={`icon flex w-[25px] h-[25px] rounded-full justify-center items-center text-white text-[12px] font-[700] 

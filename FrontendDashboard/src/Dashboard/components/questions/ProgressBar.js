@@ -35,7 +35,7 @@ const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousSte
 
   const calculateLeftPosition = (stepIndex) => {
     const totalSteps = steps.length;
-    const stepWidth = 40;
+    const stepWidth = 80;
     const stepSpacing = (95 / (totalSteps - 1));
     const iconAdjustment = stepWidth / 2;
     return `calc(${stepSpacing * stepIndex}% - ${iconAdjustment - 20}px )`;
@@ -45,7 +45,7 @@ const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousSte
   }, [currentStep]);
 
   return (
-    <div className="step-bar-container mt-[10px] mb-[10px]">
+    <div className="step-bar-container mt-[10px] mb-[10px] pt-[10px]">
       {steps.map((step, index) => (
         <React.Fragment key={index} className="flex space-x-[16px] rtl:space-x-reverse">
           <div
@@ -62,7 +62,7 @@ const StepBar = ({ steps, currentStep, onStepChange, setCurrentStep, previousSte
           {/* Step connector */}
           {index < steps.length - 1 && (
             <div
-              className={`step-connector  mr-[10px] ml-[10px] ${activeStep > index ? "completed" : ""
+              className={`step-connector  mr-[25px] ml-[25px] ${activeStep > index ? "completed" : ""
                 }`}
             />
           )}

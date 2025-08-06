@@ -38,11 +38,9 @@ const Test = (props) => {
 
   return (
     <div style={{ width: "100%", direction: "ltr", fontSize: "10px" }}>
-      <ResponsiveContainer width="100%" height={200}>
+      <ResponsiveContainer width="100%" height={230}>
         <AreaChart
-          margin={{ left: 40, right: 40, top: 10 }}
-          width={500}
-          height={200}
+          margin={{ left: 40, right: 40 }}
           data={data}
           syncId="anyId"
         >
@@ -59,7 +57,7 @@ const Test = (props) => {
               value: yLabel,
               angle: -90,
               position: 'insideLeft',
-              dx: -30,
+              dx: -10,
               style: { textAnchor: 'middle', fill: '#000' },
             }}
             width={60}

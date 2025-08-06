@@ -342,7 +342,7 @@ const Salemarketing = (props) => {
                 </span>
               </div>
             )}
-            <div className='flex  justify-center  w-[100%] h-full   '  >
+            <div className='flex  justify-center  w-[100%] h-full   pb-[50px] '  >
               <DataSeries ref={guideRef4} dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
 
             </div>

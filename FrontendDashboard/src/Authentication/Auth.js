@@ -106,9 +106,9 @@ function Auth() {
     <>
       <div className='flex justify-content-center  fontRegular text-sm md:text-base lg:text-lg' style={{ width: '100%', backgroundColor: '#000230' }}>
         {!isMobile && (
-          <div className={`flex flex-col justify-start h-screen w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' || activeTab === 'terms' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
+          <div className={`flex flex-col justify-start  w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' || activeTab === 'terms' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
            
-            <div className='flex relative w-full h-[511px]'>
+            <div className='flex relative w-full h-[411px]'>
               <Button className='absolute text-[15px]  ' style={{ right: i18n.language === 'en' ? 20 : 487, top: 193, color: activeTab === 'signup' || activeTab === 'terms' ? '#4D4D4D' : '#fff' }} onClick={() => handleTabChange('signup')}>
                 {i18n.language === 'en' ?
                   <span>Sign up</span>
@@ -125,9 +125,9 @@ function Auth() {
               </Button>
             </div>
 
-            <div className="flex flex-col h-fit pr-[74px] pl-[74px] space-y-[43px]">
+            <div className="flex flex-col h-fit px-[74px]  space-y-[43px]">
 
-              <div className='flex  flex-col w-full h-fit text-sm md:text-base font-[500] text-justify'>
+              <div className='flex  flex-col w-full h-fit text-sm xxl:text-base font-[500] text-justify'>
                 <span style={{ color: '#FFC701' }}> </span><span style={{ color: 'white', lineHeight: '30px' }}>
                   <Trans
                     i18nKey="auth:left_login_title"
@@ -139,7 +139,7 @@ function Auth() {
                 </span>
               </div>
 
-              <div className='flex flex-col w-full space-y-[9px] h-fit text-sm md:text-base font-[400] text-white  text-justify '>
+              <div className='flex flex-col w-full space-y-[9px] h-fit text-[14px] font-[400] text-white  text-justify '>
                 <div className="flex items-start space-x-[19px] rtl:space-x-reverse w-full">
                   <img className='pt-[6px]' src={'/images/icons/tick-white.svg'} />
                   <span style={{ color: 'white' }}> {t('left_point_one')}</span>
@@ -177,7 +177,7 @@ function Auth() {
           </div>
         )}
 
-        <div className={`flex flex-col justify-content-center justify-start bg-white h-screen`} style={{ float: isMobile ? 'none' : 'right', width: isMobile ? '100%' : 'calc(100% - 572px)' }}>
+        <div className={`flex flex-col justify-content-center justify-start bg-white `} style={{ float: isMobile ? 'none' : 'right', width: isMobile ? '100%' : 'calc(100% - 572px)' }}>
 
           <LanguageSwitcher />
 

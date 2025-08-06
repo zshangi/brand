@@ -8,7 +8,7 @@ import {
 } from "recharts";
 
 const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
-  const width = 300;
+  const width = 200;
   const height = 200;
 
   // Calculate the two parts of the gauge
@@ -32,7 +32,7 @@ const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
   };
 
   return (
-    <div style={{ width, height: 250, position: "relative" }}>
+    <div style={{ width, height: 200, position: "relative" }}>
       <ResponsiveContainer>
         <PieChart width={width} height={height}>
           <Pie

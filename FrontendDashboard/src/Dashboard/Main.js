@@ -154,7 +154,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                 :
                 <div className=' flex w-full  text-[#4d4d4d]  fontRegular h-screen overflow-hidden '>
 
-                    <div className={`hidden md:flex flex-col ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] min-h-screen`}>
+                    <div className={`hidden md:flex flex-col h-[100%] min-h-[1200px] ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] `}>
                         <div className='flex w-full h-[148px]  justify-center items-center'>
                             {wideMenu ?
                                 <img src={'/images/logowhite.svg'} alt="Logo" />
