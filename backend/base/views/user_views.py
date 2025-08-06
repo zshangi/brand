@@ -71,6 +71,7 @@ def register(request):
     user = User.objects.create_user(username=email, email=email, password=password)
     user_profile = UserProfile.objects.create(user=user)
     user_profile.verification_code = verification_code
+    user_profile.Mobile = mobile
     user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)
     user_profile.save()
 

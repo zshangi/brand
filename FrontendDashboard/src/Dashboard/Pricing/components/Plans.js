@@ -16,9 +16,9 @@ const AccountSetting = () => {
     const menuItems = [
         { id: 1, name: t('pricing:onebusiness') },
         { id: 2, name: t('pricing:multibusiness') },
-        { id: 3, name: t('pricing:extraReport') },
-        { id: 4, name: t('pricing:extraConsulting') },
-        { id: 5, name: t('pricing:specialSubscription') },
+        { id: 3, name: t('pricing:extraConsultingReport') },
+        // { id: 4, name: t('pricing:extraConsulting') },
+        // { id: 5, name: t('pricing:specialSubscription') },
 
 
     ];

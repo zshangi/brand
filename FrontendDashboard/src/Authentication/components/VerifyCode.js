@@ -214,7 +214,9 @@ function VerifyCode(props) {
 
                                     </div>
 
-                                    <span className="text-[16px] font-[900] text-[#4D4D4D]">{t('auth:Verifyyouremail')}</span>
+                                    <span className="text-[16px] font-[900] text-[#4D4D4D]">
+                                        {t('auth:Verifyyouremail')}
+                                        </span>
                                     <div className='flex flex-col space-y-[1px]'>
                                         <span className="text-center text-[12px] font-[500] pt-[15px] " style={{ lineHeight: '30px' }}>
                                             {t('auth:signupNotif', { email: `${email}` })}

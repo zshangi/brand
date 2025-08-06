@@ -10,6 +10,9 @@ import { PiImagesSquareThin } from "react-icons/pi";
 const Questionlist = (props) => {
 
     const { t, i18n } = useTranslation(['public', 'analysis']);
+      const currentLang = i18n.language;
+      const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
+    
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [brands, setBrands] = useState([]);
@@ -138,7 +141,7 @@ const Questionlist = (props) => {
                     <div className="flex flex-col px-[64px] space-y-[64px] pb-[100px]">
                         <div className='w-full '>
 
-                            <div className='float-left rtl:float-right w-[27%]  '>
+                            <div className='float-left rtl:float-right w-[400px]  '>
 
                                 <div className='flex w-[150px]  float-left rtl:float-right justify-center items-center'>
 
@@ -166,7 +169,7 @@ const Questionlist = (props) => {
                             </div>
 
 
-                            <div className='flex flex-col  float-right rtl:float-left w-[73%] ltr:border-l ltr:borderl-l-[#DCD9FF] rtl:border-r rtl:border-r-[#DCD9FF] ltr:pl-[32px] rtl:pr-[32px] justify-center space-y-[16px]' >
+                            <div className='flex flex-col  float-right rtl:float-left w-[calc(100%-400px)] ltr:border-l ltr:borderl-l-[#DCD9FF] rtl:border-r rtl:border-r-[#DCD9FF] ltr:pl-[32px] rtl:pr-[32px] justify-center space-y-[16px]' >
 
                                 <div className='flex flex-col  space-y-[20px]  text-justify  ltr:pr-[60px] ltr:pl-[20px] rtl:pl-[60px] rtl:pr-[20px]' style={{ width: '100%' }} >
                                     <span className='text-[13px] font-[700] text-[#4d4d4d]'>
@@ -199,18 +202,22 @@ const Questionlist = (props) => {
                                 return (
                                     <div
                                         key={index}
-                                        className={`flex flex-col w-[100%] space-y-[16px] bg-[#f4f5ff] rounded-[20px] p-[24px] text-[#4d4d4d] text-[12px] font-[400] ltr:border-l-[8px] rtl:border-r-[8px]`}
+                                        className={`flex flex-col w-[100%] space-y-[16px] bg-[#f4f5ff] rounded-[20px] p-[24px] text-[#4d4d4d] text-sm xxl:text-base font-[400] ltr:border-l-[8px] rtl:border-r-[8px]`}
                                         style={{
                                             borderLeftColor: item.color,
                                             borderRightColor: item.color,
                                         }}
                                     >
-                                        <span className='text-[14px] font-[700]'>{item.nameFa}</span>
-                                        <span className='text-[12px] font-[400] leading-[25px] text-[#7F8184] h-[80px]'>{item.descFa}</span>
+                                        <span className='text-sm xxl:text-base  font-[700]'>
+                                            {getLocalizedValue(item.nameEn,item.nameFa)}
+                                        </span>
+                                        <span className='text-[11px]   font-[400] leading-[25px] text-[#7F8184] h-[80px]'>
+                                            {getLocalizedValue(item.descEn,item.descFa)}
+                                            </span>
 
                                         <div className='w-[100%] flex items-start'>
-                                            <div className='w-[100%] float-left text-[10px] font-[400]'>
-                                                <div className='flex flex-col w-[245px] h-[30px] text-[10px] space-y-[8px]'>
+                                            <div className='w-[100%] float-left text-[9px] font-[400] px-[5px]'>
+                                                <div className='flex flex-col w-[100%] h-[30px] text-[10px] space-y-[8px]'>
                                                     <Link to={item.link} className='flex space-x-[8px] rtl:space-x-reverse w-[100%]'>
                                                         {/* <span className=' '>{percent}%</span> */}
                                                         <span>{actionText}</span>

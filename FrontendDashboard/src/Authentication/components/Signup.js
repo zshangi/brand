@@ -92,6 +92,7 @@ function SignUp(props) {
         return !newErrors.email && !newErrors.password && !newErrors.confirmPassword && !newErrors.mobile;
     };
     const handleRegister = async (e) => {
+        setEnableRegister(false)
         if (!validateFields()) {
             setIsAlertModalVisible(true);
         } else if (password !== confirmPassword) {
@@ -116,7 +117,7 @@ function SignUp(props) {
                     setError(err.message);
                 }
             }
-
+            setEnableRegister(true)
             setEmail('');
             setPassword('');
             setConfirmPassword('');
@@ -141,13 +142,13 @@ function SignUp(props) {
     return (
         <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
             <div className={`flex flex-col  w-[100%] max-w-[490px] space-y-[48px] items-center `}>
-                {
+                {/* {
                     loading ? <Loader />
                         : error ? <Message variant='danger' text={error} />
                             : message ? <Message variant='danger' text={message} />
                                 : <></>
-                }
-                {error && <p style={{ color: "red" }}>{error}</p>}
+                } */}
+                {/* {error && <p style={{ color: "red" }}>{error}</p>} */}
                 <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">
                         <Form.Label className="text-[13px] text-[#4d4d4d]  ">
@@ -263,7 +264,7 @@ function SignUp(props) {
                 </Form>
 
                 <div className='flex flex-col  w-[100%] space-y-[16px]'>
-                    <Button
+                 <Button
                         onClick={handleRegister}
                         disabled={!enableRegister}
                         className={`w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8] disabled:bg-gray-400 disabled:cursor-not-allowed`}
@@ -278,11 +279,11 @@ function SignUp(props) {
                             <span>{t('haveAccount')}</span>
                             <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px]  ' onClick={() => setActiveTab('login')} > {t('login')}</Button>
                         </div>
-                        {i18n.language === 'fa' &&
+                        {/* {i18n.language === 'fa' &&
                             <div className='flex space-x-[4px] rtl:space-x-reverse mt-3 text-[10px] font-[500] float-end'>
                                 <Button className=' text-[#8E54E9] pr-[4px] rtl:pl-[4px]  ' onClick={() => setActiveTab('sms')} >ورود با رمز یکبار مصرف</Button>
                             </div>
-                        }
+                        } */}
                     </div>
 
 

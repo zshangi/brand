@@ -19,6 +19,7 @@ function LogIn(props, { history }) {
   const { t } = useTranslation('auth');
 
   const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
+  const [enableRegister, setEnableRegister] = useState(true)
 
   const showForgot = props.showForgot
   const setShowForgot = props.setShowForgot
@@ -71,12 +72,14 @@ function LogIn(props, { history }) {
     e.preventDefault();
 
     try {
+
+setEnableRegister(false)
       const userData = await login(email, password);
 
       const params = new URLSearchParams(location.search);
       const redirect = params.get('redirect');
-      if (userData){
-        console.log(userData)
+      if (userData) {
+
         const hasActive = await checkUserSubscription(userData.user.id);
         if (hasActive) {
           navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
@@ -158,7 +161,7 @@ function LogIn(props, { history }) {
       setPassword('');
     }
   }, [props.activeTab]);
-  
+
   const gotoinitialsetting = () => {
     setActiveTab('plan')
     // navigate(`/?type=plan`)
@@ -237,6 +240,7 @@ function LogIn(props, { history }) {
 
         <div className='flex flex-col  w-[100%] space-y-[16px]'>
           <Button onClick={handleLogin}
+            disabled={!enableRegister}
             className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[12px]   bg-[#8E54E9] hover:bg-[#6200EE] '>
             {t('login')}
           </Button>
@@ -339,7 +343,7 @@ function LogIn(props, { history }) {
                   <div className='flex space-x-[8px] rtl:space-x-reverse '>
                     {!emailResent ?
                       <div className='flex space-x-[8px] rtl:space-x-reverse pt-[56px]'>
-                        
+
                         <span className='text-[12px] font-[400]'>{t('auth:doNotRecieveEmail')}</span>
                         <button onClick={() => setEmailResent(!emailResent)} className='text-[12px]   text-[#8E54E9]'>
 
@@ -349,8 +353,8 @@ function LogIn(props, { history }) {
                       :
                       <div className='flex space-x-[8px] rtl:space-x-reverse pt-[56px]'>
 
-                      <span className='text-[12px] font-[400] text-[#8E54E9]'>{t('auth:resendEmail')}</span>
-</div>
+                        <span className='text-[12px] font-[400] text-[#8E54E9]'>{t('auth:resendEmail')}</span>
+                      </div>
                     }
 
                   </div>

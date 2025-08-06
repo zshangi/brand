@@ -75,11 +75,12 @@ const Dashborad = (props) => {
             window.history.replaceState({}, document.title);
         }
 
-        setDataLoaded(true);
     }, [location.state]);
 
 
     useEffect(() => {
+                                                        setDataLoaded(false)
+
         if (!userInfo?.id) {
             return;
         }
@@ -99,6 +100,8 @@ const Dashborad = (props) => {
 
                 axios.get(`/api/v1/questionnaire/dashboard-data/${activeBrand._id}/`)
                     .then((response) => {
+                                                setDataLoaded(true)
+
                         const data = response.data;
 
                         console.log('Dashboard data received:', data);
@@ -107,7 +110,6 @@ const Dashborad = (props) => {
 
                         const rawDataseries = data.dataseries || []; // Ensure it's an array
                         setDataseries(rawDataseries);
-
                         // 🔍 Check if at least one item has percentComplete > 0
                         const hasProgress = rawDataseries.some(item => (item.percentComplete || 0) > 0);
 
@@ -290,15 +292,13 @@ const Dashborad = (props) => {
                 <div className={`flex flex-col space-y-[32px]   bg-white w-[100%]    }`} >
                     <div className='w-full bg-[#00017b] h-[50px] '>
                         <div className='flex justify-center items-center w-full text-[12px] bg-[#DCD9FF] h-[50px] px-[20px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
-                            <span className='hidden md:block'>
-                                <Trans
-                                    i18nKey="chart:dashboard_instruction"
-                                    components={{
-                                        link: <Link className='text-[#8e54e9] font-bold' to="/brands" />
-                                    }}
-                                />
-
-                            </span>
+                                   <div className='flex justify-center items-center w-full bg-[#DCD9FF] h-[50px]  ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] '>
+                                     {i18n.language === "fa" ?
+                                       <span>با اشتراکی که شما خریداری کرده اید، می توانید تنها ۱ کسب و کار / برند را تعریف کنید. اگر مایل به تحلیل کسب و کارها/ برندهای بیشتری هستید، از <Link className='text-[#8e54e9] font-bold' to={'/pricing'}>اینجا</Link>، پلن اشتراک خود را ارتقا دهید</span>
+                                       :
+                                       <span>With the subscription you have purchased, you can only define 2 businesses/brands in this section. If you would like to analyze more businesses/brands, upgrade your subscription plan from <Link className='text-[#8e54e9] font-bold' to={'/pricing'}>here</Link></span>
+                                     }
+                                   </div>
                         </div>
                     </div>
                     <Breadcrumb title={t('public:Breadcrumb_dashboard')}
@@ -673,9 +673,15 @@ const Dashborad = (props) => {
                 </div >
 
                 :
-                <div>
-                    <Spinner animation="border" variant="primary" />
-                </div>
+                <>
+                  <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+  <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto'/>
+     </div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
+      
+    </div>
+    </>
+
             }
 
 
