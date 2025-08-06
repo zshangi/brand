@@ -75,20 +75,20 @@ def register(request):
     user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)
     user_profile.save()
 
-    subject = "MetrixZ Activation Email"
-    from_email = 'MetrixZ <noreply@metrixz.com>'
-    to_email = [email]
+    # subject = "MetrixZ Activation Email"
+    # from_email = 'MetrixZ <noreply@metrixz.com>'
+    # to_email = [email]
 
-    html_content = render_to_string('email_templates/activation_email.html', {
-        'username': user.username,
-        'verification_code': verification_code,
-    })
+    # html_content = render_to_string('email_templates/activation_email.html', {
+    #     'username': user.username,
+    #     'verification_code': verification_code,
+    # })
 
-    text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
+    # text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
 
-    email_obj = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-    email_obj.attach_alternative(html_content, "text/html")
-    email_obj.send()
+    # email_obj = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+    # email_obj.attach_alternative(html_content, "text/html")
+    # email_obj.send()
 
     return Response({"message": "Verification code sent via email and SMS"}, status=201)
 

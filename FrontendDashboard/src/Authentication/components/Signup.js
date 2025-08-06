@@ -107,9 +107,8 @@ function SignUp(props) {
             const formattedMobile = mobile.startsWith('0') ? `+98${mobile.slice(1)}` : mobile;
 
             try {
-                await sendSMS(formattedMobile, verificationCode);
                 await register(email, password, confirmPassword, formattedMobile, verificationCode); // send formatted number to backend
- // send formatted number via SMS
+                await sendSMS(formattedMobile, verificationCode); // send formatted number via SMS
                 localStorage.setItem("userEmail", email);
                 setActiveTab('verifycode');
             } catch (err) {
