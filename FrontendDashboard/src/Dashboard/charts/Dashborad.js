@@ -113,17 +113,17 @@ const Dashborad = (props) => {
 
                         if (hasProgress) {
                             setExampleChart_shown(false);
-                            if (!location.state?.fromLogin ) {
+                            if (!location.state?.fromLogin) {
 
                                 setRealChartModal(true)
                             }
-                            } else {
+                        } else {
 
-                                setExampleChart_shown(true);  // Show example chart — no progress yet
-                            }
+                            setExampleChart_shown(true);  // Show example chart — no progress yet
+                        }
 
-                            setHas_dataseries(rawDataseries.length > 0); // Optional: track if any series exist
-                        })
+                        setHas_dataseries(rawDataseries.length > 0); // Optional: track if any series exist
+                    })
                     .catch((error) => {
                         console.error('Error fetching dashboard ', error);
                         // On error, assume no data → show example chart?
@@ -315,59 +315,59 @@ const Dashborad = (props) => {
                             <div className='flex flex-col space-y-[19px] h-fit  ltr:float-right rtl:float-left  w-[100%]  xl:w-[calc(100% - 385px)]' >
                                 {/* Three Cards  */}
                                 <div className='grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-[20px]' style={{ width: '100%', height: '125px' }}>
-                                    {/* I12 ****************************************************/}
+                                    {/* I5 ****************************************************/}
                                     <CartChart
-                                        title={getLocalizedValue(index['I12']?.titleEn, index['I12']?.titleFa)}
+                                        title={getLocalizedValue(index['I5']?.titleEn, index['I5']?.titleFa)}
                                         subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={!exampleChart_shown ? data?.dataseries[data.dataseries.length - 1]?.indicators?.I12 : '4.1'}
-                                        growValue={!exampleChart_shown ? calculateGrowth('I12') : '-79'}
+                                        value={!exampleChart_shown ? data?.dataseries[data.dataseries.length - 1]?.indicators?.I5 : '5000000'}
+                                        growValue={!exampleChart_shown ? calculateGrowth('I5') : '-4'}
                                         color={'#75AAFF'}
-                                        onClick={() => handle_definition_modal("I12")}
-                                        type={'%'}
+                                        onClick={() => handle_definition_modal("I5")}
+                                        type={t('public:currency')}
                                     />
-                                    {/* I11 ****************************************************/}
+                                    {/* I16 ****************************************************/}
                                     <CartChart
-                                        title={getLocalizedValue(index['I11']?.titleEn, index['I11']?.titleFa)}
+                                        title={getLocalizedValue(index['I16']?.titleEn, index['I11']?.titleFa)}
                                         subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I11) : '-3.2'}
-                                        growValue={!exampleChart_shown ? calculateGrowth('I11s') : '+4'}
+                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I16) : '7000000'}
+                                        growValue={!exampleChart_shown ? calculateGrowth('I16') : '+4'}
 
                                         color={'#FFCC00'}
-                                        onClick={() => handle_definition_modal("I11")}
-                                        type={'%'}
+                                        onClick={() => handle_definition_modal("I16")}
+                                        type={t('public:currency')}
                                     />
-                                    {/* I13 ****************************************************/}
+                                    {/* I17 ****************************************************/}
                                     <CartChart
-                                        title={getLocalizedValue(index['I13']?.titleEn, index['I13']?.titleFa)}
+                                        title={getLocalizedValue(index['I17']?.titleEn, index['I17']?.titleFa)}
                                         subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I13) : '40000000'}
-                                        growValue={!exampleChart_shown ? calculateGrowth('I13') : '+7'}
+                                        value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I13) : '40'}
+                                        growValue={!exampleChart_shown ? calculateGrowth('I17') : '+7'}
 
                                         color={'#8E54E9'}
-                                        onClick={() => handle_definition_modal("I13")}
-                                        type={'%'}
+                                        onClick={() => handle_definition_modal("I17")}
+                                        type={t('public:people')}
 
                                     />
 
                                 </div>
 
 
-                                {/* I19 ****************************************************/}
+                                {/* I8 ****************************************************/}
 
                                 <div className='flex flex-col bg-[#F5F4FF] rounded-[20px] p-5 space-y-[32px]' style={{ width: '100%', height: '349px' }}>
                                     <div className='flex w-[100%]'>
                                         <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                             <span className='text-[13px] font-[700]  '>
-                                                {getLocalizedValue(index['I19']?.titleEn, index['I19']?.titleFa)}
+                                                {getLocalizedValue(index['I8']?.titleEn, index['I8']?.titleFa)}
                                             </span>
                                         </div>
-                                        <div onClick={() => handle_definition_modal("I19")} className='flex flex-col float-right w-[18px] cursor-pointer'>
+                                        <div onClick={() => handle_definition_modal("I8")} className='flex flex-col float-right w-[18px] cursor-pointer'>
                                             <img className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                         </div>
                                     </div>
                                     <AreaChart
-                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I19") : sampleChartData.I34[lang]}
-                                        dataKey={!exampleChart_shown ? 'I19' : 'I34'}
+                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I8") : sampleChartData.I34[lang]}
+                                        dataKey={!exampleChart_shown ? 'I8' : 'I34'}
                                         yLabel={t('public:people')}
                                     // xLabel={t('chart:I34')}
                                     />
@@ -375,71 +375,78 @@ const Dashborad = (props) => {
 
 
 
-                                {/*  ****************************************************/}
+                                {/* I3 && I7 ****************************************************/}
+                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '300px' }}>
+                                    {/*I3  ****************************************************/}
 
-
-                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '264px' }}>
-                                    {/*I46  ****************************************************/}
-
-                                    <div className='flex flex-col justify-center  items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
-                                        <div className='flex w-[100%]'>
+                                    <div className='flex flex-col justify-center space-y-[20px] items-start bg-[#F5F4FF] rounded-[20px] p-[20px]' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                                 <span className='text-[13px] font-[700]'>
-                                                    {getLocalizedValue(index['I46']?.titleEn, index['I46']?.titleFa)}                                                    </span>
-                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
+                                                    {getLocalizedValue(index['I3']?.titleEn, index['I3']?.titleFa)}                                                    </span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>
+                                                    {t('chart:I3_text', { SP: `${QA07}` })}</span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I46")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
-                                            </div>
-                                        </div>
-                                        <GaugeGradiant percentage={!exampleChart_shown ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I46) || '' : '30'} grayColor={'#EBEBEE'} purpleColor={'#1d887e'} />
-                                    </div>
-
-                                    {/*I44  ****************************************************/}
-                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
-                                        <div className='flex w-[100%]'>
-                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700]'>
-                                                    {getLocalizedValue(index['I44']?.titleEn, index['I44']?.titleFa)}
-                                                </span>
-                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
-                                            </div>
-                                            <div className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I46")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
+                                                <img onClick={() => handle_definition_modal("I3")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <BarHorizental
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I44") || '' : sampleChartData.I34[lang]}
-                                            dataKey={!exampleChart_shown ? 'I44' : 'I34'} />
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I3") || '' : sampleChartData.I34[lang]}
+                                            dataKey={!exampleChart_shown ? 'I3' : 'I34'}
+                                            color={'#FFC701'} yLabel={t('chart:costcurrency')}
+                                        />
+                                    </div>
+
+                                    {/*I7  ****************************************************/}
+                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
+                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
+                                                <span className='text-[13px] font-[700]'>
+                                                    {getLocalizedValue(index['I7']?.titleEn, index['I7']?.titleFa)}
+                                                </span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
+                                            </div>
+                                            <div className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I7")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
+                                            </div>
+                                        </div>
+                                        <BarHorizental
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I7") || '' : sampleChartData.I34[lang]}
+                                            dataKey={!exampleChart_shown ? 'I7' : 'I34'}
+                                            color={'#8e54e9'} yLabel={t('chart:costcurrency')}
+                                        />
                                     </div>
                                 </div>
 
-
-                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '264px' }}>
-                                    {/* I20 ****************************************************/}
-                                    <div className='flex flex-col justify-center  items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
-                                        <div className='flex w-[100%]'>
+                                {/* I9 && I10 ****************************************************/}
+                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '300px' }}>
+                                    {/* I9 ****************************************************/}
+                                    <div className='flex flex-col justify-center  items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                                 <span className='text-[13px] font-[700]'>
-                                                    {getLocalizedValue(index['I20']?.titleEn, index['I20']?.titleFa)}
+                                                    {getLocalizedValue(index['I9']?.titleEn, index['I9']?.titleFa)}
                                                 </span>
 
-                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I20_text', { AP: `${QA01}` })}</span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>
+                                                    {t('chart:I20_text', { AP: `${QA01}` })}
+                                                </span>
                                             </div>
-                                            <div onClick={() => handle_definition_modal("I20")} className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I20")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
+                                            <div onClick={() => handle_definition_modal("I9")} className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I9")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <BarSimpel
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I20") || '' : sampleChartData.I34[lang]}
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I9") || '' : sampleChartData.I34[lang]}
                                             dataKey={!exampleChart_shown ? "I20" : "I34"}
-                                            color={'#8E54E9'} yLabel={t('chart:costcurrency')} xLabel={t('chart:I4_title')} />
+                                            color={'#D81B60'} yLabel={t('chart:costcurrency')} xLabel={t('chart:I4_title')} />
 
                                     </div>
 
                                     {/* I10 ****************************************************/}
-                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
-                                        <div className='flex w-[100%]'>
+                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                                 <span className='text-[13px] font-[700]'>
                                                     {getLocalizedValue(index['I10']?.titleEn, index['I10']?.titleFa)}
@@ -450,12 +457,90 @@ const Dashborad = (props) => {
                                                 <img onClick={() => handle_definition_modal("I10")} className='cursor-pointer' src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
-                                        <GaugeChart percentage={!exampleChart_shown ? Number(data?.dataseries[data.dataseries.length - 1]?.indicators?.I10)?.toFixed(0) || '' : '20'} grayColor={'#EBEBEE'} purpleColor={'#04D826'} />
+                                        <BarSimpel
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I10") || '' : sampleChartData.I34[lang]}
+                                            dataKey={!exampleChart_shown ? "I10" : "I34"}
+                                            color={'#75AAFF'} yLabel={t('public:percent')} xLabel={t('chart:I4_title')} />
                                     </div>
                                 </div>
 
 
-                                {/* ************************************************* */}
+
+
+
+                                {/* I11 && I12 ****************************************************/}
+                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '300px' }}>
+
+                                    {/* I11 ****************************************************/}
+                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
+                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
+                                                <span className='text-[13px] font-[700]'>
+                                                    {getLocalizedValue(index['I11']?.titleEn, index['I11']?.titleFa)}
+                                                </span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
+                                            </div>
+                                            <div className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I11")} className='cursor-pointer' src={'/images/icons/menu.svg'} />
+                                            </div>
+                                        </div>
+                                        <GaugeChart percentage={!exampleChart_shown ? Number(data?.dataseries[data.dataseries.length - 1]?.indicators?.I11)?.toFixed(0) || '' : '60'} grayColor={'#EBEBEE'} purpleColor={'#FF9800'} />
+                                    </div>
+
+                                    {/* I12 ****************************************************/}
+                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
+                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
+                                                <span className='text-[13px] font-[700]'>
+                                                    {getLocalizedValue(index['I12']?.titleEn, index['I12']?.titleFa)}
+                                                </span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
+                                            </div>
+                                            <div className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I12")} className='cursor-pointer' src={'/images/icons/menu.svg'} />
+                                            </div>
+                                        </div>
+                                        <GaugeChart percentage={!exampleChart_shown ? Number(data?.dataseries[data.dataseries.length - 1]?.indicators?.I12)?.toFixed(0) || '' : '30'} grayColor={'#EBEBEE'} purpleColor={'#B441CA'} />
+                                    </div>
+                                </div>
+
+
+
+                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '300px' }}>
+
+                                    {/* I13 ****************************************************/}
+                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
+                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
+                                                <span className='text-[13px] font-[700]'>
+                                                    {getLocalizedValue(index['I13']?.titleEn, index['I13']?.titleFa)}
+                                                </span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
+                                            </div>
+                                            <div className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I13")} className='cursor-pointer' src={'/images/icons/menu.svg'} />
+                                            </div>
+                                        </div>
+                                        <GaugeChart percentage={!exampleChart_shown ? Number(data?.dataseries[data.dataseries.length - 1]?.indicators?.I13)?.toFixed(0) || '' : '20'} grayColor={'#EBEBEE'} purpleColor={'#04D826'} />
+                                    </div>
+
+                                    {/* I14 ****************************************************/}
+                                    <div className='flex flex-col space-y-[20px] justify-center items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '300px' }}>
+                                        <div className='flex w-[100%] h-[60px]'>
+                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
+                                                <span className='text-[13px] font-[700]'>
+                                                    {getLocalizedValue(index['I14']?.titleEn, index['I14']?.titleFa)}
+                                                </span>
+                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I3_text', { SP: `${QA07}` })}</span>
+                                            </div>
+                                            <div className='flex flex-col float-right w-[18px]'>
+                                                <img onClick={() => handle_definition_modal("I14")} className='cursor-pointer' src={'/images/icons/menu.svg'} />
+                                            </div>
+                                        </div>
+                                        <GaugeChart percentage={!exampleChart_shown ? Number(data?.dataseries[data.dataseries.length - 1]?.indicators?.I14)?.toFixed(0) || '' : '80'} grayColor={'#EBEBEE'} purpleColor={'#FFC701'} />
+                                    </div>
+                                </div>
+
 
 
                                 {/* Three Cards  */}
@@ -497,54 +582,6 @@ const Dashborad = (props) => {
 
 
 
-                                <div className='flex space-x-[24px] rtl:space-x-reverse ' style={{ width: '100%', height: '264px' }}>
-
-                                    {/* I5 ****************************************************/}
-                                    <div className='flex flex-col justify-center  items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
-                                        <div className='flex w-[100%]'>
-                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700]'>
-                                                    {getLocalizedValue(index['I5']?.titleEn, index['I5']?.titleFa)}
-                                                </span>
-
-                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I20_text', { AP: `${QA01}` })}</span>
-                                            </div>
-                                            <div onClick={() => handle_definition_modal("I5")} className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I5")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
-                                            </div>
-                                        </div>
-                                        <BarSimpel
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I5") || '' : sampleChartData.I34[lang]}
-                                            dataKey={!exampleChart_shown ? "I5" : "I34"}
-                                            color={'#EE6002'}
-                                            yLabel={t('chart:costcurrency')}
-                                            xLabel={t('chart:I4_title')} />
-
-                                    </div>
-
-                                    {/* I6 ****************************************************/}
-                                    <div className='flex flex-col justify-center  items-center bg-[#F5F4FF] rounded-[20px] p-5' style={{ width: '50%', height: '264px' }}>
-                                        <div className='flex w-[100%]'>
-                                            <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                <span className='text-[13px] font-[700]'>
-                                                    {getLocalizedValue(index['I6']?.titleEn, index['I6']?.titleFa)}
-                                                </span>
-
-                                                <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I20_text', { AP: `${QA01}` })}</span>
-                                            </div>
-                                            <div onClick={() => handle_definition_modal("I6")} className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I6")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
-                                            </div>
-                                        </div>
-                                        <BarSimpel
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I6") || '' : sampleChartData.I34[lang]}
-                                            dataKey={!exampleChart_shown ? "I5" : "I34"}
-                                            color={'#75AAFF'}
-                                            yLabel={t('chart:costcurrency')}
-                                            xLabel={t('chart:I4_title')} />
-
-                                    </div>
-                                </div>
 
 
                                 {/* I7********************************* */}
@@ -594,7 +631,7 @@ const Dashborad = (props) => {
                                     </div>
 
                                     {/* I4 ****************************************************/}
-                                    <div className='flex flex-col w-[100%] h-[335px] items-center  space-y-[16px] bg-[#F5F4FF] rounded-[20px] p-5'>
+                                    <div className='flex flex-col w-[100%] h-[370px] items-center  space-y-[16px] bg-[#F5F4FF] rounded-[20px] p-5'>
                                         <div className='flex w-[100%] '>
                                             <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
                                                 <span className='text-[13px] font-[700]'>{t('chart:I4_title')}</span>
@@ -877,4 +914,5 @@ const Dashborad = (props) => {
 };
 
 export default Dashborad;
+
 

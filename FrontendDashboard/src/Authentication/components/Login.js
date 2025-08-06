@@ -97,12 +97,12 @@ function LogIn(props, { history }) {
 
   }
 
-  useEffect(() => {
-    if (userInfo && !isAlertEndSubscriptionVisible) {
-     navigate('/dashboard')
-    }
+  // useEffect(() => {
+  //   if (userInfo && !isAlertEndSubscriptionVisible) {
+  //    navigate('/dashboard')
+  //   }
 
-  }, [userInfo])
+  // }, [userInfo])
 
 
   const handleSubmit = async (event) => {

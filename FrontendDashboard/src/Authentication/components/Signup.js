@@ -42,16 +42,16 @@ function SignUp(props) {
     };
     const sendSMS = async (mobile, verificationCode) => {
         const payload = {
-            sending_type: 'peer_to_peer',
-            from_number: '+9890002459',
-            params: [
-                {
-                    "recipients": [
-                        mobile,
-                    ],
-                    "message": verificationCode
-                }
-            ]
+            sending_type: 'pattern',
+            "code": "rvvyuigwzsrz85v",
+              "from_number": "+9890002459",
+
+            "recipients": [
+                mobile
+            ],
+            "params": {
+                "code": verificationCode
+            }
         };
 
         try {
@@ -91,39 +91,39 @@ function SignUp(props) {
         setErrors(newErrors);
         return !newErrors.email && !newErrors.password && !newErrors.confirmPassword && !newErrors.mobile;
     };
-const handleRegister = async (e) => {
-  if (!validateFields()) {
-    setIsAlertModalVisible(true);
-  } else if (password !== confirmPassword) {
-    setIsNoMatchPasswordModalVisible(true);
-  } else if (!termsAccepted) {
-    setTermsAcceptedModal(true);
-  } else {
-    const verificationCode = generateVerificationCode();
+    const handleRegister = async (e) => {
+        if (!validateFields()) {
+            setIsAlertModalVisible(true);
+        } else if (password !== confirmPassword) {
+            setIsNoMatchPasswordModalVisible(true);
+        } else if (!termsAccepted) {
+            setTermsAcceptedModal(true);
+        } else {
+            const verificationCode = generateVerificationCode();
 
-    // ✅ Format mobile number: 09xx... → +989xx...
-    const formattedMobile = mobile.startsWith('0') ? `+98${mobile.slice(1)}` : mobile;
+            // ✅ Format mobile number: 09xx... → +989xx...
+            const formattedMobile = mobile.startsWith('0') ? `+98${mobile.slice(1)}` : mobile;
 
-    try {
-      await register(email, password, confirmPassword, formattedMobile, verificationCode); // send formatted number to backend
-      await sendSMS(formattedMobile, verificationCode); // send formatted number via SMS
-      localStorage.setItem("userEmail", email);
-      setActiveTab('verifycode');
-    } catch (err) {
-      if (err.message === 'Email already exists') {
-        setIsEmailExistModal(true);
-      } else {
-        setError(err.message);
-      }
-    }
+            try {
+                await register(email, password, confirmPassword, formattedMobile, verificationCode); // send formatted number to backend
+                await sendSMS(formattedMobile, verificationCode); // send formatted number via SMS
+                localStorage.setItem("userEmail", email);
+                setActiveTab('verifycode');
+            } catch (err) {
+                if (err.message === 'Email already exists') {
+                    setIsEmailExistModal(true);
+                } else {
+                    setError(err.message);
+                }
+            }
 
-    setEmail('');
-    setPassword('');
-    setConfirmPassword('');
-    setMobile(''); // optionally reset mobile
-    setMessage('');
-  }
-};
+            setEmail('');
+            setPassword('');
+            setConfirmPassword('');
+            setMobile(''); // optionally reset mobile
+            setMessage('');
+        }
+    };
 
     const togglePasswordVisibility = () => {
         setShowPassword(!showPassword);
@@ -254,7 +254,7 @@ const handleRegister = async (e) => {
                         />
                         <Form.Check.Label className="flex items-center space-x-1 rtl:space-x-reverse">
                             <span className="text-[#4d4d4d] text-[10px] pr-[2px] pl-[2px] font-[500] cursor-pointer">{t('with')}</span>
-                            <button  onClick={() => setActiveTab('terms')} className="text-[10px]   text-[#8E54E9]">{t('agree')}</button>
+                            <button onClick={() => setActiveTab('terms')} className="text-[10px]   text-[#8E54E9]">{t('agree')}</button>
                             <span className="text-[10px] text-[#4d4d4d]">{t('terms')}</span>
                         </Form.Check.Label>
                     </Form.Check>

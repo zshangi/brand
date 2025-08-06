@@ -32,7 +32,7 @@ const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
   };
 
   return (
-    <div style={{ width, height: 180, position: "relative" }}>
+    <div style={{ width, height: 250, position: "relative" }}>
       <ResponsiveContainer>
         <PieChart width={width} height={height}>
           <Pie
