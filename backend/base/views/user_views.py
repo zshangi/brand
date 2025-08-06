@@ -130,22 +130,22 @@ def verify_code(request):
             profile.is_verified = True
             profile.save()
 
-            # Send welcome email based on language
-            subject = "Welcome to MetrixZ" if language == "en" else "به Metrixz خوش آمدید"
-            from_email = 'metrixz.site@gmail.com'
-            to_email = [user.email]
+            # # Send welcome email based on language
+            # subject = "Welcome to MetrixZ" if language == "en" else "به Metrixz خوش آمدید"
+            # from_email = 'metrixz.site@gmail.com'
+            # to_email = [user.email]
 
-            html_template = f'email_templates/welcome_email_{language}.html'
-            html_content = render_to_string(html_template, {
-                'username': user.username,
-                'email': user.email,
-            })
+            # html_template = f'email_templates/welcome_email_{language}.html'
+            # html_content = render_to_string(html_template, {
+            #     'username': user.username,
+            #     'email': user.email,
+            # })
 
-            text_content = f"Hi {user.username},\nWelcome to MetrixZ!" if language == "en" else f"{user.username} عزیز،\nبه متریکز خوش آمدید!"
+            # text_content = f"Hi {user.username},\nWelcome to MetrixZ!" if language == "en" else f"{user.username} عزیز،\nبه متریکز خوش آمدید!"
 
-            email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-            email.attach_alternative(html_content, "text/html")
-            email.send()
+            # email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+            # email.attach_alternative(html_content, "text/html")
+            # email.send()
 
             # Return success
             token, _ = Token.objects.get_or_create(user=user)
