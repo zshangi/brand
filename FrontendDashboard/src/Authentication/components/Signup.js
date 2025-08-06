@@ -92,7 +92,6 @@ function SignUp(props) {
         return !newErrors.email && !newErrors.password && !newErrors.confirmPassword && !newErrors.mobile;
     };
     const handleRegister = async (e) => {
-        setEnableRegister(false)
         if (!validateFields()) {
             setIsAlertModalVisible(true);
         } else if (password !== confirmPassword) {
@@ -100,14 +99,17 @@ function SignUp(props) {
         } else if (!termsAccepted) {
             setTermsAcceptedModal(true);
         } else {
+                    setEnableRegister(false)
+
             const verificationCode = generateVerificationCode();
 
             // ✅ Format mobile number: 09xx... → +989xx...
             const formattedMobile = mobile.startsWith('0') ? `+98${mobile.slice(1)}` : mobile;
 
             try {
+                await sendSMS(formattedMobile, verificationCode);
                 await register(email, password, confirmPassword, formattedMobile, verificationCode); // send formatted number to backend
-                await sendSMS(formattedMobile, verificationCode); // send formatted number via SMS
+ // send formatted number via SMS
                 localStorage.setItem("userEmail", email);
                 setActiveTab('verifycode');
             } catch (err) {
