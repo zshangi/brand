@@ -115,6 +115,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   const handleNextStep = () => {
+    setErrorPostalCode(true)
     const isPostalAddressValid = organizationPostBox === '' || /^\d{10}$/.test(organizationPostBox);
     if (!isPostalAddressValid) {
       setErrorPostalCode(true)

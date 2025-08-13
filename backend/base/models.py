@@ -134,6 +134,7 @@ class Questionnaire(models.Model):
 
     def __str__(self):
         return f"{self.nameEn} " 
+
 class DataSerie_Questionnaire(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     dataseries = models.ForeignKey(DataSeries, on_delete=models.SET_NULL, null=True,blank=True)

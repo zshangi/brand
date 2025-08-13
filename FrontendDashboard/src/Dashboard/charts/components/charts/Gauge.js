@@ -8,7 +8,7 @@ import {
 } from "recharts";
 
 const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
-  const width = 200;
+  const width = 300;
   const height = 200;
 
   // Calculate the two parts of the gauge

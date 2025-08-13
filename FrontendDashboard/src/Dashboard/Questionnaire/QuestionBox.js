@@ -81,7 +81,22 @@ const QuestionBox = () => {
             question_type: answer.question_type,
           };
         });
+        // === ADD THIS BLOCK ===
+        // Pre-fill any unanswered header+yesno or header+checkbox questions with 'no'
+        const allQuestions = Object.values(groupedQuestions).flat();
 
+        allQuestions
+          .filter(q => q.questionType === 'header' && ['yesno', 'checkbox'].includes(q.answerType))
+          .forEach(q => {
+            if (!answerMap[q._id]) {
+              answerMap[q._id] = {
+                answer: 'no',
+                question_number: q.questionNumber,
+                question_type: q.questionType,
+              };
+            }
+          });
+        // === END OF ADDITION ===
         setAnswers(answerMap);
         console.log('answers', answers)
       } catch (error) {
@@ -127,27 +142,26 @@ const QuestionBox = () => {
   const saveCurrentStepAnswers = async () => {
     console.log('Saving current step answers...');
     for (const question of currentQuestions) {
+      // ✅ Define 'value' here
       const value = answers[question._id]?.answer;
-      console.log('Processing question:', {
-        _id: question._id,
-        questionID: question.questionID,
-        value,
-        isValid: value !== undefined && value !== null
-      });
 
-      const isVisible = !question.dependency || (() => {
-        const depQuestion = currentQuestions.find(q => q.questionNumber === Number(question.dependency));
-        const depAnswer = answers[depQuestion?._id]?.input || answers[depQuestion?._id]?.answer;
-        return depAnswer?.toLowerCase() === 'yes';
-      })();
+      let toSaveValue;
 
-      // Save real value if visible, otherwise save 0
-      const toSaveValue = isVisible
-        ? value
-        : 'no';
+      // Handle header + checkbox or yesno: always send 'yes' or 'no'
+      if (question.questionType === 'header' && ['checkbox', 'yesno'].includes(question.answerType)) {
+        toSaveValue = value === 'yes' ? 'yes' : 'no';
+      } else {
+        // Regular visibility logic for other questions
+        const isVisible = !question.dependency || (() => {
+          const depQuestion = currentQuestions.find(q => q.questionNumber === Number(question.dependency));
+          const depAnswer = answers[depQuestion?._id]?.input || answers[depQuestion?._id]?.answer;
+          return depAnswer?.toLowerCase() === 'yes';
+        })();
+
+        toSaveValue = isVisible ? value : '0';
+      }
 
       await saveAnswer(question._id, toSaveValue);
-
     }
   };
 

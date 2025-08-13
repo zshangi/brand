@@ -36,7 +36,7 @@ def I1(answers):
 
 def I2(answers):
     try:
-        QA01 = answers.get("QA.01", 1)
+        QA01 = answers.get("QA.01", 0)
         I1_value = I1(answers)
         return (365 / QA01) * I1_value if QA01 != 0 else 0
     except Exception:
@@ -79,7 +79,7 @@ def I7(answers):
     try:
         I5_value = I5(answers)
         I1_value = I1(answers)
-        QC02 = answers.get("QC.02", 1)
+        QC02 = answers.get("QC.02", 0)
         return I5_value / (I1_value * QC02) if I1_value * QC02 != 0 else 0
     except Exception:
         return 0
@@ -136,7 +136,7 @@ def I12(answers):
 def I13(answers):
     try:
         QC05 = answers.get("QC.05", 0)
-        QE11 = answers.get("QE.11", 1)
+        QE11 = answers.get("QE.11", 0)
         return round(((QC05 - QE11) / QE11) * 100, 2)
     except Exception:
         return 0 
@@ -192,7 +192,10 @@ def I18(answers):
 def I19(answers):
     try:
         QE10  = answers.get("QE.10")
-        return QE10
+        if QE10:
+            return QE10
+        else:
+            return 0
     except:
         return 0  
     
@@ -401,7 +404,7 @@ def I33(answers):
 
 def I35(answers):
     try:
-        QC05 = answers.get("QC.05", 1)
+        QC05 = answers.get("QC.05", 0)
         I5_value = I5(answers)
         return I5_value / QC05
     except Exception:
@@ -446,9 +449,9 @@ def I39(answers):
 
 def I40(answers):
     try:
-        QC01 = answers.get("QC.01", 1)
-        QA04 = answers.get("QA.04", 1)
-        QA05 = answers.get("QA.05", 1)
+        QC01 = answers.get("QC.01", 0)
+        QA04 = answers.get("QA.04", 0)
+        QA05 = answers.get("QA.05", 0)
         I1_value = I1(answers)
         I42_value = I42(answers)
         I11_value = I11(answers)
@@ -507,7 +510,7 @@ def I45(answers):
 
 def I46(answers):
     try:
-        QC02 = answers.get("QC.02")
+        QC02 = answers.get("QC.02",0)
         I38_value = I38(answers)
         I42_value = I43(answers)
         return I42_value * I38_value * QC02
@@ -516,7 +519,7 @@ def I46(answers):
 
 def I47(answers):
     try:
-        QA03 = answers.get("QA.03")
+        QA03 = answers.get("QA.03",0)
         I1_value = I1(answers)
         return  QA03 / I1_value
     except:
