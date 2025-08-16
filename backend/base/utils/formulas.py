@@ -565,13 +565,40 @@ def I51(answers):
         return QB29 + QB29a + QB36 + QB36a + QB43 + QB53 + QB54
     except:
         return 0  
+
 def IQA04(answers):
     try:
         QA04 = answers.get("QA.04", 0)
         return QA04
     except Exception:
         return 0
+
+def IQC01(answers):
+    try:
+        QC01 = answers.get("QC.01", 0)
+        return QC01
+    except Exception:
+        return 0
     
+def IQC02(answers):
+    try:
+        QC02 = answers.get("QC.02", 0)
+        return QC02
+    except Exception:
+        return 0
+def IQC03(answers):
+    try:
+        QC03 = answers.get("QC.03", 0)
+        return QC03
+    except Exception:
+        return 0
+def IQC05(answers):
+    try:
+        QC05 = answers.get("QC.05", 0)
+        return QC05
+    except Exception:
+        return 0        
+            
     
 # Full indicator map:
 FORMULA_FUNCTIONS = {
@@ -626,7 +653,12 @@ FORMULA_FUNCTIONS = {
     'I50': I50,
     'I51': I51,
     'IQA04' : IQA04,
-    'QB_01_17' : QB_01_17
+    'QB_01_17' : QB_01_17,
+    'IQC01' : IQC01,
+    'IQC02' : IQC02,
+    'IQC03' : IQC03,
+    'IQC05' : IQC05,
+
 }
 
 

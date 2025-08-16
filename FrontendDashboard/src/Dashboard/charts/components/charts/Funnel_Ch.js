@@ -2,27 +2,27 @@ import React from 'react';
 import { FunnelChart, Funnel, LabelList, ResponsiveContainer, Tooltip } from "recharts";
 import { useTranslation } from 'react-i18next';
 
-const FunnelCh = ({ data }) => {
+const FunnelCh = ({ QC01,QC02,QC03,QC05 }) => {
   const { t } = useTranslation(['public', 'chart']);
 
   const data_arrange = [
     {
-      value: data?.QC01,
+      value: QC01,
       name: t('chart:I25_QC01'),
       fill: "#A6218C",
     },
     {
-      value: data?.QC02,
+      value: QC02,
       name: t('chart:I25_QC02'),
       fill: "#8E54E9",
     },
     {
-      value: data?.QC03,
+      value: QC03,
       name: t('chart:I25_QC03'),
       fill: "#FFC701",
     },
     {
-      value: data?.QC05,
+      value: QC05,
       name: t('chart:I25_QC05'),
       fill: "#04D826",
     },
