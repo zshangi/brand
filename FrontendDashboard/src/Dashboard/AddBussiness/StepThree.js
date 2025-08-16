@@ -104,6 +104,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
   const handleSubmit = async () => {
     if (validateFields()) {
+              setDataLoaded(true)
+
       let newPercent = percentComplete === 100 ? 100 : percentComplete + 20;
       setPercentComplete(newPercent);
       console.log('New percentComplete:', newPercent);
@@ -119,6 +121,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
   
       axios.post(url, data)
         .then(response => {
+                  setDataLoaded(false)
+
           setResponseData(response.data);
           setBrand(response.data);
 
@@ -384,7 +388,14 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
           </div>
         </>
       ) : (
-        <div>Loading...</div>
+            <>
+                    <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+                        <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto' />
+                    </div>
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
+
+                    </div>
+                </>
       )}
 
 

@@ -565,7 +565,14 @@ def I51(answers):
         return QB29 + QB29a + QB36 + QB36a + QB43 + QB53 + QB54
     except:
         return 0  
-
+def IQA04(answers):
+    try:
+        QA04 = answers.get("QA.04", 0)
+        return QA04
+    except Exception:
+        return 0
+    
+    
 # Full indicator map:
 FORMULA_FUNCTIONS = {
     'I1': I1,
@@ -617,7 +624,9 @@ FORMULA_FUNCTIONS = {
     'I48': I48,
     'I49': I49,
     'I50': I50,
-    'I51': I51
+    'I51': I51,
+    'IQA04' : IQA04,
+    'QB_01_17' : QB_01_17
 }
 
 

@@ -2,12 +2,13 @@ import React from 'react';
 import { BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const BarVertical = (props) => {
-  const { data: rawData = [], yLabel = '' } = props;
+  const { data: rawData = [], yLabel = '' , dataKey = dataKey
+} = props;
 
   // Transform incoming data
   const data = rawData.map(item => ({
     name: item.datasery,
-    uv: item.I7,
+    uv: Number(item[dataKey]).toFixed(2),
   }));
 
   const colors = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', 'red', 'pink'];

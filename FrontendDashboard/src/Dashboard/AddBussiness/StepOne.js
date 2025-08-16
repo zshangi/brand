@@ -193,10 +193,11 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   const handleNext = () => {
     if (!offering_type || !years_in_operation || !business_type.length || !business_operation_type.length || !industry.length || !employee_count || !currency) {
       setvalidateFields(false)      
-      setIsAlertModalVisible(true)}
-            else{
+      setIsAlertModalVisible(true)
+    }else{
 
- 
+            setDataLoaded(true)
+
     const url = '/api/v1/brands/stepone-brand-profile/';
     const data = {
       'brandProfileId': brandProfileId,
@@ -212,6 +213,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
     axios.post(url, data)
       .then(response => {
+                setDataLoaded(false)
+
         console.log('Brand profile Added Step One:', response.data);
         setGetData(response.data)
       })
@@ -567,7 +570,14 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
           </div>
         </>
       ) : (
-        <div>Loading...</div>
+                   <>
+                    <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+                        <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto' />
+                    </div>
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
+
+                    </div>
+                </>
       )}
 
 
