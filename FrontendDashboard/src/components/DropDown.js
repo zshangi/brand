@@ -36,11 +36,11 @@ const DropDownComponent = ({
     <div className="relative w-full" ref={dropdownRef}>
       <div
         className={`w-full bg-[#F5F4FF] rounded-[8px] px-[16px] h-[37px] py-2 cursor-pointer flex justify-between items-center ${
-          !field && setRed ? 'bg-[#FAA0A0] placeholder-white' : ''
+          !field && setRed ? 'border border-1 border-[#ff0101] bg-[#f4f5ff]' : ''
         }`}
         onClick={() => setDropdownOpen(!dropdownOpen)}
       >
-        <span className={`text-[12px] ${setRed ? 'text-white' : 'text-[#a4a4a4]'}`}>
+        <span className={`text-[12px] ${setRed ? 'text-[#a4a4a4]' : 'text-[#a4a4a4]'}`}>
           {list.find((item) => item.value === field)?.label || t('public:select')}
         </span>
         <img

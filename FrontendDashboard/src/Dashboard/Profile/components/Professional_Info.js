@@ -206,7 +206,7 @@ const Professional_Info = (props) => {
                                     </span>
                                     <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right'>
                                         <Form.Control
-                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!firstName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!firstName & setRed) ? 'border border-1 border-[#ff0101] bg-[#f4f5ff]' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={firstName}
                                             placeholder={t('profile:firstName')}
                                             onChange={(e) => setFirstName(e.target.value)}
@@ -223,7 +223,7 @@ const Professional_Info = (props) => {
                                     </span>
                                     <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right rtl:float-left'>
                                         <Form.Control
-                                            className={`p-2  w-[100%]  h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] ${(!lastName & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2  w-[100%]  h-[37px] float-left rtl:float-right bg-[#F5F4FF] rounded-[8px] ${(!lastName & setRed) ? 'border border-1 border-[#ff0101] bg-[#f4f5ff]' : 'bg-[#F5F4FF]'} focus:outline-none   focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={lastName}
                                             placeholder={t('profile:lastName')}
                                             onChange={(e) => setLastName(e.target.value)}
@@ -243,7 +243,7 @@ const Professional_Info = (props) => {
                                     </span>
                                     <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right'>
                                         <Form.Control
-                                            className={`p-2  w-[100%] h-[37px] float-left rtl:float-right ${(!mobile & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none  text-left  focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2  w-[100%] h-[37px] float-left rtl:float-right ${(!mobile & setRed) ? 'border border-1 border-[#ff0101] bg-[#f4f5ff]' : 'bg-[#F5F4FF]'} rounded-[8px]  focus:outline-none  text-left  focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={mobile}
                                             placeholder={'0XXX - XXX - XXXX'} // Placeholder format when mobile is empty
                                             onChange={(e) => setMobile(e.target.value)}
@@ -295,7 +295,7 @@ const Professional_Info = (props) => {
                                     </span>
                                     <div className='  w-[calc(100%-110px)] items-center h-[37px] float-right rtl:float-left'>
                                         <Form.Control
-                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!jobPosition & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!jobPosition & setRed) ? 'border border-1 border-[#ff0101] bg-[#f4f5ff]' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={jobPosition}
                                             placeholder={t('profile:jobPosition')}
                                             onChange={(e) => setJobPosition(e.target.value)}
@@ -388,7 +388,7 @@ const Professional_Info = (props) => {
                                         <div className='flex float-start items-center  w-[50%]'>
                                             <span className='float-left w-[110px]'>{t('profile:stateCity')}<span className='text-[#8E54E9]'>*</span> </span>
                                             <Form.Control
-                                                className={`p-2 w-[calc(100%-110px)] h-[37px] float-left rtl:float-right ${(!city & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
+                                                className={`p-2 w-[calc(100%-110px)] h-[37px] float-left rtl:float-right ${(!city & setRed) ? 'border border-1 border-[#ff0101] bg-[#f4f5ff]' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
                                                 defaultValue={city}
                                                 placeholder={t('profile:stateCity')}
                                                 onChange={(e) => setCity(e.target.value)}
@@ -419,7 +419,7 @@ const Professional_Info = (props) => {
                                     <span className=' w-[110px]'>{t('profile:address')}</span>
                                     <div className=' w-[calc(100%-110px)] items-center h-[37px] float-right'>
                                         <Form.Control
-                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!address & setRed) ? 'bg-[#FAA0A0] placeholder-white' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
+                                            className={`p-2 w-[100%] h-[37px] float-left rtl:float-right ${(!address & setRed) ? 'border border-1 border-[#ff0101] bg-[#f4f5ff]' : 'bg-[#F5F4FF]'} rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]`}
                                             defaultValue={address}
                                             placeholder={t('profile:address')}
                                             onChange={(e) => setAddress(e.target.value)}

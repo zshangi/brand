@@ -122,6 +122,7 @@ const QuestionBox = () => {
   };
 
   const saveAnswer = async (questionId, value) => {
+    setLoading(true)
     console.log('Sending answer to backend:', {
       questionId,
       value
@@ -133,14 +134,16 @@ const QuestionBox = () => {
         questionnaireItems: questionId,
         answer: value,
       });
-      console.log('✅ Answer saved:', questionId, value);
+
+      setLoading(false)
     } catch (error) {
       console.error('❌ Error saving answer:', questionId, error);
+
     }
   };
 
   const saveCurrentStepAnswers = async () => {
-    console.log('Saving current step answers...');
+    
     for (const question of currentQuestions) {
       // ✅ Define 'value' here
       const value = answers[question._id]?.answer;
@@ -221,7 +224,14 @@ const QuestionBox = () => {
   };
 
   if (loading) {
-    return <div>Loading...</div>;
+    return          <>
+                    <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+                        <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto' />
+                    </div>
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
+
+                    </div>
+                </>;
   }
   const visibleQuestions = currentQuestions.filter((q) => {
     if (!q.dependency) return true;
@@ -237,6 +247,7 @@ const QuestionBox = () => {
   });
   return (
     <>
+    {!loading ?
       <div className="flex flex-col w-full items-center space-y-[30px] justify-start">
         <div className="w-full bg-[#00017b] h-[50px]">
           <div className="flex justify-center items-center w-full bg-[#DCD9FF] h-[50px] ltr:rounded-tl-[20px] rtl:rounded-tr-[20px]">
@@ -360,6 +371,16 @@ const QuestionBox = () => {
           </div>
         </div>
       </div>
+      :
+         <>
+                    <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
+                        <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto' />
+                    </div>
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
+
+                    </div>
+                </>
+            }
 
       {isAlertModalVisible && (
         <AlertModal
