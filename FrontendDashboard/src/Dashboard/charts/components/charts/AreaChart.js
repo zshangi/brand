@@ -66,7 +66,7 @@ const Test = (props) => {
           />
           <Tooltip content={<CustomTooltip />} />
           {!isEmpty && (
-            <Area type="monotone" dataKey={dataKey} stroke="#0000c4" fill={color} />
+            <Area type="monotone" dataKey={dataKey} stroke={color} fill={color} />
           )}
         </AreaChart>
       </ResponsiveContainer>

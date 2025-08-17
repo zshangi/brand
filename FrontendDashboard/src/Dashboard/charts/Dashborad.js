@@ -572,7 +572,7 @@ const Dashborad = (props) => {
                                         data={!exampleChart_shown ? getTransformedDataByIndicator("I38") : sampleChartData.I32[lang]}
                                         dataKey={!exampleChart_shown ? 'I38' : 'I32'}
                                         yLabel={t('public:currency')}
-                                        color={'#04D826'}
+                                        color={'#B441CA'}
                                     // xLabel={t('chart:I34')}
                                     />
                                 </div>
@@ -675,7 +675,7 @@ const Dashborad = (props) => {
                                                     {getLocalizedValue(index['I36']?.titleEn, index['I36']?.titleFa)}
                                                 </span>
                                             </div>
-                                            <div onClick={() => handle_definition_modal("I18")} className='flex flex-col float-right w-[18px] cursor-pointer'>
+                                            <div onClick={() => handle_definition_modal("I36")} className='flex flex-col float-right w-[18px] cursor-pointer'>
                                                 <img className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
@@ -750,7 +750,7 @@ const Dashborad = (props) => {
                                             </div>
                                         </div>
                                         <AreaChart
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I8") : sampleChartData.I34[lang]}
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I18") : sampleChartData.I34[lang]}
                                             dataKey={!exampleChart_shown ? 'I18' : 'I34'}
                                             yLabel={t('public:people')}
                                             color={'#FF9800'}
@@ -816,13 +816,13 @@ const Dashborad = (props) => {
                                                     {getLocalizedValue(index['I19']?.titleEn, index['I19']?.titleFa)}
                                                 </span>
                                             </div>
-                                            <div onClick={() => handle_definition_modal("I18")} className='flex flex-col float-right w-[18px] cursor-pointer'>
+                                            <div onClick={() => handle_definition_modal("I19")} className='flex flex-col float-right w-[18px] cursor-pointer'>
                                                 <img className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <AreaChart
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I8") : sampleChartData.I32[lang]}
-                                            dataKey={!exampleChart_shown ? 'I19' : 'I32'}
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I19") : sampleChartData.I32[lang]}
+                                            dataKey={!exampleChart_shown ? 'I19' : 'I26'}
                                             yLabel={t('public:people')}
                                         // xLabel={t('chart:I34')}
                                         />
@@ -880,7 +880,7 @@ const Dashborad = (props) => {
                                             </div>
                                         </div>
                                         <AreaChart
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I8") : sampleChartData.I32[lang]}
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I37") : sampleChartData.I32[lang]}
                                             dataKey={!exampleChart_shown ? 'I37' : 'I32'}
                                             yLabel={t('public:currency')}
                                             color={'#04D826'}
@@ -925,10 +925,10 @@ const Dashborad = (props) => {
                                             </div>
                                         </div>
                                         <AreaChart
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I8") : sampleChartData.I32[lang]}
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I46") : sampleChartData.I32[lang]}
                                             dataKey={!exampleChart_shown ? 'I46' : 'I32'}
                                             yLabel={t('public:currency')}
-                                            color={'#04D826'}
+                                            color={'#FFC701'}
                                         // xLabel={t('chart:I34')}
                                         />
                                     </div>
