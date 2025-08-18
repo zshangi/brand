@@ -168,13 +168,9 @@ class ReportSerializer(serializers.ModelSerializer):
 # DataSeries
 class DataSeriesSerializer(serializers.ModelSerializer):
     brandprofile = serializers.SerializerMethodField(read_only=True)
-    questionoverview = serializers.SerializerMethodField(read_only=True)
-    questioncommiunications = serializers.SerializerMethodField(read_only=True)
-    questionsalesprocess = serializers.SerializerMethodField(read_only=True)
-    questionsystemcapacity = serializers.SerializerMethodField(read_only=True)
-    questionfeedback = serializers.SerializerMethodField(read_only=True)
-    questionaffiliateretails=serializers.SerializerMethodField(read_only=True)
     report = serializers.SerializerMethodField(read_only=True)
+    start_date = serializers.DateField(format="%Y-%m-%d")
+    end_date = serializers.DateField(format="%Y-%m-%d")
 
     class Meta:
         model = DataSeries
@@ -189,47 +185,6 @@ class DataSeriesSerializer(serializers.ModelSerializer):
         return SimpleReportSerializer(report_data, many=False).data if report_data else None
 
 
-    def get_questionoverview(self, obj):
-        initial_settings = QuestionOverview.objects.filter(dataseries=obj).first()
-        if initial_settings:
-            return QuestionOverviewSerializer(initial_settings, many=False).data
-        else:
-            return None  # Return None instead of 'null'
-    
-    def get_questioncommiunications(self, obj):
-        initial_settings = QuestionCommiunications.objects.filter(dataseries=obj).first()
-        if initial_settings:
-            return QuestionCommiunicationsSerializer(initial_settings, many=False).data
-        else:
-            return None  # Return None instead of 'null'     
-    
-    def get_questionaffiliateretails(self, obj):
-        initial_settings = QuestionAffiliateRetails.objects.filter(dataseries=obj).first()
-        if initial_settings:
-            return QuestionAffiliateRetailsSerializer(initial_settings, many=False).data
-        else:
-            return None  # Return None instead of 'null'  
-    
-    def get_questionsalesprocess(self, obj):
-        initial_settings = QuestionSalesProcess.objects.filter(dataseries=obj).first()
-        if initial_settings:
-            return QuestionSalesProcessSerializer(initial_settings, many=False).data
-        else:
-            return None  # Return None instead of 'null'  
-        
-    def get_questionsystemcapacity(self, obj):
-        QD = QuestionSystemCapacity.objects.filter(dataseries=obj).first()
-        if QD:
-            return QuestionSystemCapacitySerializer(QD, many=False).data
-        else:
-            return None  # Return None instead of 'null'   
-        
-    def get_questionfeedback(self, obj):
-        QE = QuestionFeedback.objects.filter(dataseries=obj).first()
-        if QE:
-            return QuestionFeedbackSerializer(QE, many=False).data
-        else:
-            return None  # Return None instead of 'null'        
 
 
 

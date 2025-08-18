@@ -117,6 +117,8 @@ class DataSeries(models.Model):
     reportRequest =  models.BooleanField(default=False)
     dateReportRequest = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
     reportSubmit = models.BooleanField(default=False)
+    start_date = models.DateField(blank=True, null=True)
+    end_date = models.DateField(blank=True, null=True)
     createdAt = models.DateTimeField(auto_now_add=True,blank=True, null=True,)
 
     def __str__(self):

@@ -78,7 +78,7 @@ const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
           fontWeight: "bold",
         }}
       >
-        {`${percentage}%`}
+        {`${Number(percentage).toFixed(0)}%`}
       </div>
       
       {/* Add "0" on the left and "100" on the right */}

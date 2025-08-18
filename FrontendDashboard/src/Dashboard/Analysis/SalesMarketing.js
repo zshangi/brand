@@ -6,6 +6,7 @@ import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
 import DataSeries from './components/DataSeries'
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import DataSeriesPeriodPicker from "./components/DataSeriesPeriodPicker"; // adjust path
 
 import AlertModal from '../components/AlertModal';
 import { formatNumber } from '../../utils/numberUtils'
@@ -16,6 +17,7 @@ import Spotlight from './components/Spotlight';
 const Salemarketing = (props) => {
   const { t, i18n } = useTranslation(['public', 'analysis']);
   let navigate = useNavigate();
+const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [dataseries_name, setDataseries_name] = useState('')
@@ -28,6 +30,7 @@ const Salemarketing = (props) => {
   const [selectedBrandModal, setSelectedBrandModal] = useState(false)
   const [modalNoSetting, setModalNoSetting] = useState(false)
   const [isDataseryEmpty, setIsDataseryEmpty] = useState(false)
+  const [noDataseries, setNoDataseries] = useState(false)
 
   const [brands, setBrands] = useState([]);
   const [selectedBrand, setSelectedBrand] = useState(null);
@@ -171,6 +174,7 @@ const Salemarketing = (props) => {
           };
           axios.post('api/v1/analysis/data-series/add-data-series/', data)
             .then(response => {
+
               setDataseries(response.data.dataseries);
               setDataseries_name('')
               setIsAlertModalSubmit(true)
@@ -192,6 +196,9 @@ const Salemarketing = (props) => {
 
     axios.get(`/api/v1/analysis/data-series/${selectedBrand}/`)
       .then(response => {
+        if (response.data.length == 0) {
+          setNoDataseries(true)
+        }
         setDataseries(response.data);
         console.log(dataseries)
       })
@@ -308,40 +315,13 @@ const Salemarketing = (props) => {
 
 
           <div className={`flex flex-col w-full h-full space-y-[24px]  `}>
-            <div className='flex h-[40px] justify-start items-center space-x-[10px] '>
-              <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
-                {t('analysis:Dataseriesname')}<span className='text-[#8E54E9] px-[2px]'>*</span>
-                <img
-                  onClick={handleToggleHelpMono}
-                  src={'/images/icons/arrow-square-down.svg'}
-                  className={`transition-transform duration-300  px-[4px] ${HelpMono ? 'rotate-180' : ''}`}
-                />
-
-              </span>
-              <Form.Control
-                className='p-2 h-[37px] float-left bg-[#F5F4FF] rounded-[8px] focus:outline-none  focus:ring-0 text-[12px] font-[300]'
-                style={{ width: 'calc(100% - 265px)' }}
-                placeholder={t('analysis:Enteryourdataseriesname')}
-                onChange={(e) => setDataseries_name(e.target.value)}
-                value={dataseries_name}
-              />
-
-              <button onClick={handle_add_Dataseries} className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'>
-                {t('public:add')}
-              </button>
-
-            </div>
-            {HelpMono && (
-              <div className='flex flex-col w-full space-y-[10px]  mt-[16px] text-justify bg-[#F5F4FF] px-[20px] py-[15px]  rounded-[8px]'>
-                <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                  {t('analysis:salemerketing_help_1')}  {t('analysis:salemerketing_help_2')}
-                </span>
-
-                <span className='text-[12px] font-[400] text-[#8E54E9]'>
-                  {t('analysis:salemerketing_help_3')}
-                </span>
-              </div>
-            )}
+<DataSeriesPeriodPicker
+  selectedBrand={selectedBrand} 
+  setDataseries={setDataseries}
+  dataseries={dataseries}
+  onChange={(p) => setPeriod(p)}
+/>
+   
             <div className='flex  justify-center  w-[100%] h-full   pb-[50px] '  >
               <DataSeries ref={guideRef4} dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
 

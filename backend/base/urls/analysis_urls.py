@@ -17,14 +17,6 @@ urlpatterns = [
     path('data-series/completed/<str:pk>/', views.getDataSeriesCompleted, name='get-DataSeries-By-completed'),
     path('data-series/del/<int:pk>/', views.delete_dataseries, name='delete_dataseries'),
 
-    path('question/save-overview/', views.save_overview, name='save-oveview'),
-    path('question/save-comunications/', views.save_commiunications, name='save-commiunications'),
-    path('question/save-affiliateretails/', views.save_affiliateretails, name='save-affiliateretails'),
-    path('question/save-salesprocess/', views.save_salesprocess, name='save-salesProcess'),
-    path('question/save-systemCapacity/', views.save_systemcapacity, name='save-systemcapacity'),
-    path('question/save-feedback/', views.save_feedback, name='save-oveview'),
-
-    path('fastapi/<str:pk>/', views.fastapi, name='fast-api'),
     path('test/',views.test,name='test'),
  
 ]

@@ -32,7 +32,7 @@ export default function App({ percentage, color, fill }) {
               <Cell key={`cell-${index}`} fill={slice.color} />
             ))}  
                    <Label
-  value={`${percentage} %`}
+  value={`${Number(percentage).toFixed(0)} %`}
   position="center"
             fontSize={14}
             fill="#000"

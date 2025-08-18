@@ -1,0 +1,289 @@
+import { useState, useRef, useEffect } from "react";
+import { Calendar } from "react-multi-date-picker";
+import persian from "react-date-object/calendars/persian";
+import persian_fa from "react-date-object/locales/persian_fa";
+import { useTranslation } from 'react-i18next';
+import { Form } from 'react-bootstrap';
+import axios from 'axios';
+import AlertModal from '../../components/AlertModal';
+import DropDown from "../../../components/DropDown";
+// Helper: Get last day of month
+function getLastDayOfMonth(date) {
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    return new Date(year, month, 0).getDate();
+}
+
+// Helper: Calculate end date with max 30 days per month
+function calculateEndDate(startDate, periodDays = 30) {
+    const endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + periodDays);
+
+    const lastDay = getLastDayOfMonth(startDate);
+    const maxDay = Math.min(30, lastDay);
+
+    if (endDate.getDate() > maxDay) {
+        endDate.setDate(maxDay);
+    }
+
+    return endDate;
+}
+
+// Helper: Generate periods around anchor
+function generatePeriodOptions(anchorStart, anchorEnd, countBefore = 10, countAfter = 10) {
+    const periodDays = Math.ceil((anchorEnd - anchorStart) / (1000 * 60 * 60 * 24));
+    const options = [];
+
+    const anchorTime = anchorStart.getTime();
+    const periodMillis = periodDays * 24 * 60 * 60 * 1000;
+
+    for (let i = -countBefore; i <= countAfter; i++) {
+        const start = new Date(anchorTime + i * periodMillis);
+        const end = calculateEndDate(start, periodDays);
+
+        options.push({
+            label: `${start.toLocaleDateString('fa-IR')} - ${end.toLocaleDateString('fa-IR')}`,
+            value: { start, end },
+            index: i
+        });
+    }
+
+    return options;
+}
+
+function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, dataseries }) {
+    const [dataseries_name, setDataseries_name] = useState('');
+    const [selectedDate, setSelectedDate] = useState(null);
+    const [endDate, setEndDate] = useState(null);
+    const [openCalendar, setOpenCalendar] = useState(false);
+    const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false);
+    const [isDataseryEmpty, setIsDataseryEmpty] = useState(false);
+    const [isDatasery, setIsDatasery] = useState(false);
+    const [periodOptions, setPeriodOptions] = useState([]);
+    const [selectedPeriodIndex, setSelectedPeriodIndex] = useState(null); // index like -10 to +10
+    {/* State for dropdown */ }
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+
+    {/* Effect to sync dates when period is selected */ }
+    useEffect(() => {
+        if (selectedPeriodIndex !== null && periodOptions.length > 0) {
+            const selectedOption = periodOptions.find(opt => opt.index === selectedPeriodIndex);
+            if (selectedOption) {
+                setSelectedDate(selectedOption.value.start);
+                setEndDate(selectedOption.value.end);
+            }
+        }
+    }, [selectedPeriodIndex, periodOptions]);
+    const { t } = useTranslation(['public', 'analysis']);
+    const calendarRef = useRef();
+    const [HelpMono, setHelpMono] = useState(false);
+
+    const handleToggleHelpMono = () => {
+        setHelpMono(!HelpMono);
+    };
+
+    // Close calendar if clicked outside
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (calendarRef.current && !calendarRef.current.contains(event.target)) {
+                setOpenCalendar(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
+
+    // When dataseries changes, check if we have any and generate options
+    useEffect(() => {
+        if (dataseries.length > 0) {
+            setIsDatasery(true);
+
+            // Find the earliest series (anchor)
+            const sorted = [...dataseries].sort((a, b) => new Date(a.start_date) - new Date(b.start_date));
+            const first = sorted[0];
+
+            if (first?.start_date && first?.end_date) {
+                const anchorStart = new Date(first.start_date);
+                const anchorEnd = new Date(first.end_date);
+
+                const options = generatePeriodOptions(anchorStart, anchorEnd, 10, 10);
+                setPeriodOptions(options);
+
+                // Default to original period (index 0 offset)
+                setSelectedPeriodIndex(0);
+                setSelectedDate(anchorStart);
+                setEndDate(calculateEndDate(anchorStart, qa07));
+            }
+        } else {
+            setIsDatasery(false);
+            setPeriodOptions([]);
+        }
+    }, [dataseries, qa07]);
+
+    const handleDateChange = (value) => {
+        if (!value) return;
+        const gregorianDate = value.toDate(); // Convert to native Date
+        setSelectedDate(gregorianDate);
+        setOpenCalendar(false);
+
+        const calculatedEnd = calculateEndDate(gregorianDate, qa07);
+        setEndDate(calculatedEnd);
+    };
+
+    const handlePeriodSelect = (e) => {
+        const index = parseInt(e.target.value, 10);
+        const option = periodOptions.find(opt => opt.index === index);
+        if (option) {
+            setSelectedPeriodIndex(index);
+            setSelectedDate(option.value.start); // already a native Date
+            setEndDate(option.value.end);         // already a native Date
+        }
+    };
+
+    const handle_add_Dataseries = (e) => {
+        e.preventDefault();
+
+        if (!dataseries_name || !selectedDate) {
+            setIsDataseryEmpty(true);
+            return;
+        }
+
+        // Ensure we're working with native Date objects
+        const startDateStr = selectedDate.toISOString().split('T')[0]; // YYYY-MM-DD
+        const endDateStr = endDate.toISOString().split('T')[0];
+
+        const data = {
+            name: dataseries_name,
+            brandprofile: selectedBrand,
+            startDate: startDateStr,
+            endDate: endDateStr
+        };
+
+        axios.post('api/v1/analysis/data-series/add-data-series/', data)
+            .then(response => {
+                setDataseries(response.data.dataseries);
+                setDataseries_name('');
+                setIsAlertModalSubmit(true);
+                setSelectedDate(null);
+                setEndDate(null);
+                setSelectedPeriodIndex(null);
+            })
+            .catch(error => {
+                console.error('Error creating DataSeries:', error);
+            });
+    };
+
+    return (
+        <>
+            <div className='flex h-[40px] justify-start items-center space-x-[10px]'>
+                <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
+                    {t('analysis:Dataseriesname')}
+                    <span className='text-[#8E54E9] px-[2px]'>*</span>
+                    <img
+                        onClick={handleToggleHelpMono}
+                        src={'/images/icons/arrow-square-down.svg'}
+                        className={`transition-transform duration-300 px-[4px] ${HelpMono ? 'rotate-180' : ''}`}
+                    />
+                </span>
+
+                <Form.Control
+                    className='p-2 h-[37px] float-left bg-[#F5F4FF] rounded-[8px] focus:outline-none focus:ring-0 text-[12px] font-[300]'
+                    style={{ width: 'calc(100% - 900px)' }}
+                    placeholder={t('analysis:Enteryourdataseriesname')}
+                    onChange={(e) => setDataseries_name(e.target.value)}
+                    value={dataseries_name}
+                />
+
+                {/* Conditional Input: Calendar or Dropdown */}
+                {/* Dropdown or Calendar */}
+                <div className="relative z-20 w-[250px]" ref={calendarRef} >
+                    {isDatasery && periodOptions.length > 0 ? (
+                        <DropDown
+                            field={selectedPeriodIndex}
+                            setField={setSelectedPeriodIndex}
+                            list={periodOptions.map(opt => ({
+                                value: opt.index,
+                                label: opt.label
+                            }))}
+                            dropdownOpen={dropdownOpen}
+                            setDropdownOpen={setDropdownOpen}
+                            searchable={true}
+                            setRed={false}
+                        />
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={() => setOpenCalendar(!openCalendar)}
+                            className="w-[250px] h-[37px] bg-[#f5f4ff] text-[#4d4d4d] rounded-[4px] text-[13px]"
+                        >
+                            {selectedDate
+                                ? selectedDate.toLocaleDateString('fa-IR-u-nu-latn')
+                                : "انتخاب تاریخ"
+                            }
+                        </button>
+                    )}
+
+                    {!isDatasery && openCalendar && (
+                        <div className="absolute z-50 mt-2">
+                            <Calendar
+                                value={selectedDate}
+                                onChange={handleDateChange}
+                                calendar={persian}
+                                locale={persian_fa}
+                                format="YYYY/MM/DD"
+                            />
+
+                        </div>
+                    )}
+                </div>
+
+                <button
+                    onClick={handle_add_Dataseries}
+                    className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'
+                >
+                    {t('public:add')}
+                </button>
+                     {selectedDate && endDate && (
+                <div className=" flex space-x-[20px] space-x-reverse justify-center items-center  h-[45px] w-[300px] rounded bg-[#F5F4FF] text-sm ">
+                    <p><span className="text-[#8e54e9]">تاریخ شروع: </span>{selectedDate instanceof Date ? selectedDate.toLocaleDateString('fa-IR') : selectedDate.format("YYYY/MM/DD")}</p>
+                    <p><span className="text-[#8e54e9]">تاریخ پایان: </span>{endDate.toLocaleDateString("fa-IR")}</p>
+                </div>
+            )}
+            </div>
+
+            {HelpMono && (
+                <div className='flex flex-col w-full space-y-[10px] mt-[16px] text-justify bg-[#F5F4FF] px-[20px] py-[15px] rounded-[8px]'>
+                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                        {t('analysis:salemerketing_help_1')} {t('analysis:salemerketing_help_2')}
+                    </span>
+                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                        {t('analysis:salemerketing_help_3')}
+                    </span>
+                </div>
+            )}
+
+    
+
+            {isAlertModalSubmit && (
+                <AlertModal
+                    title={t('public:submitmodal_title')}
+                    text={t('public:submitmodal_text')}
+                    onClick={() => setIsAlertModalSubmit(false)}
+                    icon={'/images/icons/tick-square.svg'}
+                />
+            )}
+
+            {isDataseryEmpty && (
+                <AlertModal
+                    title={t('public:required')}
+                    text={t('public:required_text')}
+                    onClick={() => setIsDataseryEmpty(false)}
+                />
+            )}
+        </>
+    );
+}
+
+export default DataSeriesPeriodPicker;

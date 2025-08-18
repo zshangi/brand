@@ -42,7 +42,7 @@ def emailSender(data):
         email = EmailMessage(
             subject=data['subject'],
             body=data['body'],
-            from_email='noreply@metrixz.com',
+            from_email='metrixz.site@gmail.com',
             to=[data['to'], ]
         )
 
@@ -75,20 +75,20 @@ def register(request):
     user_profile.code_expires_at = timezone.now() + timedelta(minutes=10)
     user_profile.save()
 
-    # subject = "MetrixZ Activation Email"
-    # from_email = 'MetrixZ <noreply@metrixz.com>'
-    # to_email = [email]
+    subject = "MetrixZ Activation Email"
+    from_email = 'MetrixZ <metrixz.site@gmail.com>'
+    to_email = [email]
 
-    # html_content = render_to_string('email_templates/activation_email.html', {
-    #     'username': user.username,
-    #     'verification_code': verification_code,
-    # })
+    html_content = render_to_string('email_templates/activation_email.html', {
+        'username': user.username,
+        'verification_code': verification_code,
+    })
 
-    # text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
+    text_content = f"Hi {user.username},\nPlease use the following code to activate your account: {verification_code}"
 
-    # email_obj = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-    # email_obj.attach_alternative(html_content, "text/html")
-    # email_obj.send()
+    email_obj = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+    email_obj.attach_alternative(html_content, "text/html")
+    email_obj.send()
 
     return Response({"message": "Verification code sent via email and SMS"}, status=201)
 
@@ -130,22 +130,22 @@ def verify_code(request):
             profile.is_verified = True
             profile.save()
 
-            # # Send welcome email based on language
-            # subject = "Welcome to MetrixZ" if language == "en" else "به Metrixz خوش آمدید"
-            # from_email = 'metrixz.site@gmail.com'
-            # to_email = [user.email]
+            # Send welcome email based on language
+            subject = "WellCome to MetrixZ"
+            from_email = 'MetrixZ <metrixz.site@gmail.com>'
+            to_email = [user.email]
 
-            # html_template = f'email_templates/welcome_email_{language}.html'
-            # html_content = render_to_string(html_template, {
-            #     'username': user.username,
-            #     'email': user.email,
-            # })
+            html_template = f'email_templates/welcome_email_{language}.html'
+            html_content = render_to_string(html_template, {
+                'username': user.username,
+                'email': user.email,
+            })
 
-            # text_content = f"Hi {user.username},\nWelcome to MetrixZ!" if language == "en" else f"{user.username} عزیز،\nبه متریکز خوش آمدید!"
+            text_content = f"Hi {user.username},\nWelcome to MetrixZ!" if language == "en" else f"{user.username} عزیز،\nبه متریکز خوش آمدید!"
 
-            # email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-            # email.attach_alternative(html_content, "text/html")
-            # email.send()
+            email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
+            email.attach_alternative(html_content, "text/html")
+            email.send()
 
             # Return success
             token, _ = Token.objects.get_or_create(user=user)
