@@ -198,8 +198,12 @@ const DataSeries = (props) => {
               <span>{t('analysis:status')}</span>
 
             </div>
+                 <div className="flex flex-col justify-center items-center w-[300px] text-center ">
+              <span>تاریخ شروع</span>
 
-            <div className='flex w-[calc(100%-600px)] justify-end  '>
+            </div>
+
+            <div className='flex w-[calc(100%-850px)] justify-end  '>
               <div className="flex items-center px-6 py-2">
                 <Link ref={ref} className="w-[100px] h-[35px] flex justify-center rounded-[4px] items-center bg-[#8e54e9] text-[#fff]" to="/report">
                   {t('analysis:ReportRequest')}
@@ -258,13 +262,22 @@ const DataSeries = (props) => {
                     </div>
                   </div>
 
+                  <div className="flex justify-center items-center  w-[300px] ">
+                    <div className="flex flex-col items-center w-full text-center">
+                      <span className="text-[11px] font-[400]">
+                   {formatToShamsi(item.start_date)}
+
+                      </span>
+                    </div>
+                  </div>
 
 
 
 
 
 
-                  <div className="flex w-[calc(100%-550px)] justify-end px-6 py-4 space-x-[32px] rtl:space-x-reverse">
+
+                  <div className="flex w-[calc(100%-850px)] justify-end px-6 py-4 space-x-[32px] rtl:space-x-reverse">
 
                     <img src={'/images/icons/edit.svg'} onClick={() => handleEdit(item)} alt="edit icon" className='cursor-pointer' />
                     <img src={'/images/icons/trash.svg'} onClick={() => [setIdDelete(item._id), setIsAlertModalDelete(true)]} alt="trash icon" className='cursor-pointer' />

@@ -64,11 +64,12 @@ const Reports = (props) => {
     axios.get(`/api/v1/analysis/data-series/completed/${selectedBrand}/`)
       .then(response => {
         setDataseriesCompleted(response.data);
+        console.log('dataseriesCompleted',dataseriesCompleted)
       })
       .catch(error => {
         setDataseriesCompleted([]);
       });
-  }, [selectedBrand]);
+  }, [selectedBrand,dataseriesCompleted]);
 
 
   return (
@@ -109,20 +110,8 @@ const Reports = (props) => {
             onReportCreated={fetchReports} // 👈 اینو اضافه کن
           />
 
-
-
-
-
-
         </div>
-
-
-
-
-
-
           <ReportTable reports={reports} />
-        
       </div >
 
 

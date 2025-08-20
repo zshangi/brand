@@ -8,7 +8,7 @@ from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth.models import User
-from base.models import UserProfile
+from base.models import UserProfile,Inbox
 from django.contrib.auth.hashers import make_password
 from django.core.mail import EmailMessage
 from rest_framework import status
@@ -130,8 +130,8 @@ def verify_code(request):
             profile.is_verified = True
             profile.save()
 
-            # Send welcome email based on language
-            subject = "WellCome to MetrixZ"
+            # --- Send Welcome Email ---
+            subject_email = "Welcome to MetrixZ" if language == 'en' else "به متریکز خوش آمدید"
             from_email = 'MetrixZ <metrixz.site@gmail.com>'
             to_email = [user.email]
 
@@ -141,14 +141,47 @@ def verify_code(request):
                 'email': user.email,
             })
 
-            text_content = f"Hi {user.username},\nWelcome to MetrixZ!" if language == "en" else f"{user.username} عزیز،\nبه متریکز خوش آمدید!"
+            text_content = (
+                f"Hi {user.username},\nWelcome to MetrixZ!" 
+                if language == "en" 
+                else f"{user.username} عزیز،\nبه متریکس خوش آمدید!"
+            )
 
-            email = EmailMultiAlternatives(subject, text_content, from_email, to_email)
-            email.attach_alternative(html_content, "text/html")
-            email.send()
+            email_message = EmailMultiAlternatives(subject_email, text_content, from_email, to_email)
+            email_message.attach_alternative(html_content, "text/html")
+            email_message.send()
 
-            # Return success
+            # --- Create Inbox Welcome Message ---
+            # Generate a unique inbox number (optional)
+            last_msg = Inbox.objects.filter(receiver=user).order_by('id').last()
+            next_number = f"INB{last_msg.id + 1:06d}" if last_msg else "INB000001"
+
+            subject_inbox = "Welcome to MetrixZ" if language == 'en' else "پیام خوش‌آمدگویی"
+            content_inbox = (
+                f"Dear {user.username},\n\n"
+                "Thank you for verifying your email. Your account is now active!\n\n"
+                "Best regards,\nMetrixZ Team"
+            ) if language == 'en' else (
+                f"{user.username} عزیز،\n\n"
+                "از اینکه ایمیل خود را تأیید کردید متشکریم. حساب کاربری شما فعال شد!\n\n"
+                "با احترام،\nتیم متریکس"
+            )
+
+            Inbox.objects.create(
+                number_inbox=next_number,
+                sender=None,  # Can be a system user or None
+                receiver=user,
+                subject=subject_inbox,
+                content=content_inbox,
+                isReaded=False,  # User hasn't read it yet
+                isStared=False,
+                isArchived=False,
+                isDeleted=False,
+            )
+
+            # --- Generate Token ---
             token, _ = Token.objects.get_or_create(user=user)
+
             return Response({
                 "message": "Verification successful",
                 "token": token.key,
@@ -158,12 +191,12 @@ def verify_code(request):
                     "username": user.username,
                 }
             }, status=status.HTTP_200_OK)
+
         else:
             return Response({"error": "Invalid code"}, status=status.HTTP_400_BAD_REQUEST)
 
     except User.DoesNotExist:
         return Response({"error": "User not found"}, status=status.HTTP_404_NOT_FOUND)
-
 class GoogleLoginView(APIView):
     def post(self, request):
         code = request.data.get("code")
