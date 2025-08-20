@@ -312,62 +312,30 @@ const DataSeries = (props) => {
 
 
 
-
-
-      {isAlertModalDelete && (
+     {isAlertModalDelete && (
         <>
-          <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-            <div className="relative w-[445px] h-[344px] " >
-              <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
-                <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[14px] pl-[14px] text-center space-y-[16px]">
+          <AlertModal
+            title={t('analysis:delDataSeriesTitle')}
+            text= {t('analysis:deletedataseries')}
+            onClick={() => setIsAlertModalDelete(false)} // Close modal handler
+            cancleButton={true}
+       submitButton={{
+                        text: t('public:confirm'),
+                        onClick: handleDel,
+                    }}
 
-
-
-                  <div className='flex flex-col justify-center items-center w-full pl-[34px] pr-[34px] text-[#4d4d4d] space-y-[28px]'>
-                    <img src={'/images/icons/danger.svg'} className='w-[32px] h-auto' />
-
-                    <span className='text-[13px] font-[500]'>
-                      {t('analysis:deletedataseries')}
-                    </span>
-
-                            <button
-                        className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
-                        onClick={() => setIsAlertModalDelete(false)}>
-                        {t('public:cancel')}
-                      </button>  <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse'>
-                  
-                      <button
-                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
-                        onClick={handleDel}>
-                        {t('public:confirm')}
-                      </button>
-            
-                    </div>
-
-                  </div>
-
-
-
-
-
-
-
-                </div>
-
-              </div>
-            </div>
-          </div>
-          <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
-
+          />
         </>
       )}
 
+ 
       {isAlertModalChooseDataseries && (
         <>
           <AlertModal
             title={t('public:notselect_title')}
             text={t('public:notselect_text')}
             onClick={() => setIsAlertModalChooseDataseries(false)} // Close modal handler
+       
           />
         </>
       )}

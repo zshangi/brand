@@ -6,7 +6,7 @@ import Login from './components/Login';
 import Sms from './components/Sms';
 import Support from './components/Support';
 import Terms from './components/Terms';
-import Plan from './components/PlanSub';
+import Plan from './components/Plans';
 
 import AlertModalDB from '../Dashboard/components/AlertModalDB'
 import VerifyCode from './components/VerifyCode';
@@ -28,7 +28,7 @@ function Auth() {
 
   const navigate = useNavigate();
 
-  
+
   const { t } = useTranslation('auth');
   const { i18n } = useTranslation();
   const isRTL = i18n.language === "fa";
@@ -38,7 +38,8 @@ function Auth() {
   const [isMobile, setIsMobile] = useState(false);
   const [termsModal, setTermsModal] = useState(false)
   const [supportModal, setSupportModal] = useState(false)
-  const [token,setToken] = useState('')
+  const [token, setToken] = useState('')
+  const [termsModalContent, setTermsModalContent] = useState(false);
 
 
 
@@ -100,23 +101,48 @@ function Auth() {
   }
 
 
+let backgroundImage = "";
+
+if (activeTab === "signup" || activeTab === "verifycode" ) {
+  backgroundImage =
+    i18n.language === "en"
+      ? 'url("/images/authentication/back_signup.jpg")'
+      : 'url("/images/authentication/back_signup_fa.jpg")';
+} else if (activeTab === 'login' ) {
+  backgroundImage =
+    i18n.language === "en"
+      ? 'url("/images/authentication/back_login.jpg")'
+      : 'url("/images/authentication/back_login_fa.jpg")';
+} else {
+  backgroundImage =
+    i18n.language === "en"
+      ? 'url("/images/authentication/back_en.jpg")'
+      : 'url("/images/authentication/back_fa.jpg")';
+}
 
 
   return (
     <>
-      <div className='flex justify-content-center  fontRegular text-sm md:text-base lg:text-lg' style={{ width: '100%', backgroundColor: '#000230' }}>
+      <div className='flex justify-content-center  fontRegular text-sm md:text-base lg:text-lg' 
+      style={{ width: '100%', backgroundColor: '#000230' }}>
         {!isMobile && (
-          <div className={`flex flex-col justify-start  w-[572px] `} style={{ float: 'left', backgroundColor: '#000230', backgroundImage: activeTab === 'signup' || activeTab === 'terms' ? i18n.language === 'en' ? 'url("/images/authentication/back_signup.jpg")' : 'url("/images/authentication/back_signup_fa.jpg")' : i18n.language === 'en' ? 'url("/images/authentication/back_login.jpg")' : 'url("/images/authentication/back_login_fa.jpg")', backgroundRepeat: 'no-repeat' }}>
-           
+          <div className={`flex flex-col justify-start  w-[572px] `}
+            style={{
+      float: "left",
+      backgroundColor: "#000230",
+      backgroundImage,
+    }}
+            >
+
             <div className='flex relative w-full h-[411px]'>
-              <Button className='absolute text-[15px]  ' style={{ right: i18n.language === 'en' ? 20 : 487, top: 193, color: activeTab === 'signup' || activeTab === 'terms' ? '#4D4D4D' : '#fff' }} onClick={() => handleTabChange('signup')}>
+              <Button className='absolute text-[15px]  ' style={{ right: i18n.language === 'en' ? 20 : 487, top: 193, color: activeTab === 'signup' ||  activeTab === 'verifycode' ? '#4D4D4D' : '#fff' }} onClick={() => handleTabChange('signup')}>
                 {i18n.language === 'en' ?
                   <span>Sign up</span>
                   :
                   <span>ثبت نام</span>
                 }
               </Button>
-              <Button className='absolute text-[15px]  ' style={{ right: i18n.language === 'en' ? 25 : 507, top: 274, color: activeTab === 'signup' || activeTab === 'terms' ? '#fff' : '#4D4D4D' }} onClick={() => handleTabChange('login')}>
+              <Button className='absolute text-[15px]  ' style={{ right: i18n.language === 'en' ? 25 : 507, top: 274, color: activeTab === 'login'  ? '#4D4D4D' : '#fff' }} onClick={() => handleTabChange('login')}>
                 {i18n.language === 'en' ?
                   <span>Login</span>
                   :
@@ -161,7 +187,7 @@ function Auth() {
             </div>
             <div className='flex flex-col justify-end h-[182px] space-y-[5px] p-[16px] text-white' >
               <div className='flex w-[full] justify-center items-center font-[500] text-[10px] space-x-2 rtl:space-x-reverse '>
-                                <button onClick={() => setActiveTab('terms')}>{t('auth:termsconditions')}</button>
+                <button onClick={() => setTermsModalContent(true)}>{t('auth:termsconditions')}</button>
 
                 <div className='w-[5px] h-[5px] bg-white rounded-full m-2'></div>
                 {/* <div> Privacy policy</div>
@@ -185,15 +211,13 @@ function Auth() {
           <div className={`flex justify-center items-center w-full h-[223px] ${showForgot && 'blur-sm'}`}>
             <img src="images/logo.svg" alt="Logo" style={{ width: '142px', height: '103.87px' }} />
           </div>
-          <div className='flex flex-col justify-start items-center w-full pr-[10%] pl-[10%] h-[771px]'>
+          <div className='flex flex-col justify-start items-center w-full px-[50px] '>
             {/* {children} */}
-            {activeTab === 'signup' && <Signup activeTab={activeTab} setActiveTab={setActiveTab} />}
-            {activeTab === 'sms' && <Sms activeTab={activeTab} setActiveTab={setActiveTab} />}
+            {activeTab === 'signup' && <Signup activeTab={activeTab} setActiveTab={setActiveTab} setTermsModalContent={setTermsModalContent} />}
             {activeTab === 'login' && <Login showForgot={showForgot} setShowForgot={setShowForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'verifycode' && <VerifyCode activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'recoverpass' && <RecoverPass token={token} showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'support' && <Support showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
-            {activeTab === 'terms' && <Terms showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
             {activeTab === 'plan' && <Plan showForgot={showForgot} activeTab={activeTab} setActiveTab={setActiveTab} />}
 
           </div>
@@ -209,6 +233,37 @@ function Auth() {
           onClick={() => setTermsModal(!termsModal)}
           icon={'/images/logo.svg'}
         />
+      }
+
+      {termsModalContent &&
+        <>
+          <div className={`flex justify-center items-start pt-[150px]   overflow-x-hidden  fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D] `}>
+            <div className="relative   w-[1000px] h-[700px] shadow-lg  p-[10px] bg-[#F5F4FF] rounded-[20px] " >
+              <div className="border-0  relative overflow-y-auto p-[10px] flex flex-col w-[980px] h-[680px]  outline-none focus:outline-none">
+
+                <div className='flex justify-start  w-full h-[20px] cursor-pointer'>
+                  <img onClick={()=> setTermsModalContent(false)}
+                    src={'/images/icons/close-square.svg'} />
+                </div>
+                <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[24px] pl-[24px] text-center space-y-[16px]">
+
+
+             <Terms/>
+
+
+
+
+
+
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
+
+        </>
       }
 
     </>

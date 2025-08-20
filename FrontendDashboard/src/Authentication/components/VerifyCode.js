@@ -173,10 +173,10 @@ function VerifyCode(props) {
 
                                 </div>
 
-                                <div className='flex flex-col space-y-[16px] p-[32px]'>
+                                <div className='flex flex-col space-y-[16px] py-[40px]'>
 
                                     <button
-                                        className=" h-[37px] rounded-[4px] text-[#8E54E9]  font-[700] tex-[12px]  border border-[#8E54E9]"
+                                        className=" h-[37px] rounded-[4px] text-[#fff]  font-[700] text-[14px]   bg-[#8E54E9]"
                                         type="button"
                                         onClick={hableChangeEmail}
                                     >
@@ -280,10 +280,10 @@ function VerifyCode(props) {
 
                                 </div>
 
-                                <div className='flex flex-col space-y-[16px] p-[32px]'>
+                                <div className='flex flex-col space-y-[16px] py-[32px]'>
 
                                     <button
-                                        className=" h-[37px] rounded-[4px] text-[#8E54E9]  font-[700] tex-[12px]  border border-[#8E54E9]"
+                                        className=" h-[37px] rounded-[4px] text-[#fff]  font-[700] text-[12px]   bg-[#8E54E9]"
                                         type="button"
                                         onClick={handleIsSuccess}
                                     >
@@ -335,7 +335,7 @@ function VerifyCode(props) {
 
 
                                 <Button onClick={() => setActiveTab('login')}
-                                    className=' w-[100%] max-w-[490px] h-[37px] text-[#8E54E9] rounded-[4px] text-[14px] font-[700] border border-[#8E54E9] bg-[#F5F4FF] '>
+                                    className=' w-[100%] max-w-[490px] h-[37px] text-[#fff] rounded-[4px] text-[12px] font-[700]  bg-[#8E54E9] '>
                                     {t('auth:Backtologin')}
                                 </Button>
 

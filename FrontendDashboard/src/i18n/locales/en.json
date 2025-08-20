@@ -62,7 +62,6 @@
   "confirmData": "Your information has been successfully submitted.",
   "thanksSubmitData": "Thank you for completing the information.",
   "thanksSubmitDataProfile": "Your user profile has been successfully registered. Thank you for completing your profile.",
-
   "dashboard": "Dashboard",
   "addBusiness": "Add Business",
   "gotoanalysis": "Complete Questionnaire",
@@ -90,6 +89,7 @@
   "submitmodal_title": "Successfully Submitted",
   "submitmodal_text": "Your responses have been successfully submitted.",
   "review_information": "Review Information",
-  "delete_modal_title" : "Delete information",
-"delete_modal_text" : "Information successfully deleted"
+  "delete_modal_title": "Delete information",
+  "delete_modal_text": "Information successfully deleted",
+  "showingsampledata": "Sample Data"
 }

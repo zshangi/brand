@@ -100,5 +100,6 @@
   "BreadcrumbInitialSetting": "Analysis / Sales and Marketing / Initial Settings",
   "deletedataseries": "If thedata series is deleted, all information recorded about this series on the site will be unavailable..",
   "returnhome": "Return previous page",
-  "lessthan100Text": "Percent should be less than 100"
+  "lessthan100Text": "Percent should be less than 100",
+  "delDataSeriesTitle": "Delete Data series"
 }

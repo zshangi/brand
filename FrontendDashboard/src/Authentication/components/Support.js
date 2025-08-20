@@ -59,8 +59,8 @@ function SignUp(props) {
             <div className={`flex flex-col  w-[100%] max-w-[490px] space-y-[48px] items-center  `}>
                 <span className='font-[900]' >{t('auth:supporttitle')}</span>
                 <div className='flex flex-col w-full items-start space-y-[12px]'>
-                    <span>{t('auth:supporttext1')}</span>
-                    <span>{t('auth:supporttext2')}</span>
+                    <span className='text-[13px] last:w-full text-justify'>{t('auth:supporttext1')}</span>
+                    <span className='text-[12px] last:w-full text-justify'>{t('auth:supporttext2')}</span>
                 </div>
                 <Form className='flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[16px] text-[12px]  '>
                     <Form.Group className="flex flex-col space-y-[8px] w-full" controlId="exampleForm.ControlInput1">

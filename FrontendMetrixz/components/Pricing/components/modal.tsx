@@ -17,12 +17,12 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title,text }) => {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-opacity-50 bg-black">
             <div className="bg-[#f5f4ff] w-[90%] max-w-[450px] h-[300px] p-6 rounded-lg shadow-lg text-center relative">
-                <div className="flex w-full justify-end">
+                <div className="flex w-full justify-start">
                     <img onClick={onClose} src={'/images/icons/close-square.svg'} className="w-[17px] h-auto" />
                 </div>
                 <div className="mt-4 px-4 py-2 text-[#000] rounded-md">
                         <div className="flex flex-col items-center px-[16px] space-y-[32px]">
-                            <img src={'/images/icons/danger.svg'} className="w-[17px] h-auto" />
+                            <img src={'/images/icons/tick-square.svg'} />
                             <span className="font-bold text-[#4d4d4d]">
                                {title}
                             </span>

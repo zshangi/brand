@@ -26,7 +26,7 @@
   "remember": "مرا به خاطر بسپار",
   "forgot": "فراموشی رمز ورود",
   "donthaveaccount": " حساب کاربری ندارید؟ ",
-  "signupNotif": "برای آدرس ایمیل  {{email}}",
+  "signupNotif": "برای آدرس ایمیل  {{email}} و شماره تلفن همراه شما",
   "enterCode": "ثبت کد تایید",
   "signupNotif_linetwo": "کد تایید ارسال شده است لطفا ایمیل/ موبایل خود را چک بفرمایید",
   "resignupNotif_linetwo": "کد تایید مجددا ارسال شده است لطفا ایمیل خود را چک بفرمایید",
@@ -92,9 +92,13 @@
   "emailExist_text": "قبلا با این ایمیل در سایت ثبت نام شده است",
   "success_title": "ثبت نام شما با موفقیت انجام شد",
   "success_text": "زین پس از قسمت ورود, با وارد کردن نام کاربری و رمزعبور می توانید وارد داشبورد Metrixz شوید",
-  "gotodashboard" : "ورود به صفحه ورود Metrixz",
+  "gotodashboard" : " صفحه ورود Metrixz",
   "resendEmail" : "ایمیل مجددا ارسال شد",
   "support" : "پشتیبانی",
-  "termsconditions" : "شرایط و ضوابط استفاده از Metrixz " 
+  "termsconditions" : "شرایط و ضوابط استفاده از Metrixz " ,
+"invalidEmail": "آدرس ایمیل نامعتبر است",
+  "invalidMobile": "شماره موبایل باید با 09 شروع شود و 11 رقم داشته باشد",
+  "required": "این فیلد الزامی است",
+  "passwordNotMatch": "رمزهای عبور مطابقت ندارند"
 
 }

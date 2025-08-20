@@ -280,16 +280,14 @@ const Pricing: React.FC = () => {
       {showModalMore && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
           <div className="relative w-[90%] rounded-lg bg-[#fff] p-4 md:w-[80%] lg:w-[40%]">
-            <button
-              onClick={() => setShowModalMore(false)}
-              className="absolute ltr:right-2 rtl:left-2 top-2 m-[20px] text-gray-600 hover:text-black"
-            >
-              <MdClose size={20} color="#7777fc" />
-            </button>
+                <div className="flex w-full justify-start">
+                    <img  onClick={() => setShowModalMore(false)} src={'/images/icons/close-square.svg'} className="w-[17px] h-auto" />
+                </div>
+     
             <div className="flex w-full p-[32px] ">
               <div className='flex flex-col  w-[100%]  items-center justify-center space-y-[16px] text-[12px]  '>
               
-                <div className="flex w-full justify-center items-center p-[32px]">
+                <div className="flex w-full justify-center items-center ">
                   <Image
                     src={"/images/logo/logo-2.svg"}
                     alt="logo"
@@ -360,7 +358,7 @@ const Pricing: React.FC = () => {
         
                 </div>
 
-                <div className="w-full h-[40px] flex items-center">
+                <div className="w-full h-[40px] flex items-center py-[30px]">
                   <button   onClick={() => [setShowModalMore(false),setShowModalConfirm(true)]}
                         className=' w-[100%] h-[37px] mt-[32px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                         {t('sendmore')}

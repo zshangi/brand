@@ -91,7 +91,8 @@
   "submitmodal_text" : "پاسخ های شما با موفقیت ثبت گردید",
   "review_information" : "مرور اطلاعات",
   "delete_modal_title" : "حذف اطلاعات",
-  "delete_modal_text" :  "اطلاعات با موفقیت حذف شد"
+  "delete_modal_text" :  "اطلاعات با موفقیت حذف شد",
+  "showingsampledata" : "نمایش داده های نمونه"
 
 
 

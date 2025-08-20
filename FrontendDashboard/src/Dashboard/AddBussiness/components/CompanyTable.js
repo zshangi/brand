@@ -494,68 +494,33 @@ const CompanyTable = (props) => {
         <div></div>
       )}
 
-      {isAlertModalDelete && (
-        <>
-          <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-            <div className="relative w-[445px] h-[344px] " >
-              <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
-                <div className=" flex flex-col w-full justify-center items-start  pt-[16px] pb-[45px] pr-[14px] pl-[14px] text-center space-y-[16px]">
+  
 
+      {
+        isAlertModalDelete ? (
+          <AlertModal
+            title={t('public:confirmDelete')}
+            text={t('addBusiness:deleteBrand')}
+            onClick={() => setIsAlertModalDelete(false)}
+            icon={'/images/icons/danger.svg'}
+            cancleButton={true}
+            submitButton={{
+              text: t('public:confirm'),
+              onClick: handleDeleteBrand,
+            }} />
+        ) : null}
 
+      {successDelete && (
+        <AlertModal
+          title={t('public:delete_modal_title')}
+          text={t('public:delete_modal_text')}
+          onClick={() =>
+            setSuccessDelete(false) // Close modal
+            // Redirect immediately
+          } icon={'/images/icons/tick-square.svg'}
 
-                  <div className='flex flex-col justify-center items-center w-full pl-[34px] pr-[34px] text-[#4d4d4d] space-y-[28px]'>
-                    <img src={'/images/icons/danger.svg'} className='w-[32px] h-auto' />
-
-
-                    <span className='text-[18px] font-[700]'>
-                      {t('public:confirmDelete')}
-                    </span>
-                    <span className='text-[13px] font-[500]'>
-                      {t('addBusiness:deleteBrand')}
-                    </span>
-                    <div className='flex justify-center w-[100%] space-x-[16px] rtl:space-x-reverse'>
-                      <button
-                        className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]'
-                        onClick={() => setIsAlertModalDelete(false)}>
-                        {t('public:cancel')}
-                      </button>
-                      <button
-                        className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
-                        onClick={handleDeleteBrand}>
-                        {t('public:confirm')}
-                      </button>
-
-                    </div>
-
-                  </div>
-
-
-
-
-
-
-
-                </div>
-
-              </div>
-            </div>
-          </div>
-          <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
-
-        </>
+        />
       )}
-
-              {successDelete && (
-                                    <AlertModal
-                                        title={t('public:delete_modal_title')}
-                                        text={t('public:delete_modal_text')}
-                                        onClick={() => 
-                                            setSuccessDelete(false) // Close modal
-                                                        // Redirect immediately
-                                        } icon={'/images/icons/tick-square.svg'}
-
-                                    />
-                                )}
 
       {/* ******************************************************************************* */}
 

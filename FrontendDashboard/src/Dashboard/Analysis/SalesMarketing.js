@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect, useRef } from 'react'
 import Breadcrumb from '../components/Breadcrumb'
 import Attention from '../components/Attention'
@@ -354,7 +355,10 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
 
       {
         selectedBrandModal ? (
-          <AlertModal title={t('analysis:selectedBrandModal_title')} text={t('analysis:selectedBrandModal_text')} onClick={() => setSelectedBrandModal(!selectedBrandModal)} />
+          <AlertModal 
+          title={t('analysis:selectedBrandModal_title')} 
+          text={t('analysis:selectedBrandModal_text')} 
+          onClick={() => setSelectedBrandModal(!selectedBrandModal)} />
         ) : null}
 
 

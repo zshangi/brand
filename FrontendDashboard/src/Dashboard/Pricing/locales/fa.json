@@ -35,11 +35,12 @@
     "planpayment": "طرح خریداری شده",
     "nofactors": "فاکتوری هنوز ثبت نشده است",
     "palnstatus": "وضعیت اشتراک",
-    "specialSubscription": "طرح های سرویس فعال",
+    "specialSubscription": "اشتراک ویژه",
     "extraReport": "گزارش اضافه",
     "extraConsulting": " مشاوره اضافه",
-    "extraReportPrice": "۱۰ میلیون تومان",
-    "extraConsultingPrice": "۱۵ میلیون تومان",
-    "extraConsultingReport": " گزارش / مشاوره اضافه"
+    "extraReportPrice": " میلیون تومان",
+    "extraConsultingPrice": "میلیون تومان",
+    "extraConsultingReport": " گزارش / مشاوره اضافه",
+    "buy": "خرید"
 
 }

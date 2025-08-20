@@ -12,6 +12,7 @@ import { Trans } from 'react-i18next';
 import { useLanguage } from '../../context/LanguageContext';
 import { sampleChartData } from '../../utils/sampleChartData';
 import { useLocation } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
 
 // import charts********************************************
@@ -39,6 +40,7 @@ const Dashborad = (props) => {
     const lang = i18n.language === 'fa' ? 'fa' : 'en';
     const currentLang = i18n.language;
     const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
+    let navigate = useNavigate();
 
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     const [brands, setBrands] = useState([]);
@@ -54,6 +56,9 @@ const Dashborad = (props) => {
     const [welcomeModal, setWelcomeModal] = useState(false);
     const [isdefinitionModal, setIsdefinitionModal] = useState(false)
     const [exampleChartModal, setExampleChartModal] = useState(false)
+    const [exampleChartModalBrand, setExampleChartModalBrand] = useState(false)
+    const [noBrand, setNoBrand] = useState(false)
+
     const [exampleChart_shown, setExampleChart_shown] = useState(true)
     const [addDataseriesModal, setAddDataseriesModal] = useState(false)
     const [addDataseries, setAddDataseries] = useState(false)
@@ -83,90 +88,79 @@ const Dashborad = (props) => {
 
 
     useEffect(() => {
+        if (!userInfo?.id) return;
 
-
-        if (!userInfo?.id) {
-            return;
-        }
-
-        axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
+        axios.get(`/api/v1/brands/user/${userInfo.id}/`)
             .then((response) => {
-                if (response.data.length < 0) {
-                    setExampleChart_shown(true)
-                    setDataLoaded(true)
-                } else {
-                    setDataLoaded(true)
-                    const fetchedBrands = response.data;
-                    setBrands(fetchedBrands);
-                    const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
+                const fetchedBrands = response.data;
+
+                if (fetchedBrands.length === 0 ) {
+                    if (!location.state?.fromLogin ){
+                    setExampleChartModalBrand(true);}
+                    console.log("nobrand");
+                    setNoBrand(true)
+                  
+                  
+                }
+  setDataLoaded(true);
+                setBrands(fetchedBrands);
+
+                const activeBrand = fetchedBrands.find((brand) => brand.activeBrand);
+                if (activeBrand) {
                     setSelectedBrand(activeBrand._id);
                     setSelectedBrandName(activeBrand.name);
-                    setPercentComplete(activeBrand?.percentComplete);
+                    setPercentComplete(activeBrand.percentComplete);
                     setQAO1(activeBrand.initialsettingbrand?.QA01 || 180);
                     setQAO7(activeBrand.initialsettingbrand?.QA07 || 30);
-                    setDataLoaded(true)
+                     setDataLoaded(true);
                     axios.get(`/api/v1/questionnaire/dashboard-data/${activeBrand._id}/`)
-                        .then((response) => {
-                            setDataLoaded(true)
-
-                            const data = response.data;
-
-                            console.log('Dashboard data received:', data);
-
+                        .then((res) => {
+                            const data = res.data;
+                            console.log("Dashboard data received:", data);
                             setData(data);
 
-                            const rawDataseries = data.dataseries || []; // Ensure it's an array
+                            const rawDataseries = data.dataseries || [];
                             setDataseries(rawDataseries);
-                            // 🔍 Check if at least one item has percentComplete > 0
-                            const hasProgress = rawDataseries.some(item => (item.percentComplete || 0) > 0);
+
+                            const hasProgress = rawDataseries.some((item) => (item.percentComplete || 0) > 0);
 
                             if (hasProgress) {
                                 setExampleChart_shown(false);
-                                if (!location.state?.fromLogin) {
-
-                                    setRealChartModal(true)
+                                if (!location?.state?.fromLogin) {
+                                    setRealChartModal(true);
                                 }
                             } else {
-                                if (!location.state?.fromLogin) {
-
-                                    setExampleChartModal(true)
+                                if (!location?.state?.fromLogin) {
+                                   setExampleChartModal(true);
                                 }
-
-                                setAddDataseries(true)
-                                setExampleChart_shown(true);  // Show example chart — no progress yet
+                                setAddDataseries(true);
+                                setExampleChart_shown(true);
                             }
 
-                            setHas_dataseries(rawDataseries.length > 0); // Optional: track if any series exist
+                            setHas_dataseries(rawDataseries.length > 0);
+                            setDataLoaded(true);
                         })
-                        .catch((error) => {
-                            console.error('Error fetching dashboard ', error);
-                            // On error, assume no data → show example chart?
+                        .catch((err) => {
+                            console.error("Error fetching dashboard", err);
                             setExampleChart_shown(true);
                             setHas_dataseries(false);
+                            setDataLoaded(true);
                         });
                 }
-
-
-
-
             })
-            .catch((error) => {
-                console.error('Error fetching brands:', error);
-            });
+            .catch((err) => console.error("Error fetching brands:", err));
+
         axios.get(`/api/v1/index/`)
-            .then((response) => {
-                const rawIndexArray = response.data;
-                const indexMap = rawIndexArray.reduce((acc, curr) => {
+            .then((res) => {
+                const indexMap = res.data.reduce((acc, curr) => {
                     acc[curr.name] = curr;
                     return acc;
                 }, {});
-                setIndex(indexMap); // now index['I12'].titleEn works
+                setIndex(indexMap);
             })
-            .catch((error) => {
-                console.error('Error fetching index:', error);
-            });
+            .catch((err) => console.error("Error fetching index:", err));
 
-    }, [selectedBrand, exampleChart_shown]);
+    }, [userInfo?.id]); // ✅ safer dependencies
 
     const getTransformedDataByIndicator = (indicatorKey) => {
         return dataseries.map(ds => ({
@@ -221,11 +215,13 @@ const Dashborad = (props) => {
                 if (response.data.guide_shown) {
                     setCurrentGuide(20)
                     if (exampleChart_shown) {
-                        if (addDataseries) {
-                            setAddDataseriesModal(true)
-                        } else {
-                            setExampleChartModal(true)
-                        }
+                       
+                            if (noBrand) {
+                                setExampleChartModalBrand(true)
+                            } else {
+                                setExampleChartModal(true)
+                            }
+                        
                     } else {
                         setRealChartModal(true)
                     }
@@ -245,7 +241,7 @@ const Dashborad = (props) => {
     }
     useEffect(() => {
         if (currentGuide === 8) {
-            setExampleChartModal(true);
+            setExampleChartModalBrand(true);
         }
     }, [currentGuide]);
 
@@ -1311,147 +1307,65 @@ const Dashborad = (props) => {
 
 
 
-            {/* wellcomeModal */}
-            {
-                exampleChartModal ? (
-                    <>
-                        <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                            <div className="relative w-[445px] h-[304px] my-1" >
-                                <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
-                                    <div className='flex w-full h-[30px] p-[25px] items-center ltr:justify-end rtl:justify-start' >
-                                        <img onClick={handleCloseExampleChartModal} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
-                                    </div>
-
-                                    <div className=" flex flex-col w-full justify-center items-start   p-[40px] text-center ">
-
-
-                                        <div className='flex flex-col justify-center items-center w-full  text-[#4d4d4d] space-y-[28px]'>
-                                            <img src={'/images/icons/warning.svg'} className='w-[25px] h-auto' />
-
-                                            <div className='flex flex-col w-full space-y-[19px] items-center'>
-                                                <b>نمایش داده های نمونه</b>
-
-                                                <span className='text-[14px] font-[500]'>
-                                                    {t('public:examplechartmodal_1')}
-                                                </span>
-                                                <Link to={`/brands`} className="flex w-[100%] h-[37px] justify-center items-center  rounded-[4px] text-[#FFF]  font-[700] text-[14px] bg-[#8E54E9]"
-                                                    type="button"
-                                                >
-                                                    {t('public:addBusiness')}
-                                                </Link>
-                                            </div>
-
-                                        </div>
 
 
 
+            {exampleChartModal && (
+                <AlertModal
+                    title={t('public:showingsampledata')}
+                    text={t('public:examplechartmodal_1')}
+                    onClick={() => setExampleChartModal(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+                    cancleButton={false}
+                    submitButton={{
+                        text: t('public:analysis'),
+                        onClick: () => navigate('/sale-marketing'),
+                    }} />
+            )}
+
+            {exampleChartModalBrand && (
+                <AlertModal
+                    title={t('public:showingsampledata')}
+                    text={t('public:examplechartmodal_1')}
+                    onClick={() => setExampleChartModalBrand(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+                    cancleButton={false}
+                    submitButton={{
+                        text: t('public:addBusiness'),
+                        onClick: () => navigate('/brands'),
+                    }} />
+            )}
 
 
+            {realChartModal && (
+                <AlertModal
+                    title={'نمایش بر اساس داده های ورودی'}
+                    text={'داده هایی که در نمودارهای این صفحه نمایش داده شده اند همگی از داده های ورودی شما در بخش آنالیز است. جهت تکمیل داده ها از این قسمت می توانید وارد شوید'}
+
+                    onClick={() => setRealChartModal(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+                    cancleButton={false}
+                    submitButton={{
+                        text: 'آنالیز کسب و کار',
+                        onClick: () => navigate('/sa'),
+                    }} />
+            )}
 
 
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                        <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
-
-                    </>
-                ) : null
-            }
-
-            {
-                realChartModal ? (
-                    <>
-                        <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                            <div className="relative w-[445px] h-[304px] my-1" >
-                                <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
-                                    <div className=" flex flex-col w-full justify-center items-start  pt-[22px] pb-[42px] pr-[23px] pl-[23px] text-center ">
-
-                                        <div className='flex w-full ltr:justify-end rtl:justify-start'>
-                                            <img onClick={() => setRealChartModal(false)} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
-                                        </div>
-
-                                        <div className='flex flex-col justify-center items-center w-full  text-[#4d4d4d] space-y-[28px]'>
-                                            <img src={'/images/icons/warning.svg'} className='w-[25px] h-auto' />
-                                            <span className='text-[18px] font-[700]'>
-                                            </span>
-
-                                            <div className='flex flex-col w-full space-y-[19px] items-center'>
-                                                <span className='text-[14px] font-[500]'>
-                                                    داده هایی که در نمودارهای این صفحه نمایش داده شده اند همگی از داده های ورودی شما در بخش آنالیز است. جهت تکمیل داده ها از این قسمت می توانید وارد شوید
-                                                </span>
-                                                <Link to={`/sale-marketing`} className="flex w-[364px] h-[37px] justify-center items-center  rounded-[4px] text-[#FFF]  font-[700] text-[14px] bg-[#8E54E9]"
-                                                    type="button"
-                                                >
-                                                    آنالیز کسب و کار
-                                                </Link>
-                                            </div>
-
-                                        </div>
-
-
-
-
-
-
-
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                        <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
-
-                    </>
-                ) : null
-            }
+     
 
             {
                 addDataseriesModal ? (
-                    <>
-                        <div className="flex justify-center items-center  overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                            <div className="relative w-[445px] h-[304px] my-1" >
-                                <div className="border-0 rounded-[20px] shadow-lg relative flex flex-col w-[446px] bg-[#F5F4FF] outline-none focus:outline-none">
-                                    <div className=" flex flex-col w-full justify-center items-start  pt-[22px] pb-[42px] pr-[23px] pl-[23px] text-center ">
-
-                                        <div className='flex w-full ltr:justify-end rtl:justify-start'>
-                                            <img onClick={() => setAddDataseriesModal(false)} src={'/images/icons/close-square.svg'} className='w-[20px] h-[20px]' />
-                                        </div>
-
-                                        <div className='flex flex-col justify-center items-center w-full  text-[#4d4d4d] space-y-[28px]'>
-                                            <img src={'/images/icons/warning.svg'} className='w-[25px] h-auto' />
-                                            <span className='text-[18px] font-[700]'>
-                                            </span>
-
-                                            <div className='flex flex-col w-full space-y-[19px] items-center'>
-                                                <b>داده های نمونه</b>
-                                                <span className='text-[14px] font-[500]'>
-                                                    {t('public:examplechartmodal_1')}
-                                                </span>
-                                                <Link to={`/sale-marketing`} className="flex w-[364px] h-[37px] justify-center items-center  rounded-[4px] text-[#FFF]  font-[700] text-[14px] bg-[#8E54E9]"
-                                                    type="button"
-                                                >
-                                                    {t('public:gotoanalysis')}
-                                                </Link>
-                                            </div>
-
-                                        </div>
-
-
-
-
-
-
-
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-                        <div className="opacity-60 fixed inset-0 z-40 bg-black "></div>
-
-                    </>
+                             <AlertModal
+                    title={t('public:showingsampledata')}
+                    text={t('public:examplechartmodal_1')}
+                    onClick={() => setAddDataseriesModal(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+                    cancleButton={false}
+                    submitButton={{
+                        text: t('public:analysis'),
+                        onClick: () => navigate('/sale-marketing'),
+                    }} />
                 ) : null
             }
 

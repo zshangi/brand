@@ -63,6 +63,7 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
     const [selectedPeriodIndex, setSelectedPeriodIndex] = useState(null); // index like -10 to +10
     {/* State for dropdown */ }
     const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [modalNoSetting, setModalNoSetting] = useState(false)
 
     {/* Effect to sync dates when period is selected */ }
     useEffect(() => {
@@ -143,35 +144,42 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
     };
 
     const handle_add_Dataseries = (e) => {
-        e.preventDefault();
-
-        if (!dataseries_name || !selectedDate) {
-            setIsDataseryEmpty(true);
-            return;
-        }
-
-        // Ensure we're working with native Date objects
-        const startDateStr = selectedDate.toISOString().split('T')[0]; // YYYY-MM-DD
-        const endDateStr = endDate.toISOString().split('T')[0];
-
-        const data = {
-            name: dataseries_name,
-            brandprofile: selectedBrand,
-            startDate: startDateStr,
-            endDate: endDateStr
-        };
-
-        axios.post('api/v1/analysis/data-series/add-data-series/', data)
+        axios.get(`/api/v1/analysis/initial-setting/${selectedBrand}/`)
             .then(response => {
-                setDataseries(response.data.dataseries);
-                setDataseries_name('');
-                setIsAlertModalSubmit(true);
-                setSelectedDate(null);
-                setEndDate(null);
-                setSelectedPeriodIndex(null);
+
+                e.preventDefault();
+                if (!dataseries_name || !selectedDate) {
+                    setIsDataseryEmpty(true);
+                    return;
+                }
+
+                // Ensure we're working with native Date objects
+                const startDateStr = selectedDate.toISOString().split('T')[0]; // YYYY-MM-DD
+                const endDateStr = endDate.toISOString().split('T')[0];
+
+                const data = {
+                    name: dataseries_name,
+                    brandprofile: selectedBrand,
+                    startDate: startDateStr,
+                    endDate: endDateStr
+                };
+
+                axios.post('api/v1/analysis/data-series/add-data-series/', data)
+                    .then(response => {
+                        setDataseries(response.data.dataseries);
+                        setDataseries_name('');
+                        setIsAlertModalSubmit(true);
+                        setSelectedDate(null);
+                        setEndDate(null);
+                        setSelectedPeriodIndex(null);
+                    })
+                    .catch(error => {
+                        console.error('Error creating DataSeries:', error);
+                    });
+
             })
             .catch(error => {
-                console.error('Error creating DataSeries:', error);
+                setModalNoSetting(true);
             });
     };
 
@@ -245,12 +253,12 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                 >
                     {t('public:add')}
                 </button>
-                     {selectedDate && endDate && (
-                <div className=" flex space-x-[20px] space-x-reverse justify-center items-center  h-[45px] w-[300px] rounded bg-[#F5F4FF] text-sm ">
-                    <p><span className="text-[#8e54e9]">تاریخ شروع: </span>{selectedDate instanceof Date ? selectedDate.toLocaleDateString('fa-IR') : selectedDate.format("YYYY/MM/DD")}</p>
-                    <p><span className="text-[#8e54e9]">تاریخ پایان: </span>{endDate.toLocaleDateString("fa-IR")}</p>
-                </div>
-            )}
+                {selectedDate && endDate && (
+                    <div className=" flex space-x-[20px] space-x-reverse justify-center items-center  h-[45px] w-[300px] rounded bg-[#F5F4FF] text-sm ">
+                        <p><span className="text-[#8e54e9]">تاریخ شروع: </span>{selectedDate instanceof Date ? selectedDate.toLocaleDateString('fa-IR') : selectedDate.format("YYYY/MM/DD")}</p>
+                        <p><span className="text-[#8e54e9]">تاریخ پایان: </span>{endDate.toLocaleDateString("fa-IR")}</p>
+                    </div>
+                )}
             </div>
 
             {HelpMono && (
@@ -264,7 +272,7 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                 </div>
             )}
 
-    
+
 
             {isAlertModalSubmit && (
                 <AlertModal
@@ -282,6 +290,14 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                     onClick={() => setIsDataseryEmpty(false)}
                 />
             )}
+                  {
+        modalNoSetting ? (
+          <AlertModal
+            title={t('analysis:modalNoSetting_title')}
+            text={t('analysis:modalNosetting_text')}
+            onClick={() => setModalNoSetting(false)}
+            icon={'/images/icons/warning.svg'} />
+        ) : null}
         </>
     );
 }
