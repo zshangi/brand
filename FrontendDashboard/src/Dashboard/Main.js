@@ -162,7 +162,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                                 <img src={'/images/logoclosemenu.svg'} alt="Logo" />
                             }
                         </div>
-                        <div className='flex w-full  h-[calc(100% - 148px)]'>
+                        <div className='flex w-full  h-[calc(100% - 148px)] '>
                             <MenuLeft activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
                         </div>
                     </div>

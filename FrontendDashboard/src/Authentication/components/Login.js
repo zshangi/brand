@@ -73,7 +73,7 @@ function LogIn(props, { history }) {
 
     try {
 
-setEnableRegister(false)
+      setEnableRegister(false)
       const userData = await login(email, password);
 
       const params = new URLSearchParams(location.search);
@@ -86,11 +86,15 @@ setEnableRegister(false)
         } else {
           setIsAlertEndSubscriptionVisible(true);
         }
+        setEmail('')
+        setPassword('')
       }
 
     } catch (err) {
       console.error("Login failed:", err.message);
       setError(err.message);
+      setEmail('')
+      setPassword('')
     }
   };
 
@@ -170,7 +174,7 @@ setEnableRegister(false)
 
   return (
     <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
-      <div className='flex items-center justify-center h-[25px] text-[#EE6002]'>
+      <div className='flex items-center justify-center h-[25px] text-[12px] text-[#EE6002]'>
         {loading ? <span>Loading</span> :
           error ? <span variant='danger' >{t('auth:failLogin')}</span> :
             tokenResult === 'success' ? <span variant='success' text={activationMessage} /> :

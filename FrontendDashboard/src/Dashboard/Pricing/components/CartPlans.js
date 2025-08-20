@@ -44,11 +44,11 @@ const ChangeUsetName = () => {
 
 
 
-        <div className='grid grid-cols-3   gap-[24px]  items-center max-w-[1200px] '>
+        <div className='grid  grid-cols-2 2xl:grid-cols-3 gap-[24px]  items-center max-w-[1200px] '>
           {/* 3months */}
       
       
-          <div className='flex flex-col items-center w-[240px] h-[430px] bg-[#F5F4FF] rounded-[8px]'>
+          <div className='flex flex-col items-center w-[230px] h-[430px] bg-[#F5F4FF] rounded-[8px]'>
 
             <div className='flex items-center justify-center w-full h-[42px] mt-[18px] bg-[#A9A1FF] rounded-[4px] '>
               <span className='text-white font-bold'>
@@ -108,7 +108,7 @@ const ChangeUsetName = () => {
           {/* 6months */}
 
 
-          <div className='flex flex-col items-center w-[240px] h-[430px] bg-[#F5F4FF] rounded-[8px]'>
+          <div className='flex flex-col items-center w-[230px] h-[430px] bg-[#F5F4FF] rounded-[8px]'>
 
             <div className='flex items-center justify-center w-full h-[42px] mt-[18px] bg-[#8e54e9] rounded-[4px] '>
               <span className='text-white font-bold'>
@@ -165,7 +165,7 @@ const ChangeUsetName = () => {
           </div>
 
           {/* 12month */}
-          <div className='flex flex-col items-center w-[240px] h-[430px] bg-[#F5F4FF] rounded-[8px]'>
+          <div className='flex flex-col items-center w-[230px] h-[430px] bg-[#F5F4FF] rounded-[8px]'>
 
             <div className='flex items-center justify-center w-full h-[42px] mt-[18px] bg-[#00017B] rounded-[4px] '>
               <span className='text-white font-bold'>

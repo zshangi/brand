@@ -81,9 +81,9 @@ const AccountSetting = () => {
         }
     };
     return (
-        <div className='flex justify-start w-full   text-[14px] text-[#4d4d4d] font-[400]  space-x-[56px] rtl:space-x-reverse '>
+        <div className='flex justify-start w-full   text-[14px] text-[#4d4d4d] font-[400]  space-x-[10px] rtl:space-x-reverse '>
 
-            <div className='flex flex-col w-[199px] pt-[32px] pl-[24px] pr-[24px] space-y-[32px] h-[428px] float-left bg-[#F5F4FF] rounded-[8px] text-[14px] font-[700] text-[#A5A5A5] '>
+            <div className='flex flex-col w-[170px] pt-[32px] pl-[24px] pr-[24px] space-y-[32px] h-[428px] float-left bg-[#F5F4FF] rounded-[8px] text-[14px] font-[700] text-[#A5A5A5] '>
                 {menuItems.map((item, index) => (
                     <span onClick={() => handleClick(item.id)}
                         className={` cursor-pointer  ${activeMenu == item.id && 'text-[#8E54E9]'}`} >{item.name}</span>
@@ -92,7 +92,8 @@ const AccountSetting = () => {
 
             </div>
 
-            <div className='flex  justify-start items-start w-[calc(100%-250px)]   h-[428px] float-right rtl:float-left pl-[56px]' >
+            <div className='flex  justify-start items-start w-[calc(100%-170px)]   h-[428px] float-right rtl:float-left px-[26px]' >
+             
                 {activeMenu === 1 &&
                     <div className={` inset-0 w-full h-[176px] `}>
                         <CartPlans />
@@ -137,7 +138,7 @@ const AccountSetting = () => {
                             </div>
 
                             {/* Display Price */}
-                            <div className="flex items-center justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold">
+                            <div className="flex items-center justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] text-[10px]">
 
 
                                 <Form.Control
