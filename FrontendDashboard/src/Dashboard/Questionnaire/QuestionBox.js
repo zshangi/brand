@@ -261,7 +261,7 @@ const QuestionBox = () => {
         <Breadcrumb title={t('analysis:questionlst_Breadcrumb')} />
 
         <div className="flex flex-col space-y-[10px] w-full px-[64px]">
-          {datasery && <TopBox brand={brand} title={t('analysis:questlist_1_title')} />}
+          {datasery && <TopBox brand={brand} dataseriesId={dataseriesId} title={t('analysis:questlist_1_title')} />}
 
           <div className="flex justify-start items-start w-full px-[30px]">
             <ProgressBar

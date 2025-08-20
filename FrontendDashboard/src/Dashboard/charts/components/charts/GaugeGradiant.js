@@ -1,96 +1,130 @@
 import React from "react";
-import {
-  ResponsiveContainer,
-  Cell,
-  PieChart,
-  Pie,
-  Tooltip,
-} from "recharts";
+import { ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 
-const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
-  const width = 300;
-  const height = 200;
+const GaugeChart = ({ percentage }) => {
+  // Clamp value between -100 and 100
+  const clampedPercentage = Math.min(100, Math.max(-100, percentage));
 
-  // Calculate the two parts of the gauge
-  const slices = [
-    {
-      value: Number(percentage), // The portion with the gradient
-      color: "url(#gaugeGradient)",
-    },
-    {
-      value: 100 - Number(percentage), // The remaining part will be gray
-      color: "#fff",
-    },
+  // Map -100 → 180°, 0 → 90°, +100 → 0°
+  const needleRotation = ((100 - clampedPercentage) / 200) * 180;
+
+  // Only show fill on the positive side (right half)
+  const fillValue = clampedPercentage > 0 ? clampedPercentage : 0;
+  const data = [
+    { name: "Filled", value: fillValue },
+    { name: "Empty", value: 100 - fillValue },
   ];
 
-  const pieProps = {
-    startAngle: 180,
-    endAngle: 0,
-    cx: width / 2,
-    cy: width / 2,
-    isAnimationActive: true,
-  };
-
   return (
-    <div style={{ width, height: 180, position: "relative" }}>
-      <ResponsiveContainer>
-        <PieChart width={width} height={height}>
-          {/* Define Gradient */}
+    <div
+      style={{
+        width: "100%",
+        height: 200,
+        position: "relative",
+        fontFamily: "sans-serif",
+      }}
+    >
+      {/* ResponsiveContainer must have fixed parent height */}
+      <ResponsiveContainer width="100%" height="100%">
+        <PieChart>
+          {/* Gradient for positive fill */}
           <defs>
-            <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#ffc701" />
-              <stop offset="100%" stopColor="#04DA26" />
+            <linearGradient id="gradientGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#FFC701" />
+              <stop offset="100%" stopColor="#04D826" />
             </linearGradient>
           </defs>
+
+          {/* Semi-circle gauge: from left (180°) to right (0°) */}
           <Pie
-            data={slices}
-            innerRadius={(width / 2) * 0.5}
-            outerRadius={(width / 2) * 0.8}
+            data={data}
+            cx="50%"
+            cy="50%"
+            startAngle={180}
+            endAngle={0}
+            innerRadius="50%"
+            outerRadius="80%"
             stroke="none"
-            {...pieProps}
-            labelLine={false}
+            dataKey="value"
+            isAnimationActive={true}
           >
-            {slices.map((slice, index) => (
-              <Cell key={`cell-${index}`} fill={slice.color} />
-            ))}
+            <Cell fill="#fff" /> {/* Empty background */}
+            <Cell fill="url(#gradientGreen)" /> {/* Filled part */}
           </Pie>
         </PieChart>
       </ResponsiveContainer>
 
-      {/* Custom hour-hand-like needle */}
+      {/* Needle (must be absolutely positioned) */}
       <div
         style={{
           position: "absolute",
           top: "50%",
           left: "50%",
-          width: "0px",
-          height: "0px",
-          borderLeft: "6px solid transparent", // Wider bottom
-          borderRight: "6px solid transparent", // Wider bottom
-          borderBottom: "50px solid black",
-          borderRadius: "5px", // Height and color of the needle
-          transformOrigin: "bottom",
-          transform: `rotate(${(percentage / 100) * 180 - 90}deg) translate(-50%, 0)`,
+          width: 0,
+          height: 0,
+          borderLeft: "6px solid transparent",
+          borderRight: "6px solid transparent",
+          borderBottom: "40px solid #333",
+          transformOrigin: "bottom center",
+          transform: `translate(-50%, 0) rotate(${needleRotation}deg)`,
+          zIndex: 10,
+          direction:"ltr"
         }}
       />
 
-      {/* Custom percentage label below the hand */}
+      {/* Center label */}
       <div
         style={{
           position: "absolute",
-          top: "88%", // Adjust this value to position the percentage below the hand
+          top: "75%",
           left: "50%",
           transform: "translateX(-50%)",
-          fontSize: "15px",
+          fontSize: "16px",
           fontWeight: "bold",
+          color: "#333",
+          zIndex: 5,
         }}
       >
-        {`${percentage}%`}
+        {clampedPercentage}%
       </div>
 
-      {/* Add "0" on the left and "100" on the right */}
-      <div style={{ position: "absolute", top: "88%", left: "18%", fontSize: "11px", fontWeight: "bold" }}>0</div>
-      <div style={{ position: "absolute", top: "88%", right: "10%", fontSize: "11px", fontWeight: "bold" }}>100</div>
+      {/* Tick labels */}
+      <div
+        style={{
+          position: "absolute",
+          top: "75%",
+          left: "12%",
+          fontSize: "12px",
+          fontWeight: "bold",
+          color: "#333",
+        }}
+      >
+        -100
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: "75%",
+          left: "50%",
+          transform: "translateX(-50%)",
+          fontSize: "12px",
+          color: "#333",
+        }}
+      >
+        0
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: "75%",
+          right: "12%",
+          fontSize: "12px",
+          fontWeight: "bold",
+          color: "#333",
+        }}
+      >
+        +100
+      </div>
     </div>
   );
 };

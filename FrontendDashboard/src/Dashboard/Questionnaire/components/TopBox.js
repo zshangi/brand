@@ -5,9 +5,10 @@ import { PiImagesSquareThin } from "react-icons/pi";
 
 const TopBox = (props) => {
     const brand = props.brand
+    
     const showModalSubmit = props.showModalSubmit
     const setShowModalSubmit = props.setShowModalSubmit
-    const dataseryID = props.dataseryID
+    const dataseriesId = props.dataseriesId
     const title = props.title
     const { t } = useTranslation(['public', 'analysis']);
 
@@ -72,7 +73,7 @@ const TopBox = (props) => {
                         </div>
                     </div>
                     <div className='flex pb-[50px]'>
-                        <Attention link={`/questionList/${dataseryID}`} linkText={t('analysis:returnhome')} title={t('analysis:questionlst_attention', { brand: `”${brand.name}“`, sp: `${brand?.initialsettingbrand?.QA07}`, ap: `${brand?.initialsettingbrand?.QA01}` })} />
+                        <Attention link={`/questionnaire/${dataseriesId}`} linkText={t('analysis:returnhome')} title={t('analysis:questionlst_attention', { brand: `”${brand.name}“`, sp: `${brand?.initialsettingbrand?.QA07}`, ap: `${brand?.initialsettingbrand?.QA01}` })} />
                     </div>
                 </div>
                 :

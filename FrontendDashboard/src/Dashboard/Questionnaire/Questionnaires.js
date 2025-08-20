@@ -10,9 +10,9 @@ import { PiImagesSquareThin } from "react-icons/pi";
 const Questionlist = (props) => {
 
     const { t, i18n } = useTranslation(['public', 'analysis']);
-      const currentLang = i18n.language;
-      const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
-    
+    const currentLang = i18n.language;
+    const getLocalizedValue = (en, fa) => (currentLang === 'fa' ? fa : en);
+
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
     const [brands, setBrands] = useState([]);
@@ -83,8 +83,8 @@ const Questionlist = (props) => {
             .then(response => {
 
 
-                setquestionItems(response.data);
-
+                const sortedData = response.data.sort((a, b) => a._id - b._id);
+                setquestionItems(sortedData);
             })
             .catch(error => {
                 console.error('Error fetching DataSery:', error);
@@ -209,11 +209,11 @@ const Questionlist = (props) => {
                                         }}
                                     >
                                         <span className='text-sm xxl:text-base  font-[700]'>
-                                            {getLocalizedValue(item.nameEn,item.nameFa)}
+                                            {getLocalizedValue(item.nameEn, item.nameFa)}
                                         </span>
                                         <span className='text-[11px]   font-[400] leading-[25px] text-[#7F8184] h-[80px]'>
-                                            {getLocalizedValue(item.descEn,item.descFa)}
-                                            </span>
+                                            {getLocalizedValue(item.descEn, item.descFa)}
+                                        </span>
 
                                         <div className='w-[100%] flex items-start'>
                                             <div className='w-[100%] float-left text-[9px] font-[400] px-[5px]'>

@@ -32,7 +32,7 @@ import FunnelCh from './components/charts/Funnel_Ch';
 import CustomShapeBarChart from './components/charts/CustomShapeBarChart'
 import CartChart from './components/CartChart';
 import StackedBarChart from './components/charts/StackedBarChart';
-
+import PositiveAndNegativeBarChart from './components/charts/PositiveAndNegativeBarChart';
 // **********************************************************
 
 const Dashborad = (props) => {
@@ -627,7 +627,7 @@ const Dashborad = (props) => {
                                                 </span>
                                             </div>
                                             <div className='flex flex-col float-right w-[18px]'>
-                                                <img onClick={() => handle_definition_modal("I12")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
+                                                <img onClick={() => handle_definition_modal("I29")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                             </div>
                                         </div>
                                         <GaugeChart
@@ -1091,12 +1091,18 @@ const Dashborad = (props) => {
                                                     <img onClick={() => handle_definition_modal("I12")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
                                                 </div>
                                             </div>
-                                            <GaugeChart
+                                            {/* <GaugeGradiant
                                                 percentage={
                                                     !exampleChart_shown
                                                         ? Number(newestDataSeries?.indicators?.I12)?.toFixed(2) || ''
                                                         : '80'
-                                                } grayColor={'#EBEBEE'} purpleColor={'#FF9800'} />
+                                                } grayColor={'#EBEBEE'} purpleColor={'#FF9800'} /> */}
+
+                                                     <PositiveAndNegativeBarChart
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I12") || '' : sampleChartData.I34[lang]}
+                                            dataKey={!exampleChart_shown ? "I12" : "I34"}
+                                            color={'#D81B60'} yLabel={t('public:percent')} xLabel={t('chart:I4_title')} />
+
                                         </div>
 
 
