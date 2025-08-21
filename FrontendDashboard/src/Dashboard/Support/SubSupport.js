@@ -189,10 +189,10 @@ const Subcategory = () => {
                   {currentLang === 'en' ? 'To get started, use the guides here.' :
                     <div className='flex flex-col items-center justify-center text-center'>
                       <div className='flex space-x-[4px] rtl:space-x-reverse items-center justify-center '>
-                        <span>برای شروع، از راهنماهایی که در</span>
-                        <Link to="" >
+                        <span>برای شروع، از راهنماهایی که در این صفحه</span>
+                        {/* <Link to="" >
                           <span className="text-[14px] font-bold text-[#8e54e9]">اینجا</span>
-                        </Link>
+                        </Link> */}
 
                         <span>قرار دارد  </span>
                       </div>
@@ -206,19 +206,21 @@ const Subcategory = () => {
 
           }
         />
-        <Attention link={`/sale-marketing`}
+        <Attention 
           title={currentLang == 'fa' ?
             <div className='flex space-x-[4px] space-x-reverse'>
               <span>اگر تصمیم دارید </span>
               <span className='text-[#8e54e9]'>بیشتر از۷</span>
-              <span> کسب و کار/ برند را توسط داشبورد MetrixZ تحلیل نمائید، حتماً با ما در ارتباط باشید، زیرا برای شما پیشنهاد  ویژه ای داریم </span>
+<span>را تحلیل نمایید با ما در ارتباط باشید</span>
             </div>
             :
             <>
               If you decide to analyze more than 7 businesses/brands using the MetrixZ dashboard, be sure to contact us, as we have a special offer for you.
             </>
           }
-          linkText={currentLang == 'fa' ? ' تحلیلِ بیشتر از 7 کسب وکار' : 'Analysis of more than 7 businesses'} />
+          // link={`/sale-marketing`}
+          // linkText={currentLang == 'fa' ? ' تحلیلِ بیشتر از 7 کسب وکار' : 'Analysis of more than 7 businesses'} 
+          />
 
         {/* Main Menus - Horizontal */}
         <div className={`flex space-x-[96px] rtl:space-x-reverse w-full h-[53px] px-[10px] md:px-[56px]  rounded-[8px] bg-[#F5F4FF] float-left rtl:float-right  `}>

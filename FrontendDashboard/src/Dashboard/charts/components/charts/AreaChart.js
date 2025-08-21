@@ -15,10 +15,13 @@ const CustomTooltip = ({ active, payload, label }) => {
   const { t } = useTranslation(['public', 'chart']);
 
   if (active && payload && payload.length) {
+    // Format the number with thousand separators
+    const formattedValue = payload[0].value.toLocaleString();
+
     return (
       <div className="custom-tooltip" style={{ backgroundColor: "#fff", padding: "5px", border: "1px solid #ccc" }}>
         <p className="label">{label}</p>
-        <p className="value">{`${t('public:people')} ${payload[0].value}`}</p>
+        <p className="value">{`${t('public:people')} ${formattedValue}`}</p>
       </div>
     );
   }
@@ -53,17 +56,22 @@ const Test = (props) => {
             allowDuplicatedCategory={false}
             tickFormatter={(tick) => (tick ? tick : '')}
           />
-          <YAxis
-            label={{
-              value: yLabel,
-              angle: -90,
-              position: 'insideLeft',
-              dx: -10,
-              style: { textAnchor: 'middle', fill: '#000' },
-            }}
-            width={60}
-            domain={[yLabel, xLabel]}
-          />
+  <YAxis
+  tickFormatter={(value) => {
+    // Format number with thousand separators
+    return value.toLocaleString();
+  }}
+  label={{
+    value: yLabel,
+    angle: -90,
+    position: 'insideLeft',
+    dx: -10,
+    style: { textAnchor: 'middle', fill: '#000' },
+  }}
+  width={60}
+  // ⚠️ Make sure domain is set correctly — see note below
+  domain={[0, 'dataMax']} // Recommended instead of [yLabel, xLabel]
+/>
           <Tooltip content={<CustomTooltip />} />
           {!isEmpty && (
             <Area type="monotone" dataKey={dataKey} stroke={color} fill={color} />

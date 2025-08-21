@@ -3,6 +3,7 @@ import Form from 'react-bootstrap/Form';
 import { useTranslation } from 'react-i18next';
 import AlertModal from '../../components/AlertModal';
 import axios from 'axios';
+import { formatNumber } from '../../../utils/numberUtils';
 
 const ChangeUsetName = () => {
 
@@ -18,8 +19,8 @@ const ChangeUsetName = () => {
     const url = '/api/v1/zarinpal/request/';
     const data = {
       'amount': amount,
-      'planID' : 1,
-      'userID' : userInfo.id
+      'planID': 1,
+      'userID': userInfo.id
     };
 
     axios.post(url, data)
@@ -40,26 +41,25 @@ const ChangeUsetName = () => {
     <>
       <div className='flex flex-col items-center justify-start w-full  h-[428px] float-left text-[14px] font-[400]'>
 
- 
+
 
 
 
         <div className='grid  grid-cols-2 2xl:grid-cols-3 gap-[24px]  items-center max-w-[1200px] '>
           {/* 3months */}
-      
-      
+
+
           <div className='flex flex-col items-center w-[230px] h-[430px] bg-[#F5F4FF] rounded-[8px]'>
 
             <div className='flex items-center justify-center w-full h-[42px] mt-[18px] bg-[#A9A1FF] rounded-[4px] '>
               <span className='text-white font-bold'>
                 {t('pricing:3months')}</span>
             </div>
-            <div className='flex items-center justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold'>
-              {withConsultant ?
-                <span> {t('pricing:3monthpricewithCon')}</span>
-                :
-                <span> {t('pricing:3monthprice')}</span>
-              }
+            <div className='flex items-center space-x-[8px] rtl:space-x-reverse justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold'>
+              <span className='text-[30px]'>
+                {formatNumber(44, i18n.language)}
+              </span>
+              <span>{t('pricing:price')}</span>
             </div>
 
             <div className='flex flex-col  w-[200px] items-start justify-start space-y-[10px] text-[#4d4d4d] text-[10px] py-[20px]'>
@@ -90,12 +90,12 @@ const ChangeUsetName = () => {
               </div>
 
               <div className='flex w-full h-[80px] items-center justify-center '>
-              
-                  <button onClick={() => handlePayment(44000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
-                    {t('pricing:buyplan')}
-                  </button>
 
-                
+                <button onClick={() => handlePayment(44000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
+                  {t('pricing:buyplan')}
+                </button>
+
+
 
 
               </div>
@@ -115,11 +115,12 @@ const ChangeUsetName = () => {
                 {t('pricing:6months')}</span>
             </div>
             <div className='flex items-center justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold'>
-              {withConsultant ?
-                <span> {t('pricing:6monthpricewithCon')}</span>
-                :
-                <span> {t('pricing:6monthprice')}</span>
-              }
+                     <div className='flex items-center space-x-[8px] rtl:space-x-reverse justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold'>
+              <span className='text-[30px]'>
+                {formatNumber(66, i18n.language)}
+              </span>
+              <span>{t('pricing:price')}</span>
+            </div>
             </div>
 
             <div className='flex flex-col  w-[200px] items-start justify-start space-y-[10px] text-[#4d4d4d] text-[10px] py-[20px]'>
@@ -150,12 +151,12 @@ const ChangeUsetName = () => {
               </div>
 
               <div className='flex  fleex-col w-full h-[80px] items-center justify-center '>
-             
-                  <button onClick={() => handlePayment(66000000)} className='w-[150px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
-                    {t('pricing:buyplan')}
-                  </button>
 
-                
+                <button onClick={() => handlePayment(66000000)} className='w-[150px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
+                  {t('pricing:buyplan')}
+                </button>
+
+
 
 
               </div>
@@ -172,11 +173,12 @@ const ChangeUsetName = () => {
                 {t('pricing:12months')}</span>
             </div>
             <div className='flex items-center justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold'>
-              {withConsultant ?
-                <span> {t('pricing:12monthpricewithCon')}</span>
-                :
-                <span> {t('pricing:12monthprice')}</span>
-              }
+                      <div className='flex items-center space-x-[8px] rtl:space-x-reverse justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold'>
+              <span className='text-[30px]'>
+                {formatNumber(99, i18n.language)}
+              </span>
+              <span>{t('pricing:price')}</span>
+            </div>
             </div>
 
             <div className='flex flex-col  w-[200px] items-start justify-start space-y-[10px] text-[#4d4d4d] text-[10px] py-[20px]'>
@@ -207,12 +209,12 @@ const ChangeUsetName = () => {
               </div>
 
               <div className='flex w-full h-[80px] items-center justify-center '>
-               
-                  <button onClick={() => handlePayment(99000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
-                    {t('pricing:buyplan')}
-                  </button>
 
-                
+                <button onClick={() => handlePayment(99000000)} className='w-[130px] h-[40px] border border-[#8e54e9] rounded-[8px] text-[#8e54e9] text-[12px]   font-bold'>
+                  {t('pricing:buyplan')}
+                </button>
+
+
 
 
               </div>

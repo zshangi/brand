@@ -46,7 +46,7 @@ function AppointmentScheduler(props) {
         backgroundColor: isSelected ? "#8e54e9" : "#dcd9ff",
         color: isSelected ? "#fff" : "#4d4d4d",
       },
-    };
+    }; 
   };
 
   const handleDateChange = (value) => {

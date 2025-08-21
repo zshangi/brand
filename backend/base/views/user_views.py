@@ -156,15 +156,17 @@ def verify_code(request):
             last_msg = Inbox.objects.filter(receiver=user).order_by('id').last()
             next_number = f"INB{last_msg.id + 1:06d}" if last_msg else "INB000001"
 
-            subject_inbox = "Welcome to MetrixZ" if language == 'en' else "پیام خوش‌آمدگویی"
+            subject_inbox = "Welcome to MetrixZ" if language == 'en' else "فعال سازی اشتراک"
             content_inbox = (
                 f"Dear {user.username},\n\n"
                 "Thank you for verifying your email. Your account is now active!\n\n"
                 "Best regards,\nMetrixZ Team"
             ) if language == 'en' else (
-                f"{user.username} عزیز،\n\n"
-                "از اینکه ایمیل خود را تأیید کردید متشکریم. حساب کاربری شما فعال شد!\n\n"
-                "با احترام،\nتیم متریکس"
+               
+                "با درود فراوان حساب کاربری شما فعال شد!\n\n"
+                "حساب کاربری شما به مدت شش ماه فعال گردید!\n\n"
+            "از اینکه پلتفرم Metrixz  را انتخاب نمودید بسیار سپاسگزاریم"
+             
             )
 
             Inbox.objects.create(

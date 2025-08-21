@@ -35,7 +35,7 @@
   "verificationcodetext": "یک کد تأیید به {{email}} و موبایل شما ارسال شده است، کد را در اینجا وارد کنید",
   "verify": "تایید",
   "recovery": "بازیابی",
-  "changeemail": "تغییر آدرس ایمیل",
+  "changeemail": "تغییر آدرس ایمیل / شماره تلفن همراه",
   "Verifyyouremail": "تایید ایمیل/ موبایل ",
   "enterverifycode": "کد تایید را وارد کنید",
   "donotgetcode": "کد را دریافت نکردید؟",

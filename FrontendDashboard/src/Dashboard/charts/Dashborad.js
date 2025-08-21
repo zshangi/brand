@@ -413,8 +413,8 @@ const Dashborad = (props) => {
                                         </div>
                                     </div>
                                     <AreaChart
-                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I8") : sampleChartData.I34[lang]}
-                                        dataKey={!exampleChart_shown ? 'I8' : 'I34'}
+                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I8") : sampleChartData.I32[lang]}
+                                        dataKey={!exampleChart_shown ? 'I8' : 'I32'}
                                         yLabel={t('public:people')}
                                     // xLabel={t('chart:I34')}
                                     />
@@ -563,8 +563,8 @@ const Dashborad = (props) => {
                                             </div>
                                         </div>
                                         <BarSimpel
-                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I10") || '' : sampleChartData.I34[lang]}
-                                            dataKey={!exampleChart_shown ? "I10" : "I34"}
+                                            data={!exampleChart_shown ? getTransformedDataByIndicator("I10") || '' : sampleChartData.I12[lang]}
+                                            dataKey={!exampleChart_shown ? "I10" : "I12"}
                                             color={'#75AAFF'} yLabel={t('public:percent')} xLabel={t('chart:I4_title')} />
                                     </div>
                                 </div>
@@ -586,8 +586,8 @@ const Dashborad = (props) => {
                                         </div>
                                     </div>
                                     <AreaChart
-                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I38") : sampleChartData.I32[lang]}
-                                        dataKey={!exampleChart_shown ? 'I38' : 'I32'}
+                                        data={!exampleChart_shown ? getTransformedDataByIndicator("I38") : sampleChartData.I34[lang]}
+                                        dataKey={!exampleChart_shown ? 'I38' : 'I34'}
                                         yLabel={t('public:currency')}
                                         color={'#B441CA'}
                                     // xLabel={t('chart:I34')}

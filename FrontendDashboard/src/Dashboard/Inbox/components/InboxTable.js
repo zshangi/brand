@@ -174,7 +174,7 @@ const handledetails = (id) => {
                         {hoveredIndex === index && (
                             <div className="flex items-center space-x-[16px] rtl:space-x-reverse w-[calc(100%-950px)]">
                                 <button onClick={() => handleRead(item.id)}>
-                                    {item.isReaded ? <GoRead /> : <MdOutlineMarkEmailUnread size={20} color={'#8e54e9'} />}
+                                    {item.isReaded ? <GoRead  size={20} color={'#8e54e9'} /> : <MdOutlineMarkEmailUnread size={20} color={'#8e54e9'} />}
                                 </button>
                                 <button onClick={() => handleArchive(item.id)}>
                                     <MdOutlineArchive size={20} color={'#8e54e9'} />
@@ -188,17 +188,11 @@ const handledetails = (id) => {
                     {opendetails &&
                                     <div key={index} className="flex  flex-col w-full justify-start items-start h-fit p-4 space-y-4  bg-[#f4f5ff] rounded-[8px] hover:bg-white ">
 
-                    <div className="flex  items-center space-x-1 rtl:space-x-reverse  ">
-                        <span className=' '>{t('inbox:sender')}:  </span> <span> ادمین سیستم</span>
-                    </div>
+                  
 
-                    <div className="flex  items-center space-x-1 rtl:space-x-reverse   ">
-                        <span className=' '>{t('inbox:reciever')}: </span> <span> {item.receiver.username}</span>
-                    </div>
+              
 
-                    <div className="flex  items-center space-x-1 rtl:space-x-reverse   ">
-                        <span className=' '>{t('inbox:subject')}: </span> <span>{item.subject}</span>
-                    </div>
+                
 
                     <div className="flex  items-center ">
                         <div className="flex flex-col text-left rtl:text-right">

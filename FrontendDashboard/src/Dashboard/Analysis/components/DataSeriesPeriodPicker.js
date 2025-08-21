@@ -185,7 +185,7 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
 
     return (
         <>
-            <div className='flex h-[40px] justify-start items-center space-x-[10px]'>
+            <div className='flex w-full h-[40px] justify-start items-center space-x-[10px]'>
                 <span className='flex space-x-[8px] rtl:space-x-reverse w-[170px] text-[13px] font-[400] text-[#4d4d4d]'>
                     {t('analysis:Dataseriesname')}
                     <span className='text-[#8E54E9] px-[2px]'>*</span>
@@ -198,7 +198,7 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
 
                 <Form.Control
                     className='p-2 h-[37px] float-left bg-[#F5F4FF] rounded-[8px] focus:outline-none focus:ring-0 text-[12px] font-[300]'
-                    style={{ width: 'calc(100% - 900px)' }}
+                    style={{ width: '330px' }}
                     placeholder={t('analysis:Enteryourdataseriesname')}
                     onChange={(e) => setDataseries_name(e.target.value)}
                     value={dataseries_name}
@@ -241,6 +241,8 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                                 calendar={persian}
                                 locale={persian_fa}
                                 format="YYYY/MM/DD"
+                                              className="custom-calendar"
+
                             />
 
                         </div>
@@ -253,12 +255,12 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                 >
                     {t('public:add')}
                 </button>
-                {selectedDate && endDate && (
+                {/* {selectedDate && endDate && (
                     <div className=" flex space-x-[20px] space-x-reverse justify-center items-center  h-[45px] w-[300px] rounded bg-[#F5F4FF] text-sm ">
                         <p><span className="text-[#8e54e9]">تاریخ شروع: </span>{selectedDate instanceof Date ? selectedDate.toLocaleDateString('fa-IR') : selectedDate.format("YYYY/MM/DD")}</p>
                         <p><span className="text-[#8e54e9]">تاریخ پایان: </span>{endDate.toLocaleDateString("fa-IR")}</p>
                     </div>
-                )}
+                )} */}
             </div>
 
             {HelpMono && (
@@ -276,7 +278,7 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
 
             {isAlertModalSubmit && (
                 <AlertModal
-                    title={t('public:submitmodal_title')}
+                    title={t('public:submitmodaladd_title')}
                     text={t('public:submitmodal_text')}
                     onClick={() => setIsAlertModalSubmit(false)}
                     icon={'/images/icons/tick-square.svg'}

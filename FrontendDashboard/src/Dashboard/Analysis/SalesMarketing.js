@@ -382,7 +382,7 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
 
       {isAlertModalSubmit && (
         <AlertModal
-          title={t('public:submitmodal_title')}
+          title={t('public:submitmodaladd_title')}
           text={t('public:submitmodal_text')}
           onClick={() =>
             setIsAlertModalSubmit(false) // Close modal

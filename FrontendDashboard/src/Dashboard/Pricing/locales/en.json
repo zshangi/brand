@@ -40,6 +40,8 @@
     "extraConsulting": "Additional consulting session",
     "extraReportPrice": "100 $",
     "extraConsultingPrice": "150 $",
-    "extraConsultingReport": "Additional consulting/Report"
+    "extraConsultingReport": "Additional consulting/Report",
+        "price" : "$"
+
 
 }

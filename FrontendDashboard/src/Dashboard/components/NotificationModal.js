@@ -36,7 +36,7 @@ const NotificationModal = ({ isOpen, notifications, onClose, position }) => {
               notifications.map((notification, index) => (
                 <li key={index} className="border-b p-2">
                     <div className='flex w-full space-x-[50px] rtl:space-x-reverse' >
-                    <Link className='flex w-full space-x-[50px] rtl:space-x-reverse'  to={`/inbox-details/${notification.number_inbox}`}>
+                    <Link className='flex w-full space-x-[50px] rtl:space-x-reverse'  to={`/inbox`}>
                     <span className=' '>{notification.subject}</span>
                   <span>{notification.content.substring(0, 50)}...</span>
                   </Link>

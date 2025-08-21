@@ -222,7 +222,7 @@ const Questionlist = (props) => {
                                                         {/* <span className=' '>{percent}%</span> */}
                                                         <span>{actionText}</span>
                                                     </Link>
-                                                    <div className='w-full'>
+                                                    <div className='w-full ltr:pr-[20px] rtl:pl-[20px]'>
                                                         <div className="bg-gray-200 rounded-full h-2.5">
                                                             <div
                                                                 className="bg-[#E4E2FF] rounded-full h-2.5"

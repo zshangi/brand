@@ -117,7 +117,7 @@ const AccountSetting = () => {
                                                  </div>
                      
                                                  {/* Display Price */}
-                                                 <div className="flex items-center justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] font-bold">
+                                                 <div className="flex items-center justify-center w-[200px] h-[60px] border-b border-b-[#DCD9FF] text-[#4d4d4d] ">
                      
                      
                                                      <Form.Control

@@ -1,10 +1,21 @@
 import React from 'react';
-import { BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import {
+  BarChart,
+  Bar,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from 'recharts';
+import { useTranslation } from 'react-i18next';
 
 const BarVertical = (props) => {
+  const { t, i18n } = useTranslation(); // For multi-language support
   const { data: rawData = [], yLabel = '', dataKey } = props;
 
-  // Transform incoming data
+  // Transform incoming data – keep values as numbers
   const data = rawData.map((item) => ({
     name: item.datasery,
     uv: Number(item[dataKey]),
@@ -12,6 +23,7 @@ const BarVertical = (props) => {
 
   const colors = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', 'red', 'pink'];
 
+  // Custom triangle path
   const getPath = (x, y, width, height) => {
     return `M${x},${y + height}
       C${x + width / 3},${y + height} 
@@ -25,38 +37,36 @@ const BarVertical = (props) => {
 
   const TriangleBar = (props) => {
     const { fill, x, y, width, height } = props;
-
-    // Prevent drawing outside bounds (important for small heights)
-    const safeHeight = Math.max(height, 0); // Avoid negative
+    const safeHeight = Math.max(height, 0); // Prevent negative height
     return <path d={getPath(x, y, width, safeHeight)} stroke="none" fill={fill} />;
   };
 
   return (
-    <ResponsiveContainer width="100%" height="100%" style={{ fontSize: '10px',direction:'ltr' }}>
+    <ResponsiveContainer width="100%" height="100%" style={{ fontSize: '10px', direction: 'ltr' }}>
       <BarChart
         data={data}
         margin={{
           right: 30,
-          left: 30,    // Adjusted for YAxis label
-           // Extra for XAxis labels
+          left: 30,
         }}
       >
         <CartesianGrid strokeDasharray="3 3" />
-        
-        {/* XAxis with proper interval and tick styling */}
+
+        {/* XAxis - rotated labels */}
         <XAxis
           dataKey="name"
-          interval={0} // Show all labels
+          interval={0}
           angle={-20}
           textAnchor="end"
-          height={30} // Reserve space for rotated labels
+          height={50} // Extra space for rotated labels
           tick={{ fontSize: 10 }}
         />
 
-        {/* YAxis with fixed width and proper label positioning */}
+        {/* YAxis - formatted with thousand separators */}
         <YAxis
           width={70}
           tick={{ fontSize: 10 }}
+          tickFormatter={(value) => value.toLocaleString(i18n.language)} // 👈 Format Y-axis
           label={{
             value: yLabel,
             angle: -90,
@@ -64,12 +74,18 @@ const BarVertical = (props) => {
             dx: -20,
             style: { fontSize: '10px', fill: '#333' },
           }}
+          domain={[0, 'dataMax']} // Prevents issues when data is missing
         />
 
-        {/* Tooltip on hover */}
-        <Tooltip formatter={(value) => Number(value).toFixed(2)} />
+        {/* Tooltip - formatted numbers */}
+        <Tooltip
+          formatter={(value) => {
+            const formatted = Number(value).toLocaleString(i18n.language); // 👈 Format tooltip
+            return [formatted]; // Optional: add unit like [formatted, 'Value']
+          }}
+        />
 
-        {/* Bar with triangle shape and top label */}
+        {/* Bar with triangle shape and formatted top label */}
         <Bar
           dataKey="uv"
           shape={<TriangleBar />}
@@ -77,7 +93,7 @@ const BarVertical = (props) => {
             position: 'top',
             fill: '#000',
             fontSize: 10,
-            formatter: (value) => Number(value).toFixed(2),
+            formatter: (value) => Number(value).toLocaleString(i18n.language), // 👈 Format label
           }}
         >
           {data.map((entry, index) => (

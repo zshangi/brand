@@ -18,7 +18,7 @@
     "receive1report": "دریافت ۱ گزارش ۳۶۰ درجه",
     "receive2report": "دریافت ۲ گزارش ۳۶۰ درجه",
     "receive4report": "دریافت ۴ گزارش ۳۶۰ درجه",
-    "buyplan": "خرید طرح",
+    "buyplan": "خرید",
     "receivespecialsolutions": "راه حل های اختصاصی و شخصی سازی شده",
     "40salesanalysis": "بیشتر از ۴۰ ابزار تحلیل سیستم فروش",
     "20marketingadzanalysis": "بیشتر از ۲۰ سنجه بازاریابی و تبلیغات",
@@ -41,6 +41,7 @@
     "extraReportPrice": " میلیون تومان",
     "extraConsultingPrice": "میلیون تومان",
     "extraConsultingReport": " گزارش / مشاوره اضافه",
-    "buy": "خرید"
+    "buy": "خرید",
+    "price" : "میلیون تومان"
 
 }

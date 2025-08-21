@@ -18,7 +18,7 @@ const DataSeries = (props) => {
   const dataseries = props.dataseries || [];
   const setDataseries = props.setDataseries;
   const selectedBrand = props.selectedBrand;
-  const ref = props.ref 
+  const ref = props.ref
   const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
   const [idDelete, setIdDelete] = useState()
   const [isAlertModalChooseDataseries, setIsAlertModalChooseDataseries] = useState(false)
@@ -192,18 +192,19 @@ const DataSeries = (props) => {
             </div>
 
 
-
             {/* Filter by Status */}
-            <div className="flex flex-col justify-center items-center w-[300px] text-center ">
+            <div className="flex flex-col justify-center items-center w-[200px] text-center ">
               <span>{t('analysis:status')}</span>
 
             </div>
-                 <div className="flex flex-col justify-center items-center w-[300px] text-center ">
-              <span>تاریخ شروع</span>
-
+            <div className="flex flex-col justify-center items-center w-[200px] text-center ">
+              <span>از تاریخ</span>
+            </div>
+                 <div className="flex flex-col justify-center items-center w-[200px] text-center ">
+              <span>تا تاریخ</span>
             </div>
 
-            <div className='flex w-[calc(100%-850px)] justify-end  '>
+            <div className='flex w-[calc(100%-900px)] justify-end  '>
               <div className="flex items-center px-6 py-2">
                 <Link ref={ref} className="w-[100px] h-[35px] flex justify-center rounded-[4px] items-center bg-[#8e54e9] text-[#fff]" to="/report">
                   {t('analysis:ReportRequest')}
@@ -215,8 +216,8 @@ const DataSeries = (props) => {
           </div>
 
           <div className="flex flex-col  px-[20px] scrollbar-track-[#fff] overflow-x-hidden">
-      
-           {filteredRows.map((item, index) => (
+
+            {filteredRows.map((item, index) => (
               <React.Fragment key={index}>
 
 
@@ -232,7 +233,7 @@ const DataSeries = (props) => {
 
 
 
-                  <div className="flex flex-col justify-center  items-start text-left w-[250px] h-[40px] px-6 py-4 rounded-[2px]">
+                  <div className="flex flex-col justify-center  items-start text-left w-[280px] h-[40px] px-6 py-4 rounded-[2px]">
                     <Link className=' ' to={`/questionnaire/${item._id}`}>{item.name}</Link>
                     <span className='text-[11px] font-[500]'>
                       {i18n.language === 'en' ?
@@ -244,7 +245,7 @@ const DataSeries = (props) => {
 
 
 
-                  <div className="flex justify-center items-center  w-[300px] ">
+                  <div className="flex justify-center items-center  w-[200px] ">
                     <div className="flex flex-col items-center w-full text-center">
                       <span className="text-[13px] font-[700]  ">{formatNumber(item.percentComplete, i18n.language)}%</span>
                       <span className="text-[11px] font-[400]">
@@ -262,10 +263,19 @@ const DataSeries = (props) => {
                     </div>
                   </div>
 
-                  <div className="flex justify-center items-center  w-[300px] ">
+                  <div className="flex justify-center items-center  w-[200px] ">
                     <div className="flex flex-col items-center w-full text-center">
                       <span className="text-[11px] font-[400]">
-                   {formatToShamsi(item.start_date)}
+                        {formatToShamsi(item.start_date)}
+
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center items-center  w-[200px] ">
+                    <div className="flex flex-col items-center w-full text-center">
+                      <span className="text-[11px] font-[400]">
+                        {formatToShamsi(item.end_date)}
 
                       </span>
                     </div>
@@ -275,9 +285,7 @@ const DataSeries = (props) => {
 
 
 
-
-
-                  <div className="flex w-[calc(100%-850px)] justify-end px-6 py-4 space-x-[32px] rtl:space-x-reverse">
+                  <div className="flex w-[calc(100%-900px)] justify-end px-6 py-4 space-x-[32px] rtl:space-x-reverse">
 
                     <img src={'/images/icons/edit.svg'} onClick={() => handleEdit(item)} alt="edit icon" className='cursor-pointer' />
                     <img src={'/images/icons/trash.svg'} onClick={() => [setIdDelete(item._id), setIsAlertModalDelete(true)]} alt="trash icon" className='cursor-pointer' />
@@ -325,30 +333,30 @@ const DataSeries = (props) => {
 
 
 
-     {isAlertModalDelete && (
+      {isAlertModalDelete && (
         <>
           <AlertModal
             title={t('analysis:delDataSeriesTitle')}
-            text= {t('analysis:deletedataseries')}
+            text={t('analysis:deletedataseries')}
             onClick={() => setIsAlertModalDelete(false)} // Close modal handler
             cancleButton={true}
-       submitButton={{
-                        text: t('public:confirm'),
-                        onClick: handleDel,
-                    }}
+            submitButton={{
+              text: t('public:confirm'),
+              onClick: handleDel,
+            }}
 
           />
         </>
       )}
 
- 
+
       {isAlertModalChooseDataseries && (
         <>
           <AlertModal
             title={t('public:notselect_title')}
             text={t('public:notselect_text')}
             onClick={() => setIsAlertModalChooseDataseries(false)} // Close modal handler
-       
+
           />
         </>
       )}

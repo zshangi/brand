@@ -15,9 +15,9 @@ export const sampleChartData = {
   },
   I12: {
     fa: [
-      { datasery: "تابستان ۱۴۰۳", I12: 3000000 },
-      { datasery: "بهار ۱۴۰۳", I12: 2000000 },
-      { datasery: "پاییز ۱۴۰۳", I12: 5000000 },
+      { datasery: "تابستان ۱۴۰۳", I12: 60 },
+      { datasery: "بهار ۱۴۰۳", I12: 100 },
+      { datasery: "پاییز ۱۴۰۳", I12: 30 },
     ],
     en: [
       { datasery: "summer- 2025", I12: 3000000 },
@@ -40,9 +40,9 @@ export const sampleChartData = {
   },
     I32: {
     fa: [
-      { datasery: "تابستان ۱۴۰۳", I32: 3000000 },
-      { datasery: "بهار ۱۴۰۳", I32: 8000000 },
-      { datasery: "پاییز ۱۴۰۳", I32: 5000000 },
+      { datasery: "تابستان ۱۴۰۳", I32: 200 },
+      { datasery: "بهار ۱۴۰۳", I32: 100 },
+      { datasery: "پاییز ۱۴۰۳", I32: 160 },
     ],
     en: [
       { datasery: "summer- 2024", I32: 3000000 },

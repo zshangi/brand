@@ -87,20 +87,7 @@ function Auth() {
             </div>
 
           </div>
-          <div className='flex flex-col justify-end h-[182px] space-y-[5px] p-[16px] text-white' style={{ direction: 'ltr' }}>
-            <div className='flex w-[full] justify-center items-center font-[500] text-[10px] space-x-2 '>
-              <div >Terms & conditions</div>
-              <div className='w-[5px] h-[5px] bg-white rounded-full m-2'></div>
-              <div> Privacy policy</div>
-              <div className='w-[5px] h-[5px] bg-white rounded-full m-2'></div>
 
-              <div> Support</div>
-            </div>
-            <div className='flex justify-center items-center font-[400] text-[10px] space-x-1'>
-              <img src={'/images/icons/copyright.svg'} />
-              <span>2022 Platformation. All rights reserved</span>
-            </div>
-          </div>
         </div>
      
 

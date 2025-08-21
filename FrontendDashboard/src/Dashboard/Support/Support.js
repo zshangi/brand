@@ -134,10 +134,10 @@ const Support = () => {
                 <span className='text-[14px] font-bold text-[#a5a5a5]'>
                   {currentLang === 'en' ? 'To get started, use the guides here.' :
                     <div className='flex space-x-[4px] rtl:space-x-reverse items-center justify-center '>
-                      <span>برای شروع، از راهنماهایی که در</span>
-                      <Link to="" >
+                      <span>برای شروع، از راهنماهایی که این صفحه</span>
+                      {/* <Link to="" >
                         <span className="text-[14px] font-bold text-[#8e54e9]">اینجا</span>
-                      </Link>
+                      </Link> */}
 
                       <span>قرار دارد استفاده کنید</span>
                     </div>

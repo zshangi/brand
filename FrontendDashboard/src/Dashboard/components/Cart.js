@@ -20,8 +20,8 @@ const Cart = ({ color, title_en, title_fa, icon, to, width, height,hoverIcon }) 
     <div
       className={`flex flex-col justify-center items-center w-[288px] h-[176px] ${isHovered ?  'bg-[#8e54e9]' : 'bg-[#f4f5ff] '} space-y-[16px] rounded-[20px] p-[24px] text-[#8e54e9] hover:text-[#fff] text-[18px] font-[700] ltr:border-l-[8px] rtl:border-r-[8px] shadow-md`}
       style={isHovered ? {
-         borderLeftColor: '#8e54e9',
-        borderRightColor: '#8e54e9'
+         borderLeftColor: color,
+        borderRightColor: color
       } : {
        borderLeftColor: color,
         borderRightColor: color,}}
