@@ -23,9 +23,8 @@
   src: url('./fonts/Iransans/IRANSans.ttf') format('truetype');
   }
 .middle-scroll {
-    overflow-y: auto;
-    height: 100%; /* or appropriate height */
-  }
+  overflow-y: auto;
+  max-height: calc(100vh - 64px);  }
 .fontRegular {
   font-family: 'Iransans';
 }  

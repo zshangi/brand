@@ -46,19 +46,32 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
             window.removeEventListener('resize', handleResize);
         };
     }, []);
+
     useEffect(() => {
         const handleWheel = (event) => {
-            const middle = document.querySelector('.middle-scroll');
-            if (!middle) return;
+            const middleScroll = document.querySelector('.middle-scroll');
+            if (!middleScroll) return;
 
-            middle.scrollTop += event.deltaY;
-            event.preventDefault();
+            // Only prevent default if we're scrolling inside a non-scrollable element
+            const isScrollableElement = ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName);
+            if (isScrollableElement) return;
+
+            // Prevent default only if we handle the scroll
+            if (Math.abs(event.deltaY) > 0) {
+                middleScroll.scrollTop += event.deltaY;
+                event.preventDefault(); // Prevent native page scroll
+            }
         };
 
-        document.addEventListener('wheel', handleWheel, { passive: false });
+        const middleScroll = document.querySelector('.middle-scroll');
+        if (middleScroll) {
+            middleScroll.addEventListener('wheel', handleWheel, { passive: false });
+        }
 
         return () => {
-            document.removeEventListener('wheel', handleWheel);
+            if (middleScroll) {
+                middleScroll.removeEventListener('wheel', handleWheel);
+            }
         };
     }, []);
 
@@ -85,12 +98,12 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                 .catch((error) => {
                     console.error('Error fetching inbox:', error);
                 });
-        }else{
+        } else {
             navigate('/')
         }
         setUsername(userInfo?.username)
-        
-             
+
+
     }, []);
 
 
@@ -138,7 +151,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
     return (
         <>
             {isMobile ?
-                <div className="flex items-center justify-center h-screen fontRegular w-screen bg-white text-black text-center px-4">
+                <div className="flex items-center justify-center fontRegular w-screen bg-white text-black text-center px-4">
                     <p style={{ fontSize: '18px', lineHeight: '1.5' }}>
                         {i18n.language === 'fa' ?
                             <>
@@ -152,7 +165,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                     </p>
                 </div>
                 :
-                <div className=' flex w-full  text-[#4d4d4d]  fontRegular h-screen overflow-hidden '>
+                <div className=' flex w-full  text-[#4d4d4d]  fontRegular   '>
 
                     <div className={`hidden md:flex flex-col h-[100%] min-h-[1200px] ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] `}>
                         <div className='flex w-full h-[148px]  justify-center items-center'>
@@ -162,7 +175,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                                 <img src={'/images/logoclosemenu.svg'} alt="Logo" />
                             }
                         </div>
-                        <div className='flex w-full  h-[calc(100% - 148px)] '>
+                        <div className='flex w-full  h-[calc(100% - 148px)] bg-black '>
                             <MenuLeft activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
                         </div>
                     </div>

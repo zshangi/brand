@@ -130,7 +130,7 @@ const MenuLeft = (props) => {
     return (
 
         <>
-            <div className={` relative   bg-[#00017B] ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
+            <div className={` relative h-full   bg-[#00017B] ${wideMenu ? 'w-[224px]' : 'w-[80px]'}  `}>
 
                 <div onClick={() => setWideMenu(!wideMenu)} className={`flex justify-center items-center w-[50px] absolute h-[50px] bg-[#00017B] rounded-full ltr:right-[-18px] rtl:left-[-18px] ${arrowdown ? 'top-[480px]' : 'top-[455px]'} `}>
                     {wideMenu ? <HiMiniChevronLeft color={'white'} size={15} /> : <HiMiniChevronRight color={'white'} size={15} />}
