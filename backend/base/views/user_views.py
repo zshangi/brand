@@ -131,7 +131,7 @@ def verify_code(request):
             profile.save()
 
             # --- Send Welcome Email ---
-            subject_email = "Welcome to MetrixZ" if language == 'en' else "به متریکز خوش آمدید"
+            subject_email = "Welcome to MetrixZ" if language == 'en' else "به متریکس خوش آمدید"
             from_email = 'MetrixZ <metrixz.site@gmail.com>'
             to_email = [user.email]
 
