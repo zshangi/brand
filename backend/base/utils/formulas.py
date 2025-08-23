@@ -162,13 +162,12 @@ def I15(answers):
 def I16(answers):
     try:
         I1_value = I1(answers)
-        QB22 = answers.get("QB.22")
-        QB23 = answers.get("QB.23")
-        QB24 = answers.get("QB.24")
-        QA10 = answers.get("QA.10")
-        term1 = QB_01_17(answers) + QB22 + QB23 + QB24
-        term2 = QA10 / I1_value
-        return term1 / term2
+        term1 = QB_01_17(answers)
+        term2 =  term1 + answers.get("QB.18", 0) + answers.get("QB.19", 0) + answers.get("QB.20", 0) + answers.get("QB.22", 0) + answers.get("QB.23", 0) + answers.get("QB.24", 0)
+       
+        QA10 = answers.get("QA.10",0)
+        term3 = QA10 / I1_value
+        return term2 / term3
     except:
         return 0
     

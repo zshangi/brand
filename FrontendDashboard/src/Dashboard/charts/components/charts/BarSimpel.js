@@ -29,6 +29,13 @@ const CustomBarShape = (props) => {
 };
 
 // Custom Tooltip with formatted numbers
+
+const BarSimpel = (props) => {
+  const { t, i18n } = useTranslation(['public', 'chart']);
+  const data = props.data || [];
+  const color = props.color || '#0000C4';
+  const dataKey = props.dataKey;
+  const yLabel = props.yLabel || '';
 const CustomTooltip = ({ active, payload, label }) => {
   const { t } = useTranslation(['public', 'chart']);
 
@@ -38,20 +45,13 @@ const CustomTooltip = ({ active, payload, label }) => {
       <div className="custom-tooltip" style={{ backgroundColor: '#fff', padding: '8px', border: '1px solid #ccc', borderRadius: '4px' }}>
         <p className="label" style={{ margin: 0 }}><strong>{label}</strong></p>
         <p className="value" style={{ margin: 0, color: payload[0].color }}>
-          {t('public:people')} {value}
+         {yLabel} {value}
         </p>
       </div>
     );
   }
   return null;
 };
-
-const BarSimpel = (props) => {
-  const { t, i18n } = useTranslation(['public', 'chart']);
-  const data = props.data || [];
-  const color = props.color || '#0000C4';
-  const dataKey = props.dataKey;
-  const yLabel = props.yLabel || '';
 
   const isEmpty = !data || data.length === 0;
 

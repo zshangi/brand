@@ -163,7 +163,7 @@ const Questionlist = (props) => {
                                     </div>
                                     <div className='flex'>
                                         <img src={'/images/icons/sms-tracking.svg'} className='pr-[8px]  rtl:pl-[8px]' />
-                                        <span className='text-[11px] font-[400] text-[#4d4d4d]'>info@iranbrandacademy.com</span>
+                                        <span className='text-[11px] font-[400] text-[#4d4d4d]'>{datasery.brandprofile?.website}</span>
                                     </div>
                                 </div>
                             </div>

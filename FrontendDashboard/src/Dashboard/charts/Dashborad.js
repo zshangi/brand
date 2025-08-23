@@ -1218,7 +1218,7 @@ const Dashborad = (props) => {
                                             <GaugeChart
                                                 percentage={
                                                     !exampleChart_shown
-                                                        ? Number(newestDataSeries?.indicators?.I50)?.toFixed(2) || ''
+                                                        ? Number(newestDataSeries?.indicators?.I50)?.toFixed(0) || ''
                                                         : '60'
                                                 } grayColor={'#EBEBEE'} purpleColor={'#FF9800'} />
                                         </div>

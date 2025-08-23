@@ -174,14 +174,21 @@ function VerifyCode(props) {
                                 </div>
 
                                 <div className='flex flex-col space-y-[16px] py-[40px]'>
-
+                   <button
+                                        className=" h-[37px] rounded-[4px] text-[#fff]  font-[700] text-[12px]   bg-[#8E54E9]"
+                                        type="button"
+                                        onClick={() => setShowModalVerify(false)}
+                                    >
+                                       ورود کد تایید ارسال شده 
+                                    </button>
                                     <button
-                                        className=" h-[37px] rounded-[4px] text-[#fff]  font-[700] text-[14px]   bg-[#8E54E9]"
+                                        className=" h-[37px] rounded-[4px] text-[#8e54e9]  font-[700] text-[14px]   border border-[#8E54E9]"
                                         type="button"
                                         onClick={hableChangeEmail}
                                     >
                                         {t('changeemail')}
                                     </button>
+                                     
                                 </div>
 
 
@@ -235,7 +242,14 @@ function VerifyCode(props) {
                                         type="button"
                                         onClick={hableChangeEmail}
                                     >
-                                        {t('changeemail')}
+                                       {t('auth:changeemail')}
+                                    </button>
+                                          <button
+                                        className=" h-[37px] rounded-[4px] text-[#8E54E9]  font-[700] tex-[12px]  border border-[#8E54E9]"
+                                        type="button"
+                                        onClick={() => setreShowModalVerify(false)}
+                                    >
+                                       ورود کد ارسالی به آدرس ایمیل/ تلفن همراه
                                     </button>
                                 </div>
 

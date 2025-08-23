@@ -247,7 +247,7 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
     <>
 
 
-      <div className={`flex flex-col space-y-[32px]  }`} style={{ width: '100%' }}>
+      <div className={`flex flex-col space-y-[32px] h-full  }`} style={{ width: '100%' }}>
 
 
         <div className='w-full bg-[#00017b] h-[50px] '>

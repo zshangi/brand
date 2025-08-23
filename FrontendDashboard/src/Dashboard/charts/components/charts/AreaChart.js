@@ -11,7 +11,15 @@ import {
 import { useTranslation } from 'react-i18next';
 
 // Custom Tooltip Component
-const CustomTooltip = ({ active, payload, label }) => {
+
+
+const Test = (props) => {
+  const data = props.data && props.data.length > 0 ? props.data : [{ datasery: '', [props.dataKey]: 0 }];
+  const dataKey = props.dataKey;
+  const yLabel = props.yLabel;
+  const xLabel = props.xLabel;
+  const color = props.color || '#0000C4'
+  const CustomTooltip = ({ active, payload, label, }) => {
   const { t } = useTranslation(['public', 'chart']);
 
   if (active && payload && payload.length) {
@@ -21,7 +29,7 @@ const CustomTooltip = ({ active, payload, label }) => {
     return (
       <div className="custom-tooltip" style={{ backgroundColor: "#fff", padding: "5px", border: "1px solid #ccc" }}>
         <p className="label">{label}</p>
-        <p className="value">{`${t('public:people')} ${formattedValue}`}</p>
+        <p className="value">{yLabel} {formattedValue}</p>
       </div>
     );
   }
@@ -29,14 +37,10 @@ const CustomTooltip = ({ active, payload, label }) => {
   return null;
 };
 
-const Test = (props) => {
+
   const { t } = useTranslation(['public', 'chart']);
 
-  const data = props.data && props.data.length > 0 ? props.data : [{ datasery: '', [props.dataKey]: 0 }];
-  const dataKey = props.dataKey;
-  const yLabel = props.yLabel;
-  const xLabel = props.xLabel;
-  const color = props.color || '#0000C4'
+
 
   const isEmpty = !props.data || props.data.length === 0;
 
