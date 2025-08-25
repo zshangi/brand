@@ -7,6 +7,8 @@ import { Form } from 'react-bootstrap';
 import axios from 'axios';
 import AlertModal from '../../components/AlertModal';
 import DropDown from "../../../components/DropDown";
+import { useNavigate } from "react-router-dom";
+
 // Helper: Get last day of month
 function getLastDayOfMonth(date) {
     const year = date.getFullYear();
@@ -51,7 +53,7 @@ function generatePeriodOptions(anchorStart, anchorEnd, countBefore = 10, countAf
     return options;
 }
 
-function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, dataseries }) {
+function DataSeriesPeriodPicker({ sp, selectedBrand, setDataseries, dataseries }) {
     const [dataseries_name, setDataseries_name] = useState('');
     const [selectedDate, setSelectedDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
@@ -59,6 +61,9 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
     const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false);
     const [isDataseryEmpty, setIsDataseryEmpty] = useState(false);
     const [isDatasery, setIsDatasery] = useState(false);
+    const [lastDatasery, setLastDatasery] = useState();
+    let navigate = useNavigate();
+
     const [periodOptions, setPeriodOptions] = useState([]);
     const [selectedPeriodIndex, setSelectedPeriodIndex] = useState(null); // index like -10 to +10
     {/* State for dropdown */ }
@@ -115,13 +120,13 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                 // Default to original period (index 0 offset)
                 setSelectedPeriodIndex(0);
                 setSelectedDate(anchorStart);
-                setEndDate(calculateEndDate(anchorStart, qa07));
+                setEndDate(calculateEndDate(anchorStart, sp));
             }
         } else {
             setIsDatasery(false);
             setPeriodOptions([]);
         }
-    }, [dataseries, qa07]);
+    }, [dataseries, sp]);
 
     const handleDateChange = (value) => {
         if (!value) return;
@@ -129,24 +134,14 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
         setSelectedDate(gregorianDate);
         setOpenCalendar(false);
 
-        const calculatedEnd = calculateEndDate(gregorianDate, qa07);
+        const calculatedEnd = calculateEndDate(gregorianDate, sp);
         setEndDate(calculatedEnd);
     };
 
-    const handlePeriodSelect = (e) => {
-        const index = parseInt(e.target.value, 10);
-        const option = periodOptions.find(opt => opt.index === index);
-        if (option) {
-            setSelectedPeriodIndex(index);
-            setSelectedDate(option.value.start); // already a native Date
-            setEndDate(option.value.end);         // already a native Date
-        }
-    };
 
     const handle_add_Dataseries = (e) => {
         axios.get(`/api/v1/analysis/initial-setting/${selectedBrand}/`)
             .then(response => {
-
                 e.preventDefault();
                 if (!dataseries_name || !selectedDate) {
                     setIsDataseryEmpty(true);
@@ -167,6 +162,7 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                 axios.post('api/v1/analysis/data-series/add-data-series/', data)
                     .then(response => {
                         setDataseries(response.data.dataseries);
+                        // setLastDatasery(dataseries[dataseries.length]._id)
                         setDataseries_name('');
                         setIsAlertModalSubmit(true);
                         setSelectedDate(null);
@@ -282,7 +278,11 @@ function DataSeriesPeriodPicker({ qa07 = 30, selectedBrand, setDataseries, datas
                     text={t('public:submitmodal_text')}
                     onClick={() => setIsAlertModalSubmit(false)}
                     icon={'/images/icons/tick-square.svg'}
-                />
+                        submitButton={{
+                        text: t('analysis:completeQuestionnaire'),
+                        onClick: () => navigate(`/questionnaire/${lastDatasery}`),
+                    }} />
+                
             )}
 
             {isDataseryEmpty && (

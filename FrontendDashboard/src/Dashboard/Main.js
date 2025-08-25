@@ -167,7 +167,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                 :
                 <div className=' flex w-full  text-[#4d4d4d]  fontRegular   '>
 
-                    <div className={`hidden md:flex flex-col h-[100%] min-h-[1200px] ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] `}>
+                    <div className={`hidden md:flex flex-col ${wideMenu ? 'w-[224px]' : 'w-[80px]'} bg-[#00017b] `}>
                         <div className='flex w-full h-[148px]  justify-center items-center'>
                             {wideMenu ?
                                 <img src={'/images/logowhite.svg'} alt="Logo" />
@@ -175,7 +175,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
                                 <img src={'/images/logoclosemenu.svg'} alt="Logo" />
                             }
                         </div>
-                        <div className='flex w-full  h-[calc(100% - 148px)] bg-black '>
+                        <div className='flex w-full  h-[calc(100% - 148px)] bg-slate-400 '>
                             <MenuLeft activeItem={activeItem} setActiveItem={setActiveItem} wideMenu={wideMenu} setWideMenu={setWideMenu} brands={brands} percentComplete={percentComplete} />
                         </div>
                     </div>
@@ -263,7 +263,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
 
 
 
-                        <div className={`flex-1   float-right bg-white rtl:float-left  w-[100%] h-[calc(100%-64px)] middle-scroll ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] `}  >
+                        <div className={`flex-1   float-right bg-white rtl:float-left  w-[100%] h-[calc(100%-64px)] ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] `}  >
                             {children}
                         </div>
                     </div>

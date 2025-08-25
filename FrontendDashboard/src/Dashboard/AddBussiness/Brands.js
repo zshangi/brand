@@ -10,11 +10,13 @@ import { formatNumber } from '../../utils/numberUtils'
 import AlertModal from '../../Dashboard/components/AlertModal'
 import { Link } from 'react-router-dom'
 import GuideModal from './components/GuideModal';
+import { useNavigate } from "react-router-dom";
 
 
 const AddBusiness = (props) => {
   const { t } = useTranslation('addBusiness');
   const { i18n } = useTranslation();
+  let navigate = useNavigate();
 
   const [isAlertModalVisible, setIsAlertModalVisible] = useState(false);
   const [isAlertEndSubscriptionVisible, setIsAlertEndSubscriptionVisible] = useState(false);
@@ -34,7 +36,7 @@ const AddBusiness = (props) => {
   const [companies, setCompanies] = useState([]);
   const [isExistingCompany, setIsExistingCompany] = useState(false);
   const [isAlertModalSubmit, setIsAlertModalSubmit] = useState(false);
-
+  const [last‌Brand, setLast‌Brand] = useState('')
   // ******************************************************************************
 
   const scrollTargetRef = useRef(null); // add this near top
@@ -141,29 +143,41 @@ const AddBusiness = (props) => {
     if (company === '' || brand === '' || typeCompany === '') {
       setIsAlertModalVisible(true)
     } else {
-        e.preventDefault();
-        const data = {
-          company_name: company,
-          company_type: typeCompany,
-          brand_name: brand,
-          user_id: userInfo.id
-        };
-
-        axios.post('api/v1/brands/add-brand-profile/', data)
-          .then(response => {
-            console.log('Brand profile created:', response.data.brands);
-            setBrands(response.data.brands);
-            setBrand('')
-            setCompany('')
-            setIsAlertModalSubmit(true)
-          })
-          .catch(error => {
-            console.error('Error creating brand profile:', error);
-          });
+      e.preventDefault();
+      const data = {
+        company_name: company,
+        company_type: typeCompany,
+        brand_name: brand,
+        user_id: userInfo.id
       };
-    }
 
-  
+      axios.post('api/v1/brands/add-brand-profile/', data)
+        .then(response => {
+          console.log('Brand profile created:', response.data.brands);
+          setBrands(response.data.brands);
+
+          // Filter brands where company.user matches userInfo.id, then find max _id
+          const filteredBrands = response.data.brands.filter(brand => brand.company?.user === userInfo.id);
+
+          if (filteredBrands.length > 0) {
+            const maxId = Math.max(...filteredBrands.map(brand => brand._id));
+            setLast‌Brand(maxId);
+          } else {
+            // Optional: handle case where no brands belong to the user
+            setLast‌Brand(null);
+          }
+
+          setBrand('');
+          setCompany('');
+          setIsAlertModalSubmit(true);
+        })
+        .catch(error => {
+          console.error('Error creating brand profile:', error);
+        });
+    };
+  }
+
+
 
 
 
@@ -402,11 +416,15 @@ const AddBusiness = (props) => {
       {isAlertModalSubmit && (
         <AlertModal
           title={t('public:submitmodaladd_title')}
-          text={t('public:submitmodal_text')}
+          text={t('addBusiness:suceessaddbusiness_text')}
           onClick={() =>
             setIsAlertModalSubmit(false) // Close modal
             // Redirect immediately
           } icon={'/images/icons/tick-square.svg'}
+          submitButton={{
+            text: t('addBusiness:completeBusiness'),
+            onClick: () => navigate(`/add-business/${last‌Brand}`),
+          }}
 
         />
       )}

@@ -250,7 +250,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ? (
         <>
 
-          <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] space-y-[32px] pb-[250px] ${getAnimationClass}`}>
+          <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] space-y-[32px] ${getAnimationClass}`}>
 
             {/* offering type */}
             <div className='flex  w-[100%] '>

@@ -18,5 +18,6 @@
   "alertmodal_report_title" :"شما قبلا برای این دسته اطلاعات درخواست گزارش داده است",
   "alertmodal_report_text" : "ایا برای درخواست مجدد آن مطمئن هستید؟",
   "emptyselecteditems_title" : "شما دسته اطلاعاتی انتخاب نکرده اید",
-  "emptyselecteditems_text" : "برای درخواست گزارش بایستی حداقل یک دسته اطلاعات انتخاب کرد"
+  "emptyselecteditems_text" : "برای درخواست گزارش بایستی حداقل یک دسته اطلاعات انتخاب کرد",
+  "downloadreport" : "دانلود گزارش"
 }

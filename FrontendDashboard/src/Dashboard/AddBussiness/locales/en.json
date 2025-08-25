@@ -76,7 +76,7 @@
   "a2-37": "Games and Entertainment",
   "a2-38": "Cafes, Restaurants, and Hospitality",
   "a2-39": "Other",
-  "a2-40" : "Construction",
+  "a2-40": "Construction",
   "q3": "3. What type of business do you run?",
   "a3-1": "Retail Store",
   "a3-2": "Manufacturer",
@@ -150,5 +150,8 @@
   "commonCurrency": "7. What currency do you use?",
   "selectCurrency": "select",
   "modalEditBusinessTitle": "Are you sure you want to change the information?",
-"modalEditBusinessText" : "By changing the information you enter in this section, our assessments of your business status may change. Also, if you have previously requested a report, the reports prepared for you will be based on your current information, not the new information you are entering."
+  "modalEditBusinessText": "By changing the information you enter in this section, our assessments of your business status may change. Also, if you have previously requested a report, the reports prepared for you will be based on your current information, not the new information you are entering.",
+  "completeBusiness": "Complete Business",
+    "suceessaddbusiness_text" : "New Brand is added successfully"
+
 }

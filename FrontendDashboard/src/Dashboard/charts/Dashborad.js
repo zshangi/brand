@@ -852,7 +852,7 @@ const Dashborad = (props) => {
                                         <CartChart
                                             title={getLocalizedValue(index['I30']?.titleEn, index['I30']?.titleFa)}
                                             subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                            value={!exampleChart_shown ? data?.dataseries[data.dataseries.length - 1]?.indicators?.I5 : '5000000'}
+                                            value={!exampleChart_shown ? data?.dataseries[data.dataseries.length - 1]?.indicators?.I30 : '5000000'}
                                             growValue={!exampleChart_shown ? calculateGrowth('I30') : '-4'}
                                             color={'#75AAFF'}
                                             onClick={() => handle_definition_modal("I30")}
@@ -862,7 +862,7 @@ const Dashborad = (props) => {
                                         <CartChart
                                             title={getLocalizedValue(index['I35']?.titleEn, index['I35']?.titleFa)}
                                             subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                            value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I16) : '7000000'}
+                                            value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I35) : '7000000'}
                                             growValue={!exampleChart_shown ? calculateGrowth('I35') : '+4'}
 
                                             color={'#FFCC00'}
@@ -873,7 +873,7 @@ const Dashborad = (props) => {
                                         <CartChart
                                             title={getLocalizedValue(index['I48']?.titleEn, index['I48']?.titleFa)}
                                             subTitle={t('chart:I3_text', { SP: `${QA07}` })}
-                                            value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I13) : '40'}
+                                            value={(!exampleChart_shown) ? (data?.dataseries[data.dataseries.length - 1]?.indicators?.I48) : '40'}
                                             growValue={!exampleChart_shown ? calculateGrowth('I48') : '+7'}
 
                                             color={'#8E54E9'}

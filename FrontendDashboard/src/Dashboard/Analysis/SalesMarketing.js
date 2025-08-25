@@ -37,6 +37,7 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
   const [selectedBrand, setSelectedBrand] = useState(null);
   const [selectedBrandName, setSelectedBrandName] = useState(null);
   const [percentComplete, setPercentComplete] = useState(0);
+  const [sp,setSp] = useState('')
 
   const guideRef1 = useRef(null);
   const guideRef2 = useRef(null);
@@ -68,6 +69,9 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
         // Find the active brand
         const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
         console.log(activeBrand)
+        setSp(activeBrand.initialsettingbrand.QA07)
+
+
         setSelectedBrand(activeBrand._id);
         setPercentComplete(activeBrand.percentComplete)
         setSelectedBrandName(activeBrand.name)
@@ -320,6 +324,7 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
   selectedBrand={selectedBrand} 
   setDataseries={setDataseries}
   dataseries={dataseries}
+  sp={sp}
   onChange={(p) => setPeriod(p)}
 />
    

@@ -76,23 +76,23 @@ const ReportTable = (props) => {
 
                 <div className="flex w-full justify-start items-center  bg-[#DCD9FF] rounded-[8px] h-[50px] text-[13px] font-[700] text-[#8e54e9]  ">
 
-                    <div className="flex justify-center  items-center  w-[300px] px-6 py-4">
+                    <div className="flex justify-center  items-center  w-[300px]">
                         {t('report:name')}
                     </div>
 
-                    <div className="flex  items-center justify-center  w-[500px] px-6 py-4">
+                    <div className="flex  items-center justify-start  w-[300px] ">
                         {t('report:dataseries')}
                     </div>
 
-                    <div className="flex w-[200px] px-6 py-4 justify-center items-center">
+                    <div className="flex w-[200px]  justify-center items-center">
                         {t('report:daterequest')}
                     </div>
 
-                    <div className="flex w-[200px] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                    <div className="flex w-[200px] justify-center items-center  space-x-4 rtl:space-x-reverse">
                         {t('report:dateseen')}
                     </div>
-                    <div className="flex justify-center w-[50px] px-6 py-4 space-x-4 rtl:space-x-reverse">
-                        {t('public:download')}
+                    <div className="flex justify-center items-center w-[150px]  space-x-4 rtl:space-x-reverse">
+                        {t('report:downloadreport')}
                     </div>
                 </div>
                      { currentReports.length > 0 ?      
@@ -100,7 +100,7 @@ const ReportTable = (props) => {
                     {currentReports?.map((item, index) => (
                         <div
                             key={index}
-                            className="flex w-full justify-start items-center h-[51px] last:border-b-0 hover:bg-[#f4f5ff]"
+                            className="flex w-full justify-start items-center h-[51px] last:border-b-0 rounded-[8px] hover:bg-[#f4f5ff]"
                         >
                             <div
                                 className={`flex flex-col justify-center items-start text-left w-[300px] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px]
@@ -117,9 +117,9 @@ const ReportTable = (props) => {
 
 
 
-                            <div className="flex justify-center items-center w-[500px] px-6 py-4">
+                            <div className="flex justify-start items-center w-[300px]  ">
                                 <span>
-                                    <div className='w-full grid grid-cols-3 gap-[10px]  '>
+                                    <div className='w-full grid grid-cols-1 gap-[10px]  '>
                                     {item.dataseries.map(ds => (
                                         <span key={ds._id} className="text-[12px]"> {ds.name}</span>
                                     ))}
@@ -127,13 +127,13 @@ const ReportTable = (props) => {
                                 </span>
                             </div>
 
-                            <div className="flex justify-center items-center w-[200px] px-6 py-4">
+                            <div className="flex justify-center items-center w-[200px] ">
                                 <span>{formatToShamsi(item.createdAt)}</span>
                             </div>
-                            <div className="flex justify-center items-center w-[200px] px-6 py-4">
+                            <div className="flex justify-center items-center w-[200px] ">
                                 <span></span>
                             </div>
-                            <div className="flex justify-center w-[50px] px-6 py-4 space-x-4 rtl:space-x-reverse">
+                            <div className="flex justify-center w-[150px]  space-x-4 rtl:space-x-reverse text-[10px]">
                                 {item.reportSubmit ? (
                                     <a
                                         href={item?.report?.file}
@@ -143,7 +143,7 @@ const ReportTable = (props) => {
                                         {t("public:download")}
                                     </a>
                                 ) : (
-                                    <div></div>
+                                    <div>در حال آماده سازی</div>
                                 )}
                             </div>
                         </div>

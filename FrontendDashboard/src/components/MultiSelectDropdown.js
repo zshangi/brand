@@ -260,8 +260,8 @@ const MultiSelectDropdown = ({
 
             {successReport && (
         <AlertModal
-          title={'ثبت گزارش'}
-          text={t('درخواست گزارش شما با موفقیت ثبت شد')}
+          title={t('درخواست گزارش شما با موفقیت ثبت شد')}
+          text ={t('.گزارش شما نهایتا طی ۱۴ روز کاری آماده و از قسمت دانلود قابل دریافت می باشد. ')}
           onClick={() => setSuccessReport(false)}
           icon={'/images/icons/tick-square.svg'} // Close modal handler
         />
