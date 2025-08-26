@@ -27,7 +27,8 @@ const CustomTooltip = ({ active, payload, label, yLabel, t }) => {
 };
 
 const AreachartCom = (props) => {
-  const { t } = useTranslation(['public', 'chart']);
+  
+  const { t , i18n } = useTranslation(['public', 'chart']);
   const dataKey = props.dataKey;
   const yLabel = props.yLabel;
   const xLabel = props.xLabel;
@@ -58,7 +59,8 @@ const AreachartCom = (props) => {
     (dataMin) => Math.min(dataMin, 0), // 👉 Use dataMin if negative, otherwise start from 0
     'dataMax'
   ]}
-  tickFormatter={(value) => value.toLocaleString()}
+  tickFormatter={(value) => value.toLocaleString(i18n.language)}
+
   label={{
     value: yLabel,
     angle: -90,
@@ -66,7 +68,7 @@ const AreachartCom = (props) => {
     dx: -10,
     style: { textAnchor: 'middle', fill: '#000' },
   }}
-  width={120}
+  width={yLabel === t('public:currency')  ? 100 : 50}
 />
           <Tooltip content={(props) => <CustomTooltip {...props} yLabel={yLabel} t={t} />} />
           {!isEmpty && (

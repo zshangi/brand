@@ -93,7 +93,11 @@ def getDataSeries(request):
     serializer = DataSeriesSerializer(dataseries, many=True)
     return Response(serializer.data)
 
-
+@api_view(http_method_names=['GET'])
+def getDataSeriesCompletedForAdmin(request):
+    dataseries = DataSeries.objects.filter(percentComplete=100)
+    serializer = DataSeriesSerializer(dataseries, many=True)
+    return Response(serializer.data)
 
 @api_view(http_method_names=['GET'])
 def getDataSeriesByBrand(request,pk):

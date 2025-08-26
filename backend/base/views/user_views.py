@@ -109,6 +109,7 @@ def login(request):
         'id': user.id,
         'email': user.email,
         'username': user.username,
+        'isAdmin' : user.is_superuser
     }
     return Response({"message": "Login successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
 
@@ -199,6 +200,8 @@ def verify_code(request):
 
     except User.DoesNotExist:
         return Response({"error": "User not found"}, status=status.HTTP_404_NOT_FOUND)
+
+
 class GoogleLoginView(APIView):
     def post(self, request):
         code = request.data.get("code")

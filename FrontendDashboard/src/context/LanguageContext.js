@@ -7,7 +7,7 @@ export const useLanguage = () => useContext(LanguageContext);
 
 export const LanguageProvider = ({ children }) => {
   const { i18n } = useTranslation();
-  const [language, setLanguage] = useState('en');
+  const [language, setLanguage] = useState('fa');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

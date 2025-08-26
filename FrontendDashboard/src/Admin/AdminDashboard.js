@@ -20,7 +20,7 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     axios
-      .get('/api/v1/analysis/data-series/')
+      .get('/api/v1/analysis/admin/data-series/')
       .then((response) => {
         setLoading(false);
         setDataseries(response.data);
@@ -43,10 +43,10 @@ const AdminDashboard = () => {
         <div className='w-[70%]'>
           {/* Table header */}
           <div className='flex justify-between border-b-[1px] border-b-[#8E55E9] font-[700]   text-[#8E55E9]'>
-            <div className='text-right w-1/4'>Data Series</div>
-            <div className='text-right w-1/4'>Company</div>
-            <div className='text-right w-1/4'>Brand</div>
-            <div className='text-center w-1/4'>Date Request</div>
+            <div className='text-right w-1/4'> دسته اطلاعات</div>
+            <div className='text-right w-1/4'>شرکت</div>
+            <div className='text-right w-1/4'>برند</div>
+            <div className='text-center w-1/4'>تاریخ درخواست گزارش </div>
           </div>
 
           {/* Table rows */}
@@ -64,7 +64,7 @@ const AdminDashboard = () => {
                   <div className='w-1/5'>{item.brandprofile.company.name}</div>
                   <div className='w-1/5'>{item.brandprofile.name}</div>
                   <div className='text-center w-1/5'>{format(new Date(item.dateReportRequest), 'yyyy-MM-dd')}</div>
-                  <div className='flex justify-center w-1/5'> 
+                  {/* <div className='flex justify-center w-1/5'> 
                     {item.reportSubmit ?
                       <a href={item?.report?.file} download={'file'} className="text-blue-500">
                        download
@@ -73,7 +73,7 @@ const AdminDashboard = () => {
                       <button onClick={() => [setResultModalShow(true), setDatasery(item._id)]}>Report</button>
 
                     }
-                  </div>
+                  </div> */}
 
                 </div>
 

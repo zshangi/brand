@@ -1,15 +1,24 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import dayjs from 'dayjs';
 import TopBrand from './components/TopBrand'
 import * as XLSX from 'xlsx'; // Import xlsx for Excel export
-
+import ReviewAnswers from './components/ReviewAnswers';
 const Questionlist = (props) => {
 
     const { t } = useTranslation(['public', 'analysis', 'overview']);
+    // Inside your component
 
+  const [activeTab, setActiveTab] = useState(1); // Default: "چشم انداز" is active
+
+  // Optional: Sync question and showQuestion when tab changes
+  const handleTabClick = (q) => {
+    setQuestion(q);
+    setShowQuestion(true);
+    setActiveTab(q); // Update active tab
+  };
     const brands = props.brands
     const setSelectedBrand = props.setSelectedBrand
     const selectedBrand = props.selectedBrand
@@ -22,7 +31,7 @@ const Questionlist = (props) => {
 
     const [openAccordion, setOpenAccordion] = useState(null);
     const [question, setQuestion] = useState(1)
-    const [showQuestion, setShowQuestion] = useState(false)
+    const [showQuestion, setShowQuestion] = useState(true)
     const [showEditBox, setShowEditBox] = useState(false)
 
 
@@ -64,7 +73,7 @@ const Questionlist = (props) => {
 
     const exportToExcel = () => {
         const workbook = XLSX.utils.book_new();
-    
+
         const sheets = [
             { data: datasery?.questionoverview, name: "Overview", translationKey: 'overview' },
             { data: datasery?.questioncommiunications, name: "Communications", translationKey: 'communications' },
@@ -72,7 +81,7 @@ const Questionlist = (props) => {
             { data: datasery?.questionsystemcapacity, name: "System Capacity", translationKey: 'systemCapacity' },
             { data: datasery?.questionfeedback, name: "Feedback", translationKey: 'feedback' },
         ];
-    
+
         sheets.forEach(sheet => {
             if (sheet.data) {
                 const dataArray = Object.entries(sheet.data).map(([key, value]) => [
@@ -83,10 +92,10 @@ const Questionlist = (props) => {
                 XLSX.utils.book_append_sheet(workbook, worksheet, sheet.name);
             }
         });
-    
+
         XLSX.writeFile(workbook, `Questions_${id}.xlsx`);
     };
-    
+
 
     return (
         <>
@@ -99,115 +108,96 @@ const Questionlist = (props) => {
 
 
 
-                    <button onClick={exportToExcel} className="bg-blue-500 text-white p-2 rounded">Export to Excel</button>
+                    {/* <button onClick={exportToExcel} className="bg-blue-500 text-white p-2 rounded">Export to Excel</button> */}
 
 
 
 
 
-                    <>
-                        <div className='flex w-full justify-center space-x-1 text-[#4d4d4d]'>
-                            <button className='flex w-1/5 p-2 justify-center bg-[#F4F5FF]  m-1 hover:bg-[#DCD9FF]  focus:bg-[#DCD9FF]'
-                                onClick={() => {
-                                    setShowQuestion(true);
-                                    setQuestion(1);
-                                }}>Over view</button>
+ <div className='flex w-full justify-center space-x-1 text-[#4d4d4d] px-[50px]'>
+      {/* چشم انداز */}
+      <button
+        className={`flex w-1/5 p-2 justify-center m-1 rounded ${
+          activeTab === 1
+            ? 'bg-[#DCD9FF]'
+            : 'bg-[#F4F5FF] hover:bg-[#DCD9FF]'
+        }`}
+        onClick={() => handleTabClick(1)}
+      >
+        چشم انداز
+      </button>
 
-                            <button className='flex w-1/5 p-2 justify-center bg-[#F4F5FF]  m-1 hover:bg-[#DCD9FF]  focus:bg-[#DCD9FF]'
-                                onClick={() => {
-                                    setShowQuestion(true);
-                                    setQuestion(2);
-                                }}>Communications</button>
+      {/* ارتباطات و نقاط تماس */}
+      <button
+        className={`flex w-1/5 p-2 justify-center m-1 rounded ${
+          activeTab === 2
+            ? 'bg-[#DCD9FF]'
+            : 'bg-[#F4F5FF] hover:bg-[#DCD9FF]'
+        }`}
+        onClick={() => handleTabClick(2)}
+      >
+        ارتباطات و نقاط تماس
+      </button>
 
-                            <button className='flex w-1/5 p-2 justify-center bg-[#F4F5FF]  m-1 hover:bg-[#DCD9FF]  focus:bg-[#DCD9FF]'
-                                onClick={() => {
-                                    setShowQuestion(true);
-                                    setQuestion(3);
-                                }}>Sales process</button>
+      {/* نقاط فروش */}
+      <button
+        className={`flex w-1/5 p-2 justify-center m-1 rounded ${
+          activeTab === 3
+            ? 'bg-[#DCD9FF]'
+            : 'bg-[#F4F5FF] hover:bg-[#DCD9FF]'
+        }`}
+        onClick={() => handleTabClick(3)}
+      >
+        نقاط فروش
+      </button>
 
-                            <button className='flex w-1/5 p-2 justify-center bg-[#F4F5FF]  m-1 hover:bg-[#DCD9FF]  focus:bg-[#DCD9FF]'
-                                onClick={() => {
-                                    setShowQuestion(true);
-                                    setQuestion(4);
-                                }}>System Capacity</button>
+      {/* ظرفیت سیستمی */}
+      <button
+        className={`flex w-1/5 p-2 justify-center m-1 rounded ${
+          activeTab === 4
+            ? 'bg-[#DCD9FF]'
+            : 'bg-[#F4F5FF] hover:bg-[#DCD9FF]'
+        }`}
+        onClick={() => handleTabClick(4)}
+      >
+        ظرفیت سیستمی
+      </button>
 
-                            <button className='flex w-1/5 p-2 justify-center bg-[#F4F5FF]  m-1 hover:bg-[#DCD9FF]  focus:bg-[#DCD9FF]'
-                                onClick={() => {
-                                    setShowQuestion(true);
-                                    setQuestion(5);
-                                }}>Feedback</button>
+      {/* فرآیند فروش */}
+      <button
+        className={`flex w-1/5 p-2 justify-center m-1 rounded ${
+          activeTab === 5
+            ? 'bg-[#DCD9FF]'
+            : 'bg-[#F4F5FF] hover:bg-[#DCD9FF]'
+        }`}
+        onClick={() => handleTabClick(5)}
+      >
+        فرآیند فروش
+      </button>
+
+      {/* بازخوردها */}
+      <button
+        className={`flex w-1/5 p-2 justify-center m-1 rounded ${
+          activeTab === 6
+            ? 'bg-[#DCD9FF]'
+            : 'bg-[#F4F5FF] hover:bg-[#DCD9FF]'
+        }`}
+        onClick={() => handleTabClick(6)}
+      >
+        بازخوردها
+      </button>
+    </div>
 
 
 
 
-                        </div>
+                    <div className='flex flex-col w-full items-start  px-[40px] '>
+                        {showQuestion &&
 
-                    </>
-
-                    <div className='flex flex-col w-full items-start  pb-[56px] pr-[36px] pl-[36px]'>
-                        {showQuestion && question == 1 &&
-
-                            <div className='flex flex-col w-full bg-[#f5f4ff] p-3 mb-[8px] space-y-[16px] rounded-[20px] text-[#4d4d4d]'>
-                                {Object.entries(datasery.questionoverview || {})
-                                    .filter(([key]) => key.startsWith('QA')) // Filter keys that start with 'QA'
-                                    .map(([key, value]) => (
-                                        <div key={key}>
-                                            {t(`overview:${key}`, { QA01: datasery?.brandprofile?.initialsettingbrand?.QA01 })}: {value}
-                                        </div>
-                                    ))}
-                            </div>
+                            <ReviewAnswers dataseriesId={id} questionnaireId={question} />
                         }
-                        {showQuestion && question == 2 &&
-                            <div className='flex flex-col w-full bg-[#f5f4ff] p-3 mb-[8px] space-y-[16px] rounded-[20px] text-[#4d4d4d]'>
 
-                                {Object.entries(datasery?.questioncommiunications || {})
-                                    .filter(([key]) => key.startsWith('Q')) // Filter keys that start with 'Q'
-                                    .map(([key, value]) => (
-                                        <div key={key}>
-                                            {t(`commiunications:${key}`, { QA01: `${datasery?.brandprofile?.initialsettingbrand?.QA01}` })} {value}
-                                        </div>
-                                    ))}
-                            </div>
-                        }
-                        {showQuestion && question == 3 &&
 
-                            <div className='flex flex-col w-full bg-[#f5f4ff] p-3 mb-[8px] space-y-[16px] rounded-[20px] text-[#4d4d4d]'>
-
-                                {Object.entries(datasery.questionsalesprocess || {})
-                                    .filter(([key]) => key.startsWith('Q')) // Filter keys that start with 'Q'
-                                    .map(([key, value]) => (
-                                        <div key={key}>
-                                            {t(`salesProcess:${key}`, { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })} {value}
-                                        </div>
-                                    ))}
-                            </div>
-                        }
-                        {showQuestion && question == 4 &&
-
-                            <div className='flex flex-col w-full bg-[#f5f4ff] p-3 mb-[8px] space-y-[16px] rounded-[20px] text-[#4d4d4d]'>
-
-                                {Object.entries(datasery.questionsystemcapacity || {})
-                                    .filter(([key]) => key.startsWith('Q')) // Filter keys that start with 'Q'
-                                    .map(([key, value]) => (
-                                        <div key={key}>
-                                            {t(`systemCapacity:${key}`, { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })} {value}
-                                        </div>
-                                    ))}
-                            </div>
-                        }
-                        {showQuestion && question == 5 &&
-
-                            <div className='flex flex-col w-full bg-[#f5f4ff] p-3 mb-[8px] space-y-[16px] rounded-[20px] text-[#4d4d4d]'>
-
-                                {Object.entries(datasery.questionfeedback || {})
-                                    .filter(([key]) => key.startsWith('Q')) // Filter keys that start with 'Q'
-                                    .map(([key, value]) => (
-                                        <div key={key}>
-                                            {t(`feedback:${key}`, { QA07: `${datasery?.brandprofile?.initialsettingbrand?.QA07}` })} {value}
-                                        </div>
-                                    ))}
-                            </div>
-                        }
 
 
 

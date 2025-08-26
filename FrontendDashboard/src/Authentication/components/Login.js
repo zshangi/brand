@@ -68,35 +68,44 @@ function LogIn(props, { history }) {
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
+const handleLogin = async (e) => {
+  e.preventDefault();
 
-    try {
+  try {
+    setEnableRegister(false);
+    const userData = await login(email, password);
 
-      setEnableRegister(false)
-      const userData = await login(email, password);
+    console.log("Raw userData from login:", userData); // 🔍 Debug
 
-      const params = new URLSearchParams(location.search);
-      const redirect = params.get('redirect');
-      if (userData) {
+    const params = new URLSearchParams(location.search);
+    const redirect = params.get('redirect');
 
-        const hasActive = await checkUserSubscription(userData.user.id);
+    if (userData) {
+      // Handle nested user object
+      const user = userData.user || userData;
+      console.log("Extracted user:", user); // 🔍
+
+      if (user.isAdmin || user.is_admin || user.IsAdmin) {
+        console.log("Admin detected, navigating to /admin");
+        navigate('/admin-dashboard');
+      } else {
+        const hasActive = await checkUserSubscription(user.id);
         if (hasActive) {
           navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
         } else {
           setIsAlertEndSubscriptionVisible(true);
         }
-        setEmail('')
-        setPassword('')
+        setEmail('');
+        setPassword('');
       }
-
-    } catch (err) {
-      console.error("Login failed:", err.message);
-      setError(err.message);
-      setEmail('')
-      setPassword('')
     }
-  };
+  } catch (err) {
+    console.error("Login failed:", err.message);
+    setError(err.message);
+    setEmail('');
+    setPassword('');
+  }
+};
 
 
   const handleForgerPassword = () => {
