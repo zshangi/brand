@@ -46,6 +46,8 @@ import { SubscriptionProvider } from './context/SubscriptionContext';
 import HeaderAdmin from './Admin/components/Header'
 import AdminDashboard from './Admin/AdminDashboard'
 import QuestionListAdmin from './Admin/Brand/QuestionListAdmin'
+import RequestedReport from './Admin/RequestedReport/RequestedReport'
+import RequestedReportDetails from './Admin/RequestedReport/RequestedReportDetails'
 
 function App() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
@@ -146,6 +148,9 @@ function App() {
           <PricingResult brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
 
         <Route path="/admin-dashboard" element={<><HeaderAdmin /><AdminDashboard /></>} />
+        <Route path="/requested-report" element={<><HeaderAdmin /><RequestedReport/></>} />
+        <Route path="/requested-report/:id" element={<><HeaderAdmin /><RequestedReportDetails/></>} />
+
         <Route path="/admin-questionlist/:id" element={<><HeaderAdmin /><QuestionListAdmin /></>} />
 
       </Routes>

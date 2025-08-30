@@ -19,7 +19,7 @@ const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
     },
     {
       value: 100 -  Number(percentage),  // The remaining part will be gray
-      color: "#fff"
+      color: grayColor || "#fff"
     }
   ];
 

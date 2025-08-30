@@ -63,7 +63,7 @@ class IndexAdminForm(forms.ModelForm):
 
     class Meta:
         model = Index
-        fields = ['name', 'titleEn', 'descEn', 'titleFa', 'descFa', 'image', 'upload']
+        fields = ['name', 'titleEn', 'descEn', 'titleFa', 'descFa', 'image', 'upload','chartType','color']
 
     def save(self, commit=True):
         instance = super().save(commit=False)

@@ -67,7 +67,7 @@ const Questionlist = (props) => {
             });
 
 
-    }, [selectedBrand, id, datasery]);
+    }, []);
 
 
 

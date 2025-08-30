@@ -81,8 +81,20 @@ class QuestionnaireAnswerSerializer(serializers.ModelSerializer):
         model = Questionnaire_Answer
         fields = ['_id', 'dataseries', 'questionnaireItems', 'answer', 'created_at']
 
+class QuestionnaireAnswerExportSerializer(serializers.ModelSerializer):
+    question_id = serializers.CharField(source='questionnaireItems.QuestionID', read_only=True)
+    question_fa = serializers.CharField(source='questionnaireItems.questionFa', read_only=True)
+    dataseries_name = serializers.CharField(source='dataseries.name', read_only=True)
 
+    class Meta:
+        model = Questionnaire_Answer
+        fields = ['question_id', 'question_fa', 'dataseries_name', 'answer']
 
+# serializers.py
+class QuestionnaireItemExportSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuestionnaireItems
+        fields = ['QuestionID', 'questionFa']
 class InitialSettingBrandSerializer(serializers.ModelSerializer):
 
     class Meta:
@@ -138,37 +150,12 @@ class QuestionSystemCapacitySerializer(serializers.ModelSerializer):
     class Meta:
         model = QuestionSystemCapacity
         fields = '__all__'                  
-# Report
-class ReportSectionSerializer(serializers.ModelSerializer):
 
-    class Meta:
-        model = ReportSection
-        fields = '__all__'  
 
-class SimpleReportSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Report
-        fields = ('_id', 'name','file', 'createdAt')  # Only include essential fields here
-class SimpleDataSeriesSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = DataSeries
-        fields = ['_id', 'name']  # یا هر فیلدی که لازم داری
-class ReportSerializer(serializers.ModelSerializer):
-    # reportsection = serializers.SerializerMethodField(read_only=True)
-    dataseries = SimpleDataSeriesSerializer(many=True, read_only=True)
-
-    class Meta:
-        model = Report
-        fields = '__all__'
-
-    # def get_reportsection(self, obj):
-    #     report_data = ReportSection.objects.filter(report=obj)
-    #     return ReportSectionSerializer(report_data, many=True).data if report_data else None
 
 # DataSeries
 class DataSeriesSerializer(serializers.ModelSerializer):
     brandprofile = serializers.SerializerMethodField(read_only=True)
-    report = serializers.SerializerMethodField(read_only=True)
     start_date = serializers.DateField(format="%Y-%m-%d")
     end_date = serializers.DateField(format="%Y-%m-%d")
 
@@ -179,13 +166,18 @@ class DataSeriesSerializer(serializers.ModelSerializer):
     def get_brandprofile(self,obj):
         return BrandProfileSerializer(obj.brandprofile,many=False).data    
 
-    def get_report(self, obj):
-        # Use SimpleReportSerializer to avoid circular reference
-        report_data = Report.objects.filter(dataseries=obj).first()
-        return SimpleReportSerializer(report_data, many=False).data if report_data else None
 
 
 
+# Report
+
+class ReportSerializer(serializers.ModelSerializer):
+    # reportsection = serializers.SerializerMethodField(read_only=True)
+    dataseries = DataSeriesSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Report
+        fields = '__all__'
 
 
 # # Report

@@ -56,7 +56,7 @@ const BarVertical = (props) => {
         <XAxis
           dataKey="name"
           interval={0}
-          angle={-20}
+          angle={0}
           textAnchor="end"
           height={50} // Extra space for rotated labels
           tick={{ fontSize: 10 }}

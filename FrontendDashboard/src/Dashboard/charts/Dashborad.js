@@ -263,10 +263,6 @@ const Dashborad = (props) => {
 
     }
 
-
-
-
-
     const guides = [
         { step: 1, content: t('public:firstGuide'), top: 205 },
         { step: 2, content: t('public:secondGuide'), top: 285 },

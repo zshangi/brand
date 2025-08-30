@@ -37,11 +37,19 @@ export default function Example(props) {
 
 
       <div className="flex h-[50px] items-center w-full  bg-[#00017B] px-[30px] text-[#fff] " >
-        <div className='flex w-[calc(100%-50px)] space-x-[20px] rtl:space-x-reverse justify-start items-center h-[50px]'>
+        <div className='flex w-[250px] space-x-[20px] rtl:space-x-reverse justify-start items-center h-[50px]'>
           <img src='/images/logowhite.svg' className='w-[50px]'/>
           <Link to="/admin-dashboard" className="font-bold">پنل ادمین داشبورد Metrixz</Link>
         </div>
 
+
+
+        <div className="flex items-center justify-center  w-[calc(100%-350px)] space-x-[20px] rtl:space-x-reverse" style={{ fontSize: 12, color: '#fff' }}>
+            
+            <Link className="text-white" to="/requested-report">گزارش های درخواست شده </Link>
+            <Link className="text-white" to="/data-series"></Link>
+            <Link className="text-white" to="/admin-dashboard"></Link>
+          </div>
 
 
         <div className="flex  w-[50px] h-full items-center">
@@ -49,15 +57,6 @@ export default function Example(props) {
           <button onClick={logoutHandler}> <h3 style={{ color: '#fff' }}>خروج</h3></button>
         </div>
 
-        {/* <div className=" flex items-center justify-center flex-grow relative space-x-10" style={{ fontSize: 12, color: '#fff' }}>
-            <Link className="text-white" to="/"> </Link>
-            <Link className="text-white" to="/"> </Link>
-            <Link className="text-white" to="/">  </Link>
-            <Link className="text-white" to="/data-series">Brands </Link>
-            <Link className="text-white" to="/data-series">Questions </Link>
-            <Link className="text-white" to="/data-series">Data Series </Link>
-            <Link className="text-white" to="/admin-dashboard">Dashboard</Link>
-          </div> */}
 
 
       </div>

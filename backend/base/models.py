@@ -526,6 +526,8 @@ class PayZarin(models.Model):
 class Index(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)
     name= models.CharField(max_length=200, null=True)
+    chartType = models.CharField(max_length=200, null=True)
+    color = models.CharField(max_length=200, null=True)
     titleEn = models.CharField(max_length=200, null=True)
     descEn = models.TextField(blank=True, null=True)
     titleFa = models.CharField(max_length=200, null=True)

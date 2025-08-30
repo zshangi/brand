@@ -36,59 +36,60 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className='flex justify-center p-[50px]'>
-      {loading ? (
-        <Spinner animation="border" />
-      ) : (
-        <div className='w-[70%]'>
-          {/* Table header */}
-          <div className='flex justify-between border-b-[1px] border-b-[#8E55E9] font-[700]   text-[#8E55E9]'>
-            <div className='text-right w-1/4'> دسته اطلاعات</div>
-            <div className='text-right w-1/4'>شرکت</div>
-            <div className='text-right w-1/4'>برند</div>
-            <div className='text-center w-1/4'>تاریخ درخواست گزارش </div>
-          </div>
+    // <div className='flex justify-center p-[50px]'>
+    //   {loading ? (
+    //     <Spinner animation="border" />
+    //   ) : (
+    //     <div className='w-[70%]'>
+    //       {/* Table header */}
+    //       <div className='flex justify-between border-b-[1px] border-b-[#8E55E9] font-[700]   text-[#8E55E9]'>
+    //         <div className='text-right w-1/4'> دسته اطلاعات</div>
+    //         <div className='text-right w-1/4'>شرکت</div>
+    //         <div className='text-right w-1/4'>برند</div>
+    //         <div className='text-center w-1/4'>تاریخ درخواست گزارش </div>
+    //       </div>
 
-          {/* Table rows */}
-          {dataseries.map((item, index) => (
-            <>
-              <div key={item._id}>
-                <div
+    //       {/* Table rows */}
+    //       {dataseries.map((item, index) => (
+    //         <>
+    //           <div key={item._id}>
+    //             <div
 
-                  className={`flex justify-between items-center h-[50px] p-2 text-[#4d4d4d] cursor-pointer ${index % 2 === 1 ? 'bg-[#f5f4ff]' : ''
-                    }`}
-                >
-                  <div className='w-1/5'>
-                    <Link to={`/admin-questionlist/${item._id}`}>{item.name}</Link>
-                  </div>
-                  <div className='w-1/5'>{item.brandprofile.company.name}</div>
-                  <div className='w-1/5'>{item.brandprofile.name}</div>
-                  <div className='text-center w-1/5'>{format(new Date(item.dateReportRequest), 'yyyy-MM-dd')}</div>
-                  {/* <div className='flex justify-center w-1/5'> 
-                    {item.reportSubmit ?
-                      <a href={item?.report?.file} download={'file'} className="text-blue-500">
-                       download
-                    </a>
-                      :
-                      <button onClick={() => [setResultModalShow(true), setDatasery(item._id)]}>Report</button>
+    //               className={`flex justify-between items-center h-[50px] p-2 text-[#4d4d4d] cursor-pointer ${index % 2 === 1 ? 'bg-[#f5f4ff]' : ''
+    //                 }`}
+    //             >
+    //               <div className='w-1/5'>
+    //                 <Link to={`/admin-questionlist/${item._id}`}>{item.name}</Link>
+    //               </div>
+    //               <div className='w-1/5'>{item.brandprofile.company.name}</div>
+    //               <div className='w-1/5'>{item.brandprofile.name}</div>
+    //               <div className='text-center w-1/5'>{format(new Date(item.dateReportRequest), 'yyyy-MM-dd')}</div>
+    //               {/* <div className='flex justify-center w-1/5'> 
+    //                 {item.reportSubmit ?
+    //                   <a href={item?.report?.file} download={'file'} className="text-blue-500">
+    //                    download
+    //                 </a>
+    //                   :
+    //                   <button onClick={() => [setResultModalShow(true), setDatasery(item._id)]}>Report</button>
 
-                    }
-                  </div> */}
+    //                 }
+    //               </div> */}
 
-                </div>
-
-
-              </div>
+    //             </div>
 
 
-              {resultModalShow &&
-                <ResultModal datasery={datasey} onclick={() => setResultModalShow(!resultModalShow)} />
-              }
-            </>
-          ))}
-        </div>
-      )}
-    </div>
+    //           </div>
+
+
+    //           {resultModalShow &&
+    //             <ResultModal datasery={datasey} onclick={() => setResultModalShow(!resultModalShow)} />
+    //           }
+    //         </>
+    //       ))}
+    //     </div>
+    //   )}
+    // </div>
+    <></>
   );
 };
 
