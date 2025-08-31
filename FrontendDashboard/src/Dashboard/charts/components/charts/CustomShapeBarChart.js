@@ -10,6 +10,22 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
+const CustomTooltip = ({ active, payload, label, yLabel}) => {
+    const { t, i18n } = useTranslation(); // For multi-language support
+  
+  if (active && payload && payload.length) {
+    const formattedValue = payload[0].value.toLocaleString(i18n.language);
+    return (
+      <div className="custom-tooltip" style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ccc", borderRadius: "4px", direction: "rtl" }}>
+        <p className="label" style={{ margin: 0, fontWeight: "bold" }}>{label}</p>
+        <p className="value" style={{ margin: 0, color: '#2563eb', marginTop: "4px" }}>
+          {formattedValue} {yLabel}
+        </p>
+      </div>
+    );
+  }
+  return null;
+};
 
 const BarVertical = (props) => {
   const { t, i18n } = useTranslation(); // For multi-language support
@@ -42,12 +58,14 @@ const BarVertical = (props) => {
   };
 
   return (
-    <ResponsiveContainer width="100%" height="100%" style={{ fontSize: '10px', direction: 'ltr' }}>
+    <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr', fontSize: '10px' }}>
       <BarChart
         data={data}
         margin={{
+          top: 20,
           right: 30,
-          left: 30,
+          left: 20,
+          bottom: 5,
         }}
       >
         <CartesianGrid strokeDasharray="3 3" />
@@ -72,29 +90,25 @@ const BarVertical = (props) => {
             angle: -90,
             position: 'insideLeft',
             dx: -20,
-            style: { fontSize: '10px', fill: '#333' },
+            style: { textAnchor: 'middle', fill: '#000' },
           }}
           domain={[0, 'dataMax']} // Prevents issues when data is missing
         />
 
         {/* Tooltip - formatted numbers */}
-        <Tooltip
-          formatter={(value) => {
-            const formatted = Number(value).toLocaleString(i18n.language); // 👈 Format tooltip
-            return [formatted]; // Optional: add unit like [formatted, 'Value']
-          }}
-        />
+          <Tooltip content={(props) => <CustomTooltip {...props} yLabel={yLabel}  />} />
+
 
         {/* Bar with triangle shape and formatted top label */}
         <Bar
           dataKey="uv"
           shape={<TriangleBar />}
-          label={{
-            position: 'top',
-            fill: '#000',
-            fontSize: 10,
-            formatter: (value) => Number(value).toLocaleString(i18n.language), // 👈 Format label
-          }}
+          // label={{
+          //   position: 'top',
+          //   fill: '#000',
+          //   fontSize: 10,
+          //   formatter: (value) => Number(value).toLocaleString(i18n.language), // 👈 Format label
+          // }}
         >
           {data.map((entry, index) => (
             <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />

@@ -1,26 +1,34 @@
 import React from "react";
 import {
   ResponsiveContainer,
-  Cell,
   PieChart,
   Pie,
-  Tooltip,
+  Cell,
 } from "recharts";
+import { useTranslation } from 'react-i18next';
+
+// Helper: Convert number to localized string (supports fa, en, etc.)
+const toLocalizedNumber = (num, lang) => {
+  return new Intl.NumberFormat(lang, {
+    useGrouping: false,
+    maximumFractionDigits: 0,
+  }).format(num);
+};
 
 const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
   const width = 300;
-  const height = 200;
+  const height = 190;
+  const { t, i18n } = useTranslation();
 
-  // Calculate the two parts of the gauge
+  const lang = i18n.language; // e.g., 'fa' or 'en'
+
+  // Ensure percentage is a number
+  const safePercentage = Number(percentage) || 0;
+
+  // Calculate slices
   const slices = [
-    {
-      value: Number(percentage),  // The purple portion based on percentage
-      color: purpleColor
-    },
-    {
-      value: 100 -  Number(percentage),  // The remaining part will be gray
-      color: grayColor || "#fff"
-    }
+    { value: safePercentage, color: purpleColor },
+    { value: 100 - safePercentage, color: grayColor || "#e0e0e0" },
   ];
 
   const pieProps = {
@@ -28,13 +36,13 @@ const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
     endAngle: 0,
     cx: width / 2,
     cy: width / 2,
-    isAnimationActive: true
+    isAnimationActive: true,
   };
 
   return (
-    <div style={{ width, height: 200, position: "relative" }}>
+    <div   style={{ width, height, position: "relative" }}>
       <ResponsiveContainer>
-        <PieChart width={width} height={height}>
+        <PieChart>
           <Pie
             data={slices}
             innerRadius={(width / 2) * 0.5}
@@ -43,47 +51,70 @@ const GaugeChart = ({ percentage, grayColor, purpleColor }) => {
             {...pieProps}
             labelLine={false}
           >
-            {slices.map((slice, index) => (
-              <Cell key={`cell-${index}`} fill={slice.color} />
+            {slices.map((entry, index) => (
+              <Cell key={`cell-${index}`} fill={entry.color} />
             ))}
           </Pie>
         </PieChart>
       </ResponsiveContainer>
 
-      {/* Custom hour-hand-like needle */}
+      {/* Needle (hour hand) */}
       <div
         style={{
           position: "absolute",
           top: "50%",
           left: "50%",
-          width: "0px", 
-          height: "0px",
-          borderLeft: "6px solid transparent", // Wider bottom
-          borderRight: "6px solid transparent", // Wider bottom
+          width: "0",
+          height: "0",
+          borderLeft: "6px solid transparent",
+          borderRight: "6px solid transparent",
           borderBottom: "50px solid black",
-          borderRadius:'5px', // Height and color of the needle
-          transformOrigin: "bottom",
-          transform: `rotate(${(percentage / 100) * 180 - 90}deg) translate(-50%, 0)`
-      }}
+          borderRadius: '5px',
+          transformOrigin: "bottom center",
+          transform: `translate(-50%, 0) rotate(${(safePercentage / 100) * 180 - 90}deg)`,
+        }}
       />
 
-      {/* Custom percentage label below the hand */}
+      {/* Centered percentage label */}
       <div
         style={{
           position: "absolute",
-          top: "88%",  // Adjust this value to position the percentage below the hand
+          top: "85%",
           left: "50%",
           transform: "translateX(-50%)",
-          fontSize: "15px",
+          fontSize: "14px",
           fontWeight: "bold",
+         
         }}
       >
-        {`${Number(percentage).toFixed(0)}%`}
+        {`${Number(percentage).toLocaleString(i18n.language)}%`}
       </div>
-      
-      {/* Add "0" on the left and "100" on the right */}
-      <div style={{ position: "absolute", top: "88%", left: "18%", fontSize: "11px", fontWeight: "bold" }}>0</div>
-      <div style={{ position: "absolute", top: "88%", right: "10%", fontSize: "11px", fontWeight: "bold" }}>100</div>
+
+      {/* Left label: 0 */}
+      <div
+        style={{
+          position: "absolute",
+          top: "88%",
+          left: "18%",
+          fontSize: "14px",
+          fontWeight: "normal",
+        }}
+      >
+        {toLocalizedNumber(0, lang)}
+      </div>
+
+      {/* Right label: 100 */}
+      <div
+        style={{
+          position: "absolute",
+          top: "88%",
+          right: "10%",
+          fontSize: "14px",
+          fontWeight: "normal",
+        }}
+      >
+        {toLocalizedNumber(100, lang)}
+      </div>
     </div>
   );
 };

@@ -22,22 +22,14 @@ const exampledata = [
 ];
 
 // Custom Tooltip with formatted numbers and label mapping
-const CustomTooltip = ({ active, payload, label }) => {
+const CustomTooltip = ({ active, payload, label,yLabel }) => {
   const { i18n } = useTranslation();
 
   if (active && payload && payload.length) {
     return (
-      <div
-        className="custom-tooltip"
-        style={{
-          backgroundColor: '#fff',
-          padding: '10px',
-          border: '1px solid #ccc',
-          borderRadius: '6px',
-          boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
-        }}
-      >
-        <p style={{ margin: 0, fontWeight: 'bold' }}>{label}</p>
+      <div className="custom-tooltip" style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ccc", borderRadius: "4px", direction: "rtl" }}>
+
+        <p style={{ margin: 0 }}>{label}</p>
         {payload.map((item) => {
           // Map internal keys to display labels
           const labelName = item.name === 'uv' ? 'کل فروش' : item.name === 'pv' ? 'هزینه تبلیغات' : item.name;
@@ -45,10 +37,10 @@ const CustomTooltip = ({ active, payload, label }) => {
           const formattedValue = Number(item.value).toLocaleString(i18n.language);
 
           return (
-            <p key={item.name} style={{ margin: '4px 0', color: item.color }}>
-              <span style={{ color: '#555' }}>{labelName}:</span>{' '}
-              <strong>{formattedValue}</strong>
-            </p>
+            <div key={item.name} style={{ margin: '4px 0', color: '#2563eb' }}>
+              <span style={{ color: '#2563eb' }}>{labelName}:</span>{' '}
+              <span>{formattedValue} {yLabel}</span>
+            </div>
           );
         })}
       </div>
@@ -106,10 +98,11 @@ const StackedBarChart = (props) => {
           width={80}
           domain={[0, 'dataMax']} // Prevent issues when no data
         />
-        <Tooltip content={<CustomTooltip />} /> {/* 👈 Custom tooltip with formatting */}
-        <Legend formatter={legendFormatter} />
-        <Bar dataKey="pv" stackId="a" fill="#8884d8" name="هزینه تبلیغات" />
-        <Bar dataKey="uv" stackId="a" fill="#82ca9d" name="کل فروش" />
+        <Tooltip content={<CustomTooltip yLabel={yLabel} />} /> {/* 👈 Custom tooltip with formatting */}
+        <Bar 
+          dataKey="pv" stackId="a" fill="#82ca9d" name="هزینه تبلیغات" />
+        <Bar dataKey="uv"
+         stackId="a" stroke={'#82ca9d'} fill={'#f4f5ff'} name="کل فروش" />
       </BarChart>
     </ResponsiveContainer>
   );

@@ -222,7 +222,7 @@ def get_questions_by_report(request, report_id):
         # Now get all items for this questionnaire
         questions = QuestionnaireItems.objects.filter(
             questionnaire=questionnaire
-        ).order_by('QuestionID')
+        ).order_by('_id')
 
         serializer = QuestionnaireItemExportSerializer(questions, many=True)
         return Response(serializer.data)

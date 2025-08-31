@@ -6,12 +6,45 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
-  ResponsiveContainer
+  ResponsiveContainer,
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
 
-// Custom shape with rounded top
+// === Reuse CustomTooltip (same as AreaChart) ===
+const CustomTooltip = ({ active, payload, label, yLabel }) => {
+  const { i18n } = useTranslation();
+
+  if (active && payload && payload.length) {
+    const value = payload[0].value;
+    const formattedValue = Number(value).toLocaleString(i18n.language); // Ensure number formatting
+    return (
+      <div
+        className="custom-tooltip"
+        style={{
+          backgroundColor: '#fff',
+          padding: '8px',
+          border: '1px solid #ccc',
+          borderRadius: '4px',
+          direction: 'rtl',
+          textAlign: 'right',
+        }}
+      >
+        <p className="label" style={{ margin: 0, fontWeight: 'bold' }}>
+          {label}
+        </p>
+        <p
+          className="value"
+          style={{ margin: 0, color: '#2563eb', marginTop: '4px' }}
+        >
+          {formattedValue} {yLabel}
+        </p>
+      </div>
+    );
+  }
+  return null;
+};
+
+// === Custom Bar Shape ===
 const CustomBarShape = (props) => {
   const { x, y, width, height, fill } = props;
   const radius = 8;
@@ -28,40 +61,40 @@ const CustomBarShape = (props) => {
   );
 };
 
-// Custom Tooltip with formatted numbers
-
+// === BarSimpel Component ===
 const BarSimpel = (props) => {
   const { t, i18n } = useTranslation(['public', 'chart']);
   const data = props.data || [];
   const color = props.color || '#0000C4';
   const dataKey = props.dataKey;
   const yLabel = props.yLabel || '';
-const CustomTooltip = ({ active, payload, label }) => {
-  const { t } = useTranslation(['public', 'chart']);
 
-  if (active && payload && payload.length) {
-    const value = payload[0].value.toLocaleString(); // Format with commas
-    return (
-      <div className="custom-tooltip" style={{ backgroundColor: '#fff', padding: '8px', border: '1px solid #ccc', borderRadius: '4px' }}>
-        <p className="label" style={{ margin: 0 }}><strong>{label}</strong></p>
-        <p className="value" style={{ margin: 0, color: payload[0].color }}>
-         {yLabel} {value}
-        </p>
-      </div>
-    );
-  }
-  return null;
-};
+  // 🔁 Transform data: ensure values are numbers (critical!)
+  const processedData = data.map((item) => ({
+    ...item,
+    [dataKey]: typeof item[dataKey] === 'string'
+      ? parseFloat(item[dataKey]) || 0
+      : Number(item[dataKey]) || 0,
+  }));
 
-  const isEmpty = !data || data.length === 0;
+  const isEmpty = !processedData || processedData.length === 0;
 
   return (
-    <ResponsiveContainer width="100%" height="90%" style={{ direction: 'ltr', fontSize: '9px' }}>
-      <BarChart data={data} margin={{ left: 30 }}>
+    <ResponsiveContainer width="100%" height="100%" style={{ direction: 'ltr' }}>
+      <BarChart
+        data={processedData}
+        margin={{
+          top: 20,
+          right: 30,
+          left: 20,
+          bottom: 5,
+        }}
+      >
+        <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="datasery" tick={{ dy: 10 }} />
 
         <YAxis
-          tickFormatter={(value) => value.toLocaleString(i18n.language)} // 👈 Format Y-axis labels
+          tickFormatter={(value) => value.toLocaleString(i18n.language)} // ✅ Format Y-axis
           label={{
             value: yLabel,
             angle: -90,
@@ -70,17 +103,19 @@ const CustomTooltip = ({ active, payload, label }) => {
             style: { textAnchor: 'middle', fill: '#000' },
           }}
           width={60}
-          domain={[0, 'dataMax']} // 👍 Prevents issues with invalid domain
+          domain={[0, 'dataMax']}
         />
 
-        <Tooltip content={<CustomTooltip />} /> {/* 👈 Custom tooltip with formatting */}
-        {/* <Legend /> */}
+        {/* ✅ Tooltip with formatted value */}
+        <Tooltip content={(props) => <CustomTooltip {...props} yLabel={yLabel} />} />
+
+        {/* ✅ Critical: Pass shape as a function */}
         {!isEmpty && (
           <Bar
             dataKey={dataKey}
             fill={color}
             barSize={25}
-            shape={<CustomBarShape />}
+            shape={(barProps) => <CustomBarShape {...barProps} />}
           />
         )}
       </BarChart>

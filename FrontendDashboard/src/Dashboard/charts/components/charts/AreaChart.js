@@ -11,14 +11,16 @@ import {
 import { useTranslation } from 'react-i18next';
 
 // Custom Tooltip (moved outside)
-const CustomTooltip = ({ active, payload, label, yLabel, t }) => {
+const CustomTooltip = ({ active, payload, label, yLabel}) => {
+    const { t, i18n } = useTranslation(); // For multi-language support
+  
   if (active && payload && payload.length) {
-    const formattedValue = payload[0].value.toLocaleString();
+    const formattedValue = payload[0].value.toLocaleString(i18n.language);
     return (
       <div className="custom-tooltip" style={{ backgroundColor: "#fff", padding: "8px", border: "1px solid #ccc", borderRadius: "4px", direction: "rtl" }}>
         <p className="label" style={{ margin: 0, fontWeight: "bold" }}>{label}</p>
         <p className="value" style={{ margin: 0, color: '#2563eb', marginTop: "4px" }}>
-          {yLabel}: {formattedValue}
+          {formattedValue} {yLabel}
         </p>
       </div>
     );
@@ -45,7 +47,7 @@ const AreachartCom = (props) => {
   const isEmpty = !props.data || props.data.length === 0;
 
   return (
-    <div style={{ width: "100%", direction: "ltr", fontSize: "12px"  }}>
+    <div className="p-[20px]" style={{ width: "100%", direction: "ltr", fontSize: "12px"  }}>
       <ResponsiveContainer width="100%" height={230}>
         <AreaChart margin={{ left: 20,right: 40}} data={data} syncId="anyId">
           <CartesianGrid strokeDasharray="3 3" />
@@ -70,7 +72,7 @@ const AreachartCom = (props) => {
   }}
   width={yLabel === t('public:currency')  ? 100 : 50}
 />
-          <Tooltip content={(props) => <CustomTooltip {...props} yLabel={yLabel} t={t} />} />
+          <Tooltip content={(props) => <CustomTooltip {...props} yLabel={yLabel} />} />
           {!isEmpty && (
             <Area type="monotone" dataKey={dataKey} stroke={color} fill={color} />
           )}

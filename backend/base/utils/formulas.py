@@ -128,7 +128,7 @@ def I12(answers):
         QE12 = answers.get("QE.12", 0)
         I1_value = I1(answers)
         term1 = (QA04 / I1_value) - (QE12 + QE03)
-        return round((term1 / QE12) * 100) if QE12 != 0 else 0
+        return (term1 / QE12) * 100 if QE12 != 0 else 0
     except Exception:
         return 0
 
@@ -344,7 +344,7 @@ def I29(answers):
         term1 = QB_01_17(answers)
         term2 = term1  + QB18 + QB19 + QB22 + QB23 + QB24 +I51_value
         I29 =  term1  / term2
-        return round(I29 * 100) 
+        return (I29 * 100) 
     except:
         return 0 
 
@@ -369,7 +369,7 @@ def I31(answers):
         QA04 = answers.get("QA.04")
         term1 = QB21 + QD07  
         I31 =  term1 / QA04
-        return round(I31 * 100) 
+        return (I31 * 100) 
 
     except:
         return 0  
@@ -382,9 +382,9 @@ def I32(answers):
         QB24 = answers.get("QB.24")
         I51_value = I51(answers)
         term1 = QB21 + QB22 + QD07
-        term2 =  QB_01_17(answers) + QB24 +I51_value
+        term2 =  QB_01_17(answers) + QB24 + I51_value
         I32 =  term1  / term2
-        return round(I32 * 100) 
+        return (I32 * 100) 
     except:
         return 0 
 def I33(answers):
@@ -395,9 +395,9 @@ def I33(answers):
         QB24 = answers.get("QB.24")
         I51_value = I51(answers)
         term1 = QB21 + QB22 + QD07
-        term2 =   QB24 +I51_value
+        term2 =   QB24 + I51_value
         I33 =  term1  / term2
-        return round(I33 * 100) 
+        return (I33 * 100) 
     except:
         return 0 
 
@@ -547,7 +547,7 @@ def I50(answers):
     try:
         QD06 = answers.get("QD.06")
         QE16 = answers.get("QE.16")
-        return round(((QE16 - QD06) / QE16) * 100) / 100
+        return (((QE16 - QD06) / QE16) * 100)
 
     except:
         return 0 
