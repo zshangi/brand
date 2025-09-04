@@ -33,7 +33,7 @@ const MenuLeft = (props) => {
         '/pricing': 5,
         '/inbox': 6,
         '/profile': 7,
-        '/support' : 9
+        '/support': 9
         // etc.
     };
     useEffect(() => {
@@ -104,7 +104,7 @@ const MenuLeft = (props) => {
     const menuItems = [
         { id: 1, link: '/dashboard', name: t('public:dashboard'), icon: '/images/icons/home-white.svg', activeIcon: '/images/icons/home-2.svg', hasLine: '0', notification: '0' },
         { id: 2, link: '/brands', name: t('public:addBusiness'), icon: '/images/icons/add-square.svg', activeIcon: '/images/icons/add-square-white.svg', hasLine: '0', notification: '0', subMenu: {} },
-        { id: 3, link: '#', name: t('public:analysis'), icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/sale-marketing' } },
+        { id: 3, link: '/sale-marketing', name: t('public:analysis'), icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/sale-marketing' } },
         { id: 4, link: '/report', name: i18n.language === 'en' ? 'Report' : 'گزارش ها', icon: '/images/icons/clipboard-text.svg', activeIcon: '/images/icons/clipboard-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         { id: 5, link: '/pricing', name: i18n.language === 'en' ? 'Pricing' : 'اشتراک ها', icon: '/images/icons/wallet.svg', activeIcon: '/images/icons/wallet-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         { id: 6, link: '/inbox', name: i18n.language === 'en' ? 'Inbox' : 'پیام ها', icon: '/images/icons/inbox.svg', activeIcon: '/images/icons/sms-inbox.svg', hasLine: '1', notification: '0', subMenu: {} },
@@ -170,76 +170,92 @@ const MenuLeft = (props) => {
                                     <>
                                         {item.id !== 11 ? (
                                             <Link to={item.link}>
-                                                <img onClick={() => handleClick(item.id)} src={activeItem === item.id ? item.activeIcon : item.icon} className='ml-5 mr-5' alt={item.name} />
+                                                <img
+                                                    onClick={() => {
+                                                        handleClick(item.id);
+                                                        if (item.id === 3) {
+                                                            setArrowdown(!arrowdown); // Toggle submenu
+                                                        }
+                                                    }}
+                                                    src={activeItem === item.id ? item.activeIcon : item.icon}
+                                                    className='ml-5 mr-5'
+                                                    alt={item.name}
+                                                />
                                             </Link>
                                         ) : (
-                                            <img onClick={logoutHandler} src={activeItem === item.id ? item.activeIcon : item.icon} className='ml-5 mr-5' alt={item.name} />
+                                            <img
+                                                onClick={logoutHandler}
+                                                src={activeItem === item.id ? item.activeIcon : item.icon}
+                                                className='ml-5 mr-5'
+                                                alt={item.name}
+                                            />
                                         )}
                                     </>
                                 }
 
-                        {wideMenu ? (
-    <>
-        {item.id === 3 ? (
-            <span
-                onClick={() => {
-                    setArrowdown(!arrowdown);     // toggle arrow/submenu
-                    handleClick(item.id);         // set active
-                }}
-               
-            >
-                {item.name}
-            </span>
-        ) : (
-            <>
-                {item.id === 11 ? (
-                    <span onClick={logoutHandler}>{item.name}</span>
-                ) : (
-                       <Link to={item.link}
-                        onClick={() => {
-                            handleClick(item.id);
-                            setArrowdown(false); // close submenu when other items are clicked
-                        }}
-                    >
-                        {item.name}
-                    </Link>
-                )}
-            </>
-        )}
+                                {wideMenu ? (
+                                    <>
+                                        {item.id === 3 ? (
+                                            <span
+                                                onClick={() => {
+                                                    setArrowdown(!arrowdown);     // toggle arrow/submenu
+                                                    handleClick(item.id);
+                                                    navigate('/sale-marketing')         // set active
+                                                }}
 
-        {/* Notifications */}
-        {item.notification > 0 && (
-            <div className="flex float-right rtl:float-left w-[20px] h-[20px] justify-center items-center bg-[#FFD008] rounded-[4px] text-[#00017B] ml-5 rtl:mr-5">
-                {formatNumber(item.notification, i18n.language)}
-            </div>
-        )}
+                                            >
+                                                {item.name}
+                                            </span>
+                                        ) : (
+                                            <>
+                                                {item.id === 11 ? (
+                                                    <span onClick={logoutHandler}>{item.name}</span>
+                                                ) : (
+                                                    <Link to={item.link}
+                                                        onClick={() => {
+                                                            handleClick(item.id);
+                                                            setArrowdown(false); // close submenu when other items are clicked
+                                                        }}
+                                                    >
+                                                        {item.name}
+                                                    </Link>
+                                                )}
+                                            </>
+                                        )}
 
-        {/* Arrow Icons */}
-        {item.subMenu && item.subMenu.name && wideMenu && (
-            !arrowdown ? (
-                <img
-                    className="ltr:pl-[15px] rtl:pr-[15px]"
-                    onClick={() => {
-                        setArrowdown(true);
-                        handleClick(item.id);
-                    }}
-                    src="/images/icons/arrow-down.svg"
-                    alt="expand"
-                />
-            ) : (
-                <img
-                    className="ltr:pl-[15px] rtl:pr-[15px]"
-                    onClick={() => {
-                        setArrowdown(false);
-                        handleClick(item.id);
-                    }}
-                    src="/images/icons/arrow-up-purple.svg"
-                    alt="collapse"
-                />
-            )
-        )}
-    </>
-) : null}
+                                        {/* Notifications */}
+                                        {item.notification > 0 && (
+                                            <div className="flex float-right rtl:float-left w-[20px] h-[20px] justify-center items-center bg-[#FFD008] rounded-[4px] text-[#00017B] ml-5 rtl:mr-5">
+                                                {formatNumber(item.notification, i18n.language)}
+                                            </div>
+                                        )}
+
+                                        {/* Arrow Icons */}
+                                        {item.subMenu && item.subMenu.name && wideMenu && (
+                                            !arrowdown ? (
+                                                <img
+                                                    className="ltr:pl-[15px] rtl:pr-[15px]"
+                                                    onClick={() => {
+                                                        setArrowdown(true);
+                                                        handleClick(item.id);
+                                                    }}
+                                                    src="/images/icons/arrow-down.svg"
+                                                    alt="expand"
+                                                />
+                                            ) : (
+                                                <img
+                                                    className="ltr:pl-[15px] rtl:pr-[15px]"
+                                                    onClick={() => {
+                                                        setArrowdown(false);
+                                                        handleClick(item.id);
+                                                    }}
+                                                    src="/images/icons/arrow-up-purple.svg"
+                                                    alt="collapse"
+                                                />
+                                            )
+                                        )}
+                                    </>
+                                ) : null}
                             </div>
 
                         </div>
@@ -264,7 +280,7 @@ const MenuLeft = (props) => {
                                         }}
                                         onClick={() => handleClick(item.id)}
                                     >
-                                        <button onClick={ handleCheckBrand } className='flex space-x-[8px] rtl:space-x-reverse items-center text-[11px]'>
+                                        <button onClick={handleCheckBrand} className='flex space-x-[8px] rtl:space-x-reverse items-center text-[11px]'>
                                             <div className='w-[10px] h-[10px] rounded-full bg-[#75AAFF]'></div>
                                             <span>{item.subMenu.name}</span>
                                         </button>
@@ -309,7 +325,7 @@ const MenuLeft = (props) => {
                             text: t('public:addBusiness'),
                             onClick: gotoinitialsetting,
                         }} />
-                ) }
+                )}
 
 
         </>

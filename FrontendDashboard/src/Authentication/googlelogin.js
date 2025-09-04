@@ -59,7 +59,7 @@ const GoogleLogin = () => {
 
 
   const gotoinitialsetting = () => {
-    navigate(`/?type=plan`)
+    navigate(`/plan`)
     setIsAlertEndSubscriptionVisible(false)
   }
   return (

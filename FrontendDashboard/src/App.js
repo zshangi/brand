@@ -38,6 +38,8 @@ import Team from './Dashboard/Team/Team';
 import Inbox from './Dashboard/Inbox/Main';
 import InboxDetails from './Dashboard/Inbox/InboxDetails';
 import Googlelogin from './Authentication/googlelogin'
+import Plan from './Authentication/components/Plan'
+
 import Pricing from './Dashboard/Pricing/Pricing'
 import PricingResult from './Dashboard/Pricing/PricingResult'
 import { SubscriptionProvider } from './context/SubscriptionContext';
@@ -89,6 +91,7 @@ function App() {
         <Route path="/recover-pass" element={<RecoverPass />} />
         <Route path="/request-demo" element={<RequestForm />} />
         <Route path="/oauth2/google/" element={<Googlelogin />} />
+        <Route path="/plan" element={<Plan />} />
 
 
         <Route path="/dashboard" element={
