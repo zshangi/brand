@@ -66,7 +66,7 @@ const MainForm = (props) => {
           }
         </div>
       </div>
-      <div className='flex flex-col  overflow-y-auto space-y-[16px]'>
+      <div className='flex flex-col  space-y-[16px]'>
         <Breadcrumb title={t('addBusiness:Breadcrumb')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} selectedBrandName={selectedBrandName} setSelectedBrandName={setSelectedBrandName} />
        
         <div className='flex flex-col space-y-[32px]'>

@@ -95,5 +95,7 @@
   "gotodashboard": "Go to MetrixZ Login",
   "resendEmail": "Email Sent Again",
   "support": "Support",
-  "termsconditions": "MetrixZ Terms & Conditions"
+  "termsconditions": "MetrixZ Terms & Conditions",
+  "ACCOUNT_NOT_ACTIVATED": "Account not activated. Please verify your email.",
+  "INVALID_CREDENTIALS": "Invalid credentials"
 }

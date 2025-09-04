@@ -67,7 +67,6 @@ function LogIn(props, { history }) {
 
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-
 const handleLogin = async (e) => {
   e.preventDefault();
 
@@ -75,15 +74,14 @@ const handleLogin = async (e) => {
     setEnableRegister(false);
     const userData = await login(email, password);
 
-    console.log("Raw userData from login:", userData); // 🔍 Debug
+    console.log("Raw userData from login:", userData);
 
     const params = new URLSearchParams(location.search);
     const redirect = params.get('redirect');
 
     if (userData) {
-      // Handle nested user object
       const user = userData.user || userData;
-      console.log("Extracted user:", user); // 🔍
+      console.log("Extracted user:", user);
 
       if (user.isAdmin || user.is_admin || user.IsAdmin) {
         console.log("Admin detected, navigating to /admin");
@@ -100,25 +98,26 @@ const handleLogin = async (e) => {
       }
     }
   } catch (err) {
-    console.error("Login failed:", err.message);
-    setError(err.message);
+    // 💡 Extract the proper error message
+    const errorMessage =
+      err.response?.data?.error ||           // Backend custom error
+      err.response?.data?.message ||        // Fallback
+      err.response?.data?.detail ||         // DRF default
+      err.message ||                        // Generic
+      "An unknown error occurred";
+
+    console.error("Login failed:", errorMessage); // Log actual message
+    setError(errorMessage); // Show user-friendly message
     setEmail('');
     setPassword('');
   }
 };
-
 
   const handleForgerPassword = () => {
     setShowForgot(true);
 
   }
 
-  // useEffect(() => {
-  //   if (userInfo && !isAlertEndSubscriptionVisible) {
-  //    navigate('/dashboard')
-  //   }
-
-  // }, [userInfo])
 
 
   const handleSubmit = async (event) => {
@@ -185,7 +184,7 @@ const handleLogin = async (e) => {
     <div className={`flex flex-col w-full justify-star items-center h-[100%] fontRegular `}>
       <div className='flex items-center justify-center h-[25px] text-[12px] text-[#EE6002]'>
         {loading ? <span>Loading</span> :
-          error ? <span variant='danger' >{t('auth:failLogin')}</span> :
+          error ? <span variant='danger' >{error}</span> :
             tokenResult === 'success' ? <span variant='success' text={activationMessage} /> :
               tokenResult === 'fail' ? <span variant='danger' text={activationMessage} /> : <></>
         }
@@ -253,7 +252,6 @@ const handleLogin = async (e) => {
 
         <div className='flex flex-col  w-[100%] space-y-[16px]'>
           <Button onClick={handleLogin}
-            disabled={!enableRegister}
             className=' w-[100%] max-w-[490px] h-[37px] text-white rounded-[4px] text-[12px]   bg-[#8E54E9] hover:bg-[#6200EE] '>
             {t('login')}
           </Button>

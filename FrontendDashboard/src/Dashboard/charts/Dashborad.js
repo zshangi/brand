@@ -351,7 +351,7 @@ const Dashborad = (props) => {
                                                     })
                                                 : i18n.language === 'fa' ? '۵٬۰۰۰٬۰۰۰' : '5,000,000'
                                         }
-                                        growValue={!exampleChart_shown ? calculateGrowth('I5') : '-4'}
+                                        growValue={!exampleChart_shown ? '+4' : '-4'}
                                         color={'#75AAFF'}
                                         onClick={() => handle_definition_modal("I5")}
                                         type={t('public:currency')}
@@ -369,7 +369,7 @@ const Dashborad = (props) => {
                                                     })
                                                 : i18n.language === 'fa' ? '۷٬۰۰۰٬۰۰۰' : '7,000,000'
                                         }
-                                        growValue={!exampleChart_shown ? calculateGrowth('I16') : '+4'}
+                                        growValue={!exampleChart_shown ? '+10' : '+4'}
                                         color={'#FFCC00'}
                                         onClick={() => handle_definition_modal("I16")}
                                         type={t('public:currency')}
@@ -910,7 +910,7 @@ const Dashborad = (props) => {
                                             data={!exampleChart_shown ? getTransformedDataByIndicator("I46") : sampleChartData.I32[lang]}
                                             dataKey={!exampleChart_shown ? 'I46' : 'I32'}
                                             yLabel={t('public:currency')}
-                                            color={'#7F8184'}
+                                            color={'#26A69A'}
                                         // xLabel={t('chart:I34')}
                                         />
                                     </div>
@@ -935,7 +935,7 @@ const Dashborad = (props) => {
                                         <BarSimpel
                                             data={!exampleChart_shown ? getTransformedDataByIndicator("I47") || '' : sampleChartData.I34[lang]}
                                             dataKey={!exampleChart_shown ? "I47" : "I34"}
-                                            color={'#D81B60'} yLabel={t('chart:costcurrency')} xLabel={t('chart:I4_title')} />
+                                            color={'#D81B60'} yLabel={t('public:people')} xLabel={t('chart:I4_title')} />
 
 
                                     </div>
@@ -1283,7 +1283,7 @@ const Dashborad = (props) => {
                                                     {t('public:learn')}
                                                 </span>
                                                 <Link to={`/support`} className="flex w-[364px] h-[37px] justify-center items-center  rounded-[4px] text-[#FFF]  font-[700] text-[14px] bg-[#8E54E9]"
-                                                    type="button"
+                                                   
                                                 >
                                                     {t('public:guide')}
                                                 </Link>

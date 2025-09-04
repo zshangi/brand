@@ -115,14 +115,14 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
   const handleNextStep = () => {
-    setErrorPostalCode(true)
-    const isPostalAddressValid = organizationPostBox === '' || /^\d{10}$/.test(organizationPostBox);
-    if (!isPostalAddressValid) {
-      setErrorPostalCode(true)
-      setvalidateFields(false);
-      return;
-    }
-    if ((haveWebsite && !website) || (haveFacebook && !facebook) || (haveInstagram && !instagram) || (haveLinkedin && !linkedin) || (haveYoutube && !youtube)) {
+    // setErrorPostalCode(true)
+    // const isPostalAddressValid = organizationPostBox === '' || /^\d{10}$/.test(organizationPostBox);
+    // if (!isPostalAddressValid) {
+    //   setErrorPostalCode(true)
+    //   setvalidateFields(false);
+    //   return;
+    // }
+    if ((!haveWebsite && !website) || (!haveFacebook && !facebook) || (!haveInstagram && !instagram) || (!haveLinkedin && !linkedin) || (!haveYoutube && !youtube) || (!logoImage)) {
       setIsAlertModalVisible(true)
       setvalidateFields(false)
     } else {
@@ -172,7 +172,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
               <div className="flex justify-start items-center space-x-[16px] rtl:space-x-reverse w-[100%] h-[18px] text-[13px] font-[500]">
 
                 <div className="flex justify-start items-center w-fit text-[13px] font-[700]">
-                  {t('addBusiness:q7')}
+                  {t('addBusiness:q7')}*
                 </div>
 
                 <div className="custom-file-input ">
@@ -257,9 +257,9 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   value={organizationPostBox}
                   onChange={(e) => setOrganizationPostBox(e.target.value)}
                 />
-                {errorPostalCode &&
+                {/* {errorPostalCode &&
                 <span className='text-[#FF0101]' >فرمت کدپستی صحیح نیست</span>
-                }
+                } */}
               </div>
             </div>
             <div className="flex ltr:float-right rtl:float-left w-[50%]">
@@ -323,7 +323,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveWebsite(!haveWebsite)}
                     type="checkbox"
-                    checked={!website}
+                    checked={haveWebsite}
                     className="custom-checkbox"
                   />
                   <Form.Check.Label>
@@ -362,7 +362,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveFacebook(!haveFacebook)}
                     type="checkbox"
-                    checked={!facebook}
+                    checked={haveFacebook}
 
                     className="custom-checkbox"
                   />
@@ -402,7 +402,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveInstagram(!haveInstagram)}
                     type="checkbox"
-                    checked={!instagram}
+                    checked={haveInstagram}
 
                     className="custom-checkbox"
                   />
@@ -442,7 +442,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveYoutube(!haveYoutube)}
                     type="checkbox"
-                    checked={!youtube}
+                    checked={haveYoutube}
 
                     className="custom-checkbox"
                   />
@@ -483,7 +483,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   <Form.Check.Input
                     onChange={() => setHaveLinkedin(!haveLinkedin)}
                     type="checkbox"
-                    checked={!linkedin}
+                    checked={haveLinkedin}
 
                     className="custom-checkbox"
                   />

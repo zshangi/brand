@@ -50,7 +50,7 @@ const QuestionBox = (props) => {
   return (
     <>
       <div
-        className="flex flex-col w-full items-center space-y-[30px] px-[120px]  justify-start  "
+        className="flex flex-col w-full items-center space-y-[30px] px-[40px]  justify-start  "
         ref={containerRef}
       >
         <div className="flex justify-start items-start w-full">

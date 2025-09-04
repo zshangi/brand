@@ -92,13 +92,13 @@
   "emailExist_text": "قبلا با این ایمیل در سایت ثبت نام شده است",
   "success_title": "ثبت نام شما با موفقیت انجام شد",
   "success_text": "زین پس از قسمت ورود, با وارد کردن نام کاربری و رمزعبور می توانید وارد داشبورد Metrixz شوید",
-  "gotodashboard" : " صفحه ورود Metrixz",
-  "resendEmail" : "ایمیل مجددا ارسال شد",
-  "support" : "پشتیبانی",
-  "termsconditions" : "شرایط و ضوابط استفاده از Metrixz " ,
-"invalidEmail": "آدرس ایمیل نامعتبر است",
+  "gotodashboard": " صفحه ورود Metrixz",
+  "resendEmail": "ایمیل مجددا ارسال شد",
+  "support": "پشتیبانی",
+  "termsconditions": "شرایط و ضوابط استفاده از Metrixz ",
+  "invalidEmail": "آدرس ایمیل نامعتبر است",
   "invalidMobile": "شماره موبایل باید با 09 شروع شود و 11 رقم داشته باشد",
   "required": "این فیلد الزامی است",
-  "passwordNotMatch": "رمزهای عبور مطابقت ندارند"
-
+  "passwordNotMatch": "رمزهای عبور مطابقت ندارند",
+  "ACCOUNT_NOT_ACTIVATED": "حساب کاربری فعال نیست. لطفا ایمیل خود را تأیید کنید."
 }

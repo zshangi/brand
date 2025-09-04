@@ -34,6 +34,7 @@ from rest_framework.authtoken.models import Token
 from django.utils.text import slugify 
 import json
 
+from django.contrib.auth.hashers import check_password  # 👈 Add this line
 
 
 
@@ -68,7 +69,14 @@ def register(request):
     if User.objects.filter(username=email).exists():
         return Response({"error": "Email already exists"}, status=400)
 
-    user = User.objects.create_user(username=email, email=email, password=password)
+    # Create user but mark as inactive
+    user = User.objects.create_user(
+        username=email,
+        email=email,
+        password=password,
+        is_active=False  # 👈 User is not active until verified
+    )
+
     user_profile = UserProfile.objects.create(user=user)
     user_profile.verification_code = verification_code
     user_profile.Mobile = mobile
@@ -92,7 +100,6 @@ def register(request):
 
     return Response({"message": "Verification code sent via email and SMS"}, status=201)
 
-
 @api_view(['POST'])
 def login(request):
     """Authenticate user and return token"""
@@ -100,19 +107,36 @@ def login(request):
     email = data.get('email')
     password = data.get('password')
 
-    user = authenticate(username=email, password=password)
-    if user is None:
-        return Response({"error": "Invalid credentials"}, status=status.HTTP_401_UNAUTHORIZED)
+    # Check if user exists
+    try:
+        user = User.objects.get(username=email)
+    except User.DoesNotExist:
+        return Response({"error": "این نام کاربری و رمز عبور موجود نیست"}, status=status.HTTP_401_UNAUTHORIZED)
 
+    # Check password
+    if not check_password(password, user.password):
+        return Response({"error": "نام کاربری یا رمز عبور اشتباه است"}, status=status.HTTP_401_UNAUTHORIZED)
+
+    # Check if user is active
+    if not user.is_active:
+        return Response(
+            {"error": "حساب کاربری فعال نیست. لطفا ایمیل خود را تأیید کنید."},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+
+    # Now authenticate and get token
     token, created = Token.objects.get_or_create(user=user)
     user_info = {
         'id': user.id,
         'email': user.email,
         'username': user.username,
-        'isAdmin' : user.is_superuser
+        'isAdmin': user.is_superuser
     }
-    return Response({"message": "Login successful", "token": token.key,"user" : user_info}, status=status.HTTP_200_OK)
-
+    return Response({
+        "message": "Login successful",
+        "token": token.key,
+        "user": user_info
+    }, status=status.HTTP_200_OK)
 
 
 
@@ -127,80 +151,85 @@ def verify_code(request):
         user = User.objects.get(email=email)
         profile = UserProfile.objects.get(user=user)
 
-        if profile.verification_code == code:
-            profile.is_verified = True
-            profile.save()
-
-            # --- Send Welcome Email ---
-            subject_email = "Welcome to MetrixZ" if language == 'en' else "به متریکس خوش آمدید"
-            from_email = 'MetrixZ <metrixz.site@gmail.com>'
-            to_email = [user.email]
-
-            html_template = f'email_templates/welcome_email_{language}.html'
-            html_content = render_to_string(html_template, {
-                'username': user.username,
-                'email': user.email,
-            })
-
-            text_content = (
-                f"Hi {user.username},\nWelcome to MetrixZ!" 
-                if language == "en" 
-                else f"{user.username} عزیز،\nبه متریکس خوش آمدید!"
-            )
-
-            email_message = EmailMultiAlternatives(subject_email, text_content, from_email, to_email)
-            email_message.attach_alternative(html_content, "text/html")
-            email_message.send()
-
-            # --- Create Inbox Welcome Message ---
-            # Generate a unique inbox number (optional)
-            last_msg = Inbox.objects.filter(receiver=user).order_by('id').last()
-            next_number = f"INB{last_msg.id + 1:06d}" if last_msg else "INB000001"
-
-            subject_inbox = "Welcome to MetrixZ" if language == 'en' else "فعال سازی اشتراک"
-            content_inbox = (
-                f"Dear {user.username},\n\n"
-                "Thank you for verifying your email. Your account is now active!\n\n"
-                "Best regards,\nMetrixZ Team"
-            ) if language == 'en' else (
-               
-                "با درود فراوان حساب کاربری شما فعال شد!\n\n"
-                "حساب کاربری شما به مدت شش ماه فعال گردید!\n\n"
-            "از اینکه پلتفرم Metrixz  را انتخاب نمودید بسیار سپاسگزاریم"
-             
-            )
-
-            Inbox.objects.create(
-                number_inbox=next_number,
-                sender=None,  # Can be a system user or None
-                receiver=user,
-                subject=subject_inbox,
-                content=content_inbox,
-                isReaded=False,  # User hasn't read it yet
-                isStared=False,
-                isArchived=False,
-                isDeleted=False,
-            )
-
-            # --- Generate Token ---
-            token, _ = Token.objects.get_or_create(user=user)
-
-            return Response({
-                "message": "Verification successful",
-                "token": token.key,
-                "user": {
-                    "id": user.id,
-                    "email": user.email,
-                    "username": user.username,
-                }
-            }, status=status.HTTP_200_OK)
-
-        else:
+        # Check if code is correct and not expired
+        if profile.verification_code != code:
             return Response({"error": "Invalid code"}, status=status.HTTP_400_BAD_REQUEST)
+
+        if profile.code_expires_at < timezone.now():
+            return Response({"error": "Verification code has expired"}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Activate user
+        user.is_active = True
+        user.save()
+
+        profile.is_verified = True
+        profile.save()
+
+        # --- Send Welcome Email ---
+        subject_email = "Welcome to MetrixZ" if language == 'en' else "به متریکس خوش آمدید"
+        from_email = 'MetrixZ <metrixz.site@gmail.com>'
+        to_email = [user.email]
+
+        html_template = f'email_templates/welcome_email_{language}.html'
+        html_content = render_to_string(html_template, {
+            'username': user.username,
+            'email': user.email,
+        })
+
+        text_content = (
+            f"Hi {user.username},\nWelcome to MetrixZ!" 
+            if language == "en" 
+            else f"{user.username} عزیز،\nبه متریکس خوش آمدید!"
+        )
+
+        email_message = EmailMultiAlternatives(subject_email, text_content, from_email, to_email)
+        email_message.attach_alternative(html_content, "text/html")
+        email_message.send()
+
+        # --- Create Inbox Welcome Message ---
+        last_msg = Inbox.objects.filter(receiver=user).order_by('id').last()
+        next_number = f"INB{last_msg.id + 1:06d}" if last_msg else "INB000001"
+
+        subject_inbox = "Welcome to MetrixZ" if language == 'en' else "فعال سازی اشتراک"
+        content_inbox = (
+            f"Dear {user.username},\n\n"
+            "Thank you for verifying your email. Your account is now active!\n\n"
+            "Best regards,\nMetrixZ Team"
+        ) if language == 'en' else (
+            f"{user.username} عزیز،\n\n"
+            "با درود فراوان حساب کاربری شما فعال شد!\n\n"
+            "حساب کاربری شما به مدت شش ماه فعال گردید!\n\n"
+            "از اینکه پلتفرم Metrixz را انتخاب نمودید بسیار سپاسگزاریم"
+        )
+
+        Inbox.objects.create(
+            number_inbox=next_number,
+            sender=None,
+            receiver=user,
+            subject=subject_inbox,
+            content=content_inbox,
+            isReaded=False,
+            isStared=False,
+            isArchived=False,
+            isDeleted=False,
+        )
+
+        # Generate token
+        token, _ = Token.objects.get_or_create(user=user)
+
+        return Response({
+            "message": "Verification successful. Account activated.",
+            "token": token.key,
+            "user": {
+                "id": user.id,
+                "email": user.email,
+                "username": user.username,
+            }
+        }, status=status.HTTP_200_OK)
 
     except User.DoesNotExist:
         return Response({"error": "User not found"}, status=status.HTTP_404_NOT_FOUND)
-
+    
 
 class GoogleLoginView(APIView):
     def post(self, request):

@@ -33,6 +33,7 @@ const MenuLeft = (props) => {
         '/pricing': 5,
         '/inbox': 6,
         '/profile': 7,
+        '/support' : 9
         // etc.
     };
     useEffect(() => {

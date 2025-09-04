@@ -108,8 +108,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
   ]);
 
   const famousCurrencies = [
-    { value: 'USD', label: '$-USD' },
     { value: 'IRR', label: 'IRR ریال' },
+    { value: 'USD', label: '$-USD' },
     { value: 'AED', label: 'AED' },
     { value: 'EUR', label: '€-Euro' },
     { value: 'GBP', label: '£-Pound' },
@@ -250,7 +250,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ? (
         <>
 
-          <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] space-y-[32px] ${getAnimationClass}`}>
+          <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] pb-[150px] space-y-[32px] ${getAnimationClass}`}>
 
             {/* offering type */}
             <div className='flex  w-[100%] '>

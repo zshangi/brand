@@ -365,31 +365,40 @@ select {
     border-radius: 50%;
     transform: translate(-50%, -50%);
   }
+.custom-radio-group input[type='radio'] {
+  appearance: none;
+  width: 14px; /* Increased size for better visibility */
+  height: 14px;
+  border: 1px solid #8E54E9;
+  border-radius: 50%;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+  position: relative;
+  background-color: transparent; /* Ensure background is clear */
+}
 
-  .custom-radio-group input[type='radio'] {
-    appearance: none;
-    width: 12px;
-    height: 12px;
-    border: 1px solid #8E54E9; /* Custom border color */
-    border-radius: 50%;
-    outline: none;
-    cursor: pointer;
-    transition: border-color 0.3s ease;
-  }
-  
-  .custom-radio-group input[type='radio']:checked {
-    background-color: #8E54E9; /* Fill color when selected */
-    border-color: #8E54E9; /* Border color when selected */
-  }
-  
-  .custom-radio-group input[type='radio']:hover {
-    border-color: #6A37C3; /* Hover effect for the border */
-  }
-  
-  .custom-radio-group label {
-    margin-right: 8px; /* Space between the radio and label */
-  }
-  
+.custom-radio-group input[type='radio']::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 9px;
+  height: 9px;
+  background-color: #8E54E9;
+  border-radius: 50%;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.3s ease;
+}
+
+.custom-radio-group input[type='radio']:checked::after {
+  opacity: 1; /* Show the inner circle when checked */
+}
+
+.custom-radio-group input[type='radio']:hover {
+  border-color: #6A37C3;
+}
 /* Custom scrollbar styles if needed */
 ::-webkit-scrollbar {
   width: 8px;

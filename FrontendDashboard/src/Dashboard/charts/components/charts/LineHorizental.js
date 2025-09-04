@@ -48,12 +48,12 @@ const LineHorizental = (props) => {
                     </div>
 
                     <div className="w-[100%] h-[167px]">
-                        <div className="flex flex-col float-left w-[50%]    h-[167px] ">
+                        <div className="flex flex-col float-left w-[60%]    h-[167px] ">
                             <Pie data={filteredData} colors={colors} />
                         </div>
 
-                        <div className="flex flex-col justify-center px-[15px] space-y-[8px] float-right w-[50%]  h-[167px]">
-                            <span className='text-[12px] font-[700]'>{t('chart:communicationCost')}</span>
+                        <div className="flex flex-col justify-center px-[15px] space-y-[8px] float-right w-[40%]  h-[167px]">
+                            <span className='text-[10px] font-[700]'>{t('chart:communicationCost')}</span>
                             <span className='text-[11px] font-[400] text-[#7F8184]'>{t('chart:I1_text', { AP: `${QA01}` })}</span>
                             <span className='text-[12px] font-[700]'>{formatNumber(totalCost)} <span className='text-[11px] font-[400]'>{t('public:currency')}</span></span>
                         </div>

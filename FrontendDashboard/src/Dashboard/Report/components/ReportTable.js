@@ -119,7 +119,7 @@ const ReportTable = (props) => {
 
                             <div className="flex justify-start items-center w-[300px]  ">
                                 <span>
-                                    <div className='w-full grid grid-cols-1 gap-[10px]  '>
+                                    <div className='flex space-x-[8px] rtl:space-x-reverse'>
                                     {item.dataseries.map(ds => (
                                         <span key={ds._id} className="text-[12px]"> {ds.name}</span>
                                     ))}
