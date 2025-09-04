@@ -40,7 +40,7 @@ const AddBusiness = (props) => {
   // ******************************************************************************
 
   const scrollTargetRef = useRef(null); // add this near top
-  const [currentGuide, setCurrentGuide] = useState(1); // Controls which guide is visible
+  const [currentGuide, setCurrentGuide] = useState(4); // Controls which guide is visible
 
   const guideRef1 = useRef(null);
   const guideRef2 = useRef(null);

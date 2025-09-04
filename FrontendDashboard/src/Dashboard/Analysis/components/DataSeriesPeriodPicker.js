@@ -68,7 +68,7 @@ function DataSeriesPeriodPicker({ sp, selectedBrand, setDataseries, dataseries }
     const [selectedPeriodIndex, setSelectedPeriodIndex] = useState(null); // index like -10 to +10
     {/* State for dropdown */ }
     const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [modalNoSetting, setModalNoSetting] = useState(false)
+    const [modalNoSetting, setModalNoSetting] = useState(false)
 
     {/* Effect to sync dates when period is selected */ }
     useEffect(() => {
@@ -139,58 +139,58 @@ function DataSeriesPeriodPicker({ sp, selectedBrand, setDataseries, dataseries }
     };
 
 
-const handle_add_Dataseries = async (e) => {
-  e.preventDefault(); // ✅ Move this to the top
+    const handle_add_Dataseries = async (e) => {
+        e.preventDefault(); // ✅ Move this to the top
 
-  try {
-    // Check inputs first
-    if (!dataseries_name || !selectedDate) {
-      setIsDataseryEmpty(true);
-      return;
-    }
+        try {
+            // Check inputs first
+            if (!dataseries_name || !selectedDate) {
+                setIsDataseryEmpty(true);
+                return;
+            }
 
-    // Fetch initial setting
-    const settingResponse = await axios.get(
-      `/api/v1/analysis/initial-setting/${selectedBrand}/`
-    );
+            // Fetch initial setting
+            const settingResponse = await axios.get(
+                `/api/v1/analysis/initial-setting/${selectedBrand}/`
+            );
 
-    // Format dates
-    const startDateStr = selectedDate.toISOString().split('T')[0];
-    const endDateStr = endDate.toISOString().split('T')[0];
+            // Format dates
+            const startDateStr = selectedDate.toISOString().split('T')[0];
+            const endDateStr = endDate.toISOString().split('T')[0];
 
-    const data = {
-      name: dataseries_name,
-      brandprofile: selectedBrand,
-      startDate: startDateStr,
-      endDate: endDateStr,
+            const data = {
+                name: dataseries_name,
+                brandprofile: selectedBrand,
+                startDate: startDateStr,
+                endDate: endDateStr,
+            };
+
+            // Create data series
+            const createResponse = await axios.post(
+                '/api/v1/analysis/data-series/add-data-series/',
+                data
+            );
+
+            // ✅ Update state — no await needed
+            setDataseries(createResponse.data.dataseries);
+
+            setLastDatasery(createResponse.data.dataseries_id);
+
+            // Reset form
+            setDataseries_name('');
+            setIsAlertModalSubmit(true);
+            setSelectedDate(null);
+            setEndDate(null);
+            setSelectedPeriodIndex(null);
+
+        } catch (error) {
+            if (error.response?.status === 404) {
+                setModalNoSetting(true);
+            } else {
+                console.error('Error creating DataSeries:', error);
+            }
+        }
     };
-
-    // Create data series
-    const createResponse = await axios.post(
-      '/api/v1/analysis/data-series/add-data-series/',
-      data
-    );
-
-    // ✅ Update state — no await needed
-    setDataseries(createResponse.data.dataseries);
-
-    setLastDatasery(createResponse.data.dataseries_id);
-
-    // Reset form
-    setDataseries_name('');
-    setIsAlertModalSubmit(true);
-    setSelectedDate(null);
-    setEndDate(null);
-    setSelectedPeriodIndex(null);
-
-  } catch (error) {
-    if (error.response?.status === 404) {
-      setModalNoSetting(true);
-    } else {
-      console.error('Error creating DataSeries:', error);
-    }
-  }
-};
 
     return (
         <>
@@ -250,7 +250,7 @@ const handle_add_Dataseries = async (e) => {
                                 calendar={persian}
                                 locale={persian_fa}
                                 format="YYYY/MM/DD"
-                                              className="custom-calendar"
+                                className="custom-calendar"
 
                             />
 
@@ -291,11 +291,11 @@ const handle_add_Dataseries = async (e) => {
                     text={t('public:submitmodal_text')}
                     onClick={() => setIsAlertModalSubmit(false)}
                     icon={'/images/icons/tick-square.svg'}
-                        submitButton={{
+                    submitButton={{
                         text: t('analysis:completeQuestionnaire'),
                         onClick: () => navigate(`/questionnaire/${lastDatasery}`),
                     }} />
-                
+
             )}
 
             {isDataseryEmpty && (
@@ -305,14 +305,14 @@ const handle_add_Dataseries = async (e) => {
                     onClick={() => setIsDataseryEmpty(false)}
                 />
             )}
-                  {
-        modalNoSetting ? (
-          <AlertModal
-            title={t('analysis:modalNoSetting_title')}
-            text={t('analysis:modalNosetting_text')}
-            onClick={() => setModalNoSetting(false)}
-            icon={'/images/icons/warning.svg'} />
-        ) : null}
+            {
+                modalNoSetting ? (
+                    <AlertModal
+                        title={t('analysis:modalNoSetting_title')}
+                        text={t('analysis:modalNosetting_text')}
+                        onClick={() => setModalNoSetting(false)}
+                        icon={'/images/icons/warning.svg'} />
+                ) : null}
         </>
     );
 }

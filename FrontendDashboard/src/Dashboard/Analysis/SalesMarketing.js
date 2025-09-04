@@ -18,7 +18,7 @@ import Spotlight from './components/Spotlight';
 const Salemarketing = (props) => {
   const { t, i18n } = useTranslation(['public', 'analysis']);
   let navigate = useNavigate();
-const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
+  const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [dataseries_name, setDataseries_name] = useState('')
@@ -37,7 +37,7 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
   const [selectedBrand, setSelectedBrand] = useState(null);
   const [selectedBrandName, setSelectedBrandName] = useState(null);
   const [percentComplete, setPercentComplete] = useState(0);
-  const [sp,setSp] = useState('')
+  const [sp, setSp] = useState('')
 
   const guideRef1 = useRef(null);
   const guideRef2 = useRef(null);
@@ -57,9 +57,6 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
   const currentTargetRef = getCurrentRef();
 
 
-  const [guideShown, setGuideShown] = useState(false);
-  const dataseriesInputRef = useRef(null);
-  const brandSelectorRef = useRef(null);
   useEffect(() => {
     axios.get(`/api/v1/brands/user/${userInfo?.id}/`)
       .then((response) => {
@@ -68,13 +65,13 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
 
         // Find the active brand
         const activeBrand = fetchedBrands.find(brand => brand.activeBrand);
-        console.log(activeBrand)
-        setSp(activeBrand.initialsettingbrand.QA07)
-
+        console.log('activeBrand',activeBrand)
 
         setSelectedBrand(activeBrand._id);
-        setPercentComplete(activeBrand.percentComplete)
         setSelectedBrandName(activeBrand.name)
+        setPercentComplete(activeBrand.percentComplete)
+        console.log('selectedBrandName',selectedBrandName)
+        setSp(activeBrand.initialsettingbrand.QA07)
 
 
       })
@@ -82,6 +79,7 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
         console.error('Error fetching brands:', error);
       });
   }, []);
+
 
   useEffect(() => {
     axios.get(`/api/v1/userProfile/get-guide-info/${userInfo.id}`)
@@ -251,7 +249,7 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
     <>
 
 
-      <div className={`flex flex-col space-y-[32px] h-full  }`} style={{ width: '100%' }}>
+      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]   }`} >
 
 
         <div className='w-full bg-[#00017b] h-[50px] '>
@@ -320,14 +318,14 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
 
 
           <div className={`flex flex-col w-full h-full space-y-[24px]  `}>
-<DataSeriesPeriodPicker
-  selectedBrand={selectedBrand} 
-  setDataseries={setDataseries}
-  dataseries={dataseries}
-  sp={sp}
-  onChange={(p) => setPeriod(p)}
-/>
-   
+            <DataSeriesPeriodPicker
+              selectedBrand={selectedBrand}
+              setDataseries={setDataseries}
+              dataseries={dataseries}
+              sp={sp}
+              onChange={(p) => setPeriod(p)}
+            />
+
             <div className='flex  justify-center  w-[100%] h-full   pb-[50px] '  >
               <DataSeries ref={guideRef4} dataseries={dataseries} setDataseries={setDataseries} selectedBrand={selectedBrand} />
 
@@ -360,10 +358,10 @@ const [period, setPeriod] = useState(null); // { start_date, end_date, qa07 }
 
       {
         selectedBrandModal ? (
-          <AlertModal 
-          title={t('analysis:selectedBrandModal_title')} 
-          text={t('analysis:selectedBrandModal_text')} 
-          onClick={() => setSelectedBrandModal(!selectedBrandModal)} />
+          <AlertModal
+            title={t('analysis:selectedBrandModal_title')}
+            text={t('analysis:selectedBrandModal_text')}
+            onClick={() => setSelectedBrandModal(!selectedBrandModal)} />
         ) : null}
 
 
