@@ -223,7 +223,7 @@ const MenuLeft = (props) => {
                         setArrowdown(true);
                         handleClick(item.id);
                     }}
-                    src="/images/icons/arrow-down-purple.svg"
+                    src="/images/icons/arrow-down.svg"
                     alt="expand"
                 />
             ) : (
