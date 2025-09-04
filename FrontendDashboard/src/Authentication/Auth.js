@@ -123,10 +123,10 @@ if (activeTab === "signup" || activeTab === "verifycode" ) {
 
   return (
     <>
-      <div className='flex justify-content-center  fontRegular text-sm md:text-base lg:text-lg' 
+      <div className='flex justify-content-center  fontRegular text-sm md:text-base lg:text-lg bg-[#000230]' 
       style={{ width: '100%', backgroundColor: '#000230' }}>
         {!isMobile && (
-          <div className={`flex flex-col justify-start  w-[572px] `}
+          <div className={`flex flex-col justify-start  w-[572px] h-[1078px] `}
             style={{
       float: "left",
       backgroundColor: "#000230",

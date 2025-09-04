@@ -67,7 +67,7 @@ const Support = () => {
   const currentLang = i18n.language;
 
   return (
-    <div className="flex flex-col space-y-[52px] bg-white  w-full    ">
+    <div className="flex flex-col space-y-[52px] bg-white  w-full  h-[1000px]   ">
 
       <div className='flex flex-col space-y-[21px]'>
         <div className='w-full bg-[#00017b] h-[50px] '>
