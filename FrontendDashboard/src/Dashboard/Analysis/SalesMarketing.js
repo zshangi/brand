@@ -71,14 +71,15 @@ const Salemarketing = (props) => {
         setSelectedBrandName(activeBrand.name)
         setPercentComplete(activeBrand.percentComplete)
         console.log('selectedBrandName',selectedBrandName)
-        setSp(activeBrand.initialsettingbrand.QA07)
+        setSp(activeBrand?.initialsettingbrand?.QA07)
+        console.log('sp',sp)
 
 
       })
       .catch((error) => {
         console.error('Error fetching brands:', error);
       });
-  }, []);
+  }, [dataseries,sp]);
 
 
   useEffect(() => {
@@ -322,7 +323,7 @@ const Salemarketing = (props) => {
               selectedBrand={selectedBrand}
               setDataseries={setDataseries}
               dataseries={dataseries}
-              sp={sp}
+              sp={Number(sp)}
               onChange={(p) => setPeriod(p)}
             />
 

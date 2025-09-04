@@ -17,31 +17,20 @@ function getLastDayOfMonth(date) {
 }
 
 // Helper: Calculate end date with max 30 days per month
-function calculateEndDate(startDate, periodDays = 30) {
+function calculateEndDate(startDate, periodDays) {
     const endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + periodDays);
-
-    const lastDay = getLastDayOfMonth(startDate);
-    const maxDay = Math.min(30, lastDay);
-
-    if (endDate.getDate() > maxDay) {
-        endDate.setDate(maxDay);
-    }
-
     return endDate;
 }
 
-// Helper: Generate periods around anchor
-function generatePeriodOptions(anchorStart, anchorEnd, countBefore = 10, countAfter = 10) {
-    const periodDays = Math.ceil((anchorEnd - anchorStart) / (1000 * 60 * 60 * 24));
+function generatePeriodOptions(anchorStart, periodDays, countBefore = 10, countAfter = 10) {
     const options = [];
-
     const anchorTime = anchorStart.getTime();
     const periodMillis = periodDays * 24 * 60 * 60 * 1000;
 
     for (let i = -countBefore; i <= countAfter; i++) {
         const start = new Date(anchorTime + i * periodMillis);
-        const end = calculateEndDate(start, periodDays);
+        const end = calculateEndDate(start, periodDays); // استفاده از periodDays (همان sp)
 
         options.push({
             label: `${start.toLocaleDateString('fa-IR')} - ${end.toLocaleDateString('fa-IR')}`,
@@ -53,7 +42,8 @@ function generatePeriodOptions(anchorStart, anchorEnd, countBefore = 10, countAf
     return options;
 }
 
-function DataSeriesPeriodPicker({ sp, selectedBrand, setDataseries, dataseries }) {
+function DataSeriesPeriodPicker({ sp , selectedBrand, setDataseries, dataseries }) {
+    console.log('ssspp',sp)
     const [dataseries_name, setDataseries_name] = useState('');
     const [selectedDate, setSelectedDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
@@ -101,33 +91,30 @@ function DataSeriesPeriodPicker({ sp, selectedBrand, setDataseries, dataseries }
         };
     }, []);
 
-    // When dataseries changes, check if we have any and generate options
-    useEffect(() => {
-        if (dataseries.length > 0) {
-            setIsDatasery(true);
+useEffect(() => {
+    if (dataseries.length > 0) {
+        setIsDatasery(true);
 
-            // Find the earliest series (anchor)
-            const sorted = [...dataseries].sort((a, b) => new Date(a.start_date) - new Date(b.start_date));
-            const first = sorted[0];
+        const sorted = [...dataseries].sort((a, b) => new Date(a.start_date) - new Date(b.start_date));
+        const first = sorted[0];
 
-            if (first?.start_date && first?.end_date) {
-                const anchorStart = new Date(first.start_date);
-                const anchorEnd = new Date(first.end_date);
+        if (first?.start_date) {
+            const anchorStart = new Date(first.start_date);
 
-                const options = generatePeriodOptions(anchorStart, anchorEnd, 10, 10);
-                setPeriodOptions(options);
+            // ✅ همیشه از sp استفاده کن، نه anchorEnd
+            const options = generatePeriodOptions(anchorStart, sp, 10, 10);
+            setPeriodOptions(options);
 
-                // Default to original period (index 0 offset)
-                setSelectedPeriodIndex(0);
-                setSelectedDate(anchorStart);
-                setEndDate(calculateEndDate(anchorStart, sp));
-            }
-        } else {
-            setIsDatasery(false);
-            setPeriodOptions([]);
+            // تنظیم پیش‌فرض
+            setSelectedPeriodIndex(0);
+            setSelectedDate(anchorStart);
+            setEndDate(calculateEndDate(anchorStart, sp));
         }
-    }, [dataseries, sp]);
-
+    } else {
+        setIsDatasery(false);
+        setPeriodOptions([]);
+    }
+}, [dataseries, sp]); // sp واقعاً مهمه!
     const handleDateChange = (value) => {
         if (!value) return;
         const gregorianDate = value.toDate(); // Convert to native Date
