@@ -18,7 +18,12 @@ class SubCategory(models.Model):
     color = models.CharField(max_length=100, unique=True,null=True)
     icon = models.CharField(max_length=100, unique=True,null=True)
     hoverIcon = models.CharField(max_length=100, unique=True,null=True)
-
+    title_top_fa =  models.CharField(max_length=2000, unique=True,null=True)
+    title_top_en =  models.CharField(max_length=2000, unique=True,null=True)
+    button_top_fa =  models.CharField(max_length=2000, unique=True,null=True)
+    button_top_en =  models.CharField(max_length=2000, unique=True,null=True)
+    content_top_en = RichTextField(null=True,blank=True) 
+    content_top_fa = RichTextField(null=True,blank=True)
 
     def __str__(self):
         return self.name_en

@@ -58,6 +58,7 @@ const Subcategory = () => {
 
   useEffect(() => {
     if (!data) return;
+      console.log('content',data)
 
     const filteredMainMenus = data.category.mainMenus.filter(
       menu => menu.subCategory === parseInt(id)
@@ -120,7 +121,7 @@ const Subcategory = () => {
   );
 
 
-  
+
   return (
     <div className="flex flex-col space-y-[52px] bg-white  w-full    ">
 
@@ -149,34 +150,28 @@ const Subcategory = () => {
       </div>
 
       <div className='flex flex-col space-y-[20px] px-[50px] items-center'>
-        <TopBoxMainPage title={currentLang === 'fa' ? 'برای استفاده از داشبورد MetrixZ، حتماً می بایست اشتراکِ فعال داشته باشید' : 'To use the MetrixZ dashboard, you must have an active subscription.'}
-          startText={currentLang === 'fa' ?
-            <div className='flex flex-col space-y-[8px] leading-[32px]  h-[191px]'>
-              <span>
-                در MetrixZ، اشتراکِ شما می تواند یکی از طرح های سه ماهه، شش ماهه و یا یک ساله باشد. بدین ترتیب، متناسب با طرحی که انتخاب می کنید، می توانید در آن بازه زمانی از خدمات ما استفاده کنید.              </span>
-              <span>
-                اگر برای نخستین بار است که می خواهید از این داشبورد استفاده نمائید، پیشنهاد می کنیم، از طرح های مربوط به آنالیزِ "یک کسب و کار" استفاده نمائید. در این طرح، شما می توانید تنها یک کسب و کار/ برند را تعریف نموده و گزارش ها و آنالیز آنرا دریافت کنید.              </span>
-              <span>
-                پس از یکبار استفاده از این داشبورد، دسترسی شما به طرح های آنالیزِ " چند کسب و کار/ برند"  فعال شده و از قسمت اشتراک می توانید این طرح را خریداری نموده و چندین کسب و کار/ برند را توسط داشبورد متریکس، تحلیل نمائید
-              </span>
-            </div>
+        <TopBoxMainPage 
+        title={ <h4 className="text-[14px] font-bold mb-4">
+            {currentLang === 'en' ? data?.subCategory.title_top_en : data?.subCategory.title_top_en}
+          </h4>}
+        startText={
+                       <div className='flex flex-col space-y-[8px] leading-[32px]  h-[191px]'>
 
-            :
-            <div className='flex flex-col leading-[35px] '>
-              <span>
-                In MetrixZ, your subscription can be one of the three-month, six-month or one-year plans. Thus, depending on the plan you choose, you can use our services during that period. </span>
-              <span>
-                If this is the first time you want to use this dashboard, we recommend using the "Single Business" analysis plans. In this plan, you can define only one business/brand and receive its reports and analysis. </span>
-              <span>
-                After using this dashboard once, your access to the "Multiple Business/Brand" analysis plans will be activated and you can purchase this plan from the subscription section and analyze multiple businesses/brands using the Metrix dashboard. </span>
-            </div>
+         
+          <div
+            className="prose max-w-none"
+            dangerouslySetInnerHTML={{
+              __html: currentLang === 'en' ? data?.subCategory.content_top_en : data?.subCategory.content_top_en
+            }}
+          />
+        </div>
           }
           endText={
             <div className='flex flex-col space-y-[43px] max-w-[408px] items-center' >
 
               <div className='flex space-x-[10px] rtl:space-x-reverse w-full h-[40px]  items-center justify-center'>
                 <Link to="/pricing" className='flex w-[97px] h-[37px] bg-[#8e54e9] rounded-[4px] items-center justify-center text-white font-[700] ' >
-                  {currentLang === 'fa' ? 'خرید اشتراک' : 'purchase subscription'}
+                  {currentLang === 'en' ? data?.subCategory.button_top_en : data?.subCategory.button_top_fa}
                 </Link>
                 <Link to="/support" className='flex w-[97px] h-[37px] border border-1 border-[#8e54e9] rounded-[4px] items-center justify-center text-[#8e54e9] font-[700] ' >
                   {currentLang === 'fa' ? 'صفحه قبل ' : 'Previous Page '}
@@ -206,21 +201,19 @@ const Subcategory = () => {
 
           }
         />
-        <Attention 
+        <Attention
           title={currentLang == 'fa' ?
             <div className='flex space-x-[4px] space-x-reverse'>
               <span>اگر تصمیم دارید </span>
               <span className='text-[#8e54e9]'>بیشتر از۷</span>
-<span>را تحلیل نمایید با ما در ارتباط باشید</span>
+              <span>را تحلیل نمایید با ما در ارتباط باشید</span>
             </div>
             :
             <>
               If you decide to analyze more than 7 businesses/brands using the MetrixZ dashboard, be sure to contact us, as we have a special offer for you.
             </>
           }
-          // link={`/sale-marketing`}
-          // linkText={currentLang == 'fa' ? ' تحلیلِ بیشتر از 7 کسب وکار' : 'Analysis of more than 7 businesses'} 
-          />
+        />
 
         {/* Main Menus - Horizontal */}
         <div className={`flex space-x-[96px] rtl:space-x-reverse w-full h-[53px] px-[10px] md:px-[56px]  rounded-[8px] bg-[#F5F4FF] float-left rtl:float-right  `}>
@@ -241,11 +234,11 @@ const Subcategory = () => {
 
         {/* Sub Menus - Vertical */}
         < div className="flex w-full pt-[50px]  px-[50px] space-x-[80px] rtl:space-x-reverse" >
-         
+
           <div className='flex flex-col w-[270px]   '>
             <h4 className="text-[13px] font-semibold mb-4">
-                  {currentLang === 'en' ? activeMainMenu?.name_en : activeMainMenu?.name_fa}
-                </h4>
+              {currentLang === 'en' ? activeMainMenu?.name_en : activeMainMenu?.name_fa}
+            </h4>
             {filteredSubMenus.map(sub => (
               <div key={sub._id}>
                 <button
