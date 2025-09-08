@@ -143,11 +143,11 @@ const Questionlist = (props) => {
 
                             <div className='float-left rtl:float-right w-[400px]  '>
 
-                                <div className='flex w-[150px]  float-left rtl:float-right justify-center items-center'>
+                                <div className='flex w-[150px]   h-[150px] px-[16px] float-left rtl:float-right justify-center items-center'>
 
 
                                     {datasery.brandprofile?.logo_image ?
-                                        <img src={datasery.brandprofile?.logo_image} className='w-[140px] h-auto' />
+                                        <img src={datasery.brandprofile?.logo_image} className='w-[140px] h-auto rounded-full' />
                                         :
                                         <PiImagesSquareThin color={'#f4f5ff'} size={150} />
                                     }
@@ -159,12 +159,9 @@ const Questionlist = (props) => {
                                     <span className='text-[14px] font-[400] text-[#4D4D4D]'>{datasery.brandprofile?.company.name}</span>
                                     <div className='flex pt-[16px]'>
                                         <img src={'/images/icons/global.svg'} className='pr-[8px] rtl:pl-[8px]' />
-                                        <span className='text-[11px] font-[400] text-[#4d4d4d]'>{datasery.brandprofile?.company.name}</span>
-                                    </div>
-                                    <div className='flex'>
-                                        <img src={'/images/icons/sms-tracking.svg'} className='pr-[8px]  rtl:pl-[8px]' />
                                         <span className='text-[11px] font-[400] text-[#4d4d4d]'>{datasery.brandprofile?.website}</span>
                                     </div>
+                           
                                 </div>
                             </div>
 
@@ -239,7 +236,7 @@ const Questionlist = (props) => {
                                             </div>
                                             <div className='flex flex-col w-[80px] float-right'>
                                                 <Link
-                                                    to={`/questionbox?dataseries=${id}&questionnaire=${item._id}`}
+                                                    to={percent == 100 ? `/review?dataseries=${id}&questionnaire=${item._id}` : `/questionbox?dataseries=${id}&questionnaire=${item._id}`}
                                                     className='flex justify-center items-center w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
                                                 >
                                                     {buttonLabel}

@@ -71,7 +71,7 @@ const MainForm = (props) => {
        
         <div className='flex flex-col space-y-[32px]'>
           <div className='flex px-[48px] '>
-            <Attention  link={`/brsnds`} linkText={t('analysis:returnhome')} title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
+            <Attention  link={`/brands`} linkText={t('addBusiness:returnhomeaddbusiness')} title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
           </div>
 
             <QuestionBox steps={[1, 2, 3]} getData={getData} setGetData={setGetData} stepPages={stepPages} brandProfileId={id} />

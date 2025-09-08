@@ -152,6 +152,6 @@
   "modalEditBusinessTitle": "Are you sure you want to change the information?",
   "modalEditBusinessText": "By changing the information you enter in this section, our assessments of your business status may change. Also, if you have previously requested a report, the reports prepared for you will be based on your current information, not the new information you are entering.",
   "completeBusiness": "Complete Business",
-    "suceessaddbusiness_text" : "New Brand is added successfully"
-
+  "suceessaddbusiness_text": "New Brand is added successfully",
+  "returnhomeaddbusiness": "Return to Home page"
 }

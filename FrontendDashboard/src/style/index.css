@@ -1,9 +1,6 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @font-face {
   font-family: 'IRANSans';
@@ -41,11 +38,9 @@
 html.fa-font {
   font-family: 'Iransans', sans-serif;
 }
-
 html.en-font {
   font-family: 'RobotoLight', sans-serif;
 }
-
 .body-english {
   font-family: "RobotoLight", sans-serif;
 }
@@ -64,7 +59,6 @@ input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0px 1000px #F5F4FF inset !important;
   box-shadow: 0 0 0px 1000px #F5F4FF inset !important;
 }
-
 
 body {
   margin: 0;
@@ -107,13 +101,11 @@ code {
   height: 100%;
   object-fit: cover;
 }
-
 .right-panel {
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
-
 .logo-container {
   padding: 20px;
 }
@@ -148,8 +140,6 @@ a:active{
   text-decoration: none !important;
   font-size: 12px  !important;
 }
-
-
 .react-financial-charts {
   width: 100%;
   height: 100%;
@@ -461,11 +451,9 @@ select {
   transition: opacity 1s ease, max-height 0.8s ease;
   background-color: #F5F4FF;
   color: #8E54E9;
-
 }
 
 .help-content.show {
   opacity: 1;
   max-height: 200px; /* Adjust based on your content's height */
-  
 }

@@ -19,6 +19,7 @@ const MenuLeft = (props) => {
     const [analysisDisable, setAnalysisDisable] = useState(false)
     const [noBrand, setNoBrand] = useState(false)
     const [percentComplete, setPercentComplete] = useState(0)
+    const [isExit,setIsExit]= useState(false)
     const wideMenu = props.wideMenu
     const setWideMenu = props.setWideMenu
     let navigate = useNavigate();
@@ -119,7 +120,7 @@ const MenuLeft = (props) => {
     }
     const logoutHandler = () => {
         dispatch(userLogoutAction())
-        navigate(`/?lang=${i18n.language}`)
+setIsExit(true)       
     }
     const handleClose = () => {
         setAnalysisDisable(false)
@@ -324,6 +325,20 @@ const MenuLeft = (props) => {
                         submitButton={{
                             text: t('public:addBusiness'),
                             onClick: gotoinitialsetting,
+                        }} />
+                )}
+                            {
+                isExit && (
+                    <AlertModal
+                        title={`تایید خروج`}
+                        text={'آیا میخواهید از متریکس خارج شوید'}
+                        onClick={() => setIsExit(false)} // Close modal handler
+                        icon={'/images/icons/warning.svg'}
+                        cancleButton={false}
+                        submitButton={{
+                            text: 'خروج',
+                            onClick: () => [dispatch(userLogoutAction()), window.open('https://metrixz.com', 'noopener,noreferrer')]
+
                         }} />
                 )}
 

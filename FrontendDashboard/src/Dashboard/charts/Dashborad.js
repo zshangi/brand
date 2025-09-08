@@ -1028,7 +1028,7 @@ const Dashborad = (props) => {
                                                                 <div key={key} className="flex flex-col w-[100%] space-y-[25px] h-[56px] text-[14px] font-[400]">
                                                                     <div className="flex w-[100%] h-[30px] items-center text-[14px] font-[400] text-[#4d4d4d]">
                                                                         {/* Label (translated) */}
-                                                                        <div className="w-fit text-[10px] font-[400] whitespace-nowrap overflow-hidden text-ellipsis">
+                                                                        <div className="w-fit text-[12px] font-[400] whitespace-nowrap overflow-hidden text-ellipsis">
                                                                             {getLocalizedValue(index[key]?.titleEn, index[key]?.titleFa)}
 
                                                                         </div>
@@ -1248,7 +1248,7 @@ const Dashborad = (props) => {
                 :
                 <>
                     <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                        <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto' />
+                        <img src={'/images/icons/640px-Loading_2.gif'} className='w-[200px] h-auto' />
                     </div>
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
 

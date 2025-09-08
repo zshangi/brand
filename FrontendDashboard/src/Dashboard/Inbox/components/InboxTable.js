@@ -173,8 +173,14 @@ const handledetails = (id) => {
                         {/* Hover icons */}
                         {hoveredIndex === index && (
                             <div className="flex items-center space-x-[16px] rtl:space-x-reverse w-[calc(100%-950px)]">
-                                <button onClick={() => handleRead(item.id)}>
-                                    {item.isReaded ? <GoRead  size={20} color={'#8e54e9'} /> : <MdOutlineMarkEmailUnread size={20} color={'#8e54e9'} />}
+                                <button onClick={() => handleRead(item.id)} className='relative group'>
+                                    {item.isReaded ? <GoRead  size={20} color={'#8e54e9'} /> : 
+                                    <MdOutlineMarkEmailUnread size={20} color={'#8e54e9'}  />
+                                    }
+                                 <span className="absolute bottom-[-30px] right-2 bg-[#fff]  text-[#4d4d4d] text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap z-10">
+
+                                    {t('public:home')}
+                                </span>
                                 </button>
                                 <button onClick={() => handleArchive(item.id)}>
                                     <MdOutlineArchive size={20} color={'#8e54e9'} />

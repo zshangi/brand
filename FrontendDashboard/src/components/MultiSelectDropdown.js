@@ -25,7 +25,6 @@ const MultiSelectDropdown = ({
   const [successReport, setSuccessReport] = useState(false);
 
   const [isDataseriesModalVisible, setIsDataseriesModalVisible] = useState(false);
-  console.log('list', list)
   const handleToggleHelpMono = () => {
     setHelpMono(!HelpMono)
   }
@@ -94,7 +93,6 @@ const MultiSelectDropdown = ({
           setIsAlertModalVisible(true);
         } else {
           setSuccessReport(true)
-          console.log('Report created:', res.data);
           onReportCreated?.(); // ⬅️ بروزرسانی لیست گزارش‌ها
         }
       } catch (error) {

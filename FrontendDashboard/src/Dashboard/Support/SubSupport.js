@@ -58,7 +58,7 @@ const Subcategory = () => {
 
   useEffect(() => {
     if (!data) return;
-      console.log('content',data)
+    console.log('content', data)
 
     const filteredMainMenus = data.category.mainMenus.filter(
       menu => menu.subCategory === parseInt(id)
@@ -150,30 +150,28 @@ const Subcategory = () => {
       </div>
 
       <div className='flex flex-col space-y-[20px] px-[50px] items-center'>
-        <TopBoxMainPage 
-        title={ <h4 className="text-[14px] font-bold mb-4">
-            {currentLang === 'en' ? data?.subCategory.title_top_en : data?.subCategory.title_top_en}
-          </h4>}
-        startText={
-                       <div className='flex flex-col space-y-[8px] leading-[32px]  h-[191px]'>
-
+        <TopBoxMainPage
+          title={
+            currentLang === 'en' ? data?.subCategory.title_top_en : data?.subCategory.title_top_fa}
          
-          <div
-            className="prose max-w-none"
-            dangerouslySetInnerHTML={{
-              __html: currentLang === 'en' ? data?.subCategory.content_top_en : data?.subCategory.content_top_en
-            }}
-          />
-        </div>
+          startText={
+            <div className='flex flex-col space-y-[8px] leading-[32px]  h-[191px]'>
+              <div
+                className="prose max-w-none"
+                dangerouslySetInnerHTML={{
+                  __html: currentLang === 'en' ? data?.subCategory.content_top_en : data?.subCategory.content_top_fa
+                }}
+              />
+            </div>
           }
           endText={
             <div className='flex flex-col space-y-[43px] max-w-[408px] items-center' >
 
               <div className='flex space-x-[10px] rtl:space-x-reverse w-full h-[40px]  items-center justify-center'>
-                <Link to="/pricing" className='flex w-[97px] h-[37px] bg-[#8e54e9] rounded-[4px] items-center justify-center text-white font-[700] ' >
+                <Link to="/pricing" className='flex w-[110px] h-[37px] bg-[#8e54e9] rounded-[4px] items-center justify-center text-white font-[700] ' >
                   {currentLang === 'en' ? data?.subCategory.button_top_en : data?.subCategory.button_top_fa}
                 </Link>
-                <Link to="/support" className='flex w-[97px] h-[37px] border border-1 border-[#8e54e9] rounded-[4px] items-center justify-center text-[#8e54e9] font-[700] ' >
+                <Link to="/support" className='flex w-[110px] h-[37px] border border-1 border-[#8e54e9] rounded-[4px] items-center justify-center text-[#8e54e9] font-[700] ' >
                   {currentLang === 'fa' ? 'صفحه قبل ' : 'Previous Page '}
                 </Link>
               </div>
@@ -201,19 +199,14 @@ const Subcategory = () => {
 
           }
         />
+        {data?.subCategory.attention_title &&
         <Attention
-          title={currentLang == 'fa' ?
-            <div className='flex space-x-[4px] space-x-reverse'>
-              <span>اگر تصمیم دارید </span>
-              <span className='text-[#8e54e9]'>بیشتر از۷</span>
-              <span>را تحلیل نمایید با ما در ارتباط باشید</span>
-            </div>
-            :
-            <>
-              If you decide to analyze more than 7 businesses/brands using the MetrixZ dashboard, be sure to contact us, as we have a special offer for you.
-            </>
-          }
+          title={currentLang === 'en' ? data?.subCategory.attention_title : data?.subCategory.attention_title}
+          link={data?.subCategory.attention_link}
+          linkText={currentLang === 'en' ? data?.subCategory.attention_textlink : data?.subCategory.attention_textlink}
+
         />
+}
 
         {/* Main Menus - Horizontal */}
         <div className={`flex space-x-[96px] rtl:space-x-reverse w-full h-[53px] px-[10px] md:px-[56px]  rounded-[8px] bg-[#F5F4FF] float-left rtl:float-right  `}>

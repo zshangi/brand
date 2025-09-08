@@ -250,7 +250,7 @@ const Salemarketing = (props) => {
     <>
 
 
-      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%]   }`} >
+      <div className={`flex flex-col space-y-[32px] pb-[24px]  bg-white w-[100%] min-h-screen   }`} >
 
 
         <div className='w-full bg-[#00017b] h-[50px] '>

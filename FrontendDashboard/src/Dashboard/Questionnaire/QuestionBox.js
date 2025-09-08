@@ -226,7 +226,7 @@ const QuestionBox = () => {
   if (loading) {
     return          <>
                     <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                        <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto' />
+                        <img src={'/images/icons/640px-Loading_2.gif'} className='w-[200px] h-auto' />
                     </div>
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
 
@@ -289,11 +289,9 @@ const QuestionBox = () => {
                     (item) => item.questionNumber === Number(q.dependency)
                   );
                   if (!dependencyQuestion) return null;
-                  console.log('dependencyQuestion', dependencyQuestion)
                   const depAnswer =
                     answers[dependencyQuestion._id]?.input?.toLowerCase?.() ||
                     answers[dependencyQuestion._id]?.answer?.toLowerCase?.();
-                  console.log('depAnswer', depAnswer)
                   // Only show if explicitly answered "yes"
                   if (depAnswer !== 'yes') {
                     return null;
@@ -304,7 +302,6 @@ const QuestionBox = () => {
                 return (
                   <QuestionOneInput
                     showError={showErrors.has(q._id)}
-
                     key={q._id}
                     _id={q._id}
                     question={replaceVariables(getLocalizedValue(q.questionEn, q.questionFa))}
@@ -354,14 +351,14 @@ const QuestionBox = () => {
 
             <div className="flex justify-end w-[100%] space-x-[16px] py-[50px] rtl:space-x-reverse">
               <button
-                className="w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]"
+                className="w-[90px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8E54E9] text-[14px] font-[700]"
                 onClick={handleBack}
                 hidden={currentStep === 0}
               >
                 {t('public:back')}
               </button>
               <button
-                className="w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]"
+                className="w-[90px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]"
                 onClick={handleNext}
                 disabled={isSubmitting}
               >
@@ -374,7 +371,7 @@ const QuestionBox = () => {
       :
          <>
                     <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                        <img src={'/images/icons/spinner.webp'} className='w-[200px] h-auto' />
+                        <img src={'/images/icons/640px-Loading_2.gif'} className='w-[200px] h-auto' />
                     </div>
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
 

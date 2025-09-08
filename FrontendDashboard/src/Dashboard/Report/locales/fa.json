@@ -19,5 +19,6 @@
   "alertmodal_report_text" : "ایا برای درخواست مجدد آن مطمئن هستید؟",
   "emptyselecteditems_title" : "شما دسته اطلاعاتی انتخاب نکرده اید",
   "emptyselecteditems_text" : "برای درخواست گزارش بایستی حداقل یک دسته اطلاعات انتخاب کرد",
-  "downloadreport" : "دانلود گزارش"
+  "downloadreport" : "دانلود گزارش",
+  "nocompeletedataseries_title" : "اطلاعات کافی وارد نشده است"
 }

@@ -22,8 +22,12 @@ class SubCategory(models.Model):
     title_top_en =  models.CharField(max_length=2000, unique=True,null=True)
     button_top_fa =  models.CharField(max_length=2000, unique=True,null=True)
     button_top_en =  models.CharField(max_length=2000, unique=True,null=True)
+    button_link = models.CharField(max_length=100, unique=True,null=True)
     content_top_en = RichTextField(null=True,blank=True) 
     content_top_fa = RichTextField(null=True,blank=True)
+    attention_title =models.CharField(max_length=200, unique=True,null=True)
+    attention_link =models.CharField(max_length=200, unique=True,null=True)
+    attention_textlink =models.CharField(max_length=200, unique=True,null=True)
 
     def __str__(self):
         return self.name_en

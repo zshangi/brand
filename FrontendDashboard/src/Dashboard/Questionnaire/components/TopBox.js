@@ -26,7 +26,7 @@ const TopBox = (props) => {
 
 
                                 {brand?.logo_image ?
-                                    <img src={brand?.logo_image} className='w-[140px] h-auto' />
+                                    <img src={brand?.logo_image} className='w-[140px] h-auto rounded-full' />
 
                                     :
                                     <PiImagesSquareThin color={'#f4f5ff'} size={150} />
@@ -42,10 +42,7 @@ const TopBox = (props) => {
                                     <img src={'/images/icons/global.svg'} />
                                     <span className='text-[11px] font-[400] text-[#4d4d4d] pl-[8px] rtl:pr-[8px]'>{brand?.website}</span>
                                 </div>
-                                <div className='flex'>
-                                    <img src={'/images/icons/sms-tracking.svg'} />
-                                    <span className='text-[11px] font-[400] text-[#4d4d4d]  pl-[8px] rtl:pr-[8px]'>{brand?.work_phone}</span>
-                                </div>
+                            
                             </div>
                         </div>
 

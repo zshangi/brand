@@ -14,7 +14,7 @@ const Attention = (props) => {
 
   return (
     <div className=' flex  w-[100%] h-fit items-center  bg-[#DCD9FF]  p-[16px]  rounded-[8px] text-[#4d4d4d]'  >
-      <div className={`flex   ${link ? 'w-[calc(100%-180px)]' : 'w-[100%]'}  h-fit  items-center  space-x-[8px] rtl:space-x-reverse`}>
+      <div className={`flex   ${link ? 'w-[calc(100%-220px)]' : 'w-[100%]'}  h-fit  items-center  space-x-[8px] rtl:space-x-reverse`}>
         
         <img src={'/images/icons/danger.svg'} className='w-[21px] h-[20px]' />
         {i18n.language === 'en' ?
@@ -28,8 +28,8 @@ const Attention = (props) => {
         </span>
       </div>
       {link &&
-      <div className='flex w-[180px] h-full  justify-end  items-center  '>
-        <Link to ={link} className='flex w-[170px] float-end cursor-pointer h-[37px] bg-[#8E54E9] text-center justify-center items-center rounded-[4px] px-[16px] text-[#FFF] text-[14px] font-[700]'>
+      <div className='flex w-[220px] h-full  justify-end  items-center  '>
+        <Link to ={link} className='flex w-fit float-end cursor-pointer h-[37px] bg-[#8E54E9] text-center justify-center items-center rounded-[4px] px-[16px] text-[#FFF] text-[14px] font-[700]'>
         {linkText}
         </Link>
 

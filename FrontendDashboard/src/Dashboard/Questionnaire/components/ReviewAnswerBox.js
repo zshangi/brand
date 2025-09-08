@@ -45,7 +45,7 @@ function SubmitQuestion(props) {
     return (
         <>
 
-            <div className='w-full  bg-white px-[48px]'>
+            <div className='w-full  bg-white px-[48px] min-h-screen'>
 
                 <div className=' flex flex-col items-start w-full  space-y-[32px] p-[56px] bg-[#f4f5ff] rounded-[4px] '>
 
