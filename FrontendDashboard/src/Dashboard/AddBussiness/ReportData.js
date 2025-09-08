@@ -117,8 +117,8 @@ const MainForm = (props) => {
                                                 <span>{brand.name}</span>
                                             </div>
                                         </div>
-                                        <div className='flex justify-start items-start w-[calc(100%-300px)] border-r-[1px] border-[#fff] h-[130px] px-[10px] '>
-
+                                        <div className='flex justify-start items-center w-[calc(100%-300px)] border-r-[1px] border-[#DCD9FF] h-[130px] px-[20px] '>
+                                        لطفاً اطلاعات زیر را بررسی نموده و در صورت تائید آنها را ثبت کنید
                                         </div>
                                         </div>
                                         <div className='grid grid-cols-3 gap-[32px] py-[20px]'>

@@ -55,26 +55,21 @@ const OverView = (props) => {
 
             <div className='w-full  bg-white px-[48px]'>
 
-                <div className=' flex flex-col items-start w-full  space-y-[32px] px-[56px] bg-[#f4f5ff] rounded-[4px] '>
+                <div className=' flex flex-col items-start w-full  space-y-[32px] px-[56px] bg-[#f4f5ff] rounded-[4px] p-[10px] '>
+                                       <div className='flex w-full border-b border-[#DCD9FF]'>
+                                        <div className='flex w-[300px] space-x-[20px]  rtl:space-x-reverse items-center justify-start'>
+                                            <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
+                                                <img src={brand.logo_image} className='w-[80px] h-auto rounded-full' />
 
-                    <div className='flex w-full space-x-[12px] rtl:space-x-reverse border-b-[1px] border-[#DCD9FF] p-[24px]'>
-
-                        <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
-                            {brand?.logo_image ?
-                                <img src={brand?.logo_image} className='w-[80px] h-auto rounded-full' />
-                                :
-                                <PiImagesSquareThin color={'#8E54E9'} size={50} />
-
-                            }
-                        </div>
-
-
-                        <div className='flex flex-col  justify-center w-[100%]  '>
-                            <span className='flex w-full justify-start text-[13px] font-[700]'>{brand?.company.name}</span>
-                            <span className='flex w-full justify-start text-[13px] font-[700]'>{brand?.name}</span>
-                        </div>
-
-                    </div>
+                                            </div>
+                                            <div className='flex flex-col items-start font-bold justify-center space-y-[8px] w-[calc(100%-100px)] h-[150px]'>
+                                                <span>{brand.company.name}</span>
+                                                <span>{brand.name}</span>
+                                            </div>
+                                        </div>
+                                        <div className='flex justify-start items-center w-[calc(100%-300px)] border-r-[1px] border-[#DCD9FF] h-[130px] px-[20px] '>
+از آنجایی که برای یک کسب و کار/برند تنها می توانید یکبار این تنظیمات را انجام دهید لطفاً اطلاعات زیر را بررسی نموده و در صورت تائید آنها را ثبت کنید                                        </div>
+                                        </div>
 
 
 
