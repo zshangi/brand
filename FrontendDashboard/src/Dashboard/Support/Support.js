@@ -6,6 +6,7 @@ import { useParams, Link } from 'react-router-dom';
 import Breadcrumb from '../components/Breadcrumb'
 import TopBoxMainPage from '../components/TopBoxMainPage';
 import { Form } from 'react-bootstrap';
+import Snipper from '../../components/Snipper'
 
 const Support = () => {
   const { t, i18n } = useTranslation(['public', 'analysis']);
@@ -61,8 +62,8 @@ const Support = () => {
       });
   }, []);
 
-  if (loading) return <div>Loading...</div>;
-  if (error || !category) return <div>Error loading support content.</div>;
+  if (loading) return <Snipper/>;
+  if (error || !category) return <Snipper/>;
 
   const currentLang = i18n.language;
 
@@ -96,7 +97,7 @@ const Support = () => {
       <div className='flex flex-col space-y-[51px] px-[50px] items-center'>
         <TopBoxMainPage title={currentLang === 'en' ? category.name_en : category.name_fa}
           startText={currentLang === 'fa' ?
-            <div className='flex flex-col space-y-[12px] leading-[35px]  h-[191px]'>
+            <div className='flex flex-col space-y-[12px] leading-[35px]  h-full'>
               <span>
                 راهنمای استفاده از داشبورد MetrixZ، در این بخش قرار داده شده است شما می توانید برای استفاده هر چه بهتر از این داشبورد از این آموزش هااستفاده کنید
               </span>
@@ -113,9 +114,9 @@ const Support = () => {
             </div>
           }
           endText={
-            <div className='flex flex-col space-y-[43px] h-[191px] items-end' >
+            <div className='flex flex-col w-full space-y-[43px] h-full items-end px-[20px] ' >
 
-              <div className='flex w-[397px] h-[36px] bg-white p-[6px] rounded-[4px]'>
+              <div className='flex w-full h-[36px] bg-white p-[20px] rounded-[4px]'>
                 <div className='flex w-[40px] justify-center items-center ltr:border-r ltr:border-r-1 rtl:border-l rtl:border-l-1 border-[#dcd9ff]'>
                   <img src={'/images/icons/search-purple.svg'} />
                 </div>
@@ -129,17 +130,13 @@ const Support = () => {
                 <div className='flex items-center h-full '><img src={'/images/icons/close-square.svg'} /></div>
               </div>
 
-              <div className='flex flex-col space-y-[20px] items-center justify-center w-[399px] h-[115px] ltr:border-l-[8px] rtl:border-r-[8px] border-[#8e54e9] rounded-[20px] bg-white shadow-md'>
+              <div className='flex flex-col space-y-[20px] items-center justify-center p-[20px] w-full h-[115px] ltr:border-l-[8px] rtl:border-r-[8px] border-[#8e54e9] rounded-[20px] bg-white shadow-md'>
                 <img src={'/images/metrixz-typography.svg'} />
-                <span className='text-[14px] font-bold text-[#a5a5a5]'>
+                <span className='text-[11px] font-semibold text-[#a5a5a5]'>
                   {currentLang === 'en' ? 'To get started, use the guides here.' :
                     <div className='flex space-x-[4px] rtl:space-x-reverse items-center justify-center '>
-                      <span>برای شروع، از راهنماهایی که این صفحه</span>
-                      {/* <Link to="" >
-                        <span className="text-[14px] font-bold text-[#8e54e9]">اینجا</span>
-                      </Link> */}
-
-                      <span>قرار دارد استفاده کنید</span>
+                      <span>برای شروع، از راهنماهایی که در این قرار دارد استفاده کنید</span>
+       
                     </div>
                   }
 

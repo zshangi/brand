@@ -455,5 +455,7 @@ select {
 
 .help-content.show {
   opacity: 1;
-  max-height: 200px; /* Adjust based on your content's height */
+  max-height: 280px; 
+  padding: 10px;
+  text-align: justify;
 }

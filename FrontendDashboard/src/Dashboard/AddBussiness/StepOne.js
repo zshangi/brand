@@ -250,7 +250,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       {dataLoaded ? (
         <>
 
-          <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] pb-[150px] space-y-[32px] ${getAnimationClass}`}>
+          <div className={`flex flex-col w-full  py-[32px] text-[#4d4d4d] pb-[250px] space-y-[32px] ${getAnimationClass}`}>
 
             {/* offering type */}
             <div className='flex  w-[100%] '>
@@ -572,7 +572,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
       ) : (
                    <>
                     <div className="flex justify-center items-center overflow-x-hidden overflow-y-auto fixed inset-0 z-50 outline-none focus:outline-none text-[#4D4D4D]">
-                        <img src={'/images/icons/640px-Loading_2.gif'} className='w-[200px] h-auto' />
+                        <img src={'/images/icons/640px-Loading_2.gif'} className='w-[100px] h-auto' />
                     </div>
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
 

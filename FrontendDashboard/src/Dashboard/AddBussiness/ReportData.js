@@ -105,7 +105,9 @@ const MainForm = (props) => {
                             <>
                                 <div className='w-full  bg-white'>
                                     <div className=' flex flex-col items-start w-full  space-y-[16px] p-[56px] rounded-[4px] bg-[#f4f5ff] '>
-                                        <div className='flex w-full space-x-[20px] border-b border-[#DCD9FF] rtl:space-x-reverse items-center justify-start'>
+                                       
+                                       <div className='flex w-full border-b border-[#DCD9FF]'>
+                                        <div className='flex w-[300px] space-x-[20px]  rtl:space-x-reverse items-center justify-start'>
                                             <div className='flex items-center  justify-center w-[100px] h-[100px] rounded-full bg-white'>
                                                 <img src={brand.logo_image} className='w-[80px] h-auto rounded-full' />
 
@@ -114,6 +116,10 @@ const MainForm = (props) => {
                                                 <span>{brand.company.name}</span>
                                                 <span>{brand.name}</span>
                                             </div>
+                                        </div>
+                                        <div className='flex justify-start items-start w-[calc(100%-300px)] border-r-[1px] border-[#fff] h-[130px] px-[10px] '>
+
+                                        </div>
                                         </div>
                                         <div className='grid grid-cols-3 gap-[32px] py-[20px]'>
 

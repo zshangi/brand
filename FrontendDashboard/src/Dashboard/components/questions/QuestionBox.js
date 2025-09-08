@@ -68,7 +68,7 @@ const QuestionBox = (props) => {
           />
         </div>
 
-        <div className="flex flex-col w-[100%] ltr:pl-[20px] rtl:pr-[20px] items-start justify-start overflow-x-hidden">
+        <div className="flex flex-col w-[100%] ltr:pl-[20px] rtl:pr-[20px] items-start justify-start overflow-hidden">
           <div className={`flex w-full justify-start items-start ${getAnimationClass()}`}>
             {StepComponent && (
               <StepComponent

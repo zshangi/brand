@@ -157,7 +157,7 @@ const Subcategory = () => {
           startText={
             <div className='flex flex-col space-y-[8px] leading-[32px]  h-[191px]'>
               <div
-                className="prose max-w-none"
+                className="prose max-w-none text-justify"
                 dangerouslySetInnerHTML={{
                   __html: currentLang === 'en' ? data?.subCategory.content_top_en : data?.subCategory.content_top_fa
                 }}
@@ -168,7 +168,7 @@ const Subcategory = () => {
             <div className='flex flex-col space-y-[43px] max-w-[408px] items-center' >
 
               <div className='flex space-x-[10px] rtl:space-x-reverse w-full h-[40px]  items-center justify-center'>
-                <Link to="/pricing" className='flex w-[110px] h-[37px] bg-[#8e54e9] rounded-[4px] items-center justify-center text-white font-[700] ' >
+                <Link to={data?.subCategory.button_link} className='flex w-[110px] h-[37px] bg-[#8e54e9] rounded-[4px] items-center justify-center text-white font-[700] ' >
                   {currentLang === 'en' ? data?.subCategory.button_top_en : data?.subCategory.button_top_fa}
                 </Link>
                 <Link to="/support" className='flex w-[110px] h-[37px] border border-1 border-[#8e54e9] rounded-[4px] items-center justify-center text-[#8e54e9] font-[700] ' >
@@ -178,7 +178,7 @@ const Subcategory = () => {
 
               <div className='flex flex-col space-y-[20px] items-center justify-center w-[335px] h-[147px] ltr:border-l-[8px] rtl:border-r-[8px] border-[#8e54e9] rounded-[20px] bg-white shadow-md'>
                 <img src={'/images/metrixz-typography.svg'} />
-                <span className='text-[14px] font-bold text-[#a5a5a5]'>
+                <span className='text-[12px] font-semibold text-[#a5a5a5]'>
                   {currentLang === 'en' ? 'To get started, use the guides here.' :
                     <div className='flex flex-col items-center justify-center text-center'>
                       <div className='flex space-x-[4px] rtl:space-x-reverse items-center justify-center '>
@@ -226,9 +226,9 @@ const Subcategory = () => {
         </div>
 
         {/* Sub Menus - Vertical */}
-        < div className="flex w-full pt-[50px]  px-[50px] space-x-[80px] rtl:space-x-reverse" >
+        < div className="flex w-full pt-[50px]  px-[40px] space-x-[70px] rtl:space-x-reverse" >
 
-          <div className='flex flex-col w-[270px]   '>
+          <div className='flex flex-col w-[300px]   '>
             <h4 className="text-[13px] font-semibold mb-4">
               {currentLang === 'en' ? activeMainMenu?.name_en : activeMainMenu?.name_fa}
             </h4>
@@ -245,7 +245,7 @@ const Subcategory = () => {
             ))}
           </div>
 
-          <div className='flex flex-col  w-[calc(100%-270px)]  pt-[20px]  leading-[35px] pb-[50px] '>
+          <div className='flex flex-col  w-[calc(100%-300px)]  pt-[20px]  leading-[35px] pb-[50px] '>
             {loading ? (
               <p>{t('Loading...')}</p>
             ) : content ? (
@@ -254,7 +254,7 @@ const Subcategory = () => {
                   {currentLang === 'en' ? activeSubMenu?.name_en : activeSubMenu?.name_fa}
                 </h4>
                 <div
-                  className="prose max-w-none"
+                  className="prose max-w-none text-justify"
                   dangerouslySetInnerHTML={{
                     __html: currentLang === 'en' ? content.content_en : content.content_fa
                   }}
