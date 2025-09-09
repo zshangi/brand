@@ -47,6 +47,7 @@ import { SubscriptionProvider } from './context/SubscriptionContext';
 // admin
 import HeaderAdmin from './Admin/components/Header'
 import AdminDashboard from './Admin/AdminDashboard'
+import BrandProfile from './Admin/BrandProfile'
 import QuestionListAdmin from './Admin/Brand/QuestionListAdmin'
 import RequestedReport from './Admin/RequestedReport/RequestedReport'
 import RequestedReportDetails from './Admin/RequestedReport/RequestedReportDetails'
@@ -151,6 +152,7 @@ function App() {
           <PricingResult brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
 
         <Route path="/admin-dashboard" element={<><HeaderAdmin /><AdminDashboard /></>} />
+        <Route path="/brand-dashboard/:id" element={<><HeaderAdmin /><BrandProfile /></>} />
         <Route path="/requested-report" element={<><HeaderAdmin /><RequestedReport/></>} />
         <Route path="/requested-report/:id" element={<><HeaderAdmin /><RequestedReportDetails/></>} />
 

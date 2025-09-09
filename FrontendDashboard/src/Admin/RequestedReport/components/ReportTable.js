@@ -111,7 +111,7 @@ const ReportTable = (props) => {
                     return `ltr:border-l-[${color}] rtl:border-r-[${color}]`;
                   })()}`}
                             >
-                                <span>{item.dataseries[0]?.brandprofile.company.name}({item.dataseries[0]?.brandprofile.name})</span>
+                                <span>{item.dataseries[0]?.brandprofile?.company?.name}({item.dataseries[0]?.brandprofile?.name})</span>
 
                             </div>
 

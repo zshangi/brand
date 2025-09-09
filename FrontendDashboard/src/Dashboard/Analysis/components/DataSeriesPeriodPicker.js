@@ -274,8 +274,9 @@ useEffect(() => {
 
             {isAlertModalSubmit && (
                 <AlertModal
-                    title={t('public:submitmodaladd_title')}
-                    text={t('public:submitmodal_text')}
+                    title={`دسته اطلاعات  ${dataseries_name} با موفقیت ثبت شد`}
+                    text = {`برای وارد کردن داده های مربوط به این دسته اطلاعات می توانید از روی نام آن دسته اطلاعات کلیک نموده و یا دکمه زیر را انتخاب کنید
+`}
                     onClick={() => setIsAlertModalSubmit(false)}
                     icon={'/images/icons/tick-square.svg'}
                     submitButton={{

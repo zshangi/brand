@@ -6,6 +6,15 @@ from django.http import JsonResponse
 from rest_framework.response import Response
 import json
 
+@api_view(['GET'])
+def get_all_user_data(request):
+    try:
+        user_profile = UserProfile.objects.all()
+        serializer = UserProfileSerializer(user_profile, many=True)
+        return Response(serializer.data)
+    except UserProfile.DoesNotExist:
+        return JsonResponse({'error': 'User profile not found'}, status = 404)  
+
 
 @api_view(['GET'])
 def get_user_dashboard_data(request,pk):

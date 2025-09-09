@@ -1,39 +1,27 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import Spinner from 'react-bootstrap/Spinner';
-import { format } from 'date-fns';
-import { Link } from 'react-router-dom';
-import ResultModal from './components/ResultModal';
-
+import UsersTable from './components/UserTable';
 const AdminDashboard = () => {
   const { t } = useTranslation(['public', 'analysis', 'overview']);
   const [dataseries, setDataseries] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [openAccordion, setOpenAccordion] = useState(null);
-  const [question, setQuestion] = useState(1)
-  const [showQuestion, setShowQuestion] = useState(false)
-  const [showEditBox, setShowEditBox] = useState(false)
-  const [datasey, setDatasery] = useState(0)
+ 
   // Report
-  const [resultModalShow, setResultModalShow] = useState(false)
+  const [users, setUsers] = useState([])
 
   useEffect(() => {
     axios
-      .get('/api/v1/analysis/admin/data-series/')
+      .get('/api/v1/userProfile/')
       .then((response) => {
         setLoading(false);
-        setDataseries(response.data);
-        console.log(dataseries)
+        setUsers(response.data);
       })
       .catch((error) => {
         console.error('Error fetching data series:', error);
       });
   }, []);
 
-  const toggleAccordion = (id) => {
-    setOpenAccordion(openAccordion === id ? null : id);
-  };
 
   return (
     // <div className='flex justify-center p-[50px]'>
@@ -89,7 +77,9 @@ const AdminDashboard = () => {
     //     </div>
     //   )}
     // </div>
-    <></>
+    <>
+    <UsersTable users={users}/>
+    </>
   );
 };
 
