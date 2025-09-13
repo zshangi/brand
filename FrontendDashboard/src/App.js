@@ -30,6 +30,7 @@ import Reports from './Dashboard/Report/Reports';
 import ReportSection from './Dashboard/Report/ReportsSection'
 import Support from './Dashboard/Support/Support';
 import SubSupport from './Dashboard/Support/SubSupport';
+import SubmenuDetail from './Dashboard/Support/SubmenuDetail';
 
 import Profile from './Dashboard/Profile/EditProfile'
 import RecoverPass from './Authentication/components/RecoverPass';
@@ -64,7 +65,7 @@ function App() {
 
 
 
-  
+
 
 
   useEffect(() => {
@@ -122,23 +123,24 @@ function App() {
 
         <Route path="/questionnaire/:id" element={<Main >
           <Questionnaires /></Main>}
-           />
+        />
 
 
-      <Route path="/questionbox" element={<Main><QuestionBox /></Main>} />
-      
-      <Route path="/review" element={<Main><ReviewAnswers /></Main>} />
-      
+        <Route path="/questionbox" element={<Main><QuestionBox /></Main>} />
+
+        <Route path="/review" element={<Main><ReviewAnswers /></Main>} />
+
         <Route path="/questionList/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><QuestionList setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
-       
+
 
 
         <Route path="/report" element={<Main image={image} setImage={setImage} banner={t('public:reportBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><Reports brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} /></Main>} />
         <Route path="/report-section/:id" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><ReportSection brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
         <Route path="/support" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><Support brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
-      
-           <Route path="/support/subcategory/:id" element={<Main >
+
+        <Route path="/support/subcategory/:id" element={<Main >
           <SubSupport /></Main>} />
+          <Route path="/support/submenu/:subMenuId" element={<Main ><SubmenuDetail /></Main>} />
         <Route path="/profile" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
           <Profile image={image} setImage={setImage} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
         <Route path="/setting" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><Setting brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
@@ -153,8 +155,8 @@ function App() {
 
         <Route path="/admin-dashboard" element={<><HeaderAdmin /><AdminDashboard /></>} />
         <Route path="/brand-dashboard/:id" element={<><HeaderAdmin /><BrandProfile /></>} />
-        <Route path="/requested-report" element={<><HeaderAdmin /><RequestedReport/></>} />
-        <Route path="/requested-report/:id" element={<><HeaderAdmin /><RequestedReportDetails/></>} />
+        <Route path="/requested-report" element={<><HeaderAdmin /><RequestedReport /></>} />
+        <Route path="/requested-report/:id" element={<><HeaderAdmin /><RequestedReportDetails /></>} />
 
         <Route path="/admin-questionlist/:id" element={<><HeaderAdmin /><QuestionListAdmin /></>} />
 
@@ -165,11 +167,11 @@ function App() {
 
 export default function AppWrapper() {
   return (
- <SubscriptionProvider>
-  <LanguageProvider>
-    <App />
-  </LanguageProvider>
-</SubscriptionProvider>
+    <SubscriptionProvider>
+      <LanguageProvider>
+        <App />
+      </LanguageProvider>
+    </SubscriptionProvider>
 
   );
 }

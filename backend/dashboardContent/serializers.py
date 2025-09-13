@@ -21,9 +21,12 @@ class SubMenuSerializer(serializers.ModelSerializer):
 
 
 class ContentSerializer(serializers.ModelSerializer):
+
     class Meta:
         model = Content
         fields = '__all__'
+
+
 
 
 class CategorySerializer(serializers.ModelSerializer):
