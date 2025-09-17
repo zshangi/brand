@@ -254,12 +254,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
             {/* offering type */}
             <div className='flex  w-[100%] '>
-              <div className='flex justify-start items-center w-[430px]   h-[32px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+              <div className='flex justify-start items-center w-[430px]   h-[32px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                 <span className='text-[13px]  '>{t('addBusiness:q1')}</span>
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex  w-[calc(100%-430px)] justify-start items-center  h-[32px] space-x-[56px] rtl:space-x-reverse text-[14px] font-[500]'>
+              <div className='flex  w-[calc(100%-430px)] justify-start items-center  h-[32px] space-x-[56px] rtl:space-x-reverse text-[13px] font-[500]'>
                 {[t('addBusiness:a1-1'), t('addBusiness:a1-2'), t('addBusiness:a1-3')].map((type) => (
                   <Form.Check key={type} name='offering' className='flex items-center space-x-[5px] rtl:space-x-reverse'>
                     <Form.Check.Input
@@ -276,12 +276,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
             {/* business type */}
-            <div className='flex flex-col  items-start justify-start w-[100%] text-[14px] font-[700]'>
+            <div className='flex flex-col  items-start justify-start w-[100%] text-[13px] font-[700]'>
 
               <div className='flex  w-[100%]'>
 
-                <div className='flex flex-col items-start justify-start w-[430px] h-[60px] text-[14px] font-[700]'>
-                  <div className='flex justify-start items-center w-[100%] h-[20px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+                <div className='flex flex-col items-start justify-start w-[430px] h-[60px] text-[13px] font-[700]'>
+                  <div className='flex justify-start items-center w-[100%] h-[20px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                     <span className='h-[20px]'>{t('addBusiness:q2')}</span>
                     <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
                     <img
@@ -294,7 +294,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
                   {HelpMono1 && (
                     <div className='flex w-[310px] h-[40px] mt-[16px] text-justify bg-[#F5F4FF] p-[8px] rounded-[8px]'>
-                      <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                      <span className='text-[13px] font-[400] text-[#8E54E9]'>
                         {t('addBusiness:hintmultiple')}
                       </span>
                     </div>
@@ -302,7 +302,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
                 </div>
-                <div className="flex justify-start items-start  text-[14px] h-[60px] w-[calc(100%-430px)] font-[500] z-10">
+                <div className="flex justify-start items-start  text-[13px] h-[60px] w-[calc(100%-430px)] font-[500] z-10">
                   <Dropdown
                     className="bg-[#F5F4FF] rounded-[8px]"
                     show={dropdownOpen}
@@ -316,7 +316,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                     >
                       {business_type.length > 0 ? (
                         <span
-                          className="text-[11px] w-[430px]"
+                          className="text-[13px] w-[430px]"
                           onClick={() => setDropdownOpen(!dropdownOpen)}
                         >
                           {Array.isArray(business_type)
@@ -325,7 +325,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                         </span>
                       ) : (
                         <span
-                          className="text-[11px] w-[430px]"
+                          className="text-[13px] w-[430px]"
                           onClick={() => setDropdownOpen(!dropdownOpen)}
                         >
                           {t("addBusiness:selectIndustry")}
@@ -343,13 +343,13 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                       />
                     </Dropdown.Toggle>
                     <Dropdown.Menu
-                      className="w-[400px] h-[300px] px-[20px]  bg-[#F5F4FF] overflow-y-scroll overflow-x-hidden p-[16px] shadow-lg scrollbar-visible"
+                      className="w-[400px] h-[300px] px-[20px]  bg-[#F5F4FF] overflow-y-scroll overflow-x-hidden p-[24px] shadow-lg scrollbar-visible"
                       show={dropdownOpen}
                       hidden={!dropdownOpen}
                     >
-                      <InputGroup className="mb-1  bg-[#DCD9FF] rounded-[8px] flex flex-col justify-center items-center ">
+                      <InputGroup className="mb-2  bg-[#DCD9FF] rounded-[8px] flex flex-col justify-center items-center  ">
                         <FormControl
-                          className="p-[8px] bg-[#DCD9FF] w-[390px] border-0 focus:border-0 focus:outline-none focus:ring-0 placeطolder-white rounded-[4px] hover:bg-[#DCD9FF]"
+                          className="p-[8px] bg-[#DCD9FF] w-[370px] border-0 focus:border-0 focus:outline-none focus:ring-0 placeطolder-white rounded-[4px] hover:bg-[#DCD9FF]"
                           placeholder={t("search")}
                           value={searchTerm}
                           onChange={(e) => setSearchTerm(e.target.value)}
@@ -363,9 +363,9 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                       {filteredOptions.map((option, index) => (
                         <div
                           key={option.value}
-                          className="flex items-center justify-start  rtl:space-x-reverse h-[25px] "
+                          className="flex items-center justify-start  rtl:space-x-reverse h-[35px] "
                         >
-                          <Form.Check className={`flex items-center space-x-[6px] rtl:space-x-reverse`}>
+                          <Form.Check className={`flex items-center space-x-[6px] rtl:space-x-reverse text-[13px]`}>
                             <Form.Check.Input
                               type="checkbox"
                               id={option.value}
@@ -394,10 +394,10 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
             {/* Business Operation Type */}
-            <div className='flex w-[100%] justify-start items-start text-[14px] font-[500] h-[160px]'>
+            <div className='flex w-[100%] justify-start items-start text-[13px] font-[500] h-[160px]'>
 
-              <div className='flex flex-col items-start  w-[430px] text-[14px] font-[700] h-[160px]'>
-                <div className='flex justify-start items-center w-[100%] h-[20px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+              <div className='flex flex-col items-start  w-[430px] text-[13px] font-[700] h-[160px]'>
+                <div className='flex justify-start items-center w-[100%] h-[20px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                   <span>{t('addBusiness:q3')}</span>
                   <span className='text-[#8E54E9]'>*</span>
                   <img
@@ -409,7 +409,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 </div>
                 {HelpMono2 && (
                   <div className='flex w-[310px] h-[40px] mt-[16px] text-justify bg-[#F5F4FF] p-[8px] rounded-[8px] '>
-                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                    <span className='text-[13px] font-[400] text-[#8E54E9]'>
                       {t('addBusiness:hintmultiple')}
                     </span>
                   </div>
@@ -417,7 +417,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
               </div>
               <div className='flex  w-[calc(100%-430px)] h-[160px]'>
 
-                <QuestionCheckBox listOptions={businessOperationOptions} style={'text-[12px]'} listChecked={business_operation_type} setListhecked={setBusiness_operation_type} />
+                <QuestionCheckBox listOptions={businessOperationOptions} style={'text-[13px]'} listChecked={business_operation_type} setListhecked={setBusiness_operation_type} />
 
 
               </div>
@@ -427,12 +427,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
 
             {/* industry */}
-            <div className='flex flex-col w-[100%] justify-start items-start  text-[14px] font-[500] h-[60px]'>
+            <div className='flex flex-col w-[100%] justify-start items-start  text-[13px] font-[500] h-[60px]'>
 
-              <div className='flex w-[100%] justify-start items-start  text-[14px] font-[500] h-[30px]'>
+              <div className='flex w-[100%] justify-start items-start  text-[13px] font-[500] h-[30px]'>
 
-                <div className='flex flex-col  justify-start items-start w-[430px]  h-[60px] text-[14px] font-[700]'>
-                  <div className='flex justify-start items-center w-[100%] h-[20px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+                <div className='flex flex-col  justify-start items-start w-[430px]  h-[60px] text-[13px] font-[700]'>
+                  <div className='flex justify-start items-center w-[100%] h-[20px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                     <span>{t('addBusiness:q4')}</span>
                     <span className='text-[#8E54E9]'>*</span>
                     <img
@@ -457,7 +457,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
               <div className='flex w-full'>
                 {HelpMono3 && (
                   <div className='flex w-fit  text-justify items-center bg-[#F5F4FF] p-[16px] rounded-[8px] h-[30px]'>
-                    <span className='text-[12px] font-[400] text-[#8E54E9]'>
+                    <span className='text-[13px] font-[400] text-[#8E54E9]'>
                       {t('addBusiness:hintmultiple')}
                     </span>
                   </div>
@@ -470,8 +470,8 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
             {/* years_in_operation */}
             <div className='flex w-[100%] h-[50px]'>
 
-              <div className='flex  justify-start items-center w-[430px]  text-[14px] font-[700] '>
-                <div className='flex justify-start items-center w-[100%] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+              <div className='flex  justify-start items-center w-[430px]  text-[13px] font-[700] '>
+                <div className='flex justify-start items-center w-[100%] h-[18px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                   <span >
                     <span>{t('addBusiness:q5')}</span>
                     <span className='inline-flex text-[#8E54E9] px-[4px]'>*</span>
@@ -481,15 +481,15 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
               </div>
 
 
-              <div className='flex  w-[calc(100%-430px)] justify-start items-center text-[14px] font-[500] space-x-[4px] rtl:space-x-reverse'>
+              <div className='flex  w-[calc(100%-430px)] justify-start items-center text-[13px] font-[500] space-x-[10px] rtl:space-x-reverse'>
                 <Form.Control
                   type="text"
                   placeholder={t('addBusiness:EnterNumber')}
-                  className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]  "
+                  className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]  "
                   value={years_in_operation}
                   onChange={(e) => setYears_in_operation(e.target.value)}
                 />
-                <span className='text-[#7F8184] text-[14px] font-[500]'>{t('addBusiness:years')}</span>
+                <span className='text-[#7F8184] text-[13px] font-[500]'>{t('addBusiness:years')}</span>
               </div>
             </div>
 
@@ -500,15 +500,15 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
             {/* employee_count */}
             <div className='flex w-[100%] h-[50px]'>
-              <div className='flex justify-start items-center w-[430px] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+              <div className='flex justify-start items-center w-[430px] h-[18px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                 <span className=' space-x-[8px] space-x-reverse'><span>{t('addBusiness:q6')}</span>
                   <span className=' inline-flex text-[#8E54E9] px-[8px] '>*</span>
                 </span>
               </div>
 
-              <div className='flex w-[calc(100%-430px)] space-x-[32px] rtl:space-x-reverse text-[14px] font-[500]'>
+              <div className='flex w-[calc(100%-430px)] space-x-[32px] rtl:space-x-reverse text-[13px] font-[500]'>
                 {[t('addBusiness:a6-1'), t('addBusiness:a6-2'), t('addBusiness:a6-3'), t('addBusiness:a6-4'), t('addBusiness:a6-6')].map((type) => (
-                  <Form.Check key={type} name='offering' className='flex items-center space-x-1 rtl:space-x-reverse'>
+                  <Form.Check key={type} name='offering' className='flex items-center space-x-1 rtl:space-x-reverse text-[13px]'>
                     <Form.Check.Input
                       onChange={() => setEmployee_count(type)}
                       checked={employee_count === type}
@@ -528,12 +528,12 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
             <div className='flex  w-[100%] '>
 
-              <div className='flex justify-start items-center w-[430px] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+              <div className='flex justify-start items-center w-[430px] h-[18px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                 <span className='text-[13px]  '> {t('addBusiness:commonCurrency')}</span>
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex  justify-start  items-center text-[14px] w-[calc(100%-430px)] font-[500] ' >
+              <div className='flex  justify-start  items-center text-[13px] w-[calc(100%-430px)] font-[500] ' >
                 <div className='w-[300px]'>
                   <DropDownComponent
                     field={currency}
@@ -554,7 +554,7 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
 
             <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse '>
               <button
-                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[14px] font-[700]'
+                className='w-[78px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#FFF] text-[13px] font-[700]'
                 onClick={handleNext}>
                 {t('public:next')}
               </button>

@@ -183,12 +183,12 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
             <div className='flex  w-[100%] '>
 
 
-              <div className='flex justify-start items-center w-[400px] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+              <div className='flex justify-start items-center w-[400px] h-[18px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                 <span>{t('addBusiness:q17')}</span>
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex flex-col  w-[calc(100%-400px)] h-[180px] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[14px] font-[500]'>
+              <div className='flex flex-col  w-[calc(100%-400px)] h-[180px] justify-start items-center space-y-[22px] rtl:space-x-reverse text-[13px] font-[500]'>
 
                 <div className='grid grid-cols-2 w-full gap-3'>
 
@@ -279,8 +279,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
 
                 {HelpMono_a17_1_hint && (
-                  <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
-                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[13px] font-[500]'>
+                     <span className='text-[13px] font-[400] text-[#8E54E9] leading-[32px]'>
 
                       {t('addBusiness:a17_1_hint')}
                     </span>
@@ -288,8 +288,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 )}
 
                 {HelpMono_a17_2_hint && (
-                  <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[14px] font-[500]'>
-                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] bg-[#f5f4ff] p-[16px] rtl:space-x-reverse text-[13px] font-[500]'>
+                     <span className='text-[13px] font-[400] text-[#8E54E9] leading-[32px]'>
 
                       {t('addBusiness:a17_2_hint')}
                     </span>
@@ -297,8 +297,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 )}
 
                 {HelpMono_a17_3_hint && (
-                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[13px] font-[500]'>
+                     <span className='text-[13px] font-[400] text-[#8E54E9] leading-[32px]'>
 
                       {t('addBusiness:a17_3_hint')}
                     </span>
@@ -306,8 +306,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 )}
 
                 {HelpMono_a17_4_hint && (
-                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[13px] font-[500]'>
+                     <span className='text-[13px] font-[400] text-[#8E54E9] leading-[32px]'>
 
                       {t('addBusiness:a17_4_hint')}
                     </span>
@@ -315,8 +315,8 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 )}
 
                 {HelpMono_a17_5_hint && (
-                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[14px] font-[500]'>
-                     <span className='text-[12px] font-[400] text-[#8E54E9] leading-[32px]'>
+                  <div className='flex w-[100%] justify-start items-center space-x-[52px] rtl:space-x-reverse  bg-[#f5f4ff] p-[16px] text-[13px] font-[500]'>
+                     <span className='text-[13px] font-[400] text-[#8E54E9] leading-[32px]'>
 
                       {t('addBusiness:a17_5_hint')}
                     </span>
@@ -328,12 +328,12 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
 
             <div className='flex w-[100%] h-[50px] '>
-              <div className='flex justify-start items-center w-[400px] h-[18px] text-[14px] font-[700] space-x-[5px] rtl:space-x-reverse'>
+              <div className='flex justify-start items-center w-[400px] h-[18px] text-[13px] font-[700] space-x-[5px] rtl:space-x-reverse'>
                 <span>{t('addBusiness:q18')}</span>
                 <span className='text-[#8E54E9] pl-[4px] rtl:pr-[4px]'>*</span>
               </div>
 
-              <div className='flex flex-col w-[calc(100%-400px)] justify-start items-center space-y-[22px]  text-[14px] font-[500]'>
+              <div className='flex flex-col w-[calc(100%-400px)] justify-start items-center space-y-[22px]  text-[13px] font-[500]'>
 
                 <div className='flex w-full space-x-[42px] rtl:space-x-reverse'>
                   {[t('addBusiness:a18-1'), t('addBusiness:a18-2')].map((type) => (
@@ -350,11 +350,11 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
                 </div>
 
                 {(serious_competitors_count === t('addBusiness:a18-2')) &&
-                  <div className='flex justify-start items-start w-[100%] space-x-[16px] rtl:space-x-reverse h-[18px] text-[14px] font-[700]'>
+                  <div className='flex justify-start items-start w-[100%] space-x-[16px] rtl:space-x-reverse h-[18px] text-[13px] font-[700]'>
                     <span> {t('addBusiness:q18_1')} </span>
                     <Form.Control
                       type="text"
-                      className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[11px] font-[400] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                      className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[400] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                       value={serious_competitors_num}
                       onChange={(e) => setSerious_competitors_num(e.target.value)}
                     />
@@ -368,12 +368,12 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
             <div className='flex justify-end w-[100%] space-x-[16px] rtl:space-x-reverse ltr:pr-[50px] rtl:pl-[50px]'>
               <button
-                className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8e54e9] text-[14px] font-[700]'
+                className='w-[78px] h-[37px] border border-[#8E54E9] rounded-[4px] text-[#8e54e9] text-[13px] font-[700]'
                 onClick={handleBack}>
                 {t('public:back')}
               </button>
               <button
-                className='w-[88px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#ffffff] text-[14px] font-[700]'
+                className='w-[88px] h-[37px] bg-[#8E54E9] rounded-[4px] text-[#ffffff] text-[13px] font-[700]'
                 onClick={handleSubmit}>
                 {t('public:review_information')}
               </button>
@@ -423,61 +423,61 @@ const StepThree = ({ steps, currentStep, setCurrentStep, previousStep, setPrevio
 
                     <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                       <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:offering')}</span>
-                      <span className=' text-[12px] font-[700]'>{brand.offering_type}</span>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:offering')}</span>
+                      <span className=' text-[13px] font-[700]'>{brand.offering_type}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
                     </div>
                     <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                       <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:businessType')}</span>
-                      <span className=' text-[12px] font-[700]'>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessType')}</span>
+                      <span className=' text-[13px] font-[700]'>
                         {typeof brand.business_type === 'string' && brand.business_type.startsWith('[')
                           ? JSON.parse(brand.business_type).join(', ')
                           : brand.business_type
                         }                      </span>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
                     </div>
                     <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                       <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:businessOperation')}</span>
-                      <span className=' text-[12px] font-[700]'>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:businessOperation')}</span>
+                      <span className=' text-[13px] font-[700]'>
                         {typeof brand.business_operation_type === 'string' && brand.business_operation_type.startsWith('[')
                           ? JSON.parse(brand.business_operation_type).join(', ')
                           : brand.business_operation_type
                         }
 
                       </span>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
                     </div>
                     <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                       <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:industry')}</span>
-                      <span className=' text-[12px] font-[700]'>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:industry')}</span>
+                      <span className=' text-[13px] font-[700]'>
                         {typeof brand.industry === 'string' && brand.industry.startsWith('[')
                           ? JSON.parse(brand.industry).join(', ')
                           : brand.industry
                         }
                       </span>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
                     </div>
                     <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                       <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                      <span className='text-[12px]  font-[400] '>{t('addBusiness:YearinOperation')}</span>
-                      <span className=' text-[12px] font-[700]'>{brand.years_in_operation}</span>
-                      <span className='text-[12px] font-[400] w-fit'>{t('public:year')}</span>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+                      <span className='text-[13px]  font-[400] '>{t('addBusiness:YearinOperation')}</span>
+                      <span className=' text-[13px] font-[700]'>{brand.years_in_operation}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('public:year')}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
                     </div>
 
                     <div className='flex w-full space-x-[8px] rtl:space-x-reverse items-center justify-start'>
                       <div className='w-[10px] h-[10px] rounded-full bg-[#8E54E9] m-1'></div>
-                      <span className='text-[12px]  font-[400] '>{t('addBusiness:EmployeeCount')}</span>
-                      <span className=' text-[12px] font-[700]'> {brand.employee_count}</span>
-                      <span className='text-[12px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
+                      <span className='text-[13px]  font-[400] '>{t('addBusiness:EmployeeCount')}</span>
+                      <span className=' text-[13px] font-[700]'> {brand.employee_count}</span>
+                      <span className='text-[13px] font-[400] w-fit'>{t('addBusiness:ast')}</span>
 
                     </div>
 

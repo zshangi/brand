@@ -263,7 +263,8 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
 
 
 
-                        <div className={`flex-1   float-right bg-white rtl:float-left  w-[100%] h-[calc(100%-64px)] ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] `}  >
+                        <div className="flex-1 float-right bg-white rtl:float-left w-[100%] h-[calc(100%-64px)] ltr:rounded-tl-[20px] rtl:rounded-tr-[20px] overflow-y-auto middle-scroll"
+                        >
                             {children}
                         </div>
                     </div>

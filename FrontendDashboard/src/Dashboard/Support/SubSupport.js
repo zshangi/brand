@@ -136,8 +136,16 @@ const Subcategory = () => {
           </div>
         </div>
 
-        <Breadcrumb title={currentLang === 'en' ? category.name_en : category.name_fa}
-
+        <Breadcrumb 
+  title={
+    currentLang === 'en'
+      ? `${category.name_en} / ${subCategory.name_en}`
+      : (
+          <>
+            <strong>{category.name_fa}</strong> / {subCategory.name_fa}
+          </>
+        )
+  }
           selectedBrand={selectedBrand}
           setSelectedBrand={setSelectedBrand}
           selectedBrandName={selectedBrandName}
@@ -226,7 +234,7 @@ const Subcategory = () => {
         </div>
 
         {/* Sub Menus - Vertical */}
-        < div className="flex w-full pt-[50px]  px-[40px] space-x-[70px] rtl:space-x-reverse" >
+        < div className="flex w-full py-[50px]  px-[40px] space-x-[70px] rtl:space-x-reverse" >
 
           <div className='flex flex-col w-[300px]   '>
             <h4 className="text-[13px] font-semibold mb-4">

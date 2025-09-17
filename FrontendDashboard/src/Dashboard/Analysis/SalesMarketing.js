@@ -74,7 +74,7 @@ const Salemarketing = (props) => {
         setSp(activeBrand?.initialsettingbrand?.QA07)
         console.log('sp',sp)
 
-
+ 
       })
       .catch((error) => {
         console.error('Error fetching brands:', error);

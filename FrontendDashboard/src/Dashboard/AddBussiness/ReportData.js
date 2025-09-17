@@ -95,7 +95,7 @@ const MainForm = (props) => {
 
                     <div className='flex flex-col  space-y-[32px] px-[64px]'>
                         <div className='flex'>
-                            <Attention title={t('addBusiness:mainFormAttention', { company: `${brands?.company?.name}`, brand: `${selectedBrandName}` })} />
+                            <Attention title={`با توجه به اینکه اطلاعات مربوط به کسب و کار/برند ${selectedBrandName} را تنها یکبار می توانید تکمیل کنید لطفا موارد زیر را به دقت بررسی کرده و اگر نیاز به تصحیح داشته آنرا مرتفع نموده و در غیر اینصورت ثبت نمایید`}/>
                         </div>
                         {brand &&
 

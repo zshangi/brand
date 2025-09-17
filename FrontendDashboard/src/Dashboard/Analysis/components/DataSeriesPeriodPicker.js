@@ -43,7 +43,6 @@ function generatePeriodOptions(anchorStart, periodDays, countBefore = 10, countA
 }
 
 function DataSeriesPeriodPicker({ sp , selectedBrand, setDataseries, dataseries }) {
-    console.log('ssspp',sp)
     const [dataseries_name, setDataseries_name] = useState('');
     const [selectedDate, setSelectedDate] = useState(null);
     const [endDate, setEndDate] = useState(null);
@@ -126,59 +125,67 @@ useEffect(() => {
     };
 
 
-    const handle_add_Dataseries = async (e) => {
-        e.preventDefault(); // ✅ Move this to the top
+const handle_add_Dataseries = async (e) => {
+    e.preventDefault();
 
-        try {
-            // Check inputs first
-            if (!dataseries_name || !selectedDate) {
-                setIsDataseryEmpty(true);
-                return;
-            }
+    // ✅ Validate inputs EARLY
+    if (!dataseries_name) {
+        setIsDataseryEmpty(true);
+        return;
+    }
 
-            // Fetch initial setting
-            const settingResponse = await axios.get(
-                `/api/v1/analysis/initial-setting/${selectedBrand}/`
-            );
+    if (!selectedDate || !endDate) {
+        setIsDataseryEmpty(true);
+        return;
+    }
+    console.log('endDate',endDate)
 
-            // Format dates
-            const startDateStr = selectedDate.toISOString().split('T')[0];
-            const endDateStr = endDate.toISOString().split('T')[0];
+    // ✅ Validate that they are VALID Date objects
+    if (isNaN(selectedDate.getTime()) || isNaN(endDate.getTime())) {
+        console.error("Invalid Date object detected");
+        setIsDataseryEmpty(true);
+        return;
+    }
 
-            const data = {
-                name: dataseries_name,
-                brandprofile: selectedBrand,
-                startDate: startDateStr,
-                endDate: endDateStr,
-            };
+    try {
+        // ✅ Now safe to format
+        const startDateStr = selectedDate.toISOString().split('T')[0];
+        const endDateStr = endDate.toISOString().split('T')[0];
 
-            // Create data series
-            const createResponse = await axios.post(
-                '/api/v1/analysis/data-series/add-data-series/',
-                data
-            );
+        const data = {
+            name: dataseries_name,
+            brandprofile: selectedBrand,
+            startDate: startDateStr,
+            endDate: endDateStr,
+        };
 
-            // ✅ Update state — no await needed
-            setDataseries(createResponse.data.dataseries);
+        const settingResponse = await axios.get(
+            `/api/v1/analysis/initial-setting/${selectedBrand}/`
+        );
 
-            setLastDatasery(createResponse.data.dataseries_id);
+        const createResponse = await axios.post(
+            '/api/v1/analysis/data-series/add-data-series/',
+            data
+        );
 
-            // Reset form
-            setDataseries_name('');
-            setIsAlertModalSubmit(true);
-            setSelectedDate(null);
-            setEndDate(null);
-            setSelectedPeriodIndex(null);
+        setDataseries(createResponse.data.dataseries);
+        setLastDatasery(createResponse.data.dataseries_id);
 
-        } catch (error) {
-            if (error.response?.status === 404) {
-                setModalNoSetting(true);
-            } else {
-                console.error('Error creating DataSeries:', error);
-            }
+        // Reset form
+        setDataseries_name('');
+        setIsAlertModalSubmit(true);
+        setSelectedDate(null);
+        setEndDate(null);
+        setSelectedPeriodIndex(null);
+
+    } catch (error) {
+        if (error.response?.status === 404) {
+            setModalNoSetting(true);
+        } else {
+            console.error('Error creating DataSeries:', error);
         }
-    };
-
+    }
+};
     return (
         <>
             <div className='flex w-full h-[40px] justify-start items-center space-x-[10px]'>

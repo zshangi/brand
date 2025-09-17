@@ -8,13 +8,18 @@ import axios from 'axios';
 import Multibusiness from './Multibusiness';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from "react-router-dom";
+import SpeceficServices from './SpeceficServices';
 
 const AccountSetting = () => {
     const { t, i18n } = useTranslation(['public', 'profile']);
   const navigate = useNavigate();
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
-    const [activeMenu, setActiveMenu] = useState(1);
+const location = useLocation();
+const searchParams = new URLSearchParams(location.search);
+const initialActiveMenu = parseInt(searchParams.get('activeMenu'), 10) || 1;
+
+const [activeMenu, setActiveMenu] = useState(initialActiveMenu);
     const [newEmail, setNewEmail] = useState('');
   const [code, setCode] = useState('');
 
@@ -22,7 +27,7 @@ const AccountSetting = () => {
         { id: 1, name: t('pricing:onebusiness') },
         { id: 2, name: t('pricing:multibusiness') },
         { id: 3, name: t('pricing:extraConsultingReport') },
-        // { id: 4, name: t('pricing:extraConsulting') },
+        { id: 4, name: t('pricing:requestspeceficservices') },
         { id: 5, name: t('pricing:specialSubscription') },
 
 
@@ -86,6 +91,11 @@ const AccountSetting = () => {
                 {activeMenu === 3 &&
                     <div className={` inset-0 w-[665px] h-[16px] `}>
                         <CartPlansExtra />
+                    </div>
+                }
+                       {activeMenu === 4 &&
+                    <div className={` inset-0 w-[665px] h-[16px] `}>
+                        <SpeceficServices />
                     </div>
                 }
 

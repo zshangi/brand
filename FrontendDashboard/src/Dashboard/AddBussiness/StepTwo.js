@@ -253,7 +253,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 <Form.Control
                   type="text"
                   placeholder={'0123456789'}
-                  className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={organizationPostBox}
                   onChange={(e) => setOrganizationPostBox(e.target.value)}
                 />
@@ -270,7 +270,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                 <Form.Control
                   type="text"
                   placeholder={'0212252228'}
-                  className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[177px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={workPhone}
                   onChange={(e) => setWorkPhone(e.target.value)}
                 />
@@ -287,7 +287,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   type="area"
                   as="textarea"
                   placeholder={''}
-                  className="w-[70%] h-[67px] p-2 text-start bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] rounded-[4px] focus:outline-none focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[70%] h-[67px] p-2 text-start bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] rounded-[4px] focus:outline-none focus:ring-0 focus:bg-[#F5F4FF]"
                   value={postalAddress}
                   onChange={(e) => setPostalAddress(e.target.value)}
                 />
@@ -307,7 +307,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   type="text"
                   placeholder={'www.yoursitedomain.com'}
                   disabled={haveWebsite}
-                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
                 />
@@ -346,7 +346,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   type="text"
                   placeholder={'www.facebook.com/yourpagename'}
                   disabled={haveFacebook}
-                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={facebook}
                   onChange={(e) => setFacebook(e.target.value)}
                 />
@@ -386,7 +386,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   type="text"
                   placeholder={'www.instagram.com/ypurpagename'}
                   disabled={haveInstagram}
-                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={instagram}
                   onChange={(e) => setInstagram(e.target.value)}
                 />
@@ -426,7 +426,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   type="text"
                   placeholder={'www.youtube/channelname | www.aparat.com/channelname'}
                   disabled={haveYoutube}
-                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={youtube}
                   onChange={(e) => setYoutube(e.target.value)}
                 />
@@ -466,7 +466,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
                   type="text"
                   placeholder={'www.linkedin.com/in/yourpageadress'}
                   disabled={haveLinkedin}
-                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[12px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
+                  className="w-[400px] h-[37px] bg-[#F5F4FF] text-[#7F8184] text-[13px] font-[500] text-center rounded-[4px] focus:outline-none  focus:ring-0 focus:bg-[#F5F4FF]"
                   value={linkedin}
                   onChange={(e) => setLinkedin(e.target.value)}
                 />

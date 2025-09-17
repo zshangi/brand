@@ -45,7 +45,7 @@ def add_brand_profile(request):
         )
 
         # Fetch updated list of brand profiles for the user
-        brand_profiles = BrandProfile.objects.filter(company__user_id=user_id)
+        brand_profiles = BrandProfile.objects.filter(company__user_id=user_id).order_by('-_id')
         serialized_brands = [BrandProfileSerializer(brand).data for brand in brand_profiles]
 
         return JsonResponse({'status': 'success', 'brand_id': brand_profile._id, 'brands': serialized_brands}, status=201)

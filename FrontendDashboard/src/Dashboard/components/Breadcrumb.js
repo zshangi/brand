@@ -68,7 +68,7 @@ const Breadcrumb = (props) => {
       {brands ? (
         <div className='flex flex-col md:flex-row w-full h-[70px] md:h-[35px] items-center text-[11px] font-[700] text-[#4d4d4d] px-[16px] md:px-[50px]'>
 
-          <div className='hidden md:block w-[100%] md:w-[30%] items-center text-[11px] font-[700]'>{title}</div>
+          <div className='hidden md:block w-[100%] md:w-[30%] items-center text-[12px] font-[500]'>{title}</div>
 
           <div className='flex flex-col md:flex-row  h-[70px] md:h-[35px] space-y-[16px] justify-end items-center w-[100%] md:w-[70%] md:space-x-[16px] md:rtl:space-x-reverse'>
             <div className='flex flex-col w-fit h-[35px] justify-center text-[11px] font-[500] space-y-[10px]'>
