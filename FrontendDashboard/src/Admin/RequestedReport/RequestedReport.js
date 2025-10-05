@@ -91,7 +91,7 @@ const Questionlist = (props) => {
         <>
             {dataLoaded ?
 
-                <div className='flex flex-col   items-center space-y-[16px] overflow-hidden' style={{ width: '100%', height: '100%' }} >
+                <div className='flex flex-col   items-center space-y-[16px] h-screen overflow-hidden' style={{ width: '100%' }} >
 
                     {/* <TopBrand brand={datasery} /> */}
 

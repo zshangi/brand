@@ -35,6 +35,7 @@ urls = [
     path('alert/', include('mainwebsite.urls.alert_urls')),
     path('questionnaire/', include('base.urls.questionnaire_urls')),
     path('content/', include('dashboardContent.urls')),
+    path('admin/', include('base.urls.admin_urls')),
 
 
 
