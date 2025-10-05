@@ -79,6 +79,10 @@ const StepOne = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     { value: t('addBusiness:a2-37'), label: t('addBusiness:a2-37') },
     { value: t('addBusiness:a2-38'), label: t('addBusiness:a2-38') },
     { value: t('addBusiness:a2-40'), label: t('addBusiness:a2-40') },
+    { value: t('addBusiness:a2-41'), label: t('addBusiness:a2-41') },
+    { value: t('addBusiness:a2-42'), label: t('addBusiness:a2-42') },
+    { value: t('addBusiness:a2-43'), label: t('addBusiness:a2-43') },
+    { value: t('addBusiness:a2-44'), label: t('addBusiness:a2-44') },
     { value: t('addBusiness:a2-39'), label: t('addBusiness:a2-39') },
 
 

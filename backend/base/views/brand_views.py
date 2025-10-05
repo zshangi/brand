@@ -94,10 +94,12 @@ def edit_brand_profile(request):
         user_id = data.get('user_id')
         brand_id = data.get('brand_id')
         company_id = data.get('company_id')
+        typeCompany = data.get('typeCompany')
 
         # Find or update the company
         company = Company.objects.get(_id=company_id)
         company.name = company_name
+        company.typeCompany = typeCompany
         company.save()
 
         # Update the brand profile

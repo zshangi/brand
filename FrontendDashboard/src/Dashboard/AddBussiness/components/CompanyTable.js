@@ -28,6 +28,7 @@ const CompanyTable = (props) => {
   const [showEditBox, setShowEditBox] = useState(false)
   const [companyName, setCompanyName] = useState('')
   const [brandName, setBrandName] = useState('')
+  const [typeCompany, setTypeCompany] = useState('')
   const [idEdit, setIdEdit] = useState('')
   const [companyId, setCompanyId] = useState('')
   const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
@@ -114,7 +115,8 @@ const CompanyTable = (props) => {
       brand_name: brandName,
       brand_id: idEdit,
       user_id: userInfo.id,
-      company_id: companyId
+      company_id: companyId,
+      typeCompany:typeCompany
     };
 
     axios.post('api/v1/brands/edit-brand-profile/', data)
@@ -412,6 +414,7 @@ const CompanyTable = (props) => {
                             onClick={() => {
                               setBrandName(item.name);
                               setCompanyName(item.company.name);
+                              setTypeCompany(item.company.typeCompany)
                               setIdEdit(item._id);
                               setCompanyId(item.company._id)
                               setShowEditBox((prev) => (prev === item._id ? null : item._id)); // Toggle visibility per row
@@ -456,6 +459,21 @@ const CompanyTable = (props) => {
                           />
                         </div>
 
+            <div className='flex justify-center items-center w-[400px] space-x-[14px] rtl:space-x-reverse'>
+                          <div className='flex space-x-[4px] rtl:space-x-reverse'>
+                         </div>
+                               {[t('addBusiness:firstStepAnswer_1'), t('addBusiness:firstStepAnswer_2')].map((type) => (
+                                            <Form.Check key={type} name='offering' className='flex items-center space-x-[15px] rtl:space-x-reverse'>
+                                              <Form.Check.Input
+                                                onChange={() => setTypeCompany(type)}
+                                                checked={typeCompany === type}
+                                                type='radio'
+                                                className='custom-radio'
+                                              />
+                                              <Form.Check.Label>{type.charAt(0).toUpperCase() + type.slice(1)}</Form.Check.Label>
+                                            </Form.Check>
+                                          ))}
+                        </div>
                         <div className='flex w-[calc(100%-800px)] justify-end space-x-[14px] rtl:space-x-reverse'>
                           <button onClick={() => setShowEditBox(null)} className='w-[78px] h-[37px] text-[#8E54E9] border border-[#8E54E9] text-[13px] font-[700] rounded-[4px]'>
                             {t('cancel')}

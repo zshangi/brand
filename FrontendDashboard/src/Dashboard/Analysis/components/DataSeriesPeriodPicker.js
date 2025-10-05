@@ -211,18 +211,19 @@ const handle_add_Dataseries = async (e) => {
                 {/* Dropdown or Calendar */}
                 <div className="relative z-20 w-[250px]" ref={calendarRef} >
                     {isDatasery && periodOptions.length > 0 ? (
-                        <DropDown
-                            field={selectedPeriodIndex}
-                            setField={setSelectedPeriodIndex}
-                            list={periodOptions.map(opt => ({
-                                value: opt.index,
-                                label: opt.label
-                            }))}
-                            dropdownOpen={dropdownOpen}
-                            setDropdownOpen={setDropdownOpen}
-                            searchable={true}
-                            setRed={false}
-                        />
+         <DropDown
+  field={selectedPeriodIndex}
+  setField={setSelectedPeriodIndex}
+  list={periodOptions.map(opt => ({
+    value: opt.index,
+    label: opt.label
+  }))}
+  dropdownOpen={dropdownOpen}
+  setDropdownOpen={setDropdownOpen}
+  searchable={true}
+  setRed={false}
+/>
+
                     ) : (
                         <button
                             type="button"
