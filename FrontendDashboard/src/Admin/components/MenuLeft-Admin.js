@@ -28,7 +28,7 @@ const MenuLeft = (props) => {
         '/brand-dashboard': 2,
         '/add-business': 2,       // Grouped under brands
         'add-business/id': 2,
-        '/sale-marketing': 3,
+        '/admin-dataseries': 3,
         '/report': 4,
         '/pricing': 5,
         '/inbox': 6,
@@ -89,7 +89,7 @@ const MenuLeft = (props) => {
                 } else {
                     setArrowdown(true)
                     setActiveItem(3)
-                    navigate('/sale-marketing')
+                    navigate('/admin-dataseries')
                 }
             })
             .catch((error) => {
@@ -104,7 +104,7 @@ const MenuLeft = (props) => {
     const menuItems = [
         { id: 1, link: '/admin-dashboard', name: t('public:dashboard'), icon: '/images/icons/home-white.svg', activeIcon: '/images/icons/home-2.svg', hasLine: '0', notification: '0' },
         { id: 2, link: '/brand-dashboard', name: 'کسب و کار', icon: '/images/icons/add-square.svg', activeIcon: '/images/icons/add-square-white.svg', hasLine: '0', notification: '0', subMenu: {} },
-        { id: 3, link: '/admin-dashboard', name: t('public:analysis'), icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/sale-marketing' } },
+        { id: 3, link: '/admin-dataseries', name: 'دسته اطلاعات', icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/admin-dataseries' } },
         { id: 4, link: '/requested-report', name: i18n.language === 'en' ? 'Report' : 'گزارش های درخواستی', icon: '/images/icons/clipboard-text.svg', activeIcon: '/images/icons/clipboard-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         { id: 5, link: '/admin-dashboard', name: i18n.language === 'en' ? 'Pricing' : 'اشتراک ها', icon: '/images/icons/wallet.svg', activeIcon: '/images/icons/wallet-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         { id: 6, link: '/admin-dashboard', name: i18n.language === 'en' ? 'Inbox' : 'پیام ها', icon: '/images/icons/inbox.svg', activeIcon: '/images/icons/sms-inbox.svg', hasLine: '1', notification: '0', subMenu: {} },
@@ -199,7 +199,7 @@ setIsExit(true)
                                                 onClick={() => {
                                                     setArrowdown(!arrowdown);     // toggle arrow/submenu
                                                     handleClick(item.id);
-                                                    navigate('/sale-marketing')         // set active
+                                                    navigate('/admin-dataseries')         // set active
                                                 }}
 
                                             >
