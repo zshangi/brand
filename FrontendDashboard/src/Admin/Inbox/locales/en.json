@@ -1,0 +1,18 @@
+{
+  "Breadcrumb" : "Messages",
+  "inbox" : "Inbox",
+  "archived" : "archived",
+  "starred" : "starred",
+  "trash" : "trash",
+  "selectAll" : "select all",
+  "subject": "subject",
+  "content": "content",
+  "sender" : "sender",
+  "reciever" : "reciever",
+  "search" : "search",
+  "unread" : "Unread messages ",
+  "whatsnew" : "What's new"
+  
+
+
+}

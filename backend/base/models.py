@@ -181,7 +181,18 @@ class Questionnaire_Answer(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.answer}"
+        try:
+            brand_name = self.dataseries.brandprofile.name if self.dataseries and self.dataseries.brandprofile else "—"
+        except AttributeError:
+            brand_name = "—"
+        
+        ds_name = getattr(self.dataseries, 'name', '—') if self.dataseries else "—"
+        qi = self.questionnaireItems
+        question_text = "—"
+        if qi:
+            question_text = qi.questionFa or qi.questionEn or f"Q{qi.questionNumber}"
+        
+        return f"Answer: {brand_name} / {ds_name} "
     
 class QuestionOverview(models.Model):
     _id = models.AutoField(primary_key=True, editable=False)

@@ -22,6 +22,12 @@ def getInboxByReciever(request,pk):
     return Response(serializer.data)
 
 @api_view(http_method_names=['GET'])
+def getInboxBySender(request,pk):
+    inbox = Inbox.objects.filter(sender_id=pk)
+    serializer = InboxSerializer(inbox, many=True)
+    return Response(serializer.data)
+
+@api_view(http_method_names=['GET'])
 def getIsNotReadedInboxByReciever(request,pk):
     inbox = Inbox.objects.filter(receiver_id=pk,isReaded = False)
     serializer = InboxSerializer(inbox, many=True)

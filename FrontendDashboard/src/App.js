@@ -57,6 +57,9 @@ import BrandsAdmin from './Admin/Brands';
 import ReportBusinessAdmin from './Admin/ReportData'
 import DataseriesAdmin from './Admin/Dataseries'
 import QuestionnairesAdmin from './Admin/Questionnaires'
+import InboxAdmin from './Admin/Inbox/Main';
+import InboxDetailsAdmin from './Admin/Inbox/InboxDetails';
+
 function App() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const { t } = useTranslation(['public']);
@@ -167,6 +170,9 @@ function App() {
         <Route path="/requested-report/:id" element={<MainAmdin><RequestedReportDetails /></MainAmdin>} />
                 <Route path="/admin-dataseries" element={<MainAmdin><DataseriesAdmin /></MainAmdin>} />
                 <Route path="/admin-questionniare/:id" element={<MainAmdin><QuestionnairesAdmin /></MainAmdin>} />
+      <Route path="/admin-inbox" element={<MainAmdin><InboxAdmin/></MainAmdin>} />
+        <Route path="/admin-inbox-details/:id" element={<MainAmdin>
+          <InboxDetailsAdmin /></MainAmdin>} />
 
         <Route path="/report-data-business-admin/:id" element={<MainAmdin>
       <ReportBusinessAdmin  /></MainAmdin>} />
