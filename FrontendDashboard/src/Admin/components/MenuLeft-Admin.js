@@ -18,7 +18,7 @@ const MenuLeft = (props) => {
     const [analysisDisable, setAnalysisDisable] = useState(false)
     const [noBrand, setNoBrand] = useState(false)
     const [percentComplete, setPercentComplete] = useState(0)
-    const [isExit,setIsExit]= useState(false)
+    const [isExit, setIsExit] = useState(false)
     const wideMenu = props.wideMenu
     const setWideMenu = props.setWideMenu
     let navigate = useNavigate();
@@ -104,7 +104,7 @@ const MenuLeft = (props) => {
     const menuItems = [
         { id: 1, link: '/admin-dashboard', name: t('public:dashboard'), icon: '/images/icons/home-white.svg', activeIcon: '/images/icons/home-2.svg', hasLine: '0', notification: '0' },
         { id: 2, link: '/brand-dashboard', name: 'کسب و کار', icon: '/images/icons/add-square.svg', activeIcon: '/images/icons/add-square-white.svg', hasLine: '0', notification: '0', subMenu: {} },
-        { id: 3, link: '/admin-dataseries', name: 'دسته اطلاعات', icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/admin-dataseries' } },
+        { id: 3, link: '/admin-dataseries', name: 'آنالیز', icon: '/images/icons/chart-2.svg', activeIcon: '/images/icons/chart-white.svg', hasLine: '1', notification: '0', subMenu: { id: 12, name: t('public:saleMarketing'), link: '/admin-dataseries' } },
         { id: 4, link: '/requested-report', name: i18n.language === 'en' ? 'Report' : 'گزارش های درخواستی', icon: '/images/icons/clipboard-text.svg', activeIcon: '/images/icons/clipboard-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         // { id: 5, link: '/admin-dashboard', name: i18n.language === 'en' ? 'Pricing' : 'اشتراک ها', icon: '/images/icons/wallet.svg', activeIcon: '/images/icons/wallet-white.svg', hasLine: '0', notification: '0', subMenu: {} },
         { id: 6, link: '/admin-inbox', name: i18n.language === 'en' ? 'Inbox' : 'پیام ها', icon: '/images/icons/inbox.svg', activeIcon: '/images/icons/sms-inbox.svg', hasLine: '1', notification: '0', subMenu: {} },
@@ -118,7 +118,7 @@ const MenuLeft = (props) => {
     }
     const logoutHandler = () => {
         dispatch(userLogoutAction())
-setIsExit(true)       
+        setIsExit(true)
     }
     const handleClose = () => {
         setAnalysisDisable(false)
@@ -312,7 +312,7 @@ setIsExit(true)
             </div>
 
 
-          
+
 
         </>
     )

@@ -116,6 +116,10 @@ const DataSeries = (props) => {
               <span>{t('analysis:status')}</span>
 
             </div>
+               <div className="flex flex-col justify-center items-center w-[300px] text-center ">
+              <span>شرکت/برند</span>
+
+            </div>
             <div className="flex flex-col justify-center items-center w-[200px] text-center ">
               <span>از تاریخ</span>
             </div>
@@ -123,13 +127,7 @@ const DataSeries = (props) => {
               <span>تا تاریخ</span>
             </div>
 
-            <div className='flex w-[calc(100%-900px)] justify-end  '>
-              <div className="flex items-center px-6 py-2">
-              
-              </div>
-
-            </div>
-
+         
           </div>
 
           <div className="flex flex-col  px-[20px] scrollbar-track-[#fff] overflow-x-hidden">
@@ -175,6 +173,15 @@ const DataSeries = (props) => {
                         {item.percentComplete > 0 && item.percentComplete < 100 &&
                           <span>{t('public:pending')}</span>
                         }
+
+                      </span>
+                    </div>
+                  </div>
+
+            <div className="flex justify-center items-center  w-[300px] ">
+                    <div className="flex flex-col items-center w-full text-center">
+                      <span className="text-[11px] font-[400]">
+                       {item.brandprofile?.company?.name} / {item.brandprofile.name}
 
                       </span>
                     </div>

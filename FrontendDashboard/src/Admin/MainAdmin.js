@@ -10,6 +10,7 @@ import { IoLogOutOutline } from "react-icons/io5";
 import { formatNumber } from '../utils/numberUtils';
 import i18n from '../i18n';
 import { logout } from "../Services/authService";
+
 const Main = ({ children, brands, banner, percentComplete, image, setImage }) => {
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
@@ -101,7 +102,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
         }
         setUsername(userInfo?.username)
 
-
+ 
     }, []);
 
 
@@ -264,6 +265,7 @@ const Main = ({ children, brands, banner, percentComplete, image, setImage }) =>
 
 
                 </div>
+
             }
 
         </>

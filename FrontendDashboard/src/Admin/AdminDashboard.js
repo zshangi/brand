@@ -13,6 +13,7 @@ import { formatNumber } from '../utils/numberUtils';
 import { sampleChartData } from '../utils/sampleChartData';
 import { useLocation } from 'react-router-dom';
 import { useNavigate } from "react-router-dom";
+import AlertModal from '../Dashboard/components/AlertModal';
 
 
 // import charts********************************************
@@ -110,9 +111,12 @@ const Dashborad = (props) => {
 
             if (hasProgress) {
               setExampleChart_shown(false);
+              setRealChartModal(true)
               setHas_dataseries(rawDataseries.length > 0);
             } else {
                 setExampleChartModal(true);
+                setExampleChartModalBrand(true)
+                 setExampleChart_shown(true);
             }
 
             setDataLoaded(true);
@@ -1111,27 +1115,7 @@ return (
                     } color={'#fff'} fill={'#8e54e9'} />
                   </div>
 
-                  {/* I50 ****************************************************/}
-                  {/* <div className='flex flex-col w-[100%] h-[335px] items-center  space-y-[16px] bg-[#F5F4FF] rounded-[20px] p-5'>
-                                            <div className='flex w-[100%] '>
-                                                <div className='flex flex-col float-left w-[100%] space-y-[10px]'>
-                                                    <span className='text-[13px] font-[700]'>
-                                                        {getLocalizedValue(index['I50']?.titleEn, index['I50']?.titleFa)}
-                                                    </span>
-                                                    <span className='text-[11px] font-[400] text-[#7F8184]'>
-                                                    </span>
-                                                </div>
-                                                <div className='flex flex-col float-right w-[18px]'>
-                                                    <img onClick={() => handle_definition_modal("I50")} className="cursor-pointer" src={'/images/icons/menu.svg'} />
-                                                </div>
-                                            </div>
-                                            <GaugeChart
-                                                percentage={
-                                                    !exampleChart_shown
-                                                        ? Number(newestDataSeries?.indicators?.I50)?.toFixed(0) || ''
-                                                        : '60'
-                                                } grayColor={'#EBEBEE'} purpleColor={'#FF9800'} />
-                                        </div> */}
+
 
 
 
@@ -1173,7 +1157,29 @@ return (
 
 
 
+            {realChartModal && (
+                <AlertModal
+                    title={'نمایش بر اساس داده های ورودی'}
+                    text={'داده هایی که در نمودارهای این صفحه نمایش داده شده اند همگی از داده های ورودی شما در بخش آنالیز است. جهت تکمیل داده ها از این قسمت می توانید وارد شوید'}
 
+                    onClick={() => setRealChartModal(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+                    cancleButton={false}
+                    submitButton={{
+                        text: 'آنالیز کسب و کار',
+                        onClick: () => navigate('/sa'),
+                    }} />
+            )}
+
+            {exampleChartModalBrand && (
+                <AlertModal
+                    title={t('public:showingsampledata')}
+                    text={t('public:examplechartmodal_1')}
+                    onClick={() => setExampleChartModalBrand(false)} // Close modal handler
+                    icon={'/images/icons/warning.svg'}
+                    cancleButton={false}
+                />
+            )}
 
 
 

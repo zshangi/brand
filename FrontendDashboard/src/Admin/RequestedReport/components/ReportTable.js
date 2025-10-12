@@ -101,7 +101,7 @@ const ReportTable = (props) => {
                     
                     <div onClick={() => navigate(`/requested-report/${item._id}`)}
                             key={index}
-                            className="flex w-full justify-start items-center h-[51px] last:border-b-0 rounded-[8px] hover:bg-[#f4f5ff]"
+                            className="flex w-full justify-start items-center h-[51px] cursor-pointer last:border-b-0 rounded-[8px] hover:bg-[#f4f5ff]"
                         >
                             <div
                                 className={`flex flex-col justify-center items-start text-left w-[300px] h-[40px] px-6 py-4 rounded-[3px] ltr:border-l-[5px] rtl:border-r-[5px]

@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
-import DropDownComponent from '../../../components/DropDown'
+import MultiSelectDropdown from '../../components/MultiSelectDropdown'
 import axios from 'axios';
 
 
@@ -13,9 +13,8 @@ const AlertModal = (props) => {
   const onClick = props.onClick
   const [users, setusers] = useState()
   const [dropdownOpen, setDropdownOpen] = useState(false);
-
-  const [email, setEmail] = useState()
-
+   const [email, setEmail] = useState()
+    const[sendMessage,setSendMessage] = useState(false)
   useEffect(() => {
       axios.get(`/api/v1/users/`)
         .then((response) => {
@@ -26,7 +25,11 @@ const AlertModal = (props) => {
         });
 
     
-  }, [users]);
+  }, []);
+  const handleSend = () =>{
+    setSendMessage(true)
+
+  }
 
   return (
     <>
@@ -38,6 +41,9 @@ const AlertModal = (props) => {
             </div>
 
             <div className="flex flex-col w-full justify-center items-start p-[30px] text-center space-y-[25px]">
+                {sendMessage ?
+                <>پیام شما با موفقیت ارسال شد</>
+                :
 
               <Form className={`flex flex-col  w-[100%] max-w-[490px] items-start justify-center space-y-[32px] text-[12px] `}>
 
@@ -49,17 +55,16 @@ const AlertModal = (props) => {
                     </Form.Label>
                     <div className="relative items-center w-[100%]">
                       <img src={'/images/icons/sms.svg'} className="absolute ltr:left-[16px] rtl:right-[16px] top-[8px]" />
-                {/* {users &&
-                      <DropDownComponent
-                        field={email}
-                        setField={setEmail}
-                        list={users}
-                        dropdownOpen={dropdownOpen}
-                        setDropdownOpen={setDropdownOpen}
-                        searchable={false}
-                        setRed={false}
-                      />
-                } */}
+                {users &&
+                 
+                             <MultiSelectDropdown
+              list={users}
+              displayKey="email"
+              selectedItems={email}
+              setSelectedItems={setEmail}
+              searchable={true}
+            />
+                }
                     </div>
                   </Form.Group>
 
@@ -102,7 +107,7 @@ const AlertModal = (props) => {
 
 
 
-                <Button
+                <Button onClick = {handleSend}
                   className=' w-[100%] max-w-[500px] h-[37px] text-white rounded-[4px] text-[14px]   bg-[#8E54E9] hover:bg-[#6C1CE8]  '>
                   ارسال پیام
 
@@ -112,6 +117,7 @@ const AlertModal = (props) => {
 
 
               </Form>
+              }
             </div>
           </div>
         </div>
