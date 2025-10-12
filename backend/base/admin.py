@@ -46,12 +46,7 @@ class BrandProfileAdmin(admin.ModelAdmin):
 
 admin.site.register(BrandProfile, BrandProfileAdmin)
 admin.site.register(DataSeries)
-admin.site.register(QuestionOverview)
-admin.site.register(QuestionCommiunications)
-admin.site.register(QuestionSalesProcess)
-admin.site.register(QuestionSystemCapacity)
-admin.site.register(QuestionFeedback)
-admin.site.register(QuestionAffiliateRetails)
+
 
 admin.site.register(Report)
 admin.site.register(ReportSection)

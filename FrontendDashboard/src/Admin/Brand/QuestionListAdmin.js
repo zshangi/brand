@@ -71,30 +71,6 @@ const Questionlist = (props) => {
 
 
 
-    const exportToExcel = () => {
-        const workbook = XLSX.utils.book_new();
-
-        const sheets = [
-            { data: datasery?.questionoverview, name: "Overview", translationKey: 'overview' },
-            { data: datasery?.questioncommiunications, name: "Communications", translationKey: 'communications' },
-            { data: datasery?.questionsalesprocess, name: "Sales Process", translationKey: 'salesProcess' },
-            { data: datasery?.questionsystemcapacity, name: "System Capacity", translationKey: 'systemCapacity' },
-            { data: datasery?.questionfeedback, name: "Feedback", translationKey: 'feedback' },
-        ];
-
-        sheets.forEach(sheet => {
-            if (sheet.data) {
-                const dataArray = Object.entries(sheet.data).map(([key, value]) => [
-                    t(`${sheet.translationKey}:${key}`), // Use translated text
-                    value
-                ]);
-                const worksheet = XLSX.utils.aoa_to_sheet([["Question", "Answer"], ...dataArray]);
-                XLSX.utils.book_append_sheet(workbook, worksheet, sheet.name);
-            }
-        });
-
-        XLSX.writeFile(workbook, `Questions_${id}.xlsx`);
-    };
 
 
     return (

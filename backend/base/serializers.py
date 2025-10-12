@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework import serializers
-from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,Report,ReportSection,UserProfile,Inbox,RequestDemo,Index,QuestionAffiliateRetails,PayZarin,Questionnaire,DataSerie_Questionnaire,QuestionnaireItems,Questionnaire_Answer
+from base.models import Company,BrandProfile,InitialSettingBrand,DataSeries,Report,ReportSection,UserProfile,Inbox,RequestDemo,Index,PayZarin,Questionnaire,DataSerie_Questionnaire,QuestionnaireItems,Questionnaire_Answer
 
 
 
@@ -120,37 +120,6 @@ class BrandProfileSerializer(serializers.ModelSerializer):
             return None  # Return None instead of 'null'
 
     
-# Question
-class QuestionOverviewSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = QuestionOverview
-        fields = '__all__'
-
-class QuestionCommiunicationsSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = QuestionCommiunications
-        fields = '__all__'        
-
-class QuestionAffiliateRetailsSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = QuestionAffiliateRetails
-        fields = '__all__'  
-        
-class QuestionSalesProcessSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = QuestionSalesProcess
-        fields = '__all__'   
-
-class QuestionFeedbackSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = QuestionFeedback
-        fields = '__all__'  
-
-class QuestionSystemCapacitySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = QuestionSystemCapacity
-        fields = '__all__'                  
-
 
 
 # DataSeries

@@ -2,7 +2,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from django.views.decorators.csrf import csrf_exempt
 import json
-from base.models import BrandProfile,Company,InitialSettingBrand,DataSeries,QuestionOverview,QuestionCommiunications,QuestionSalesProcess,QuestionSystemCapacity,QuestionFeedback,QuestionAffiliateRetails,UserProfile
+from base.models import BrandProfile,Company,InitialSettingBrand,DataSeries,UserProfile
 from base.serializers import BrandProfileSerializer,DataSeriesSerializer
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
