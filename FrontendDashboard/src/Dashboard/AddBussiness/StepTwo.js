@@ -122,7 +122,7 @@ const StepTwo = ({ steps, currentStep, setCurrentStep, previousStep, setPrevious
     //   setvalidateFields(false);
     //   return;
     // }
-    if ((!haveWebsite && !website) || (!haveFacebook && !facebook) || (!haveInstagram && !instagram) || (!haveLinkedin && !linkedin) || (!haveYoutube && !youtube) || (!logoImage)) {
+    if ( (!logoImage)) {
       setIsAlertModalVisible(true)
       setvalidateFields(false)
     } else {

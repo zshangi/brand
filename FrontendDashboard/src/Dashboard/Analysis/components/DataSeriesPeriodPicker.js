@@ -128,7 +128,6 @@ useEffect(() => {
 const handle_add_Dataseries = async (e) => {
     e.preventDefault();
 
-    // ✅ Validate inputs EARLY
     if (!dataseries_name) {
         setIsDataseryEmpty(true);
         return;
@@ -140,12 +139,12 @@ const handle_add_Dataseries = async (e) => {
     }
     console.log('endDate',endDate)
 
-    // ✅ Validate that they are VALID Date objects
-    if (isNaN(selectedDate.getTime()) || isNaN(endDate.getTime())) {
-        console.error("Invalid Date object detected");
-        setIsDataseryEmpty(true);
-        return;
-    }
+    // // ✅ Validate that they are VALID Date objects
+    // if (isNaN(selectedDate.getTime()) || isNaN(endDate.getTime())) {
+    //     console.error("Invalid Date object detected");
+    //     setIsDataseryEmpty(true);
+    //     return;
+    // }
 
     try {
         // ✅ Now safe to format
@@ -246,6 +245,7 @@ const handle_add_Dataseries = async (e) => {
                                 locale={persian_fa}
                                 format="YYYY/MM/DD"
                                 className="custom-calendar"
+                                
 
                             />
 
