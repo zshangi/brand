@@ -1,0 +1,231 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { format } from 'date-fns';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import axios from 'axios';
+import { formatToShamsi } from '../../utils/numberUtils';
+import { Form } from 'react-bootstrap';
+import { formatNumber } from '../../utils/numberUtils';
+
+
+
+
+const DataSeries = (props) => {
+  const { t } = useTranslation(['public', 'analysis']);
+  const { i18n } = useTranslation();
+
+  const dataseries = props.dataseries || [];
+  const setDataseries = props.setDataseries;
+  const selectedBrand = props.selectedBrand;
+  const ref = props.ref
+  const [isAlertModalDelete, setIsAlertModalDelete] = useState(false)
+  const [idDelete, setIdDelete] = useState()
+  const [isAlertModalChooseDataseries, setIsAlertModalChooseDataseries] = useState(false)
+
+  const [filters, setFilters] = useState({
+    name: '',
+    brand: '',
+    status: '',
+  });
+  const [editingRow, setEditingRow] = useState(null);
+  const [editedRow, setEditedRow] = useState({});
+  const [editingRowOpen, setEditingRowOpen] = useState(false);
+
+  const dropdownRef = useRef(null);
+
+
+
+  const [dropdownVisible, setDropdownVisible] = useState(false);
+  const [filteredTypes, setFilteredTypes] = useState([]);
+  const [selectedType, setSelectedType] = useState('');
+  const [filteredRows, setFilteredRows] = useState(dataseries);
+
+
+  // Update the filtered types for the dropdown
+  useEffect(() => {
+    const types = [...new Set(dataseries.map((item) => item.name))]; // Get unique types
+    setFilteredTypes(types.filter((type) => type?.toLowerCase().includes(filters.name?.toLowerCase())));
+  }, [filters.name, dataseries]);
+
+  // Filter rows based on the selected type or input value
+  useEffect(() => {
+    if (!selectedType) {
+      setFilteredRows(dataseries); // Reset to all rows when no filter is applied
+    } else {
+      setFilteredRows(dataseries.filter((item) => item.name?.toLowerCase().includes(selectedType?.toLowerCase())));
+    }
+  }, [selectedType, dataseries]);
+
+  const handleInputChange = (e) => {
+    setFilters({ name: e.target.value });
+    setSelectedType(''); // Clear selected type when typing
+  };
+
+
+
+
+
+  return (
+    <>
+      <div className="flex flex-col w-full    text-[#4d4d4d]">
+        <div className="inline-block min-w-full">
+          <div className="sticky top-0 flex w-full justify-start items-center bg-[#DCD9FF] h-[50px] rounded-[8px] text-center text-[12px] font-[700] text-[#8e54e9] z-10">
+
+            {/* Search and Dropdown for Type */}
+            <div ref={dropdownRef} className="flex flex-col items-start w-[300px] px-6 py-2 ">
+              <div className="flex w-full justify-center items-center relative">
+                <input
+                  type="text"
+                  value={filters.name}
+                  onChange={handleInputChange}
+                  className={`relative text-[#DCD9FF]  float-start text-[12px] rounded  text-center h-[30px] w-[250px] focus:outline-none ${dropdownVisible ? 'bg-white' : 'bg-[#f5f4ff]'} focus:ring-0 placeholder:text-[#8e54e9]`}
+                  placeholder={t('analysis:type')}
+                  onFocus={() => setDropdownVisible(true)}
+                />
+
+
+
+                <img
+                  src="/images/icons/arrow-down-purple.svg"
+                  alt="dropdown icon"
+                  className="cursor-pointer m-2"
+                  onClick={() => setDropdownVisible((prev) => !prev)}
+                />
+              </div>
+
+
+              {/* Dropdown List */}
+              {dropdownVisible && (
+                <div className="absolute top-full ltr:left-[2px] rtl:right-[2px] w-[230px] border-0 mt-1 bg-[#F5F4FF] shadow-md rounded-md max-h-[200px] overflow-y-auto z-10"
+                >
+                  {dataseries.map((item) => (
+                    <div
+                      key={item.name}
+                      className="px-4 py-2 hover:bg-[#dcd9ff] cursor-pointer font-[500]"
+                                                         >
+                      {item.name}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+
+            {/* Filter by Status */}
+            <div className="flex flex-col justify-center items-center w-[200px] text-center ">
+              <span>{t('analysis:status')}</span>
+
+            </div>
+               <div className="flex flex-col justify-center items-center w-[300px] text-center ">
+              <span>شرکت/برند</span>
+
+            </div>
+            <div className="flex flex-col justify-center items-center w-[200px] text-center ">
+              <span>از تاریخ</span>
+            </div>
+                 <div className="flex flex-col justify-center items-center w-[200px] text-center ">
+              <span>تا تاریخ</span>
+            </div>
+
+         
+          </div>
+
+          <div className="flex flex-col  px-[20px] scrollbar-track-[#fff] overflow-x-hidden">
+
+            {filteredRows.map((item, index) => (
+              <React.Fragment key={index}>
+
+
+
+                <div key={index} className={`flex w-full justify-start items-center h-[40px] my-5 text-left ltr:border-l-[3px] rtl:border-r-[3px] rounded-[2px] 
+                ${(() => {
+                    const colors = ['#75AAFF', '#FFC701', '#04D826', '#8E54E9'];
+                    const color = colors[index % colors.length];
+                    return `ltr:border-l-[${color}] rtl:border-r-[${color}]`;
+                  })()}
+                `}>
+
+
+
+
+                  <div className="flex flex-col justify-center  items-start text-left w-[280px] h-[40px] px-6 py-4 rounded-[2px]">
+                    <Link className=' ' to={`/admin-questionniare/${item._id}`}>{item.name}</Link>
+                    <span className='text-[11px] font-[500]'>
+                      {i18n.language === 'en' ?
+                        <span className="text-[11px] font-[500]">    {format(new Date(item.createdAt), 'dd MMM. yyyy')}</span>
+                        :
+                        <span className="text-[11px] font-[500]">{formatToShamsi(item.createdAt)}</span>
+                      }                    </span>
+                  </div>
+
+
+
+                  <div className="flex justify-center items-center  w-[200px] ">
+                    <div className="flex flex-col items-center w-full text-center">
+                      <span className="text-[13px] font-[700]  ">{formatNumber(item.percentComplete, i18n.language)}%</span>
+                      <span className="text-[11px] font-[400]">
+                        {item.percentComplete === 100 &&
+                          <span>{t('public:completed')}</span>
+                        }
+                        {item.percentComplete === 0 &&
+                          <span>{t('public:notStart')}</span>
+                        }
+                        {item.percentComplete > 0 && item.percentComplete < 100 &&
+                          <span>{t('public:pending')}</span>
+                        }
+
+                      </span>
+                    </div>
+                  </div>
+
+            <div className="flex justify-center items-center  w-[300px] ">
+                    <div className="flex flex-col items-center w-full text-center">
+                      <span className="text-[11px] font-[400]">
+                       {item.brandprofile?.company?.name} / {item.brandprofile.name}
+
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center items-center  w-[200px] ">
+                    <div className="flex flex-col items-center w-full text-center">
+                      <span className="text-[11px] font-[400]">
+                        {formatToShamsi(item.start_date)}
+
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-center items-center  w-[200px] ">
+                    <div className="flex flex-col items-center w-full text-center">
+                      <span className="text-[11px] font-[400]">
+                        {formatToShamsi(item.end_date)}
+
+                      </span>
+                    </div>
+                  </div>
+
+
+
+
+
+
+                </div>
+
+         
+
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+</div>
+
+
+
+
+
+    </>
+  );
+};
+
+export default DataSeries;

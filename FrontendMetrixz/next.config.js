@@ -1,19 +1,28 @@
 const path = require('path');
 
-/** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export', // Ensure static export
-  trailingSlash: true, // Helps with static hosting 404 issues
+  trailingSlash: true,
   images: {
-    domains: ["localhost"],
+    domains: ["localhost"], // Optional but ok
     remotePatterns: [
+      // ✅ Django local images
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "8000",
+        pathname: "/images/**",
+      },
+
+      // ✅ Sanity CDN (your existing config)
       {
         protocol: "https",
         hostname: "cdn.sanity.io",
         port: "",
+        pathname: "/**",
       },
     ],
   },
+
   webpack: (config) => {
     config.resolve.alias['@'] = path.resolve(__dirname, 'app');
     return config;

@@ -123,6 +123,7 @@ def login(request):
             {"error": "حساب کاربری فعال نیست. لطفا ایمیل خود را تأیید کنید."},
             status=status.HTTP_401_UNAUTHORIZED
         )
+    group_name = user.groups.values_list('name', flat=True).first()
 
     # Now authenticate and get token
     token, created = Token.objects.get_or_create(user=user)
@@ -130,7 +131,8 @@ def login(request):
         'id': user.id,
         'email': user.email,
         'username': user.username,
-        'isAdmin': user.is_superuser
+        'isAdmin': user.is_superuser,
+        'groupName' : group_name
     }
     return Response({
         "message": "Login successful",

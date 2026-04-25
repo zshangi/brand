@@ -67,51 +67,51 @@ function LogIn(props, { history }) {
 
 
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-const handleLogin = async (e) => {
-  e.preventDefault();
+  const handleLogin = async (e) => {
+    e.preventDefault();
 
-  try {
-    setEnableRegister(false);
-    const userData = await login(email, password);
+    try {
+      setEnableRegister(false);
+      const userData = await login(email, password);
 
-    console.log("Raw userData from login:", userData);
+      const params = new URLSearchParams(location.search);
+      const redirect = params.get('redirect');
 
-    const params = new URLSearchParams(location.search);
-    const redirect = params.get('redirect');
+      if (userData) {
+        const user = userData.user || userData;
 
-    if (userData) {
-      const user = userData.user || userData;
-      console.log("Extracted user:", user);
+        const isAdmin = user.isAdmin || user.is_admin || user.IsAdmin;
+        const isContentCreator = user.groupName === 'contentCreation';
 
-      if (user.isAdmin || user.is_admin || user.IsAdmin) {
-        console.log("Admin detected, navigating to /admin");
-        navigate('/admin-dashboard');
-      } else {
-        const hasActive = await checkUserSubscription(user.id);
-        if (hasActive) {
-          navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
+        if (isAdmin) {
+          navigate('/admin-dashboard');
+        } else if (isContentCreator) {
+          navigate('/admin-metrixz');
         } else {
-          setIsAlertEndSubscriptionVisible(true);
+          const hasActive = await checkUserSubscription(user.id);
+          if (hasActive) {
+            navigate(redirect ? `/${redirect}` : '/dashboard', { state: { fromLogin: true } });
+          } else {
+            setIsAlertEndSubscriptionVisible(true);
+          }
+          setEmail('');
+          setPassword('');
         }
-        setEmail('');
-        setPassword('');
       }
-    }
-  } catch (err) {
-    // 💡 Extract the proper error message
-    const errorMessage =
-      err.response?.data?.error ||           // Backend custom error
-      err.response?.data?.message ||        // Fallback
-      err.response?.data?.detail ||         // DRF default
-      err.message ||                        // Generic
-      "An unknown error occurred";
+    } catch (err) {
+      const errorMessage =
+        err.response?.data?.error ||
+        err.response?.data?.message ||
+        err.response?.data?.detail ||
+        err.message ||
+        "An unknown error occurred";
 
-    console.error("Login failed:", errorMessage); // Log actual message
-    setError(errorMessage); // Show user-friendly message
-    setEmail('');
-    setPassword('');
-  }
-};
+      console.error("Login failed:", errorMessage);
+      setError(errorMessage);
+      setEmail('');
+      setPassword('');
+    }
+  };
 
   const handleForgerPassword = () => {
     setShowForgot(true);

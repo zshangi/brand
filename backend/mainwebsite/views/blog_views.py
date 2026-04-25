@@ -1,6 +1,12 @@
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
 from mainwebsite.models import Category, Tag, BlogPost
+from mainwebsite.serializers import BlogSerializer
+from rest_framework import generics
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.decorators import method_decorator
+from rest_framework.response import Response
+from rest_framework import status
 
 def category_list(request):
     """Return all categories in the requested language."""
@@ -34,7 +40,7 @@ def blog_list(request):
 
 def blog_detail(request, slug):
     """Return details of a single blog post in the requested language."""
-    lang = request.GET.get("lang", "en")
+    lang = request.GET.get("lang", "fa")
     blog = get_object_or_404(BlogPost, slug=slug)
 
     # Fallback to English if requested language field doesn't exist
@@ -49,8 +55,29 @@ def blog_detail(request, slug):
         "category": get_attr(blog.category, f"name_{lang}"),
         "tags": list(blog.tags.values_list(f"name_{lang}", flat=True)),
         "created_at": blog.created_at,
-        "image": blog.image.url if blog.image else None,  # ✅ Use `.url` for full path
+        "image": blog.image  # ✅ Use `.url` for full path
     }
 
     return JsonResponse(data)
 
+@csrf_exempt
+def blog_delete(request, pk):
+    blog = get_object_or_404(BlogPost, pk=pk)
+    blog.delete()
+    return JsonResponse({"detail": "Deleted"}, status=204)
+
+class BlogUpdateView(generics.UpdateAPIView):
+    queryset = BlogPost.objects.all()
+    serializer_class = BlogSerializer
+    lookup_field = "id"   # URL will use the blog ID
+
+@method_decorator(csrf_exempt, name='dispatch')
+class BlogCreateView(generics.CreateAPIView):
+    queryset = BlogPost.objects.all()
+    serializer_class = BlogSerializer
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

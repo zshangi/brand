@@ -459,3 +459,18 @@ select {
   padding: 10px;
   text-align: justify;
 }
+/* Make React-Quill content RTL */
+.ql-editor {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Make toolbar buttons align properly */
+.ql-toolbar {
+  direction: rtl;
+  text-align: right;
+}
+.rtl-editor .ql-editor {
+  direction: rtl;
+  text-align: right;
+}

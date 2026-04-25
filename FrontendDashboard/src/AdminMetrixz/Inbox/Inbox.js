@@ -1,0 +1,35 @@
+import React, { useState,useEffect } from 'react'
+import { Form, Dropdown, FormControl, Button } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import axios  from 'axios';
+import { useTranslation } from 'react-i18next';
+import InboxTable from './components/InboxTable';
+
+import { useSelector } from 'react-redux'
+const Inbox = (props) => {
+ const inbox = props.inbox
+  const setInbox = props.setAllInbox
+
+  
+  return (
+    <>
+      
+
+        <div className='flex flex-col   items-center space-y-[32px]' style={{ width: '100%' }} >
+        {/* <Breadcrumb  title={t('report:Breadcrumb')}
+                 /> */}
+        <div className='flex  w-[100%] '  >
+            {inbox ?
+              <InboxTable inbox = {inbox} setInbox = {setInbox}  />
+              :
+              <div>Loading</div>
+            }
+            </div>
+        </div>
+
+      
+    </>
+  )
+}
+
+export default Inbox

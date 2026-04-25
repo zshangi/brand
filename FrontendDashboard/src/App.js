@@ -52,13 +52,20 @@ import BrandProfile from './Admin/BrandProfile'
 import QuestionListAdmin from './Admin/Brand/QuestionListAdmin'
 import RequestedReport from './Admin/RequestedReport/RequestedReport'
 import RequestedReportDetails from './Admin/RequestedReport/RequestedReportDetails'
-import MainAmdin from './Admin/MainAdmin';
+import MainAdmin from './Admin/MainAdmin';
 import BrandsAdmin from './Admin/Brands';
 import ReportBusinessAdmin from './Admin/ReportData'
 import DataseriesAdmin from './Admin/Dataseries'
 import QuestionnairesAdmin from './Admin/Questionnaires'
 import InboxAdmin from './Admin/Inbox/Main';
 import InboxDetailsAdmin from './Admin/Inbox/InboxDetails';
+
+
+import AdminMetrixz from './AdminMetrixz/AdminMetrixz'
+import MainMetrixz from './AdminMetrixz/MainMetrixz'
+import BlogsMetrixz from './AdminMetrixz/Blogs/Blogs';
+
+
 
 function App() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
@@ -147,7 +154,7 @@ function App() {
 
         <Route path="/support/subcategory/:id" element={<Main >
           <SubSupport /></Main>} />
-          <Route path="/support/submenu/:subMenuId" element={<Main ><SubmenuDetail /></Main>} />
+        <Route path="/support/submenu/:subMenuId" element={<Main ><SubmenuDetail /></Main>} />
         <Route path="/profile" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}>
           <Profile image={image} setImage={setImage} brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
         <Route path="/setting" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete}><Setting brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
@@ -158,26 +165,26 @@ function App() {
 
         <Route path="/pricing" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete} >
           <Pricing brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} />
-          </Main>} />
+        </Main>} />
         <Route path="/pricing-result" element={<Main image={image} setImage={setImage} banner={t('public:dashboardBanner')} brands={brands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} setSelectedBrandName={setSelectedBrandName} selectedBrandName={selectedBrandName} percentComplete={percentComplete} >
           <PricingResult brands={brands} setBrands={setBrands} selectedBrand={selectedBrand} setSelectedBrand={setSelectedBrand} /></Main>} />
 
-        <Route path="/admin-dashboard" element={<MainAmdin><AdminDashboard /></MainAmdin>} />
-        <Route path="/brand-dashboard" element={<MainAmdin><BrandsAdmin /></MainAmdin>} />
+        <Route path="/admin-dashboard" element={<MainAdmin><AdminDashboard /></MainAdmin>} />
+        <Route path="/brand-dashboard" element={<MainAdmin><BrandsAdmin /></MainAdmin>} />
+        <Route path="/brand-dashboard/:id" element={<MainAdmin><BrandProfile /></MainAdmin>} />
+        <Route path="/requested-report" element={<MainAdmin><RequestedReport /></MainAdmin>} />
+        <Route path="/requested-report/:id" element={<MainAdmin><RequestedReportDetails /></MainAdmin>} />
+        <Route path="/admin-dataseries" element={<MainAdmin><DataseriesAdmin /></MainAdmin>} />
+        <Route path="/admin-questionniare/:id" element={<MainAdmin><QuestionnairesAdmin /></MainAdmin>} />
+        <Route path="/admin-inbox" element={<MainAdmin><InboxAdmin /></MainAdmin>} />
+        <Route path="/admin-inbox-details/:id" element={<MainAdmin>
+          <InboxDetailsAdmin /></MainAdmin>} />
+        <Route path="/report-data-business-admin/:id" element={<MainAdmin>
+          <ReportBusinessAdmin /></MainAdmin>} />
+        <Route path="/admin-questionlist/:id" element={<MainAdmin><QuestionListAdmin /></MainAdmin>} />
 
-        <Route path="/brand-dashboard/:id" element={<MainAmdin><BrandProfile /></MainAmdin>} />
-        <Route path="/requested-report" element={<MainAmdin><RequestedReport /></MainAmdin>} />
-        <Route path="/requested-report/:id" element={<MainAmdin><RequestedReportDetails /></MainAmdin>} />
-                <Route path="/admin-dataseries" element={<MainAmdin><DataseriesAdmin /></MainAmdin>} />
-                <Route path="/admin-questionniare/:id" element={<MainAmdin><QuestionnairesAdmin /></MainAmdin>} />
-      <Route path="/admin-inbox" element={<MainAmdin><InboxAdmin/></MainAmdin>} />
-        <Route path="/admin-inbox-details/:id" element={<MainAmdin>
-          <InboxDetailsAdmin /></MainAmdin>} />
-
-        <Route path="/report-data-business-admin/:id" element={<MainAmdin>
-      <ReportBusinessAdmin  /></MainAmdin>} />
-
-        <Route path="/admin-questionlist/:id" element={<MainAmdin><QuestionListAdmin /></MainAmdin>} />
+        <Route path="/admin-metrixz" element={<MainMetrixz><AdminMetrixz /></MainMetrixz>} />
+        <Route path="/blog-metrixz" element={<MainMetrixz><BlogsMetrixz /></MainMetrixz>} />
 
       </Routes>
     </BrowserRouter>

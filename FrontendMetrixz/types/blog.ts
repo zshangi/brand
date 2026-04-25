@@ -7,9 +7,18 @@ type Author = {
 export type Blog = {
   id: number;
   title: string;
-  paragraph: string;
-  image: string;
-  author: Author;
-  tags: string[];
-  publishDate: string;
+  slug?: string;
+  created_at?: string;
+  image?: string | null;   // ✅ Fix here
+  category?: string;
+  content?: string;
 };
+export interface BlogPost {
+  id: number;
+  title: string;
+  slug?: string;
+  created_at?: string;
+  image?: string | null;
+  category?: string;
+  content?: string;
+}

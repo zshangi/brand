@@ -34,7 +34,7 @@ class BlogPost(models.Model):
     slug = models.SlugField(unique=True, blank=True, max_length=255)
     content_en = RichTextField()  # Rich text editor field
     content_fa = RichTextField()  # Rich text editor field
-    image = models.ImageField(upload_to="blog_images/",null=True)  # Blog post image
+    image = models.TextField(blank=True)  # Now it's just a URL or path
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="blogs")
     tags = models.ManyToManyField(Tag, related_name="blogs")
     typeLang = models.CharField(max_length=2, choices=(('1','En'), ('2','Fa'), ('3','Both')), default = 1)

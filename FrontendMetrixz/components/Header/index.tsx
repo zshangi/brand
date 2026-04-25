@@ -42,22 +42,22 @@ const Header: React.FC = () => {
 
   const pathname = usePathname() || "";
 
-  // 👇 Fetch user on mount
-  useEffect(() => {
-    fetch("http://localhost:8000/api/v1/users/whoami/", {
-        method: "GET",
+  // // 👇 Fetch user on mount
+  // useEffect(() => {
+  //   fetch("http://localhost:8000/api/v1/users/whoami/", {
+  //       method: "GET",
 
-      credentials: "include",
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Not logged in");
-        return res.json();
-      })
-      .then((data) => {
-        setUser({ username: data.username });
-      })
-      .catch(() => setUser(null)); // Not logged in
-  }, []);
+  //     credentials: "include",
+  //   })
+  //     .then((res) => {
+  //       if (!res.ok) throw new Error("Not logged in");
+  //       return res.json();
+  //     })
+  //     .then((data) => {
+  //       setUser({ username: data.username });
+  //     })
+  //     .catch(() => setUser(null)); // Not logged in
+  // }, []);
 
   return (
     <>
