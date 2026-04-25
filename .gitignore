@@ -52,3 +52,6 @@ files
 Release
 
 node_modules
+
+# Local environment files
+env.dev/
